@@ -65,10 +65,10 @@ namespace ATEditor.Test
             UnityEngine.AnimationClip a, b;
             if (ellen)
             {
-                var source = AssetDatabase.LoadAssetAtPath<RoleActionConfigAsset>(
-                    "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_01.asset");
-                var next = AssetDatabase.LoadAssetAtPath<RoleActionConfigAsset>(
-                    "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_02.asset");
+                var source = AssetDatabase.LoadAssetAtPath<global::ActionSystem.ActionConfigAsset>(
+                    "Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/Ellen/Actions/Ellen_Action_Attack_Normal_01_01.asset");
+                var next = AssetDatabase.LoadAssetAtPath<global::ActionSystem.ActionConfigAsset>(
+                    "Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/Ellen/Actions/Ellen_Action_Attack_Normal_01_02.asset");
                 Assert.IsNotNull(source); Assert.IsNotNull(next);
                 a = source.actionTimelineSO.GetMasterAnimationTrack().clips.OfType<AnimationClip>().First().animationClip;
                 b = next.actionTimelineSO.GetMasterAnimationTrack().clips.OfType<AnimationClip>().First().animationClip;
@@ -95,7 +95,7 @@ namespace ATEditor.Test
             float step, bool withPresentation, Evidence evidence)
         {
             var staging = new GameObject("Plan02Probe"); staging.SetActive(false); actors.Add(staging);
-            string path = ellen ? "Assets/Resources/Prefab/Role/Ellen/Avatar_Female_Size02_Ellen.prefab" :
+            string path = ellen ? "Assets/Content/Unity/Prefab/Role/ActionSystem/Ellen.prefab" :
                 "Assets/GameClient/Dependencies/ATEditor/Editor/Resources/DefaultPreviewCharacter.prefab";
             var visual = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(path), staging.transform);
             foreach (var script in visual.GetComponentsInChildren<MonoBehaviour>(true).Reverse())

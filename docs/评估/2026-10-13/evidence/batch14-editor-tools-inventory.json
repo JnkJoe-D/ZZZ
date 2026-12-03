@@ -1,0 +1,86 @@
+{
+  "batch": 14,
+  "date": "2026-10-14",
+  "reviewedCoreFiles": [
+    "Assets/Editor/CrossFlashTesterEditor.cs",
+    "Assets/Editor/Workspace/WorkbenchPathResolver.cs",
+    "Assets/Editor/AnimationUtils/FBXPrefixRenamer.cs",
+    "Assets/Editor/HandwritingShaderGUI.cs",
+    "Assets/Editor/ActionTagOptions.cs",
+    "Assets/Editor/ActionRouteDrawer.cs",
+    "Assets/Editor/ActionTransitionWorkbench/ActionTransitionWorkspaceService.cs",
+    "Assets/Editor/ActionTransitionWorkbench/ActionTransitionWorkbenchWindow.cs",
+    "Assets/Editor/ActionTransitionWorkbench/ActionTransitionTimelineDrawer.cs",
+    "Assets/Editor/ActionTransitionWorkbench/ActionTransitionPreviewViewport.cs",
+    "Assets/Editor/ActionTransitionWorkbench/ActionTransitionPreviewPlayer.cs",
+    "Assets/Editor/ActionTransitionWorkbench/ActionTransitionMiniSlider.cs",
+    "Assets/Editor/ActionTransitionWorkbench/ActionClipInfoExtractor.cs",
+    "Assets/Editor/ActionTimelineWindowValidatorWindow.cs",
+    "Assets/Editor/Framework/SubclassSelectorDrawer.cs",
+    "Assets/Editor/Framework/ShowIfDrawer.cs",
+    "Assets/Editor/Framework/HitEffectIdDrawer.cs",
+    "Assets/Editor/Framework/GameConfigAssetEditor.cs",
+    "Assets/Editor/Framework/ComboWindowTagDrawer.cs",
+    "Assets/Editor/RouteWindowValidatorWindow.cs",
+    "Assets/Editor/ActionConfig/RoleConfigAssetEditor.cs",
+    "Assets/Editor/ActionConfig/ActionRouteSetAssetEditor.cs",
+    "Assets/Editor/ActionConfig/ActionConfigAssetEditor.cs",
+    "Assets/Editor/GraphTools/NodeEditor/InspectorViewr.cs",
+    "Assets/Editor/Workbench/DataSource/LubanCharacterSourceAdapter.cs",
+    "Assets/Editor/Tools/UI/UiAutoBindWindow.cs",
+    "Assets/Editor/Tools/SkeletonPoseCopier.cs",
+    "Assets/Editor/Tools/FBXAnimationBakeTool.cs",
+    "Assets/Editor/Tools/AnimationClipMergeTool.cs",
+    "Assets/Editor/Workbench/UI/WorkbenchMainWindow.cs",
+    "Assets/Editor/Workbench/UI/Views/WorkbenchTimelinesView.cs",
+    "Assets/Editor/Workbench/UI/Views/WorkbenchSkillsView.cs",
+    "Assets/Editor/Workbench/UI/Views/WorkbenchOverviewView.cs",
+    "Assets/Editor/Workbench/UI/Views/WorkbenchActionsView.cs",
+    "Assets/Editor/Workbench/UI/Views/WorkbenchActionMappingView.cs",
+    "Assets/Editor/Workbench/Pipeline/Services/ActionMappingDiagnosticService.cs",
+    "Assets/GameClient/2_Presentation/VFX/CrossFlash/CrossFlashTester.cs",
+    "Assets/Editor/Workbench/UI/Common/WorkbenchUIStyles.cs",
+    "Assets/Editor/Workbench/Pipeline/Models/ActionMappingDiagnosticItem.cs",
+    "Assets/Editor/Workbench/Config/Models/ConfigSource.cs",
+    "Assets/Editor/Workbench/Config/Models/CharacterOverrideConfig.cs",
+    "Assets/Editor/Workbench/Config/Models/WorkbenchWorkspaceConfig.cs",
+    "Assets/Editor/Workbench/Config/Models/TaskOverrideParams.cs",
+    "Assets/GameClient/0_Framework/Network/Core/MsgId.cs"
+  ],
+  "reviewedCount": 44,
+  "facts": {
+    "crossFlashTesterScene": "Assets/Scenes/Test_UI.unity",
+    "crossFlashPreviewProgressReferences": 3,
+    "transitionWorkbenchUndoCalls": 0,
+    "transitionPersistCallSites": 7,
+    "jsonOnlyActionAssets": 0,
+    "remainingCorePending": 0
+  },
+  "sourceTotals": {
+    "all": 778,
+    "static": 438,
+    "partial": 115,
+    "pending": 225
+  },
+  "coreTotals": {
+    "all": 448,
+    "static": 400,
+    "partial": 48,
+    "pending": 0
+  },
+  "dependencyPending": [
+    {
+      "module": "Dependencies/ATEditor",
+      "count": 164
+    },
+    {
+      "module": "Dependencies/MAnimSystem",
+      "count": 5
+    },
+    {
+      "module": "Dependencies/NPBehave",
+      "count": 56
+    }
+  ],
+  "runtimeVerification": "未执行（ENG-01 阻断）"
+}

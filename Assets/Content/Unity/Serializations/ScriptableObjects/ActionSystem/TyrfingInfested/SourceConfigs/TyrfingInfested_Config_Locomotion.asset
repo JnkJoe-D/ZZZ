@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02781d6693524153ab236cd89d8d2655, type: 3}
+  m_Name: TyrfingInfested_Config_Locomotion
+  m_EditorClassIdentifier: 
+  runThresholdRadius: 4
+  strafeDistanceTolerance: 0.8
+  strafeCatchUpThreshold: 2.5
+  contactTolerance: 0.15
+  minStrafeInterval: 2
+  maxStrafeInterval: 4
+  RunStart: {fileID: 11400000, guid: adc1df02b5c046d469a012dfcd19013a, type: 2}
+  RunLoop: {fileID: 11400000, guid: 694fed51c4dd1bb4bafe40d9d1c57b4d, type: 2}
+  RunEnd: {fileID: 11400000, guid: d2a8587f3bd9b19469349e1e99ec8797, type: 2}
+  WalkF: {fileID: 11400000, guid: 2be4f2fe043d7de4c9c56098236b3732, type: 2}
+  WalkB: {fileID: 11400000, guid: 085f0cef1fe491a428d01d7a423f1f62, type: 2}
+  WalkL: {fileID: 11400000, guid: 619307b4de6d23045830a8c1f0c4501d, type: 2}
+  WalkR: {fileID: 11400000, guid: fe1889060a5bdd143a32c5eccd23b788, type: 2}

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: FollowSource
+  m_EditorClassIdentifier:
+  Name: Lifecycle FollowSource
+  actionTimelineSO: {fileID: 11400000, guid: 8ba0c9d0c0354396a27bbb764e709769, type: 2}
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: 117d4ca1a0a54b3486734c3ad73e3746, type: 2}
+  Routes: []
+  RouteSets: []
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: 117d4ca1a0a54b3486734c3ad73e3746, type: 2}
+      BlendDuration: 0.08
+      HasStartTime: 1
+      StartTime: 0.25
+      HasEndTime: 0
+      EndTime: 0

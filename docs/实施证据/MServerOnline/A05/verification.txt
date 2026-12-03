@@ -1,0 +1,24 @@
+Test1 built-in version 20261130162347087
+A05_BUILD_RESULT 276473115 bytes
+A05_BUILD_RESULT 276473119 bytes
+A05_SMOKE a entity=2 local=True instance=1 id=140000 server_phase=0 director=0.001 clip=0.001 camera=True z=0.000
+A05_SMOKE a entity=2 local=True instance=2 id=140010 server_phase=0 director=0.051 clip=0.051 camera=True z=0.010
+A05_SMOKE a entity=2 local=True instance=3 id=140070 server_phase=0 director=0.050 clip=0.050 camera=True z=0.085
+A05_SMOKE a entity=2 local=True instance=4 id=140000 server_phase=0 director=0.033 clip=0.033 camera=True z=0.309
+A05_SMOKE a entity=2 local=True instance=5 id=140010 server_phase=0 director=0.050 clip=0.050 camera=True z=0.318
+A05_SMOKE a entity=2 local=True instance=6 id=140020 server_phase=0 director=0.050 clip=0.050 camera=True z=8.447
+A05_SMOKE a entity=3 local=False instance=1 id=140000 server_phase=0 director=0.033 clip=0.033 camera=True z=0.000
+A05_SMOKE a turn_delta=95.6
+A05_SMOKE a entity=2 local=True instance=7 id=140050 server_phase=0 director=0.050 clip=0.050 camera=True z=18.213
+A05_SMOKE a entity=2 local=True instance=8 id=140000 server_phase=0 director=0.050 clip=0.050 camera=True z=18.169
+A05_SMOKE a entity=4 local=False instance=1 id=140000 server_phase=0 director=0.015 clip=0.015 camera=True z=0.000
+A05_SMOKE a PASS short press, walk, reverse, stop, camera and peer reconnect
+A05_SMOKE b entity=2 local=False instance=6 id=140020 server_phase=300000 director=0.302 clip=0.302 camera=False z=16.105
+A05_SMOKE b entity=3 local=True instance=1 id=140000 server_phase=0 director=0.002 clip=0.002 camera=True z=0.000
+A05_SMOKE b entity=2 local=False instance=7 id=140050 server_phase=0 director=0.051 clip=0.051 camera=True z=18.213
+A05_SMOKE b entity=2 local=False instance=8 id=140000 server_phase=0 director=0.050 clip=0.050 camera=True z=18.169
+A05_SMOKE b logout old=3
+A05_SMOKE b entity=4 local=True instance=1 id=140000 server_phase=0 director=0.000 clip=0.000 camera=True z=0.000
+A05_SMOKE b PASS mid-walk observation, remote stop, camera, new entity=4
+ActionDemo normal.csv 978 rows, actions 140000 > 140010 > 140070 > 140000 > 140010 > 140050 > 140000 > 140010 > 140020 > 140050 > 140010 > 140050 > 140000
+ActionDemo restricted.csv 996 rows, actions 140000 > 140010 > 140070 > 140000 > 140010 > 140050 > 140000 > 140010 > 140020 > 140050 > 140010 > 140050 > 140000

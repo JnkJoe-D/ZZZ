@@ -1,0 +1,157 @@
+ M Assets/Configs/zzz_tbbuff.json
+ M Assets/Configs/zzz_tbhiteffect.json
+ M Assets/Configs/zzz_tbskill.json
+ M Assets/Editor/ActionConfig/ActionConfigAssetEditor.cs
+ M Assets/GameClient/1_GamePlay/Action/ActionController.cs
+ M Assets/GameClient/1_GamePlay/Action/ActionPlayer.cs
+ M Assets/GameClient/1_GamePlay/Action/MonsterActionController.cs
+ M Assets/GameClient/1_GamePlay/Action/Route/ActionRoute.cs
+ M Assets/GameClient/1_GamePlay/Action/Route/Condition/ExtraCondition/TransitionConditions.cs
+ M Assets/GameClient/1_GamePlay/Combat/ActionResilienceHelper.cs
+ M Assets/GameClient/1_GamePlay/Combat/MonsterHitReactionComponent.cs
+ M Assets/GameClient/1_GamePlay/Entity/CharacterEntity.cs
+ M Assets/GameClient/1_GamePlay/Entity/Monster/MonsterBrainCoordinator.cs
+ M Assets/GameClient/1_GamePlay/Entity/MonsterEntity.cs
+ M Assets/GameClient/1_GamePlay/Entity/RoleEntity.cs
+ M Assets/GameClient/1_GamePlay/Entity/Status/AttributeId.cs
+ M Assets/GameClient/1_GamePlay/Entity/Status/AttributeSet.cs
+ M Assets/GameClient/1_GamePlay/Entity/Status/Effects/BuiltInEffects.cs
+ M Assets/GameClient/1_GamePlay/Entity/Status/IAttributeResolver.cs
+ M Assets/GameClient/1_GamePlay/Entity/Status/Providers/RoleStatusDataProvider.cs
+ M Assets/GameClient/1_GamePlay/Events/GameEvents.cs
+ M Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStateBase.cs
+ M Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStunState.cs
+ M Assets/GameClient/1_GamePlay/Input/Commands/CharacterCommandFactory.cs
+ M Assets/GameClient/1_GamePlay/Input/Commands/CommandModel.cs
+ M Assets/GameClient/1_GamePlay/MonsterMgr/MonsterManager.cs
+ M Assets/GameClient/1_GamePlay/MonsterMgr/MonsterPool.cs
+ M Assets/GameClient/1_GamePlay/Team/TeamManager.cs
+ M Assets/GameClient/App/GameRoot.cs
+ M Assets/GameClient/App/Test_Character.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/ATEditorWindow.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/Core/ATEditorState.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/ATEditorStyles.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/HitClipDrawer.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/SpawnClipDrawer.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/Views/TimelineView.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/Views/ToolbarView.cs
+ M Assets/GameClient/Dependencies/ATEditor/Editor/Views/TrackListView.cs
+ M Assets/GameClient/Dependencies/ATEditor/Runtime/Serialization/SerializationUtility.cs
+ M Assets/GameClient/Generate/Luban/Config/ZZZ/AttributeId.cs
+ M Assets/GameClient/Tests/Editor/MonsterStunAndActionControllerTests.cs
+ M Assets/Resources/Prefab/Monster/Monster_TyrfingInfested.prefab
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_01.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_02.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Front_Up.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Shake.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex_Enhanced.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Cut_01.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Slash_01.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Slash_01_Fast.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03_Ex.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_Enhanced_Card.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Rush.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05_02.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_06.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_07.json
+ M Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Rush.json
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_01.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_02.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Front_Up.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Shake.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex_Enhanced.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Cut_01.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Slash_01.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Slash_01_Fast.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03_Ex.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_Enhanced_Card.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Rush.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05_02.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_06.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_07.asset
+ M Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Rush.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Debuff_Stun_End.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Debuff_Stun_Loop.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Hit_Front_Up.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Hit_Shake.asset
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Attack.asset
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Attack.asset.meta
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Hit.asset
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Hit.asset.meta
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Move_Run.asset
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Move_Run.asset.meta
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Move_Walk.asset
+ D Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_Move_Walk.asset.meta
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_Config_Stun.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Dash_Slash_01.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToWalkStart_BackSwing.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToWalkStart_BackSwing2.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToWalk_Start_BackSwing.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_02.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_05.asset
+ M Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_05_02.asset
+ M Assets/Scenes/Test_Player.unity
+ M Configs/Datas/#ZZZ.Buff.xlsx
+ M Configs/Datas/#ZZZ.HitEffect.xlsx
+ M Configs/Datas/#ZZZ.Skill.xlsx
+ M Configs/Datas/ZZZ.CharacterAttribute.xlsx
+ M Configs/Datas/__enums__.xlsx
+?? Assets/GameClient/1_GamePlay/Combat/ChainAttack.meta
+?? Assets/GameClient/2_Presentation/UI/Modules/ChainAttack.meta
+?? Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus.meta
+?? Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus/
+?? Assets/GameClient/Dependencies/ATEditor/Editor/ActionTimelineEditor.cs
+?? Assets/GameClient/Dependencies/ATEditor/Editor/ActionTimelineEditor.cs.meta
+?? Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards.meta
+?? Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/
+?? Assets/GameClient/Tests/Editor/ActionConfigAssetEditorTests.cs
+?? Assets/GameClient/Tests/Editor/ActionConfigAssetEditorTests.cs.meta
+?? Assets/GameClient/Unity2022.3_URP_FullScreen_CrossFlash_Implementation.md
+?? Assets/GameClient/Unity2022.3_URP_FullScreen_CrossFlash_Implementation.md.meta
+?? Assets/RawArtAssets.meta
+?? Assets/RawArtAssets/
+?? Assets/Resources/Models/Maps.meta
+?? Assets/Resources/Models/Maps/
+?? Assets/Resources/Models/Pipie.meta
+?? Assets/Resources/Models/Pipie/
+?? Assets/Resources/Models/QingYi.meta
+?? Assets/Resources/Models/QingYi/
+?? Assets/Resources/Models/TyrfingInfested.meta
+?? Assets/Resources/Models/TyrfingInfested/
+?? Assets/Resources/Models/艾莲.meta
+?? Assets/Resources/Models/艾莲/
+?? Assets/Resources/Prefab/Action.meta
+?? Assets/Resources/Prefab/Action/
+?? Assets/Resources/Prefab/Combat.meta
+?? Assets/Resources/Prefab/Combat/
+?? Assets/Resources/Prefab/Role/Pipie.meta
+?? Assets/Resources/Prefab/Role/Pipie/
+?? Assets/Resources/Prefab/Role/QingYi.meta
+?? Assets/Resources/Prefab/Role/QingYi/
+?? Assets/Resources/Prefab/UI/PanelView/MonsterStatus.meta
+?? Assets/Resources/Prefab/UI/PanelView/MonsterStatus/
+?? Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_SwitchIn.json
+?? Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_SwitchIn.json.meta
+?? Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_SwitchIn.asset
+?? Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_SwitchIn.asset.meta
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToAttack.asset
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToAttack.asset.meta
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToHit.asset
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToHit.asset.meta
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToMove_Run.asset
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToMove_Run.asset.meta
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToMove_Walk.asset
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToMove_Walk.asset.meta
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToStun_Loop.asset
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToStun_Loop.asset.meta
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToChainAttackEntry.asset
+?? Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToChainAttackEntry.asset.meta
+?? Assets/Unity_Editor_Workbench_Config_Implementation_Plan.md
+?? Assets/Unity_Editor_Workbench_Config_Implementation_Plan.md.meta
+?? docs/评估/
+?? docs/项目全面评估计划_2026-10-13.md
+?? error_36049.log

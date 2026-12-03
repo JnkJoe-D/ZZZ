@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 12:15:04Z" end-time="2026-10-14 12:15:05Z" duration="0.9828747">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-14 12:15:04Z" end-time="2026-10-14 12:15:05Z" duration="0.982875" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1394" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-14 12:15:04Z" end-time="2026-10-14 12:15:05Z" duration="0.181245" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3492" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1395" name="GameClient" fullname="GameClient" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:15:04Z" end-time="2026-10-14 12:15:05Z" duration="0.159546" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1396" name="Tests" fullname="GameClient.Tests" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:15:04Z" end-time="2026-10-14 12:15:05Z" duration="0.155570" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1397" name="Editor" fullname="GameClient.Tests.Editor" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:15:04Z" end-time="2026-10-14 12:15:05Z" duration="0.152740" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1048" name="ZZZActionPilotTests" fullname="GameClient.Tests.Editor.ZZZActionPilotTests" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-14 12:15:04Z" end-time="2026-10-14 12:15:05Z" duration="0.141023" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1049" name="RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" fullname="GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" methodname="RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" seed="1578796542" result="Passed" start-time="2026-10-14 12:14:53Z" end-time="2026-10-14 12:14:56Z" duration="2.859829" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1050" name="RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" fullname="GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" methodname="RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" seed="190895195" result="Failed" label="Error" start-time="2026-10-14 12:14:56Z" end-time="2026-10-14 12:15:05Z" duration="8.318540" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.ArgumentException : The Object you want to instantiate is null.]]></message>
+                  <stack-trace><![CDATA[  at UnityEngine.Object.CheckNullArgument (System.Object arg, System.String message) [0x00009] in <84fae633fb384fae986669d4f013e8a4>:0 
+  at UnityEngine.Object.Instantiate[T] (T original) [0x00001] in <84fae633fb384fae986669d4f013e8a4>:0 
+  at GameClient.Tests.Editor.ZZZActionPilotTests.ValidateNative (System.String folder) [0x00001] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:69 
+  at GameClient.Tests.Editor.ZZZActionPilotTests+<RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds>d__8.MoveNext () [0x00069] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:64 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46 ]]></stack-trace>
+                </failure>
+                <output><![CDATA[Invalid AssetDatabase path: /EllenPilot.prefab. Use path relative to the project folder.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

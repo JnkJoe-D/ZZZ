@@ -1,0 +1,94 @@
+{
+  "batch": 13,
+  "date": "2026-10-14",
+  "reviewedGameplayFiles": [
+    "Assets/GameClient/1_GamePlay/WaveMgr/WaveManager.cs",
+    "Assets/GameClient/1_GamePlay/Time/WaitForLogicSeconds.cs",
+    "Assets/GameClient/1_GamePlay/Time/GameplayTimeEvents.cs",
+    "Assets/GameClient/1_GamePlay/IBattleManager.cs",
+    "Assets/GameClient/1_GamePlay/Team/TeamPlacementService.cs",
+    "Assets/GameClient/1_GamePlay/Debug/Test/Test_VFX.cs",
+    "Assets/GameClient/1_GamePlay/Debug/Test/Test_Switch.cs",
+    "Assets/GameClient/1_GamePlay/Debug/Test/Test_MAnimSystemAction.cs",
+    "Assets/GameClient/1_GamePlay/Debug/Test/Test_Audio.cs",
+    "Assets/GameClient/1_GamePlay/Debug/Test/Test_Anim.cs",
+    "Assets/GameClient/1_GamePlay/Debug/Test/NetworkTest.cs",
+    "Assets/GameClient/1_GamePlay/Debug/RoleDebugHuD.cs",
+    "Assets/GameClient/1_GamePlay/Events/GameEvents.cs",
+    "Assets/GameClient/1_GamePlay/Team/Pipeline/ISwitchPipe.cs",
+    "Assets/GameClient/1_GamePlay/Input/IInputProvider.cs",
+    "Assets/GameClient/1_GamePlay/Team/Events/PartyEvents.cs",
+    "Assets/GameClient/1_GamePlay/Config/Global/Audio/GlobalAudioConfigAsset.cs",
+    "Assets/GameClient/1_GamePlay/Config/Global/Audio/CommonActionAudioAsset.cs",
+    "Assets/GameClient/1_GamePlay/Movement/IVisualOffsetPresenter.cs",
+    "Assets/GameClient/1_GamePlay/Movement/IMovementComponent.cs",
+    "Assets/GameClient/1_GamePlay/Config/Character/MonsterStunConfig.cs",
+    "Assets/GameClient/1_GamePlay/Config/Character/MonsterLocomotionConfig.cs",
+    "Assets/GameClient/1_GamePlay/Config/Character/MonsterConfigAsset.cs",
+    "Assets/GameClient/1_GamePlay/Config/Character/Editor/TeamConfigAssetEditor.cs",
+    "Assets/GameClient/1_GamePlay/Config/Character/CharacterUIConfigAsset.cs",
+    "Assets/GameClient/1_GamePlay/Input/Commands/CommandContextType.cs",
+    "Assets/GameClient/1_GamePlay/Input/BufferedInputType.cs",
+    "Assets/GameClient/1_GamePlay/Camera/ICameraController.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeColorAttribute.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/WaitUntilStoppedData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/WaitData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterAttackData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/DebugData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Composite/SequenceData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Composite/SelectorData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Composite/RandomSequenceData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Composite/RandomSelectorData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Composite/ParallelData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/BBTriggerData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/BBCheckStringData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/BBCheckIntData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/CooldownData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/FailerData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/InverterData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/RandomData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/ServiceData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/RepeaterData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/TimeMaxData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/SucceederData.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/TimeMinData.cs"
+  ],
+  "reviewedGameplayCount": 50,
+  "sourceTotals": {
+    "all": 778,
+    "static": 394,
+    "partial": 115,
+    "pending": 269
+  },
+  "coreTotals": {
+    "all": 448,
+    "static": 356,
+    "partial": 48,
+    "pending": 44
+  },
+  "behaviorTreeSequence": {
+    "asset": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_BT.asset",
+    "actionGuids": [
+      "0c41747f46b9f8643ab55ac8d733b3a1",
+      "7481b629f257b124a8beb45e0e53abde"
+    ],
+    "alsoReferencedByRouteSet": true
+  },
+  "characterUi": {
+    "assets": 5,
+    "boundRoleAssets": 4,
+    "allRoleIds": 0,
+    "allExSpecialAttackIds": 140240,
+    "ellenActionId": 140240,
+    "qingYiActionIds": [
+      141190,
+      141200
+    ],
+    "currentEnergyCosts": {
+      "140240": 40,
+      "141190": 40,
+      "141200": 40
+    }
+  },
+  "runtimeVerification": "未执行（ENG-01 阻断）"
+}

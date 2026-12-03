@@ -11,6 +11,7 @@ namespace Game.GamePlay
     /// </summary>
     public abstract class NodeData : ScriptableObject
     {
+
         [HideInInspector] public string guid;
         [HideInInspector] public Vector2 position;
 

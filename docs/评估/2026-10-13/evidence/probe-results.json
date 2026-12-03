@@ -1,0 +1,49 @@
+[
+  {
+    "Probe": "same_priority_latest_input",
+    "OldOrder": 0,
+    "NewOrder": 0,
+    "SelectedOlderCommand": true,
+    "DefectReproduced": true
+  },
+  {
+    "Probe": "cached_command_alias",
+    "SameInstance": true,
+    "BeforeId": 3,
+    "AfterId": 4,
+    "RetainedStartTime": 0.7,
+    "DefectReproduced": true
+  },
+  {
+    "Probe": "immediate_flag_after_drain",
+    "HasCandidates": false,
+    "HasImmediateCandidate": true,
+    "DefectReproduced": true
+  },
+  {
+    "Probe": "multihit_render_rate",
+    "RenderFps": 60,
+    "Frames": 6,
+    "ImpliedRealSeconds": 0.1,
+    "Hits": 2,
+    "Releases": 1,
+    "Boundary": "\u6A21\u62DF\u6BCF\u6B21 MoveNext \u4E3A\u4E00\u5E27\uFF0C\u903B\u8F91\u65F6\u949F\u6700\u540E\u589E\u91CF\u56FA\u5B9A\u4E3A1/60"
+  },
+  {
+    "Probe": "multihit_render_rate",
+    "RenderFps": 144,
+    "Frames": 6,
+    "ImpliedRealSeconds": 0.041666666666666664,
+    "Hits": 2,
+    "Releases": 1,
+    "Boundary": "\u6A21\u62DF\u6BCF\u6B21 MoveNext \u4E3A\u4E00\u5E27\uFF0C\u903B\u8F91\u65F6\u949F\u6700\u540E\u589E\u91CF\u56FA\u5B9A\u4E3A1/60"
+  },
+  {
+    "Probe": "multihit_stale_delta_while_logic_paused",
+    "LogicClockAdvanced": false,
+    "RenderFrames": 6,
+    "Hits": 2,
+    "DefectReproduced": true,
+    "Boundary": "\u6A21\u62DF\u6682\u505C\u540E\u4E0D\u518D\u63A8\u8FDB\u903B\u8F91\u65F6\u949F\uFF0C\u4F46\u6E32\u67D3\u5E27\u7EE7\u7EED\u4E14\u4FDD\u7559\u6700\u540EDeltaTime"
+  }
+]

@@ -11,24 +11,6 @@ namespace Game.GamePlay
     /// </summary>
     public class TeamCharacterSpawner
     {
-        public async Task PreloadPartyActionsAsync(IEnumerable<CharacterConfigAsset> configs)
-        {
-            if (configs == null || ActionManager.Instance == null) return;
-
-            var loadTasks = new List<Task>(8);
-            foreach (var config in configs)
-            {
-                if (config != null)
-                {
-                    loadTasks.Add(ActionManager.Instance.PreloadCharacterActionsAsync(config));
-                }
-            }
-
-            if (loadTasks.Count > 0)
-            {
-                await Task.WhenAll(loadTasks);
-            }
-        }
 
         public async Task<GameObject> ResolveCharacterPrefabAsync(CharacterConfigAsset config, string prefabPathOverride = null)
         {
@@ -64,13 +46,10 @@ namespace Game.GamePlay
             RoleEntity entity = characterGo.GetComponent<RoleEntity>();
             if (entity == null)
             {
-                entity = characterGo.AddComponent<RoleEntity>();
+                Object.Destroy(characterGo);
+                throw new System.InvalidOperationException("角色Prefab缺少正式动作实体：" + prefab.name);
             }
 
-            if (characterGo.GetComponent<RoleDebugHuD>() == null)
-            {
-                characterGo.AddComponent<RoleDebugHuD>();
-            }
 
             onBeforeInit?.Invoke(entity);
 
@@ -82,7 +61,6 @@ namespace Game.GamePlay
             entity.Init(config);
             entity.EnsureRuntimeInitialized();
             entity.SetControlActive(false);
-            entity.RouteArbitrator?.Clear();
 
             // 显式时钟生命周期装配：挂载至角色时钟通道
             TimeManager.Instance?.RegisterRoleClock(entity.Clock);

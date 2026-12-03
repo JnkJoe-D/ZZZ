@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Text.RegularExpressions;
 using Game.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -20,136 +18,42 @@ namespace Game.Editor.Framework
         // 记录属性实例是否强制查看全局
         private static bool _globalViewMode = false;
 
-        // 常用角色中英文对照别名字典
-        private static readonly Dictionary<string, string[]> _characterAliases = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+        static HitEffectIdDrawer()
         {
-            { "Ellen", new string[] { "Ellen", "艾莲", "艾莲乔" } },
-            { "QingYi", new string[] { "QingYi", "青衣" } },
-            { "Anby", new string[] { "Anby", "安比" } },
-            { "Miyabi", new string[] { "Miyabi", "星见雅" } },
-            { "TyrfingInfested", new string[] { "Tyrfing", "提尔锋" } },
-            { "Unagi", new string[] { "Unagi", "鳗鱼" } }
-        };
-
-        // 加载全部配表数据
-        public static void LoadHitEffectData()
-        {
-            string path = "Assets/Configs/zzz_tbhiteffect.json";
-            _scopedCache.Clear();
-
-            if (!File.Exists(path))
-            {
-                _allHitEffectNames = Array.Empty<string>();
-                _allHitEffectIds = Array.Empty<int>();
-                return;
-            }
-
-            try
-            {
-                var lines = File.ReadAllLines(path);
-                var namesList = new List<string>();
-                var idsList = new List<int>();
-
-                namesList.Add("无效果 0");
-                idsList.Add(0);
-
-                int currentId = 0;
-                foreach (var line in lines)
-                {
-                    if (line.Contains("\"id\":"))
-                    {
-                        string idStr = Regex.Match(line, @"\d+").Value;
-                        if (int.TryParse(idStr, out int id))
-                        {
-                            currentId = id;
-                        }
-                    }
-                    else if (line.Contains("\"name\":"))
-                    {
-                        var match = Regex.Match(line, "\"name\"\\s*:\\s*\"(.*?)\"");
-                        if (match.Success && currentId != 0)
-                        {
-                            string nameStr = match.Groups[1].Value;
-                            namesList.Add($"{currentId}  {nameStr}");
-                            idsList.Add(currentId);
-                            currentId = 0;
-                        }
-                    }
-                }
-
-                _allHitEffectNames = namesList.ToArray();
-                _allHitEffectIds = idsList.ToArray();
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError("读取命中效果配表数据失败：" + ex.Message);
-                _allHitEffectNames = Array.Empty<string>();
-                _allHitEffectIds = Array.Empty<int>();
-            }
+            Game.Editor.Combat.HitEffectEditorSource.Changed += () => { _allHitEffectNames = null; _scopedCache.Clear(); };
         }
 
-        // 获取特定角色工作区专属的过滤条目列表
-        private static (string[] names, int[] ids) GetScopedHitEffects(string characterName)
+        // 所有候选来自正式SO目录，保留原有工作区过滤和ID字段。
+        public static void LoadHitEffectData()
         {
-            if (string.IsNullOrEmpty(characterName) || _allHitEffectNames == null)
+            _scopedCache.Clear();
+            var entries = Game.Editor.Combat.HitEffectEditorSource.Definitions;
+            var names = new List<string> { "无效果 0" };
+            var ids = new List<int> { 0 };
+            foreach (var item in entries)
             {
-                return (_allHitEffectNames, _allHitEffectIds);
+                names.Add($"{item.Id}  {Game.Editor.Combat.HitEffectEditorSource.WorkspaceLabel(item.WorkspaceId)}/{item.Name}");
+                ids.Add(item.Id);
             }
+            _allHitEffectNames = names.ToArray();
+            _allHitEffectIds = ids.ToArray();
+        }
 
-            if (_scopedCache.TryGetValue(characterName, out var cached))
+        // 作用域按稳定工作区ID匹配，不再维护另一份角色别名清单。
+        private static (string[] names, int[] ids) GetScopedHitEffects(string workspaceId)
+        {
+            if (_scopedCache.TryGetValue(workspaceId, out var cached)) return cached;
+            var names = new List<string> { "无效果 0" };
+            var ids = new List<int> { 0 };
+            foreach (var item in Game.Editor.Combat.HitEffectEditorSource.Definitions)
             {
-                return cached;
+                if (item.WorkspaceId != workspaceId) continue;
+                names.Add($"{item.Id}  {item.Name}");
+                ids.Add(item.Id);
             }
-
-            // 获取该角色的匹配关键词列表
-            List<string> keywords = new List<string> { characterName };
-            if (_characterAliases.TryGetValue(characterName, out var aliases))
-            {
-                for (int i = 0; i < aliases.Length; i++)
-                {
-                    if (!keywords.Contains(aliases[i]))
-                    {
-                        keywords.Add(aliases[i]);
-                    }
-                }
-            }
-
-            var scopedNames = new List<string>();
-            var scopedIds = new List<int>();
-
-            // 首项固定为无效果
-            scopedNames.Add("无效果 0");
-            scopedIds.Add(0);
-
-            for (int i = 1; i < _allHitEffectNames.Length; i++)
-            {
-                string itemText = _allHitEffectNames[i];
-                bool matched = false;
-                for (int k = 0; k < keywords.Count; k++)
-                {
-                    if (itemText.IndexOf(keywords[k], StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        matched = true;
-                        break;
-                    }
-                }
-
-                if (matched)
-                {
-                    scopedNames.Add(itemText);
-                    scopedIds.Add(_allHitEffectIds[i]);
-                }
-            }
-
-            // 如果该角色有专属条目 则返回过滤列表 否则回退为全量
-            if (scopedNames.Count > 1)
-            {
-                var result = (scopedNames.ToArray(), scopedIds.ToArray());
-                _scopedCache[characterName] = result;
-                return result;
-            }
-
-            return (_allHitEffectNames, _allHitEffectIds);
+            var result = (names.ToArray(), ids.ToArray());
+            _scopedCache[workspaceId] = result;
+            return result;
         }
 
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
@@ -183,13 +87,14 @@ namespace Game.Editor.Framework
                 if (!string.IsNullOrEmpty(assetPath))
                 {
                     string normalized = assetPath.Replace('\\', '/');
-                    foreach (var kv in _characterAliases)
+                    foreach (var workspace in Game.Editor.Combat.HitEffectEditorSource.Workspaces.Workspaces)
                     {
-                        if (normalized.IndexOf("/" + kv.Key + "/", StringComparison.OrdinalIgnoreCase) >= 0)
-                        {
-                            activeCharName = kv.Key;
-                            break;
-                        }
+                        if (workspace == null || string.IsNullOrEmpty(workspace.FolderName)) continue;
+                        string folder = workspace.FolderName.Replace('\\', '/').TrimEnd('/');
+                        folder = folder.Substring(folder.LastIndexOf('/') + 1);
+                        if (normalized.IndexOf("/" + folder + "/", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (!string.IsNullOrEmpty(activeCharName)) { activeCharName = string.Empty; break; }
+                        activeCharName = workspace.Id;
                     }
                 }
             }
@@ -256,7 +161,7 @@ namespace Game.Editor.Framework
             }
 
             // 刷新配表按钮
-            if (GUI.Button(refreshRect, new GUIContent("刷", "重新从磁盘加载命中效果配表数据")))
+            if (GUI.Button(refreshRect, new GUIContent("刷", "刷新公共工作区与命中效果目录")))
             {
                 LoadHitEffectData();
             }

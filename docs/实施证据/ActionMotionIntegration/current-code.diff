@@ -1,0 +1,482 @@
+--- Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Interfaces/Service/IRootMotionSource.cs (turn baseline)
++++ Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Interfaces/Service/IRootMotionSource.cs
+@@ -0,0 +1,16 @@
++using System;
++using UnityEngine;
++
++namespace ATEditor
++{
++    /// <summary>可选外部采样源。源负责采样和附加位移，内置运动负责过滤及最终提交。</summary>
++    public interface IRootMotionSource
++    {
++        /// <summary>
++        /// 位移已处于世界空间、旋转为局部根旋转；不得再次乘时间倍率。
++        /// allowAnimationRootMotion 只抑制动画部分，不抑制源自行维护的重力等附加位移。
++        /// 返回值只解除本次连接，不释放借用的源。
++        /// </summary>
++        IDisposable Bind(Action<Vector3, Quaternion> consume, Func<bool> allowAnimationRootMotion);
++    }
++}
+--- Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Interfaces/Service/IMotionAlignmentDirectionSource.cs (turn baseline)
++++ Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Interfaces/Service/IMotionAlignmentDirectionSource.cs
+@@ -0,0 +1,10 @@
++using UnityEngine;
++
++namespace ATEditor
++{
++    /// <summary>可选的即时世界对齐方向，与一般转向所用的平滑方向分离；零表示当前无方向。</summary>
++    public interface IMotionAlignmentDirectionSource
++    {
++        Vector3 GetAlignmentDirection();
++    }
++}
+--- Assets/GameClient/1_GamePlay/Movement/MovementComponent.cs (turn baseline)
++++ Assets/GameClient/1_GamePlay/Movement/MovementComponent.cs
+@@ -1,3 +1,4 @@
++using System;
+ using System.Diagnostics;
+ using cfg;
+ using ATEditor;
+@@ -11,6 +12,40 @@
+         private CharacterController _cc;
+         private CharacterEntity _entity;
+         private Animator _animator;
++        private MotionConnection _motionConnection;
++        private bool _externalMotionMode;
++        public bool UsesExternalRootMotion => _externalMotionMode;
++        public bool HasRootMotionConsumer => _motionConnection != null;
++
++        /// <summary>显式交接采样结果；旧角色不调用此入口，保持原运动路径。</summary>
++        public IDisposable BindRootMotion(Action<Vector3, Quaternion> consume, Func<bool> allowAnimationRootMotion)
++        {
++            if (consume == null) throw new ArgumentNullException(nameof(consume));
++            if (_motionConnection != null) throw new InvalidOperationException("同一运动组件只能连接一个根运动消费者。");
++            _externalMotionMode = true;
++            filterMode = MotionWindowLocalDeltaFilterMode.None;
++            _collisionMode = RootMotionCollisionMode.DefaultSlide;
++            _currentRotationFilter = null;
++            _accumulatedYaw = 0f;
++            _yawDirectionSign = 0;
++            return _motionConnection = new MotionConnection(this, consume, allowAnimationRootMotion);
++        }
++
++        private sealed class MotionConnection : IDisposable
++        {
++            private readonly MovementComponent _owner;
++            public readonly Action<Vector3, Quaternion> Consume;
++            public readonly Func<bool> AllowAnimation;
++            public MotionConnection(MovementComponent owner, Action<Vector3, Quaternion> consume, Func<bool> allowAnimation)
++            { _owner = owner; Consume = consume; AllowAnimation = allowAnimation; }
++            public void Dispose()
++            {
++                if (_owner != null && ReferenceEquals(_owner._motionConnection, this))
++                    _owner._motionConnection = null;
++                // 外部模式不隐式退回旧过滤；无消费者期间只保留原重力。
++            }
++        }
++
+         private IVisualOffsetPresenter _visualOffsetPresenter;
+         private IVisualOffsetPresenter VisualOffsetPresenter => 
+             _visualOffsetPresenter ??= GetComponent<IVisualOffsetPresenter>();
+@@ -81,6 +116,7 @@
+ 
+         public void OnComponentDespawn()
+         {
++            _motionConnection?.Dispose();
+             ResetVisualOffset();
+             ResetVerticalVelocity();
+             ClearRotationFilter();
+@@ -132,13 +168,14 @@
+ 
+         private void OnDisable()
+         {
++            _motionConnection?.Dispose();
+             ResetVisualOffset();
+             ResetVerticalVelocity();
+         }
+ 
+         public void ResetVisualOffset()
+         {
+-            VisualOffsetPresenter?.ResetVisualOffset();
++            if (!_externalMotionMode) VisualOffsetPresenter?.ResetVisualOffset();
+         }
+ 
+         public void Init(CharacterEntity entity)
+@@ -174,7 +211,9 @@
+             Vector3 deltaPosition = Vector3.zero;
+             Quaternion deltaRotation = Quaternion.identity;
+             
+-            if (_animator.applyRootMotion && EnableRootMotion)
++            var connection = _motionConnection;
++            bool includeAnimation = !_externalMotionMode || connection != null && (connection.AllowAnimation?.Invoke() ?? true);
++            if (_animator.applyRootMotion && EnableRootMotion && includeAnimation)
+             {
+                 deltaPosition = _animator.deltaPosition;
+                 deltaRotation = _animator.deltaRotation;
+@@ -203,6 +242,13 @@
+                 }
+ 
+                 deltaPosition.y += _verticalVelocity * scaledDelta;
++            }
++
++            if (_externalMotionMode)
++            {
++                if (connection != null) connection.Consume(deltaPosition, deltaRotation);
++                else if (deltaPosition.sqrMagnitude > 0f) Move(deltaPosition);
++                return;
+             }
+ 
+             ApplyRootMotion(deltaPosition);
+--- Assets/GameClient/Dependencies/ATEditor/Extensions/Unity/Runtime/DefaultHandlers/DefaultRootMotionHandler.cs (turn baseline)
++++ Assets/GameClient/Dependencies/ATEditor/Extensions/Unity/Runtime/DefaultHandlers/DefaultRootMotionHandler.cs
+@@ -23,6 +23,8 @@
+         private readonly bool _previousRootMotion;
+         private readonly ProcessContext _context;
+         private readonly Func<bool> _allowsRootMotion;
++        private readonly IMotionAlignmentDirectionSource _alignmentDirections;
++        private IDisposable _sourceBinding;
+         private readonly List<Window> _windows = new List<Window>();
+         private DefaultVisualOffsetController _visual;
+         private RaycastHit[] _hits = new RaycastHit[16];
+@@ -39,14 +41,20 @@
+             : this(owner, motor, null, null) { }
+ 
+         internal DefaultRootMotionHandler(Transform owner, ITransformHandler motor,
+-            ProcessContext context, Func<bool> allowsRootMotion)
++            ProcessContext context, Func<bool> allowsRootMotion, IRootMotionSource source = null)
+         {
+             _owner = owner;
+             _motor = motor;
+             _context = context;
+             _allowsRootMotion = allowsRootMotion;
++            _alignmentDirections = context?.GetService<IMotionAlignmentDirectionSource>() ?? motor as IMotionAlignmentDirectionSource;
+             if (owner == null) return;
+             _animator = ActionMotionBinding.FindAnimator(owner);
++            if (source != null)
++            {
++                _sourceBinding = source.Bind(ApplySourceMotion, allowsRootMotion);
++                return;
++            }
+             if (_animator == null) return;
+             var bridge = _animator.GetComponent<AnimatorRootMotionBridge>();
+             if (bridge == null) bridge = _animator.gameObject.AddComponent<AnimatorRootMotionBridge>();
+@@ -58,8 +66,11 @@
+             // 窗口内外都经过同一个运动执行端；暂停／Seek 时也不能落回 Unity 自动位移。
+             _bridge.Capture = true;
+         }
+-        private bool Suppressed => _disposed || _closed || IsSeeking ||
+-            _context != null && _context.IsInterrupted || _allowsRootMotion != null && !_allowsRootMotion();
++        private bool ContextUnavailable => _disposed || _closed || IsSeeking ||
++            _context != null && _context.IsInterrupted;
++        private bool Suppressed => ContextUnavailable || _allowsRootMotion != null && !_allowsRootMotion();
++        private Vector3 GetAlignmentDirection() => _alignmentDirections != null
++            ? _alignmentDirections.GetAlignmentDirection() : _motor.GetInputDirection(true);
+         private DefaultVisualOffsetController Visual => _visual ??= new DefaultVisualOffsetController(
+             ActionMotionBinding.FindVisualRoot(_owner, _animator));
+ 
+@@ -96,7 +107,7 @@
+                 var settings = (VisualRotationOffsetClip)clip;
+                 if (settings.snapRootOnEnter && !Suppressed && _motor != null)
+                 {
+-                    var direction = Vector3.ProjectOnPlane(_motor.GetInputDirection(true), Vector3.up);
++                    var direction = Vector3.ProjectOnPlane(GetAlignmentDirection(), Vector3.up);
+                     if (direction.sqrMagnitude > 0.000001f) _motor.FaceToImmediately(direction);
+                 }
+                 ApplyVisualYaw();
+@@ -148,7 +159,7 @@
+             Quaternion target;
+             if (clip.exitAlignMode == RotationExitAlignMode.SnapToInputDirection)
+             {
+-                var direction = Vector3.ProjectOnPlane(_motor.GetInputDirection(true), Vector3.up);
++                var direction = Vector3.ProjectOnPlane(GetAlignmentDirection(), Vector3.up);
+                 if (direction.sqrMagnitude <= 0.000001f) return;
+                 target = Quaternion.LookRotation(direction);
+             }
+@@ -192,12 +203,28 @@
+             _closed = true;
+             _alignDuration = 0f;
+             _windows.Clear();
+-            _visual?.Dispose();
++            try { _visual?.Dispose(); }
++            finally
++            {
++                var binding = _sourceBinding;
++                _sourceBinding = null;
++                binding?.Dispose();
++            }
+         }
+ 
+         public void ApplyRootMotion(Vector3 worldDelta, Quaternion localRotationDelta)
+         {
+             if (Suppressed || _motor == null) return;
++            ApplySample(worldDelta, localRotationDelta);
++        }
++        private void ApplySourceMotion(Vector3 worldDelta, Quaternion localRotationDelta)
++        {
++            // 源已经抑制暂停／关闭时的动画部分，剩余重力必须继续按业务时钟提交。
++            if (ContextUnavailable || _motor == null) return;
++            ApplySample(worldDelta, localRotationDelta);
++        }
++        private void ApplySample(Vector3 worldDelta, Quaternion localRotationDelta)
++        {
+             var rotation = _motor.GetRotation();
+             var rawHorizontal = Vector3.ProjectOnPlane(worldDelta, Vector3.up);
+             var vertical = worldDelta - rawHorizontal;
+--- Assets/GameClient/Dependencies/ATEditor/Extensions/Unity/Runtime/DefaultHandlers/DirectorDefaultServices.cs (turn baseline)
++++ Assets/GameClient/Dependencies/ATEditor/Extensions/Unity/Runtime/DefaultHandlers/DirectorDefaultServices.cs
+@@ -61,7 +61,8 @@
+                 if (_rootMotion == null)
+                 {
+                     _rootMotion = new DefaultRootMotionHandler(_owner.transform, Context?.GetService<ITransformHandler>(),
+-                        Context, () => _director.ApplyRootMotion && _director.IsPlaying);
++                        Context, () => _director.ApplyRootMotion && _director.IsPlaying,
++                        Context?.GetService<IRootMotionSource>());
+                     Context?.RegisterTickAction("DefaultMotion.Update", (time, dt) => _rootMotion?.TickTimeline(time, dt));
+                     Context?.RegisterCleanup("DefaultMotion.Close", () => _rootMotion?.EndPlayback(Context.IsInterrupted));
+                 }
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineTransformHandler.cs (turn baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineTransformHandler.cs
+@@ -4,7 +4,7 @@
+ 
+ namespace Game.GamePlay.ActionSystemIntegration.Timeline
+ {
+-    public class TimelineTransformHandler : ITransformHandler
++    public class TimelineTransformHandler : ITransformHandler, IRootMotionSource, IMotionAlignmentDirectionSource
+     {
+         private readonly CharacterEntity _entity;
+         private readonly MovementInput _movement;
+@@ -15,6 +15,19 @@
+             _entity = entity;
+             _movement = movement;
+             _targetFinder = targetFinder;
++        }
++
++        public System.IDisposable Bind(System.Action<Vector3, Quaternion> consume, System.Func<bool> allowAnimationRootMotion)
++        {
++            if (_entity.MovementComponent is not MovementComponent movement)
++                throw new System.InvalidOperationException("内置运动接入需要原 MovementComponent 采样端。");
++            return movement.BindRootMotion(consume, allowAnimationRootMotion);
++        }
++
++        public Vector3 GetAlignmentDirection()
++        {
++            if (_movement == null || !_movement.HasRawMoveInput) return Vector3.zero;
++            return _entity.MovementComponent.CalculateWorldDirection(_movement.Raw);
+         }
+ 
+         public void Move(Vector3 delta)
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineServices.cs (turn baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineServices.cs
+@@ -23,15 +23,17 @@
+         private IAttackTargetResolver _attackTargets;
+         private TimelineParryWindowHandler _parry;
+         private bool _disposed;
++        private readonly bool _useBuiltinMotion;
+ 
+         /// <summary>可以在 Player 初始化前创建；业务实体和 Player 必须属于同一对象。</summary>
+-        public TimelineServices(ActionServices services, AS.ActionSystemPlayer player)
++        public TimelineServices(ActionServices services, AS.ActionSystemPlayer player, bool useBuiltinMotion = false)
+         {
+             _services = services ?? throw new ArgumentNullException(nameof(services));
+             if (player == null) throw new ArgumentNullException(nameof(player));
+             if (services.Actor == null || services.Actor.gameObject != player.gameObject)
+                 throw new ArgumentException("TimelineServices 需要与 Player 同对象的业务实体。", nameof(services));
+             _player = player;
++            _useBuiltinMotion = useBuiltinMotion;
+         }
+ 
+         /// <summary>
+@@ -51,9 +53,11 @@
+             if (serviceType == typeof(IATTargetFinder))
+                 return GetTargets();
+             if (serviceType == typeof(ITransformHandler))
+-                return _transform ??= new TimelineTransformHandler(_services.Actor, _services.Movement, GetTargets());
++                return GetTransform();
++            if (serviceType == typeof(IRootMotionSource) || serviceType == typeof(IMotionAlignmentDirectionSource))
++                return _useBuiltinMotion ? GetTransform() : null;
+             if (serviceType == typeof(IMotionWindowHandler))
+-                return _motion ??= new TimelineMotionWindowHandler(_services.Actor, _services.Movement);
++                return _useBuiltinMotion ? null : (_motion ??= new TimelineMotionWindowHandler(_services.Actor, _services.Movement));
+             if (serviceType == typeof(IPhysicsHandler))
+                 return _physics ??= new global::Game.GamePlay.ATPhysicsHandler(_services.Actor);
+             if (serviceType == typeof(ISpawnHandler))
+@@ -90,6 +94,8 @@
+         }
+ 
+         private TimelineTargetFinder GetTargets() => _targets ??= new TimelineTargetFinder(_services.Actor);
++        private TimelineTransformHandler GetTransform() =>
++            _transform ??= new TimelineTransformHandler(_services.Actor, _services.Movement, GetTargets());
+ 
+         // Buff／相机／预警有本次播放私有的资源：由 ProcessContext 缓存一次，并在自然结束／打断时清理。
+         private ProcessContext GetPlaybackContext() =>
+--- Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionMotionSourceTests.cs (turn baseline)
++++ Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionMotionSourceTests.cs
+@@ -87,7 +87,7 @@
+             _services = new TimelineServices(services, _player, useBuiltinMotion: true);
+             var action = CreateAction();
+             var initialize = _player.InitializeAsync(action, new AS.ActionPlayerInitializationOptions {
+-                Services = services, TimelineServiceProvider = _services.Provide, UpdateMode = AS.ActionSystemUpdateMode.UnityUpdate });
++                Services = services, TimelineServiceProvider = _services.Provide, UpdateMode = AS.ActionSystemUpdateMode.External });
+             while (!initialize.IsCompleted) yield return null;
+             Assert.IsFalse(initialize.IsFaulted, initialize.Exception?.ToString());
+             Assert.IsTrue(_player.IsInitialized);
+@@ -138,7 +138,9 @@
+             go.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+             var visual = new GameObject("MR04_Visual").transform; visual.SetParent(go.transform, false);
+             go.AddComponent<ActionMotionBinding>().VisualRoot = visual;
+-            return go.AddComponent<MotionSourceTestActor>();
++            var actor = go.AddComponent<MotionSourceTestActor>();
++            actor.MovementComponent.Init(actor);
++            return actor;
+         }
+         private static ActionServices CreateServices(MotionSourceTestActor actor) =>
+             new ActionServices(new EntityAttributeResolver(actor), actor.DataModule, id => null, actor: actor);
+@@ -153,13 +155,21 @@
+             track.clips.Add(new AnimationClip { animationClip = animation, Duration = 8f, BlendInDuration = 0f });
+             timeline.Groups[0].tracks.Add(track);
+             var action = ScriptableObject.CreateInstance<AS.ActionConfigAsset>(); _owned.Add(action);
+-            action.Timeline = timeline;
++            action.actionTimelineSO = timeline;
+             return action;
+         }
+-        private static IEnumerable Frames(float seconds)
++        private IEnumerable Frames(float seconds)
+         {
+             double end = EditorApplication.timeSinceStartup + seconds;
+-            while (EditorApplication.timeSinceStartup < end) yield return null;
++            while (EditorApplication.timeSinceStartup < end)
++            {
++                if (_player != null && _player.IsInitialized)
++                {
++                    float scale = _player.GetComponent<CharacterEntity>().Clock.EffectiveScale;
++                    _player.Tick(Time.deltaTime * scale, scale);
++                }
++                yield return null;
++            }
+         }
+ 
+         private sealed class DirectionMotor : ITransformHandler, IMotionAlignmentDirectionSource
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/FormalMotionAssets.cs (turn baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/FormalMotionAssets.cs
+@@ -28,7 +28,23 @@
+         }
+         [Serializable] private sealed class Report { public List<BindingRecord> bindings = new(); }
+ 
+-        public static void Inspect() => Process(false);
++        public static void Inspect()
++        {
++            Directory.CreateDirectory(Evidence);
++            foreach (string path in Paths)
++            {
++                var root = PrefabUtility.LoadPrefabContents(path);
++                try
++                {
++                    File.WriteAllLines(Evidence + "/" + root.name + "-hierarchy.txt",
++                        root.GetComponentsInChildren<Transform>(true).Select(item =>
++                            AnimationUtility.CalculateTransformPath(item, root.transform) + " [" + item.tag + "] " +
++                            string.Join(",", item.GetComponents<Component>().Where(component => component != null).Select(component => component.GetType().Name))),
++                        new System.Text.UTF8Encoding(false));
++                }
++                finally { PrefabUtility.UnloadPrefabContents(root); }
++            }
++        }
+         public static void Apply() => Process(true);
+         private static void Process(bool write)
+         {
+@@ -46,6 +62,8 @@
+                     var tagged = root.transform.Cast<Transform>().Where(child => child.CompareTag("CharacterVisual")).ToArray();
+                     if (tagged.Length > 1) throw new InvalidOperationException(path + "：存在多个旧模型补偿根。");
+                     var visual = tagged.Length == 1 ? tagged[0] : root.transform.Find("Visual");
++                    // Unity 层级检查确认此节点是模型／骨架共同的既有父节点，不是骨骼。
++                    if (visual == null && path == Paths[2]) visual = root.transform.Find("Monster_TyrfingInfested");
+                     if (visual == null) throw new InvalidOperationException(path + "：没有可沿用的独立模型父节点。");
+                     report.bindings.Add(new BindingRecord {
+                         prefab = path, animator = animators[0].name,
+--- Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/FormalMotionAcceptanceTests.cs (turn baseline)
++++ Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/FormalMotionAcceptanceTests.cs
+@@ -91,8 +91,16 @@
+                     var cc = role.GetComponent<CharacterController>();
+                     cc.enabled = false; role.transform.position += Vector3.up * 2f; cc.enabled = true;
+                     ((MovementComponent)role.MovementComponent).ResetVerticalVelocity();
++                    // isGrounded 是上次 Move 的结果；直接抬高 Transform 后先刷新本次放置的碰撞状态。
++                    Physics.SyncTransforms();
++                    cc.Move(Vector3.zero);
++                    Assert.IsFalse(cc.isGrounded, "测试实例必须已处于悬空位置");
+                     float height = role.transform.position.y;
++                    var movement = (MovementComponent)role.MovementComponent;
++                    var animator = role.GetComponent<Animator>();
++                    Debug.Log($"[MR06 fall begin] actor={role.name} scale={role.Clock.EffectiveScale} gravity={movement.GravityScale} vertical={movement.VerticalVelocity} grounded={cc.isGrounded} enabled={movement.enabled} animator={animator.enabled}/{animator.cullingMode} root={animator.applyRootMotion} playing={role.GetComponent<ActionDirector>().IsPlaying}");
+                     yield return Seconds(0.3f);
++                    Debug.Log($"[MR06 fall end] y={role.transform.position.y} scale={role.Clock.EffectiveScale} gravity={movement.GravityScale} vertical={movement.VerticalVelocity} grounded={cc.isGrounded} root={animator.applyRootMotion}");
+                     Assert.Less(role.transform.position.y, height - 0.05f);
+                     yield return WaitFor(() => cc.isGrounded, "原贴地管线", 5);
+                     // Space 是正式输入配置中的 SwitchNext，仍经总控、队伍输入和原切人管线。
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/ActionRoleEntity.cs (turn baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/ActionRoleEntity.cs
+@@ -45,7 +45,7 @@
+             _movement = new MovementInput(Player, () => Config.InputConfig);
+             _inputView = new ActionInputView(_movement, () => Player.InputRuntime);
+             var services = new ActionServices(this, RouteEventBindings.ForPlayer(this, Player), _movement);
+-            _timeline = new TimelineServices(services, Player);
++            _timeline = new TimelineServices(services, Player, useBuiltinMotion: true);
+             var bridge = ActionBridge = new ActorActionBridge(this, Player, _migrationMap);
+             Initialization = InitializeActionsAsync(_generation, bridge, services, _timeline);
+             _ = ObserveInitializationAsync(Initialization);
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterEntity.cs (turn baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterEntity.cs
+@@ -50,7 +50,7 @@
+             // 等待资源期间不允许组件自动重播上一次出池的默认动作。
+             Player.enabled = false;
+             var services = new ActionServices(this, RouteEventBindings.ForPlayer(this, Player));
+-            _timeline = new TimelineServices(services, Player);
++            _timeline = new TimelineServices(services, Player, useBuiltinMotion: true);
+             ActionBridge = new ActorActionBridge(this, Player, _migrationMap);
+             _actions = new MonsterActionAccess(ActionBridge, _migrationMap);
+             Initialization = InitializeActionsAsync(ActionGeneration, services);
+--- Assets/GameClient/2_Presentation/Character/RolePresentationComponent.cs (turn baseline)
++++ Assets/GameClient/2_Presentation/Character/RolePresentationComponent.cs
+@@ -1,6 +1,7 @@
+ using System.Collections.Generic;
+ using UnityEngine;
+ using Game.GamePlay;
++using ATEditor;
+ 
+ namespace Game.Presentation
+ {
+@@ -45,8 +46,7 @@
+                 role.BindPresentation(this);
+             }
+ 
+-            VisualOffsetPresenter = GetComponent<CharacterVisualOffsetComponent>() 
+-                ?? gameObject.AddComponent<CharacterVisualOffsetComponent>();
++            EnsureVisualOffsetPresenter();
+         }
+ 
+         public void OnComponentInit(CharacterEntity owner)
+@@ -59,13 +59,24 @@
+             CameraPointBinder = GetComponent<CameraPointBinder>() 
+                 ?? gameObject.AddComponent<CameraPointBinder>();
+ 
+-            VisualOffsetPresenter = GetComponent<CharacterVisualOffsetComponent>() 
+-                ?? gameObject.AddComponent<CharacterVisualOffsetComponent>();
++            EnsureVisualOffsetPresenter();
+ 
+             if (_owner is RoleEntity role)
+             {
+                 CameraController.Init(role);
+             }
++        }
++
++        private void EnsureVisualOffsetPresenter()
++        {
++            // 新正式 Prefab 显式绑定内置补偿节点；旧 Prefab 仍沿用原表现组件。
++            if (GetComponent<ActionMotionBinding>() != null)
++            {
++                VisualOffsetPresenter = null;
++                return;
++            }
++            VisualOffsetPresenter = GetComponent<CharacterVisualOffsetComponent>()
++                ?? gameObject.AddComponent<CharacterVisualOffsetComponent>();
+         }
+ 
+         public void OnComponentSpawn()

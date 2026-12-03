@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25727d6c642c74145bc87312680d2a5a, type: 3}
+  m_Name: TyrfingInfested_Config
+  m_EditorClassIdentifier: 
+  ID: 2001
+  Name: 
+  Prefab: {fileID: 8612589450643552581, guid: 2071ff166fa7e3a41b6cedcab1b090f3, type: 3}
+  GroundRadius: 0.3
+  GroundHeight: 1.8
+  GroundOffset: 0.1
+  GroundLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  hitReactionConfig: {fileID: 11400000, guid: 2bbb94db8d620314e9e7639761878707, type: 2}
+  SensorConfig:
+    DetectionRadius: 50
+    RunThresholdRadius: 4
+    AttackInterval: 2
+  locomotionConfig: {fileID: 11400000, guid: e3eb4f2c928175f46b74819af623ef2e, type: 2}
+  stunConfig: {fileID: 11400000, guid: 4ed97f47e51e19947aaf578defb32170, type: 2}
+  BehaviorTree: {fileID: 11400000, guid: 86f73050d96601049b328f6d0a47bb7a, type: 2}

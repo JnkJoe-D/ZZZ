@@ -12,8 +12,8 @@ namespace Game.GamePlay
     {
         public bool IsValid;
         public bool WillInterrupt;              // 数值比对结果：怪物是否会被打断
-        public ActionConfigAsset TargetHitAction;// 预先解析出的受击动作资产
-        public HitReactionType ReactionType;    // 严格对齐 cfg.ZZZ.HitReactionType.Parried
+        public global::ActionSystem.ActionConfigAsset TargetHitAction;
+        public HitReactionType ReactionType;    // 命中效果配置的受击反馈类型
         public float HitStopDuration;           // 拼刀顿帧时长（默认 0.15s）
         public Vector3 ClashPosition;           // 空间拼刀吸附锚点
 
@@ -22,7 +22,7 @@ namespace Game.GamePlay
             IsValid = false;
             WillInterrupt = false;
             TargetHitAction = null;
-            ReactionType = HitReactionType.Parried;
+            ReactionType = HitReactionType.None;
             HitStopDuration = 0.15f;
             ClashPosition = Vector3.zero;
         }
@@ -44,28 +44,24 @@ namespace Game.GamePlay
             CharacterEntity monster = contract.Attacker;
             CharacterEntity player = contract.ParryRole;
 
-            // 1. 获取防守方招架动作的打断力 (ParryInterruptLevel)
-            int parryInterruptLevel = ActionResilienceHelper.GetInterruptLevel(player);
-            if (parryInterruptLevel <= 0 && contract.Marker != null)
-            {
-                // 若切入角色尚未完全切入动作，根据预警强度提供保底判定
-                parryInterruptLevel = contract.Marker.ParryWeight == ParryWeight.Heavy ? 2 : 1;
-            }
-
-            // 2. 获取怪物实时的总抗打断韧性 (MonsterTotalResilience)
-            // 纯数值驱动：基础韧性 + Buff韧性加成(霸体Buff直接赋予极高韧性加成) + 怪物当前动作配表加成
-            int monsterTotalResilience = ActionResilienceHelper.GetTotalResilience(monster);
-
-            // 3. 纯数值统一打断裁决：打断力 > 0 且大于等于怪物总韧性
-            bool willInterrupt = parryInterruptLevel > 0 && parryInterruptLevel >= monsterTotalResilience;
-            data.WillInterrupt = willInterrupt;
-
+            // 1. 预裁决与实际反制读取同一条 HitEffect，不从当前动作或预警强度推测打断力。
             var role = player as RoleEntity;
             var parryWeight = contract.Marker != null ? contract.Marker.ParryWeight : ParryWeight.Heavy;
             var parryEntry = role?.Config?.AssistConfig?.GetParryEntry(parryWeight);
-            data.HitStopDuration = parryEntry != null && parryEntry.HitStopDuration > 0f ? parryEntry.HitStopDuration : 0.2f;
+            var hitEffect = parryEntry != null
+                ? ConfigManager.Instance?.GetHitEffect(parryEntry.HitEffectId)
+                : null;
+            var reactionEffect = ActionResilienceHelper.GetHitReactionEffect(hitEffect);
+            int parryInterruptLevel = ActionResilienceHelper.GetInterruptLevel(hitEffect);
 
-            data.ReactionType = HitReactionType.Parried; // 严格对齐 Parried = 70 (被格挡)
+            // 2. 怪物总抗打断韧性只含基础属性和 Buff 修正。
+            int monsterTotalResilience = ActionResilienceHelper.GetTotalResilience(monster);
+
+            // 3. 保持原比较规则：打断力 > 0 且大于等于怪物总韧性。
+            bool willInterrupt = parryInterruptLevel > 0 && parryInterruptLevel >= monsterTotalResilience;
+            data.WillInterrupt = willInterrupt;
+            data.HitStopDuration = parryEntry != null && parryEntry.HitStopDuration > 0f ? parryEntry.HitStopDuration : 0.2f;
+            data.ReactionType = reactionEffect != null ? reactionEffect.HitReaction : HitReactionType.None;
 
             // 4. 若打断成立，预先根据相对受击方位解析受击动作
             if (willInterrupt && monster.Config?.hitReactionConfig != null)
@@ -76,14 +72,7 @@ namespace Game.GamePlay
                     ? Vector3.SignedAngle(monster.transform.forward, faceDir.normalized, Vector3.up) 
                     : 0f;
 
-                monster.Config.hitReactionConfig.TryResolveHitAction(
-                    data.ReactionType,
-                    signedAngle,
-                    0f,
-                    out var resolvedAction,
-                    out _);
-
-                data.TargetHitAction = resolvedAction;
+                monster.Config.hitReactionConfig.TryResolveHitAction(data.ReactionType, signedAngle, 0f, out data.TargetHitAction);
             }
 
             // 5. 空间拼刀锚点

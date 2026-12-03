@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: Ellen_Action_Attack_ParryAid_L
+  m_EditorClassIdentifier: 
+  ID: 140350
+  Name: Ellen_Attack_ParryAid_L
+  actionTimelineSO: {fileID: 11400000, guid: 1cc9cdd6529771f499df67e81e82e8b2, type: 2}
+  Routes:
+  - Targets:
+    - rid: 6379258182230343763
+    Priority: 10
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6379257910440230920
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 6379258182230343764
+    Priority: 10
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6379258182230343761
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  _transitionTable:
+    _items: []
+  RouteSets:
+  - {fileID: 11400000, guid: 59cb45cc093aeb64894d7fbb2d524c3d, type: 2}
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: 5f3ffc3fc5e2c8046a651007425cf33c, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 6379257910440230920
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6379258143149916755
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6379258143149916755
+      type: {class: BufferRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Buffer1
+    - rid: 6379258182230343761
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6379258182230343762
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6379258182230343762
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6379258182230343763
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: bfe55f54d36127b40b5085c67f63d293, type: 2}
+    - rid: 6379258182230343764
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: bfe55f54d36127b40b5085c67f63d293, type: 2}

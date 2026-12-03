@@ -91,7 +91,7 @@ namespace ATEditor.Editor
                 {
                     return db.JsonRootDirectory;
                 }
-                return UnityEditor.EditorPrefs.GetString(PREF_DEFAULT_JSON_DIR, "Assets/Resources/Serializations/JSON/ActionTimelines");
+                return UnityEditor.EditorPrefs.GetString(PREF_DEFAULT_JSON_DIR, "Assets/Content/Unity/Serializations/JSON/ActionTimelines");
             }
             set
             {
@@ -110,7 +110,7 @@ namespace ATEditor.Editor
                 {
                     return db.SoRootDirectory;
                 }
-                return UnityEditor.EditorPrefs.GetString(PREF_DEFAULT_ASSET_DIR, "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines");
+                return UnityEditor.EditorPrefs.GetString(PREF_DEFAULT_ASSET_DIR, "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines");
             }
             set
             {

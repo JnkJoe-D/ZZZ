@@ -1,0 +1,54 @@
+Added round-trip delay 80 ms, prediction off
+C01_SAMPLE trial=1 move_ms=223.0 stop_ms=151.1 attack_ms=121.1 stop_distance=1.7605 max_frame_ms=112.6
+C01_SAMPLE trial=2 move_ms=200.8 stop_ms=134.0 attack_ms=134.3 stop_distance=1.8500 max_frame_ms=17.3
+C01_SAMPLE trial=3 move_ms=216.9 stop_ms=150.8 attack_ms=134.0 stop_distance=1.8265 max_frame_ms=24.9
+C01_SAMPLE trial=4 move_ms=200.7 stop_ms=150.9 attack_ms=150.9 stop_distance=1.8209 max_frame_ms=19.0
+C01_SAMPLE trial=5 move_ms=234.6 stop_ms=152.3 attack_ms=151.0 stop_distance=1.8699 max_frame_ms=17.3
+C01_REVERSAL reverse_ms=199.9 final_gap=0.00000
+C01_PASS trials=5
+
+Added round-trip delay 80 ms, prediction on
+C01_SAMPLE trial=1 move_ms=190.2 stop_ms=17.9 attack_ms=153.4 stop_distance=1.2372 max_frame_ms=88.6
+C01_SAMPLE trial=2 move_ms=67.3 stop_ms=16.6 attack_ms=167.8 stop_distance=0.4323 max_frame_ms=17.3
+C01_SAMPLE trial=3 move_ms=67.6 stop_ms=17.5 attack_ms=150.6 stop_distance=0.5203 max_frame_ms=18.8
+C01_SAMPLE trial=4 move_ms=66.9 stop_ms=17.5 attack_ms=166.8 stop_distance=0.4599 max_frame_ms=17.5
+C01_SAMPLE trial=5 move_ms=67.2 stop_ms=17.7 attack_ms=134.2 stop_distance=0.5207 max_frame_ms=17.3
+C01_REVERSAL reverse_ms=50.5 final_gap=0.00000
+C01_PASS trials=5
+
+Added round-trip delay 160 ms, prediction off
+C01_SAMPLE trial=1 move_ms=338.7 stop_ms=251.2 attack_ms=253.2 stop_distance=2.4282 max_frame_ms=93.4
+C01_SAMPLE trial=2 move_ms=317.4 stop_ms=251.7 attack_ms=268.1 stop_distance=2.4511 max_frame_ms=23.5
+C01_SAMPLE trial=3 move_ms=317.2 stop_ms=252.4 attack_ms=234.5 stop_distance=2.4090 max_frame_ms=17.3
+C01_SAMPLE trial=4 move_ms=333.8 stop_ms=269.5 attack_ms=252.4 stop_distance=2.5303 max_frame_ms=17.3
+C01_SAMPLE trial=5 move_ms=334.5 stop_ms=252.5 attack_ms=252.2 stop_distance=2.5201 max_frame_ms=27.8
+C01_REVERSAL reverse_ms=233.8 final_gap=0.00000
+C01_PASS trials=5
+
+Added round-trip delay 160 ms, prediction on
+C01_SAMPLE trial=1 move_ms=275.3 stop_ms=18.3 attack_ms=254.1 stop_distance=1.9627 max_frame_ms=98.9
+C01_SAMPLE trial=2 move_ms=50.0 stop_ms=17.0 attack_ms=234.3 stop_distance=0.4093 max_frame_ms=17.3
+C01_SAMPLE trial=3 move_ms=66.9 stop_ms=17.5 attack_ms=234.2 stop_distance=0.5066 max_frame_ms=17.2
+C01_SAMPLE trial=4 move_ms=67.4 stop_ms=17.2 attack_ms=251.3 stop_distance=0.5168 max_frame_ms=17.4
+C01_SAMPLE trial=5 move_ms=66.6 stop_ms=17.8 attack_ms=235.9 stop_distance=0.5973 max_frame_ms=17.3
+C01_REVERSAL reverse_ms=17.0 final_gap=0.00000
+C01_PASS trials=5
+
+A01 recorded replay: 324 ticks, exact duplicate, 140010@3+0us > 140070@4+0us > 140000@54+16667us > 140010@67+0us > 140050@77+0us > 140000@134+0us > 140010@142+0us > 140020@172+0us > 140050@240+0us > 140010@243+0us > 140050@265+0us > 140000@322+0us
+A01 final pose: x=-6.367045 z=21.507848 yaw=179.9864
+Edges: same-tick start/release, short at 200ms, regular at 250ms, release before 1500ms completion
+Root displacement at first tick=0.009518; five complete loops=15.500180
+Input lifetime: stale/future generation and reordered samples rejected; timeout uses one stop and new start works
+Intra-tick boundaries: exact opening and early completion, following action consumed remaining time
+Catalog rejects bad digest, unknown version, bad root and orphan route window
+Legacy world: unchanged 0.250000 units/tick
+
+B02_OFFLINE frame4 x=-7 z=2.136985 instance=2 damage=80 hp=420
+B02_OFFLINE final z=2.716257; one sample despite duplicate inputs, recovery to Idle
+B02_OFFLINE out-of-range consumed once; despawn before sample kept HP=500
+C01_SNAPSHOT actors=8 body_bytes=482 checkpoint_release=pass
+
+C01_BUILD_PASS bytes=276716785
+
+C01_MANUAL_READY prediction=on entity=5 window_visible=True
+C01_MANUAL_READY prediction=off entity=6 window_visible=True

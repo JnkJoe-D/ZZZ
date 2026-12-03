@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fe87118cc86f5f46a23aece4a2ad962, type: 3}
+  m_Name: EllenPilot_Hit_L_Back
+  m_EditorClassIdentifier: 
+  duration: 3.7833335
+  isLoop: 0
+  beforePlayEvents: []
+  onCompleteEvents: []
+  groups:
+  - groupId: e0841325-00b4-4e34-bd13-bea5e3e78430
+    groupName: "\u53D7\u51FB\u52A8\u753B"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 6293807278184202253
+    - rid: 6293807278184202254
+    - rid: 6293807278184202268
+  - groupId: 03d7a4da-5a35-4d64-a978-f082bc53196b
+    groupName: "\u9694\u79BB\u53D7\u51FB\u8BF7\u6C42"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 6293807354509262989
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807278184202253
+      type: {class: AnimationTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 18ed0f0e-b3e5-421d-9f82-221edcf296b3
+        trackType: AnimationTrack
+        trackName: "\u52A8\u753B\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 6293807278184202255
+        isMasterTrack: 1
+        offsetPos: {x: 0, y: 0, z: 0}
+        offsetRot: {x: 0, y: 0, z: 0}
+    - rid: 6293807278184202254
+      type: {class: MotionWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 9655dadd-9b57-4645-b8d0-bb1df297ac33
+        trackType: MotionWindowTrack
+        trackName: "\u52A8\u753B\u4F4D\u79FB\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 6293807278184202256
+    - rid: 6293807278184202255
+      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: ffc6a6c1-bf4a-465e-a1ee-7560272fe187
+        clipName: "\u52A8\u753B\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 3.7833335
+        blendInDuration: 0.08
+        blendOutDuration: 0
+        animationClip: {fileID: 1340720021831105051, guid: 769312a99595bf44f83906711cfb6784,
+          type: 3}
+        playbackSpeed: 1
+        layer: 0
+        overrideMask: {fileID: 0}
+        clipRef:
+          guid: 769312a99595bf44f83906711cfb6784
+          assetName: Avatar_Female_Size02_Ellen_Ani_Hit_L_Back
+          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
+        maskRef:
+          guid: 
+          assetName: 
+          assetPath: 
+        animStartOffsetMode: 0
+        animStartOffsetSeconds: 0
+        animStartOffsetNormalized: 0
+    - rid: 6293807278184202256
+      type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: a752ae41-1a98-4d69-a1f2-d26e73344c64
+        clipName: "\u52A8\u753B\u4F4D\u79FB\u8FC7\u6EE4\u7A97\u53E3"
+        isEnabled: 1
+        startTime: 0
+        duration: 3.7833335
+        blendInDuration: 0
+        blendOutDuration: 0
+        localDeltaFilterMode: 1
+        collisionMode: 1
+        obstacleMask:
+          serializedVersion: 2
+          m_Bits: 1152
+    - rid: 6293807278184202268
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: c54425d5-de21-4df8-a850-4b09887bd914
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 6293807278184202269
+    - rid: 6293807278184202269
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 7c770858-3a9d-4e7c-9d8e-12e913afc635
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 3.7833335
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 6293807278184202270
+    - rid: 6293807278184202270
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807354509262989
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: e72feae3-1dfc-48b9-b2f4-f4b397e95c54
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 6293807354509262990
+    - rid: 6293807354509262990
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 9819a9d4-dc58-4706-b63d-a80a7579e700
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0
+        duration: 3.7833335
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 6293807354509262991
+    - rid: 6293807354509262991
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit

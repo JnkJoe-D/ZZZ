@@ -25,7 +25,8 @@ namespace Game.GamePlay
         private int _currentIndex = 0;
         private bool _hasStartedPlaying = false;
         private double _startTime;
-        private ActionConfigAsset _currentExecutingAction;
+        private global::ActionSystem.ActionConfigAsset _currentAction;
+        private MonsterAttackIntent _intent;
 
         public MonsterAttackSequenceTask(
             MonsterAttackSequenceData data,
@@ -78,13 +79,13 @@ namespace Game.GamePlay
             // 启动时同步当前动作的有效射程到黑板
             SyncNextRangeToBlackboard();
 
-            _currentExecutingAction = currentEntry.action;
+            _currentAction = currentEntry.action;
             _hasStartedPlaying = false;
             _startTime = RootNode.Clock.ElapsedTime;
 
             // 宏观意图下发：声明出刀策略与待执行攻击资产
             _agent.Context.Strategy = MonsterStrategy.Attack;
-            _agent.Context.PendingAttack = _currentExecutingAction;
+            _intent = _agent.Context.QueueAttack(_currentAction);
 
             RootNode.Clock.AddUpdateObserver(Tick);
         }
@@ -108,32 +109,18 @@ namespace Game.GamePlay
             }
 
             // 2. 阶段 1：等待状态机消费指令并真正开始播放该攻击动作
-            if (!_hasStartedPlaying)
+            if (_agent.ActionAccess != null)
             {
-                if (_agent.IsPlayingAction(_currentExecutingAction))
+                var request = _intent?.Request;
+                if (request != null && request.IsTerminal)
                 {
-                    _hasStartedPlaying = true;
-                }
-                else if (_timeout > 0f && (RootNode.Clock.ElapsedTime - _startTime >= _timeout))
-                {
-                    GLog.Warning(LogTags.AI, $"MonsterAttackSequenceTask timed out waiting to start {_currentExecutingAction?.name}");
-                    AdvanceIndex();
-                    StopAndReturn(false);
+                    bool completed = request.State == MonsterActionState.Completed;
+                    if (completed) AdvanceIndex();
+                    StopAndReturn(completed);
                     return;
                 }
+                _hasStartedPlaying = request?.State == MonsterActionState.Playing;
             }
-            // 3. 阶段 2：已确认开始播放后，动作播放结束退出
-            else
-            {
-                if (!_agent.IsPlayingAction(_currentExecutingAction))
-                {
-                    // 当前动作顺利完成，推进索引并开启冷却
-                    AdvanceIndex();
-                    StopAndReturn(true);
-                    return;
-                }
-            }
-
             // 4. 总超时安全防护
             if (_timeout > 0f && (RootNode.Clock.ElapsedTime - _startTime >= _timeout))
             {
@@ -175,10 +162,7 @@ namespace Game.GamePlay
         private void StopAndReturn(bool result)
         {
             RootNode.Clock.RemoveUpdateObserver(Tick);
-            if (_agent.Context != null && _agent.Context.PendingAttack == _currentExecutingAction)
-            {
-                _agent.Context.PendingAttack = null;
-            }
+            _agent.Context?.CancelAttack(_intent);
             Stopped(result);
         }
 

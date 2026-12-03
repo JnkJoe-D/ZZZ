@@ -13,7 +13,7 @@ namespace Game.UI
     ///   3. 计算归一化比例并推送至 Model，单向驱动 View 呈现；
     ///   4. 协调 View 约束组件与怪物挂点、相机的装配与注销。
     /// </summary>
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel.prefab", Layer = UILayer.Background)]
+    [UIPanel(ViewAddress = "MonsterStatusPanel", Layer = UILayer.Background)]
     public class MonsterStatusPanelModule : UIModule<MonsterStatusPanelView, MonsterStatusPanelModel>
     {
         private MonsterEntity _targetMonster;

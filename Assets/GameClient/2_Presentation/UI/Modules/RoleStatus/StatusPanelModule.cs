@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab", Layer = UILayer.Window)]
+    [UIPanel(ViewAddress = "StatusPanel", Layer = UILayer.Window)]
     public class StatusPanelModule : UIModule<StatusPanelView, StatusPanelModel>
     {
         // 存放对应槽位生成的 Mechanic UI View

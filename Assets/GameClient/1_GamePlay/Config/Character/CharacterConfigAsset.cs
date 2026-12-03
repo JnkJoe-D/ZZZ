@@ -7,6 +7,7 @@ namespace Game.GamePlay
     [CreateAssetMenu(fileName = "CharacterConfigAsset", menuName = "Config/Role/Character Config")]
     public class CharacterConfigAsset : GameConfigAsset
     {
+
         [Header("Base Info")]
         public int ID;
         public string Name;
@@ -18,59 +19,14 @@ namespace Game.GamePlay
         public float GroundOffset = 0.1f;
         public LayerMask GroundLayer;
 
-        [System.NonSerialized]
-        protected List<ActionConfigAsset> _cachedActionConfigs;
-
         [Header("Hit Reaction")]
         public HitReactionConfig hitReactionConfig;
 
-        [Header("Root Action")]
-        public ActionConfigAsset ActionRoot;
-
-        public virtual IEnumerable<ActionConfigAsset> GetAllActionConfigs()
+        /// <summary>声明路由图之外的业务动作入口；递归收集与资源准备由ActionSystem总控处理。</summary>
+        public virtual IEnumerable<global::ActionSystem.ActionConfigAsset> GetExternalActionConfigs()
         {
-            if (_cachedActionConfigs != null)
-            {
-                return _cachedActionConfigs;
-            }
-
-            HashSet<ActionConfigAsset> collectedActions = new();
-            CollectActionConfigs(collectedActions);
-
-            _cachedActionConfigs = new List<ActionConfigAsset>(collectedActions);
-            return _cachedActionConfigs;
-        }
-
-        protected virtual void CollectActionConfigs(HashSet<ActionConfigAsset> collectedActions)
-        {
-            // 受击动作已全部加入 ActionRoute，只需遍历 ActionRoot 即可全量搜集
-            if (ActionRoot != null)
-            {
-                CollectActionRecursive(ActionRoot, collectedActions);
-            }
-        }
-
-        protected static void CollectActionRecursive(ActionConfigAsset action, HashSet<ActionConfigAsset> collectedActions)
-        {
-            if (action == null || !collectedActions.Add(action))
-            {
-                return;
-            }
-
-            if (action.CompleteAction != null)
-            {
-                CollectActionRecursive(action.CompleteAction, collectedActions);
-            }
-
-            List<ActionRoute> effectiveRoutes = new();
-            action.CollectEffectiveRoutes(effectiveRoutes);
-            foreach (ActionRoute route in effectiveRoutes)
-            {
-                if (route?.ExecuteAction != null)
-                {
-                    CollectActionRecursive(route.ExecuteAction, collectedActions);
-                }
-            }
+            if (hitReactionConfig != null)
+                foreach (var action in hitReactionConfig.GetActionDependencies()) yield return action;
         }
     }
 }

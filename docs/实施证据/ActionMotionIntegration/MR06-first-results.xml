@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 10:14:44Z" end-time="2026-10-27 10:14:59Z" duration="14.5640976">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="353" result="Failed" site="Child" start-time="2026-10-27 10:14:44Z" end-time="2026-10-27 10:14:59Z" duration="14.564098" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1415" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="353" result="Failed" site="Child" start-time="2026-10-27 10:14:45Z" end-time="2026-10-27 10:14:59Z" duration="13.649320" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11260" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <output><![CDATA[[18:14:45.586] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+YooAssets initialize !
+Create resource package : Test1
+YooAsset use default settings.
+]]></output>
+      <test-suite type="TestSuite" id="1420" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="115" result="Failed" site="Child" start-time="2026-10-27 10:14:46Z" end-time="2026-10-27 10:14:59Z" duration="12.795351" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <output><![CDATA[The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+]]></output>
+        <test-suite type="TestSuite" id="1421" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="115" result="Failed" site="Child" start-time="2026-10-27 10:14:46Z" end-time="2026-10-27 10:14:59Z" duration="12.780875" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <output><![CDATA[[18:14:46.438] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[18:14:46.438] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+]]></output>
+          <test-suite type="TestFixture" id="1245" name="FormalMotionAcceptanceTests" fullname="ATEditor.Test.FormalMotionAcceptanceTests" classname="ATEditor.Test.FormalMotionAcceptanceTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-27 10:14:46Z" end-time="2026-10-27 10:14:59Z" duration="12.769438" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1246" name="FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" fullname="ATEditor.Test.FormalMotionAcceptanceTests.FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" methodname="FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" classname="ATEditor.Test.FormalMotionAcceptanceTests" runstate="Runnable" seed="604948849" result="Failed" start-time="2026-10-27 10:14:38Z" end-time="2026-10-27 10:14:59Z" duration="21.021775" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: less than 1.95400262f
+  But was:  2.00400257f
+]]></message>
+                <stack-trace><![CDATA[at ATEditor.Test.FormalMotionAcceptanceTests+<Exercise>d__1.MoveNext () [0x00737] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Test\Editor\Hosting\FormalMotionAcceptanceTests.cs:96
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[18:14:46.492] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[18:14:46.494] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[18:14:46.495] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+[18:14:46.756] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[18:14:46.758] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+[18:14:46.797] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+[18:14:46.802] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+[18:14:46.803] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[18:14:46.803] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+[18:14:46.804] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[18:14:46.804] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+[18:14:46.804] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[18:14:46.808] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[18:14:46.813] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[18:14:47.637] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[18:14:47.860] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[18:14:47.864] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+[18:14:47.865] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+[18:14:47.869] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+[18:14:47.912] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+[18:14:47.960] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+[18:14:48.025] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+[18:14:48.205] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

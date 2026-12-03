@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Game.GamePlay;
+using ATEditor;
 
 namespace Game.Presentation
 {
@@ -45,8 +46,7 @@ namespace Game.Presentation
                 role.BindPresentation(this);
             }
 
-            VisualOffsetPresenter = GetComponent<CharacterVisualOffsetComponent>() 
-                ?? gameObject.AddComponent<CharacterVisualOffsetComponent>();
+            EnsureVisualOffsetPresenter();
         }
 
         public void OnComponentInit(CharacterEntity owner)
@@ -59,13 +59,24 @@ namespace Game.Presentation
             CameraPointBinder = GetComponent<CameraPointBinder>() 
                 ?? gameObject.AddComponent<CameraPointBinder>();
 
-            VisualOffsetPresenter = GetComponent<CharacterVisualOffsetComponent>() 
-                ?? gameObject.AddComponent<CharacterVisualOffsetComponent>();
+            EnsureVisualOffsetPresenter();
 
             if (_owner is RoleEntity role)
             {
                 CameraController.Init(role);
             }
+        }
+
+        private void EnsureVisualOffsetPresenter()
+        {
+            // 新正式 Prefab 显式绑定内置补偿节点；旧 Prefab 仍沿用原表现组件。
+            if (GetComponent<ActionMotionBinding>() != null)
+            {
+                VisualOffsetPresenter = null;
+                return;
+            }
+            VisualOffsetPresenter = GetComponent<CharacterVisualOffsetComponent>()
+                ?? gameObject.AddComponent<CharacterVisualOffsetComponent>();
         }
 
         public void OnComponentSpawn()

@@ -1,3 +1,4 @@
+using ActionConfigAsset = global::ActionSystem.ActionConfigAsset;
 using UnityEngine;
 
 namespace Game.GamePlay
@@ -10,13 +11,12 @@ namespace Game.GamePlay
     public class MonsterAttackState : MonsterStateBase
     {
         private ActionConfigAsset _executingAttack;
-        private bool _hasStarted = false;
 
         public override void OnEnter()
         {
-            _hasStarted = false;
+            var intent = Context?.PendingAttackIntent;
             _executingAttack = Context?.ConsumePendingAttack();
-            if (_executingAttack == null)
+            if (!HasConfiguredAction(_executingAttack))
             {
                 Machine.ChangeState<MonsterIdleState>();
                 return;
@@ -26,7 +26,9 @@ namespace Game.GamePlay
             RotateTowardsTarget(0f);
 
             // 统一通过 OnInput 压指令驱动出刀动作
-            if (!SendCommand(_executingAttack))
+            bool accepted = SendConfiguredAction(_executingAttack);
+            if (intent != null && intent.Action == _executingAttack) intent.Request = LastActionRequest;
+            if (!accepted)
             {
                 Machine.ChangeState<MonsterIdleState>();
                 return;
@@ -38,39 +40,20 @@ namespace Game.GamePlay
             if (TryEnterStun()) return;
             if (TryEnterHitStun()) return;
 
-            if (_executingAttack == null || Entity.ActionController == null)
+            if (!HasConfiguredAction(_executingAttack) || !HasActionPlayback)
             {
                 Machine.ChangeState<MonsterIdleState>();
                 return;
             }
 
-            // 阶段 1：确认动作系统真正开始播放该攻击动作
-            if (!_hasStarted)
-            {
-                if (Entity.ActionController.CurrentPlayingAction == _executingAttack)
-                {
-                    _hasStarted = true;
-                }
-                else
-                {
-                    Machine.ChangeState<MonsterIdleState>();
-                    return;
-                }
-            }
-            // 阶段 2：已确认开始播放后，动作播放结束退回待机
-            else
-            {
-                if (Entity.ActionController.CurrentPlayingAction != _executingAttack)
-                {
-                    Machine.ChangeState<MonsterIdleState>();
-                }
-            }
+            // 等待本次请求实际开始或结束，不按同名动作猜测会话。
+            if (LastActionRequest == null || LastActionRequest.IsTerminal)
+                Machine.ChangeState<MonsterIdleState>();
         }
 
         public override void OnExit()
         {
             _executingAttack = null;
-            _hasStarted = false;
         }
     }
 }

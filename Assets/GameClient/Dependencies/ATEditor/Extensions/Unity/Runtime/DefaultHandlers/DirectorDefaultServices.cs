@@ -48,6 +48,8 @@ namespace ATEditor
                     component.Initialize();
                     // 默认自驱动，不接管 MAnim 的原生 Update
                     _animation = new DefaultAnimHandler(component, manuallyDriven: false, ownsGraph: false);
+                    // 外部已提供运动 Handler 时直接借用，不创建默认根运动桥。
+                    Context?.GetService<IMotionWindowHandler>();
                 }
                 return _animation;
             }
@@ -55,11 +57,31 @@ namespace ATEditor
             if (type == typeof(ITransformHandler))
                 return _transform ??= new DefaultTransformHandler(_owner, () => Context?.GetService<IATTargetFinder>());
             if (type == typeof(IMotionWindowHandler))
-                return _rootMotion ??= new DefaultRootMotionHandler(_owner.transform, Context?.GetService<ITransformHandler>());
+            {
+                if (_rootMotion == null)
+                {
+                    _rootMotion = new DefaultRootMotionHandler(_owner.transform, Context?.GetService<ITransformHandler>(),
+                        Context, () => _director.ApplyRootMotion && _director.IsPlaying,
+                        Context?.GetService<IRootMotionSource>());
+                    Context?.RegisterTickAction("DefaultMotion.Update", (time, dt) => _rootMotion?.TickTimeline(time, dt));
+                    Context?.RegisterCleanup("DefaultMotion.Close", () => _rootMotion?.EndPlayback(Context.IsInterrupted));
+                }
+                return _rootMotion;
+            }
             if (type == typeof(IVFXHandler)) return _vfx ??= new DefaultVFXHandler(_getPool());
             if (type == typeof(IAudioHandler)) return _audio ??= new DefaultAudioHandler(_getPool());
 
             return null;
+        }
+
+        // 传入已经处于动作时间域的步长，不再次应用播放倍率。
+        public void SetLogicStep(float deltaTime)
+        {
+            if (_transform != null) _transform.DeltaTime = deltaTime;
+        }
+        public void SetSeeking(bool seeking)
+        {
+            if (_rootMotion != null) _rootMotion.IsSeeking = seeking;
         }
 
         public void SetPlayback(float speed, bool paused)

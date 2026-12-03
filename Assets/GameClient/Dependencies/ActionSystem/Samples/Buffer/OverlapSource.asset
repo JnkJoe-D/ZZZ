@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: OverlapSource
+  m_EditorClassIdentifier:
+  Name: Overlap Source
+  actionTimelineSO: {fileID: 11400000, guid: c4c542d75d074881bd94ce540a75c7ae, type: 2}
+  Routes:
+  - TriggerStrategy:
+      rid: 1000
+    Targets:
+    - rid: 1001
+    ExtraConditions: []
+    ExtraConditionCombine: 0
+    Priority: 0
+    ArbitrationTiming: 0
+  RouteSets: []
+  _transitionTable:
+    _items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: SystemEventTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        EventType: {fileID: 11400000, guid: 4f08cdd3e5b9458d81a1862e4ba396cf, type: 2}
+        RequiredWindow:
+          rid: 1002
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 1001
+      type: {class: EventRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RouteExecuteEvent: {fileID: 11400000, guid: 4f08cdd3e5b9458d81a1862e4ba396cf, type: 2}
+        _executeCountLimit: 0
+    - rid: 1002
+      type: {class: BufferRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Buffer

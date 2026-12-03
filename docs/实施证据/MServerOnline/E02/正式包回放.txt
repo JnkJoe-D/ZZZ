@@ -1,0 +1,14 @@
+PASS D04 compatibility, isolated role keys, raw map SHA, bad hash, duplicate role, invalid file, tampered payload and competing target.
+PASS E02 semantic Held routes only for a pressed envelope of the current physical generation.
+PASS dual-role KCP mode revision 4: actions 140140/140140, shared target hits from both roles, invalid admission rejected.
+PASS KCP peer removal, new ticket admission and fresh role-specific action state on reconnect.
+PASS two-player snapshot envelope observed 171 bytes including framing, KCP budget 1194 (MTU 1200).
+PASS shipped D04 release admission and physical start/release, action 140010, revision 3.
+PASS real role 1 walk 140010->140020->140050->140000, period 550000us, 2 wraps, root displacement 6.783m, stable after release.
+PASS real role 2 walk 141010->141030->141050->141000, period 500000us, 2 wraps, root displacement 5.533m, stable after release.
+PASS real role 1 combo 140140->140150 at +333333us; 3 configured markers, 2 geometric hits, effects 1040000@r1:420.0hp, 1040001@r2:340.0hp.
+PASS real role 2 combo 141100->141110 at +416668us; 2 configured markers, 2 geometric hits, effects 1050000@r3:260.0hp, 1050010@r4:180.0hp.
+PASS both official combos against the same target: HP 500 -> 180; revision 4.
+PASS dual-role KCP mode revision 4: actions 140140/141100, shared target, invalid admission rejected.
+PASS KCP peer removal, new ticket admission and fresh role-specific action state on reconnect.
+PASS two-player snapshot envelope observed 127 bytes including framing, KCP budget 1194 (MTU 1200).

@@ -1,33 +1,15 @@
 namespace ATEditor
 {
     [ProcessBinding(typeof(VisualOffsetClip), PlayMode.Runtime)]
-    public class RuntimeVisualOffsetProcess : ProcessBase<VisualOffsetClip>
+    public class RuntimeVisualOffsetProcess : MotionWindowProcess<VisualOffsetClip>
     {
-        private IMotionWindowHandler _motionWindowHandler;
-
-        public override void OnEnable()
+        protected override void EnterLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler = context.GetService<IMotionWindowHandler>();
+            handler.EnableVisualOffset(clip.visualOffsetMode);
         }
-
-        public override void OnEnter()
+        protected override void ExitLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler?.EnableVisualOffset(clip.visualOffsetMode);
-        }
-
-        public override void OnUpdate(float currentTime, float deltaTime)
-        {
-
-        }
-
-        public override void OnExit()
-        {
-            _motionWindowHandler?.DisableVisualOffset();
-        }
-
-        public override void OnStop()
-        {
-            _motionWindowHandler?.DisableVisualOffset();
+            handler.DisableVisualOffset();
         }
     }
 }

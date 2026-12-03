@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="36" result="Passed" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 12:52:49Z" end-time="2026-10-14 12:52:53Z" duration="4.2269213">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="358" result="Passed" start-time="2026-10-14 12:52:49Z" end-time="2026-10-14 12:52:53Z" duration="4.226921" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1414" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="358" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:53Z" duration="3.621831" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6388" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1421" name="ActionSystem" fullname="ActionSystem" runstate="Runnable" testcasecount="40" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:50Z" duration="0.040233" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1422" name="Tests" fullname="ActionSystem.Tests" runstate="Runnable" testcasecount="40" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:50Z" duration="0.037411" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1265" name="ActionMachineTests" fullname="ActionSystem.Tests.ActionMachineTests" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:50Z" duration="0.031374" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1266" name="BufferIsBoundedAndExpirationDoesNotReleaseHeldState" fullname="ActionSystem.Tests.ActionMachineTests.BufferIsBoundedAndExpirationDoesNotReleaseHeldState" methodname="BufferIsBoundedAndExpirationDoesNotReleaseHeldState" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1788414614" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.024952" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1279" name="CallbackSeesCommittedStateAndConsumedInputThenStopCancelsFurtherWork" fullname="ActionSystem.Tests.ActionMachineTests.CallbackSeesCommittedStateAndConsumedInputThenStopCancelsFurtherWork" methodname="CallbackSeesCommittedStateAndConsumedInputThenStopCancelsFurtherWork" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1064268128" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.012812" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1287" name="CancelledDeviceInputDoesNotEmitReleaseOrClearOtherSources" fullname="ActionSystem.Tests.ActionMachineTests.CancelledDeviceInputDoesNotEmitReleaseOrClearOtherSources" methodname="CancelledDeviceInputDoesNotEmitReleaseOrClearOtherSources" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="17308763" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000854" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1273" name="EqualPriorityUsesNewerIntentThenLocalOrder" fullname="ActionSystem.Tests.ActionMachineTests.EqualPriorityUsesNewerIntentThenLocalOrder" methodname="EqualPriorityUsesNewerIntentThenLocalOrder" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1575657324" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000966" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1268" name="ExpiredIntentCannotTriggerWhenWindowFinallyOpens" fullname="ActionSystem.Tests.ActionMachineTests.ExpiredIntentCannotTriggerWhenWindowFinallyOpens" methodname="ExpiredIntentCannotTriggerWhenWindowFinallyOpens" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1431121538" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.001572" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1290" name="ExplicitStopCancelsPendingForcedReaction" fullname="ActionSystem.Tests.ActionMachineTests.ExplicitStopCancelsPendingForcedReaction" methodname="ExplicitStopCancelsPendingForcedReaction" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1458824084" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000646" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1284" name="ExternalInterruptionClearsPendingInputAndDoesNotUseCompletionFallback" fullname="ActionSystem.Tests.ActionMachineTests.ExternalInterruptionClearsPendingInputAndDoesNotUseCompletionFallback" methodname="ExternalInterruptionClearsPendingInputAndDoesNotUseCompletionFallback" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="152668080" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000502" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1288" name="ForcedReactionBeatsRequestsAndGuardLocksInputThenCompletesToIdle" fullname="ActionSystem.Tests.ActionMachineTests.ForcedReactionBeatsRequestsAndGuardLocksInputThenCompletesToIdle" methodname="ForcedReactionBeatsRequestsAndGuardLocksInputThenCompletesToIdle" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="356149826" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.002352" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1289" name="ForcedReactionCanReplacePausedPlayback" fullname="ActionSystem.Tests.ActionMachineTests.ForcedReactionCanReplacePausedPlayback" methodname="ForcedReactionCanReplacePausedPlayback" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1060914789" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.001599" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1275" name="InputAtCompletionBoundaryWinsBeforeFallbackAndRemainderAdvancesNewAction" fullname="ActionSystem.Tests.ActionMachineTests.InputAtCompletionBoundaryWinsBeforeFallbackAndRemainderAdvancesNewAction" methodname="InputAtCompletionBoundaryWinsBeforeFallbackAndRemainderAdvancesNewAction" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="511365968" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.001025" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1286" name="InvalidSetReportsDuplicateIdsAndDanglingTargetsBeforePlayback" fullname="ActionSystem.Tests.ActionMachineTests.InvalidSetReportsDuplicateIdsAndDanglingTargetsBeforePlayback" methodname="InvalidSetReportsDuplicateIdsAndDanglingTargetsBeforePlayback" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1537052085" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.006245" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1267" name="LargeStepCannotSkipNarrowTransitionWindow" fullname="ActionSystem.Tests.ActionMachineTests.LargeStepCannotSkipNarrowTransitionWindow" methodname="LargeStepCannotSkipNarrowTransitionWindow" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="143723942" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.001118" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1276" name="NaturalCompletionAndExplicitStopHaveDifferentResults" fullname="ActionSystem.Tests.ActionMachineTests.NaturalCompletionAndExplicitStopHaveDifferentResults" methodname="NaturalCompletionAndExplicitStopHaveDifferentResults" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="2039521323" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.002704" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1282" name="PauseCanAgeOrFreezeInputWithoutAdvancingPlayback" fullname="ActionSystem.Tests.ActionMachineTests.PauseCanAgeOrFreezeInputWithoutAdvancingPlayback" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:50Z" duration="0.001627" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1280" name="PauseCanAgeOrFreezeInputWithoutAdvancingPlayback(True)" fullname="ActionSystem.Tests.ActionMachineTests.PauseCanAgeOrFreezeInputWithoutAdvancingPlayback(True)" methodname="PauseCanAgeOrFreezeInputWithoutAdvancingPlayback" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1803850243" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.001068" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1281" name="PauseCanAgeOrFreezeInputWithoutAdvancingPlayback(False)" fullname="ActionSystem.Tests.ActionMachineTests.PauseCanAgeOrFreezeInputWithoutAdvancingPlayback(False)" methodname="PauseCanAgeOrFreezeInputWithoutAdvancingPlayback" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1334723666" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.001647" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1277" name="PlaybackRejectionDoesNotConsumeInputOrCommitNewAction" fullname="ActionSystem.Tests.ActionMachineTests.PlaybackRejectionDoesNotConsumeInputOrCommitNewAction" methodname="PlaybackRejectionDoesNotConsumeInputOrCommitNewAction" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1424450172" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000951" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1272" name="PriorityWinsBeforeInputRecencyAndOnlyWinnerIsConsumed" fullname="ActionSystem.Tests.ActionMachineTests.PriorityWinsBeforeInputRecencyAndOnlyWinnerIsConsumed" methodname="PriorityWinsBeforeInputRecencyAndOnlyWinnerIsConsumed" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1330042447" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000617" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1291" name="RejectedForcedPlaybackStopsOldAction" fullname="ActionSystem.Tests.ActionMachineTests.RejectedForcedPlaybackStopsOldAction" methodname="RejectedForcedPlaybackStopsOldAction" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="833165723" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000523" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1274" name="RejectedGuardRetainsIntentAndMissingGuardNeverBypassesConditionKey" fullname="ActionSystem.Tests.ActionMachineTests.RejectedGuardRetainsIntentAndMissingGuardNeverBypassesConditionKey" methodname="RejectedGuardRetainsIntentAndMissingGuardNeverBypassesConditionKey" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1962641356" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000885" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1283" name="ReleasedIntentAndHeldStateAreSeparateFromBufferedPress" fullname="ActionSystem.Tests.ActionMachineTests.ReleasedIntentAndHeldStateAreSeparateFromBufferedPress" methodname="ReleasedIntentAndHeldStateAreSeparateFromBufferedPress" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1869270176" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000662" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1278" name="RequestsFromCallbacksAreQueuedRatherThanRecursivelyPlaying" fullname="ActionSystem.Tests.ActionMachineTests.RequestsFromCallbacksAreQueuedRatherThanRecursivelyPlaying" methodname="RequestsFromCallbacksAreQueuedRatherThanRecursivelyPlaying" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="16049490" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.003589" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1285" name="SharedAssetsDoNotShareRuntimeStateOrAcceptLiveRouteMutation" fullname="ActionSystem.Tests.ActionMachineTests.SharedAssetsDoNotShareRuntimeStateOrAcceptLiveRouteMutation" methodname="SharedAssetsDoNotShareRuntimeStateOrAcceptLiveRouteMutation" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="922224661" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000686" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1271" name="SlowMotionAppliesOnceAndInputClockIsExplicit" fullname="ActionSystem.Tests.ActionMachineTests.SlowMotionAppliesOnceAndInputClockIsExplicit" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:50Z" duration="0.000925" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1269" name="SlowMotionAppliesOnceAndInputClockIsExplicit(True)" fullname="ActionSystem.Tests.ActionMachineTests.SlowMotionAppliesOnceAndInputClockIsExplicit(True)" methodname="SlowMotionAppliesOnceAndInputClockIsExplicit" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1940059403" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000618" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1270" name="SlowMotionAppliesOnceAndInputClockIsExplicit(False)" fullname="ActionSystem.Tests.ActionMachineTests.SlowMotionAppliesOnceAndInputClockIsExplicit(False)" methodname="SlowMotionAppliesOnceAndInputClockIsExplicit" classname="ActionSystem.Tests.ActionMachineTests" runstate="Runnable" seed="1579594794" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000337" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestSuite" id="1415" name="GameClient" fullname="GameClient" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:53Z" duration="3.529077" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1416" name="Tests" fullname="GameClient.Tests" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:53Z" duration="3.525156" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1417" name="Editor" fullname="GameClient.Tests.Editor" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:53Z" duration="3.518146" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1009" name="ActionTimeDomainTests" fullname="GameClient.Tests.Editor.ActionTimeDomainTests" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:50Z" duration="0.005743" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1017" name="HitStopExpiresDuringGameplayPauseAndClearRestoresBase" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.HitStopExpiresDuringGameplayPauseAndClearRestoresBase" methodname="HitStopExpiresDuringGameplayPauseAndClearRestoresBase" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" seed="1951239058" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.013780" asserts="0">
+                <properties />
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1014" name="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:50Z" duration="0.002154" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1010" name="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(1.0f)" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(1.0f)" methodname="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" seed="1681674543" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.002701" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1011" name="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(0.5f)" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(0.5f)" methodname="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" seed="1772349299" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000750" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1012" name="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(0.1f)" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(0.1f)" methodname="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" seed="399697535" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000698" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1013" name="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(0.0f)" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce(0.0f)" methodname="OneRealSecondAppliesGameplayAndRoleAndLeafScalesOnce" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" seed="920208289" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000270" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-case id="1016" name="OverlappingHitStopsKeepStrongestScaleAndRestoreOriginalUnderSlowParent" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.OverlappingHitStopsKeepStrongestScaleAndRestoreOriginalUnderSlowParent" methodname="OverlappingHitStopsKeepStrongestScaleAndRestoreOriginalUnderSlowParent" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" seed="1867850547" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000677" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1015" name="RealTimeOriginIncludesAllAncestorsAndRejectsUnrelatedOrigin" fullname="GameClient.Tests.Editor.ActionTimeDomainTests.RealTimeOriginIncludesAllAncestorsAndRejectsUnrelatedOrigin" methodname="RealTimeOriginIncludesAllAncestorsAndRejectsUnrelatedOrigin" classname="GameClient.Tests.Editor.ActionTimeDomainTests" runstate="Runnable" seed="1836363978" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:08Z" duration="0.000522" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1060" name="ZZZRoleActionRuntimeTests" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 12:52:50Z" end-time="2026-10-14 12:52:53Z" duration="3.494154" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1062" name="ControlRevocationAndAttributeCallbackCancelReservationThenDeathReviveRestartsOnlyNewDriver" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.ControlRevocationAndAttributeCallbackCancelReservationThenDeathReviveRestartsOnlyNewDriver" methodname="ControlRevocationAndAttributeCallbackCancelReservationThenDeathReviveRestartsOnlyNewDriver" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="280143202" result="Passed" start-time="2026-10-14 12:52:08Z" end-time="2026-10-14 12:52:17Z" duration="9.305170" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="ForcedProjectReactionIsCostFreeBlocksInputAndRecoversAndMissingAssetHasTimedFallback" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.ForcedProjectReactionIsCostFreeBlocksInputAndRecoversAndMissingAssetHasTimedFallback" methodname="ForcedProjectReactionIsCostFreeBlocksInputAndRecoversAndMissingAssetHasTimedFallback" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="729435296" result="Passed" start-time="2026-10-14 12:52:17Z" end-time="2026-10-14 12:52:26Z" duration="9.096537" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="PendingMultiHitsStopWithOriginatingActionPlayback" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.PendingMultiHitsStopWithOriginatingActionPlayback" methodname="PendingMultiHitsStopWithOriginatingActionPlayback" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="950333039" result="Passed" start-time="2026-10-14 12:52:26Z" end-time="2026-10-14 12:52:35Z" duration="8.888215" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[20:52:35.420] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Actor → Defender | 造成伤害: 250 (倍率: 1) | 目标剩余HP: 11750
+[20:52:35.445] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Defender | 类型: Light | 动作: None | 转向方向: (0.00, 0.00, -1.00) (角:0.0°) | 攻击来源: Actor
+]]></output>
+              </test-case>
+              <test-case id="1061" name="RealEntitiesUseTableAttributesAndNativeAttackDamagesAndInterruptsDefender" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.RealEntitiesUseTableAttributesAndNativeAttackDamagesAndInterruptsDefender" methodname="RealEntitiesUseTableAttributesAndNativeAttackDamagesAndInterruptsDefender" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="1581751017" result="Passed" start-time="2026-10-14 12:52:35Z" end-time="2026-10-14 12:52:44Z" duration="9.131268" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[20:52:44.539] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Actor → Defender | 造成伤害: 250 (倍率: 1) | 目标剩余HP: 11750
+[20:52:44.561] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Defender | 类型: Light | 动作: None | 转向方向: (0.00, 0.00, -1.00) (角:0.0°) | 攻击来源: Actor
+[20:52:44.581] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Actor → Defender | 造成伤害: 250 (倍率: 1) | 目标剩余HP: 11250
+[20:52:44.582] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Defender | 类型: Light | 动作: None | 转向方向: (0.00, 0.00, -1.00) (角:0.0°) | 攻击来源: Actor
+[20:52:44.583] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Actor → Defender | 造成伤害: 250 (倍率: 1) | 目标剩余HP: 11250
+[20:52:44.583] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Defender | 类型: Light | 动作: None | 转向方向: (0.00, 0.00, -1.00) (角:0.0°) | 攻击来源: Actor
+[20:52:44.584] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Actor → Defender | 造成伤害: 250 (倍率: 1) | 目标剩余HP: 0
+]]></output>
+              </test-case>
+              <test-case id="1065" name="SharedProjectInputTransfersToActiveRoleAndGameplayClockDoesNotDoubleScaleAnimation" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.SharedProjectInputTransfersToActiveRoleAndGameplayClockDoesNotDoubleScaleAnimation" methodname="SharedProjectInputTransfersToActiveRoleAndGameplayClockDoesNotDoubleScaleAnimation" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="452774682" result="Passed" start-time="2026-10-14 12:52:44Z" end-time="2026-10-14 12:52:53Z" duration="8.893697" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

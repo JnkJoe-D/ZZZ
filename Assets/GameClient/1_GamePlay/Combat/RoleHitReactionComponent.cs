@@ -1,22 +1,5 @@
-using Game.Framework;
-using UnityEngine;
-
 namespace Game.GamePlay
 {
-    public class RoleHitReactionComponent : HitReactionComponent
-    {
-        protected override void OnInterrupted(HitPipelineContext ctx)
-        {
-            if (_entity is RoleEntity role)
-            {
-                var hitAction = ctx.ResolvedHitAction;
-                if (hitAction != null && role.ActionController != null)
-                {
-                    GLog.Info(LogTags.Combat, $"播放受击动作: {role.name} → {hitAction.name} (类型: {ctx.SelectedReactionType})");
-                    var hitCommand = CharacterCommandFactory.CreateDirectAssetCommand(hitAction);
-                    role.ActionController.OnInput(hitCommand);
-                }
-            }
-        }
-    }
+    /// <summary>角色受击组件的业务类型；动作请求由具体装配的接收者处理。</summary>
+    public abstract class RoleHitReactionComponent : HitReactionComponent { }
 }

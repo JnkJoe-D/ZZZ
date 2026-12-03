@@ -7,23 +7,19 @@ namespace Game.GamePlay
     public sealed class RoleTeamContext : MonoBehaviour
     {
         [SerializeField]
-        private MonoBehaviour inputProviderComponent;
-        [SerializeField]
         private CinemachineVirtualCameraBase sharedVirtualCamera;
         private RoleEntity _activeRole;
         private TargetLocker _targetLocker;
         private RoleTargetFinder _targetFinder;
 
-        public IInputProvider InputProvider { get; private set; }
+        public IInputProvider InputProvider => _activeRole?.InputProvider;
         public TargetLocker TargetLocker => _targetLocker;
         public ITargetFinder TargetFinder => _targetFinder;
         public CinemachineVirtualCameraBase SharedVirtualCamera => sharedVirtualCamera;
         public RoleEntity ActiveRole => _activeRole;
 
-        public void Initialize(RoleTargetFinder.RoleTargetFinderCfg targetConfig = null, TargetLockerConfig lockerConfig = null,
-            IInputProvider inputProvider = null)
+        public void Initialize(RoleTargetFinder.RoleTargetFinderCfg targetConfig = null, TargetLockerConfig lockerConfig = null)
         {
-            if (inputProvider == null) ResolveInputProvider(); else InputProvider = inputProvider;
             ResolveSharedVirtualCamera();
             _targetLocker = new TargetLocker(lockerConfig);
             _targetFinder = new RoleTargetFinder(targetConfig, _targetLocker);
@@ -31,10 +27,6 @@ namespace Game.GamePlay
             {
                 _targetLocker.Initialize(_activeRole);
                 _targetFinder.Initialize(_activeRole);
-                if (InputProvider is LocalPlayerInputProvider localInput)
-                {
-                    localInput.SetRoleConfig(_activeRole.Config);
-                }
             }
         }
 
@@ -43,10 +35,6 @@ namespace Game.GamePlay
             _activeRole = activeRole;
             _targetLocker?.Initialize(activeRole);
             _targetFinder?.Initialize(activeRole);
-            if (InputProvider is LocalPlayerInputProvider localInput)
-            {
-                localInput.SetRoleConfig(activeRole?.Config);
-            }
             SyncTransformToActiveRole();
         }
 
@@ -83,35 +71,6 @@ namespace Game.GamePlay
             SyncTransformToActiveRole();
         }
 
-        private void ResolveInputProvider()
-        {
-            InputProvider = inputProviderComponent as IInputProvider;
-            if (InputProvider == null)
-            {
-                MonoBehaviour[] components = GetComponentsInChildren<MonoBehaviour>(true);
-                for (int i = 0; i < components.Length; i++)
-                {
-                    if (components[i] is IInputProvider provider)
-                    {
-                        inputProviderComponent = components[i];
-                        InputProvider = provider;
-                        break;
-                    }
-                }
-            }
-
-            if (InputProvider == null)
-            {
-                LocalPlayerInputProvider localInputProvider = gameObject.AddComponent<LocalPlayerInputProvider>();
-                inputProviderComponent = localInputProvider;
-                InputProvider = localInputProvider;
-            }
-
-            if (inputProviderComponent != null)
-            {
-                inputProviderComponent.enabled = true;
-            }
-        }
 
 
 

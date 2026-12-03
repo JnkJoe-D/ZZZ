@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  - component: {fileID: 1003}
+  m_Layer: 0
+  m_Name: TargetQuotaSample
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e113707a575c2a4b8add897ea3d37c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _timeline: {fileID: 11400000, guid: e1f0aef59db94affbae82ad42324672e, type: 2}
+  _playOnEnable: 0
+  _updateAutomatically: 1
+  _useUnscaledTime: 0
+  _speed: 1
+  _applyRootMotion: 0
+--- !u!114 &1003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9011a4b7627d4fe1938df0fb799fd8f4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _eventSource: {fileID: 11400000, guid: 624343f6a68249b3a619c9459b74d34b, type: 2}
+  _finiteSource: {fileID: 11400000, guid: 102847b407ab4ff0bbf8288336c8df89, type: 2}
+  _orderedSource: {fileID: 11400000, guid: 391ed992261d4342b62a80b27825e8ae, type: 2}
+  _replacement: {fileID: 11400000, guid: f2eef309a8834bbfa752f9804d703429, type: 2}
+  _input: {fileID: 11400000, guid: 7bf87628d9314ddbb0346cc56154b83e, type: 2}
+  _eventA: {fileID: 11400000, guid: 129f86e4fbaf4195bf0d0ba79197e59b, type: 2}
+  _eventB: {fileID: 11400000, guid: 67e088576ce24190967ad7939751a3bf, type: 2}
+  _eventC: {fileID: 11400000, guid: dce74605ddff44f094e6e0160191ab3c, type: 2}

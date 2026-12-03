@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 13:23:34Z" end-time="2026-10-14 13:23:40Z" duration="6.1114582">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="363" result="Passed" start-time="2026-10-14 13:23:34Z" end-time="2026-10-14 13:23:40Z" duration="6.111458" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1420" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="363" result="Passed" start-time="2026-10-14 13:23:34Z" end-time="2026-10-14 13:23:40Z" duration="5.469154" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21744" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1421" name="GameClient" fullname="GameClient" runstate="Runnable" testcasecount="57" result="Passed" start-time="2026-10-14 13:23:34Z" end-time="2026-10-14 13:23:40Z" duration="5.449936" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1422" name="Tests" fullname="GameClient.Tests" runstate="Runnable" testcasecount="57" result="Passed" start-time="2026-10-14 13:23:34Z" end-time="2026-10-14 13:23:40Z" duration="5.445359" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1423" name="Editor" fullname="GameClient.Tests.Editor" runstate="Runnable" testcasecount="57" result="Passed" start-time="2026-10-14 13:23:34Z" end-time="2026-10-14 13:23:40Z" duration="5.438772" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1066" name="ZZZTeamActionRuntimeTests" fullname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests" classname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-14 13:23:34Z" end-time="2026-10-14 13:23:40Z" duration="5.425943" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1068" name="FormalPipelineTransfersSharedInputAndCompletesExitWithoutTimelineEvents" fullname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests.FormalPipelineTransfersSharedInputAndCompletesExitWithoutTimelineEvents" methodname="FormalPipelineTransfersSharedInputAndCompletesExitWithoutTimelineEvents" classname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests" runstate="Runnable" seed="1190842153" result="Passed" start-time="2026-10-14 13:23:04Z" end-time="2026-10-14 13:23:15Z" duration="11.106479" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[21:23:14.930] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Actor
+[21:23:14.948] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[21:23:14.986] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:14.989] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[21:23:14.993] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (2.00, 0.00, 1.00)
+[21:23:14.995] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:14.999] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[21:23:15.018] [INFO] <color=#FD7E14>[Team]</color> AutoFollowThrough:  动作自然播放完毕，自动完成退场
+]]></output>
+              </test-case>
+              <test-case id="1069" name="ReacquiringRoleDuringExitCancelsOldTaskAndOldHideEventCannotHideActiveRole" fullname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests.ReacquiringRoleDuringExitCancelsOldTaskAndOldHideEventCannotHideActiveRole" methodname="ReacquiringRoleDuringExitCancelsOldTaskAndOldHideEventCannotHideActiveRole" classname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests" runstate="Runnable" seed="638658629" result="Passed" start-time="2026-10-14 13:23:15Z" end-time="2026-10-14 13:23:26Z" duration="10.919405" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[21:23:25.748] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Actor
+[21:23:25.757] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[21:23:25.769] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:25.771] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[21:23:25.774] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 0.00)
+[21:23:25.775] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:25.776] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[21:23:26.029] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Actor
+[21:23:26.031] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[21:23:26.032] [INFO] <color=#FD7E14>[Team]</color> Cancelled switch-out: , wasPlayingExit=True
+[21:23:26.033] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 0.00)
+[21:23:26.033] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Actor
+[21:23:26.034] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 0)
+[21:23:26.045] [INFO] <color=#FD7E14>[Team]</color> AutoFollowThrough:  动作自然播放完毕，自动完成退场
+]]></output>
+              </test-case>
+              <test-case id="1067" name="TeamRecipeUsesOriginalSwitchAnimationsAndKeepsOriginalAssets" fullname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests.TeamRecipeUsesOriginalSwitchAnimationsAndKeepsOriginalAssets" methodname="TeamRecipeUsesOriginalSwitchAnimationsAndKeepsOriginalAssets" classname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests" runstate="Runnable" seed="85221268" result="Passed" start-time="2026-10-14 13:23:26Z" end-time="2026-10-14 13:23:30Z" duration="3.909592" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1070" name="UnsupportedOrMissingBindingDoesNotHandoffAndShutdownPreservesBorrowedEntities" fullname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests.UnsupportedOrMissingBindingDoesNotHandoffAndShutdownPreservesBorrowedEntities" methodname="UnsupportedOrMissingBindingDoesNotHandoffAndShutdownPreservesBorrowedEntities" classname="GameClient.Tests.Editor.ZZZTeamActionRuntimeTests" runstate="Runnable" seed="2104989389" result="Passed" start-time="2026-10-14 13:23:30Z" end-time="2026-10-14 13:23:40Z" duration="10.163983" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[21:23:39.762] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Actor
+[21:23:39.777] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[21:23:39.792] [INFO] <color=#FD7E14>[Team]</color> 管线于 TimeAndCameraPresentationPipe 前中断，原因: New action runtime requires explicit normal switch bindings; requested assist is not migrated
+[21:23:39.800] [INFO] <color=#FD7E14>[Team]</color> 管线于 TimeAndCameraPresentationPipe 前中断，原因: New action runtime requires explicit normal switch bindings; requested assist is not migrated
+[21:23:39.804] [INFO] <color=#FD7E14>[Team]</color> 管线于 TimeAndCameraPresentationPipe 前中断，原因: IncomingEntity is already dead
+[21:23:39.808] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:39.810] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[21:23:39.817] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 0.00)
+[21:23:39.818] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:39.820] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[21:23:40.060] [INFO] <color=#FD7E14>[Team]</color> 管线于 TimeAndCameraPresentationPipe 前中断，原因: Switch source does not own active control
+[21:23:40.070] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Actor
+[21:23:40.071] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[21:23:40.073] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:40.073] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[21:23:40.074] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 0.00)
+[21:23:40.075] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Defender
+[21:23:40.078] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[21:23:40.079] [INFO] <color=#FD7E14>[Team]</color> 管线于 ActionAndInvincibleTriggerPipe 前中断，原因: Party was released or replaced during switch callback
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

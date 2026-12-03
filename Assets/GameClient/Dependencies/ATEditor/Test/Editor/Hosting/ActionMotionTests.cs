@@ -83,18 +83,18 @@ namespace ATEditor.Test
         }
 
         [Test]
-        public void OverlappingWindowsReleaseOnlyTheirOwnRegistration()
+        public void LegacyWindowCallsReleaseMostRecentlyEnabledFilter()
         {
             var director = Director();
             var motion = Motion(director);
             motion.EnableLocalDeltaFilter(MotionWindowLocalDeltaFilterMode.ZeroLocalX);
             motion.EnableLocalDeltaFilter(MotionWindowLocalDeltaFilterMode.ZeroLocalZ);
+            motion.DisableLocalDeltaFilter(); // 无身份的旧接口按后进先出撤销 Z，剩余 X 过滤。
+            motion.ApplyRootMotion(Vector3.one, Quaternion.identity);
+            Assert.AreEqual(new Vector3(0f, 1f, 1f), _owner.transform.position);
             motion.DisableLocalDeltaFilter();
             motion.ApplyRootMotion(Vector3.one, Quaternion.identity);
-            Assert.AreEqual(new Vector3(1f, 1f, 0f), _owner.transform.position);
-            motion.DisableLocalDeltaFilter();
-            motion.ApplyRootMotion(Vector3.one, Quaternion.identity);
-            Assert.AreEqual(new Vector3(2f, 2f, 1f), _owner.transform.position);
+            Assert.AreEqual(new Vector3(1f, 2f, 2f), _owner.transform.position);
         }
 
         [Test]

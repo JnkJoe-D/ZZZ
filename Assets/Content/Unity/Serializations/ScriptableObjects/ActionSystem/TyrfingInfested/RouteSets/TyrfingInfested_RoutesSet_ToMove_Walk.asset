@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: TyrfingInfested_RoutesSet_ToMove_Walk
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807377991073819
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807377991073820
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807377991073821
+  - Targets:
+    - rid: 6293807377991073822
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807377991073823
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807377991073824
+  - Targets:
+    - rid: 6293807377991073825
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807377991073826
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807377991073827
+  - Targets:
+    - rid: 6293807377991073828
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807377991073829
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807377991073830
+  - Targets:
+    - rid: 6293807377991073831
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807377991073832
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807377991073833
+  - Targets:
+    - rid: 6293807377991073834
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807377991073835
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807377991073836
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807377991073819
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 085f0cef1fe491a428d01d7a423f1f62, type: 2}
+    - rid: 6293807377991073820
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 6293807377991073837
+    - rid: 6293807377991073821
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807377991073822
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 2be4f2fe043d7de4c9c56098236b3732, type: 2}
+    - rid: 6293807377991073823
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 6293807377991073838
+    - rid: 6293807377991073824
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807377991073825
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: f85e7413d1e34384cb92d4a4c6238afa, type: 2}
+    - rid: 6293807377991073826
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 6293807377991073839
+    - rid: 6293807377991073827
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807377991073828
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 782c683ee7c51874da4f078cc9bf0c76, type: 2}
+    - rid: 6293807377991073829
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 6293807377991073840
+    - rid: 6293807377991073830
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807377991073831
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 619307b4de6d23045830a8c1f0c4501d, type: 2}
+    - rid: 6293807377991073832
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 6293807377991073841
+    - rid: 6293807377991073833
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807377991073834
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: fe1889060a5bdd143a32c5eccd23b788, type: 2}
+    - rid: 6293807377991073835
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 6293807377991073842
+    - rid: 6293807377991073836
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807377991073837
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807377991073838
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807377991073839
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807377991073840
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807377991073841
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807377991073842
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1

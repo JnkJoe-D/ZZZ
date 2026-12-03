@@ -109,7 +109,6 @@ namespace Game.GamePlay
             inEntity.EnsureRuntimeInitialized();
             inEntity.Presentation?.SetColliderActive(true);
             ctx.Manager.SynchronizePartyMemberTransform(inEntity, spawnPos, spawnRot);
-            inEntity.RouteArbitrator?.Clear();
             inEntity.Presentation?.SetPresentationVisible(true);
 
             // 4. 注入战斗上下文目标与警示标记（供动作时间轴中的 MovementHandler / CameraControlHandler 读取）

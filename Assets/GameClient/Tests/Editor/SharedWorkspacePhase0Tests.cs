@@ -106,8 +106,8 @@ namespace GameClient.Tests.Editor
             Assert.IsNotNull(db);
 
             // 1. 验证全局目录前缀默认值
-            Assert.AreEqual("Assets/Resources/Serializations/JSON/ActionTimelines", db.JsonRootDirectory);
-            Assert.AreEqual("Assets/Resources/Serializations/ScriptableObjects/ActionTimelines", db.SoRootDirectory);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/JSON/ActionTimelines", db.JsonRootDirectory);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines", db.SoRootDirectory);
             Assert.AreEqual("Assets/Editor/Settings/Workspace/SharedWorkspaces.json", db.SharedWorkspaceJsonPath);
 
             // 2. 验证实际合成目录：前缀 + FolderName
@@ -115,8 +115,8 @@ namespace GameClient.Tests.Editor
             Assert.IsNotNull(ellen);
             Assert.AreEqual("Role/Ellen", ellen.FolderName);
 
-            string expectedJson = "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen";
-            string expectedSo = "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen";
+            string expectedJson = "Assets/Content/Unity/Serializations/JSON/ActionTimelines/Role/Ellen";
+            string expectedSo = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen";
 
             Assert.AreEqual(expectedJson, db.GetWorkspaceJsonDirectory(ellen));
             Assert.AreEqual(expectedSo, db.GetWorkspaceAssetDirectory(ellen));

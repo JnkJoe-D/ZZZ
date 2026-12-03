@@ -15,6 +15,19 @@ namespace Game.GamePlay
         protected MonsterEntity Entity => Machine.Owner;
         protected MonsterTacticalContext Context => Entity.TacticalContext;
         protected MonsterLocomotionConfig LocoConfig => Context?.LocomotionConfig;
+        protected bool HasActionPlayback => Entity.ActionAccess?.IsReady == true;
+        protected global::ActionSystem.ActionConfigAsset CurrentPlayingAction => Entity.ActionAccess?.CurrentPlayingAction;
+        protected MonsterActionRequest LastActionRequest { get; private set; }
+        protected bool HasConfiguredAction(global::ActionSystem.ActionConfigAsset action) => action != null;
+        protected bool IsConfiguredPlaying(global::ActionSystem.ActionConfigAsset action) => CurrentPlayingAction == action;
+        protected bool IsConfiguredPending(global::ActionSystem.ActionConfigAsset action) => LastActionRequest?.State == MonsterActionState.Pending && LastActionRequest.Action == action;
+        protected bool SendConfiguredAction(global::ActionSystem.ActionConfigAsset action, Action onComplete = null, Action onInterrupt = null, Action onStart = null)
+        {
+            if (!HasActionPlayback || action == null) return false;
+            LastActionRequest = Entity.ActionAccess.Request(action, new ActionEventInfo
+                { OnActionComplete = onComplete, OnActionInterrupt = onInterrupt, OnActionStart = onStart });
+            return LastActionRequest.Accepted;
+        }
 
         public virtual void OnInit(FSMSystem<MonsterEntity> fsm)
         {
@@ -34,41 +47,8 @@ namespace Game.GamePlay
         /// <summary>
         /// 向实体动作控制器压入资产指令
         /// </summary>
-        protected bool SendCommand(CharacterActionPlayInfo playInfo)
-        {
-            if (playInfo == null || Entity == null || Entity.ActionController == null)
-            {
-                return false;
-            }
 
-            var cmd = CharacterCommandFactory.CreateDirectAssetCommand(playInfo);
-            Entity.ActionController.OnInput(cmd);
-            return true;
-        }
 
-        protected bool SendCommand(ActionPlayInfo playInfo)
-        {
-            if (playInfo == null || Entity == null || Entity.ActionController == null)
-            {
-                return false;
-            }
-
-            var cmd = CharacterCommandFactory.CreateDirectAssetCommand(playInfo);
-            Entity.ActionController.OnInput(cmd);
-            return true;
-        }
-
-        protected bool SendCommand(ActionConfigAsset action, Action onComplete = null, Action onInterrupt = null, Action onStart = null)
-        {
-            if (action == null || Entity == null || Entity.ActionController == null)
-            {
-                return false;
-            }
-
-            var cmd = CharacterCommandFactory.CreateDirectAssetCommand(action, onComplete: onComplete, onInterrupt: onInterrupt, onStart: onStart);
-            Entity.ActionController.OnInput(cmd);
-            return true;
-        }
 
         /// <summary>
         /// 检查行为树是否下发了瞬时攻击意图（如在移动中收到 PendingAttack 瞬切出刀）

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.1941626">
+  <test-suite type="TestSuite" id="1299" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="240" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.194163" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1578" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="240" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.170190" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14848" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1583" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.161780" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1584" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.158394" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1447" name="ProcessLifecycleTests" fullname="ATEditor.Test.ProcessLifecycleTests" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.152161" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1451" name="Lifecycle_InactiveClip_InterruptedBeforeEnter" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_InactiveClip_InterruptedBeforeEnter" methodname="Lifecycle_InactiveClip_InterruptedBeforeEnter" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="663144054" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.056935" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1449" name="Lifecycle_Interrupt_StopOnly_NeverExit" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_Interrupt_StopOnly_NeverExit" methodname="Lifecycle_Interrupt_StopOnly_NeverExit" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1944102723" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.015433" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1448" name="Lifecycle_NaturalPlayback_ExitOnly_NeverStop" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_NaturalPlayback_ExitOnly_NeverStop" methodname="Lifecycle_NaturalPlayback_ExitOnly_NeverStop" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="225687709" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.014941" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1452" name="Lifecycle_PauseResume_OnlyActiveProcesses" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_PauseResume_OnlyActiveProcesses" methodname="Lifecycle_PauseResume_OnlyActiveProcesses" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1353006468" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.009615" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1454" name="Lifecycle_PhysicalDisable_ExecutesCleanups" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_PhysicalDisable_ExecutesCleanups" methodname="Lifecycle_PhysicalDisable_ExecutesCleanups" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1022585081" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.008899" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1453" name="Lifecycle_Seek_FourWayStateTransitions" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_Seek_FourWayStateTransitions" methodname="Lifecycle_Seek_FourWayStateTransitions" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="883203293" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.021462" asserts="0">
+              <properties />
+              <output><![CDATA[[15:43:45.568] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.6, dt=0.02, processes=4
+]]></output>
+            </test-case>
+            <test-case id="1450" name="Lifecycle_Stop_StopOnly_NeverExit" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_Stop_StopOnly_NeverExit" methodname="Lifecycle_Stop_StopOnly_NeverExit" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="791050870" result="Passed" start-time="2026-10-14 07:43:45Z" end-time="2026-10-14 07:43:45Z" duration="0.008844" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

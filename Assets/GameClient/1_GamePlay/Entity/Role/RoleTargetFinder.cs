@@ -26,6 +26,7 @@ namespace Game.GamePlay
 
         private readonly RoleTargetFinderCfg _config;
         private TargetLocker _targetLocker;
+        private Func<CharacterEntity, Transform> _worldTarget;
         private CharacterEntity _owner;
 
         public CharacterEntity OwnerEntity => _owner;
@@ -43,6 +44,8 @@ namespace Game.GamePlay
             _targetLocker = targetLocker;
         }
 
+        public void BindWorldTarget(Func<CharacterEntity, Transform> findTarget) => _worldTarget = findTarget;
+
         public void Initialize(CharacterEntity owner)
         {
             _owner = owner;
@@ -58,6 +61,7 @@ namespace Game.GamePlay
 
         public void Dispose()
         {
+            _worldTarget = null;
             ClearCombatContextTarget();
             _targetLocker = null;
             _owner = null;
@@ -80,6 +84,7 @@ namespace Game.GamePlay
         public Transform GetTarget()
         {
             if (_owner == null) return null;
+            if (_worldTarget != null) return _worldTarget(_owner);
 
             // 1. 优先从 TargetLocker 读取当前维持的锁定目标 (O(1) 内存访问)
             if (_targetLocker != null)

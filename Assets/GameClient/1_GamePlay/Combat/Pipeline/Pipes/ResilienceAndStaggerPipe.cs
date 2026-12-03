@@ -1,11 +1,10 @@
 using UnityEngine;
 using cfg.ZZZ;
-using System.Collections.Generic;
 
 namespace Game.GamePlay
 {
     /// <summary>
-    /// 削韧、霸体与受击硬直判定过滤器 (基于 Luban 技能表数据驱动)
+    /// 命中效果打断力、属性韧性与受击硬直判定过滤器
     /// </summary>
     public class ResilienceAndStaggerPipe : IHitPipe
     {
@@ -27,10 +26,10 @@ namespace Game.GamePlay
             }
 
             // 2. 纯数据驱动打断力与总韧性裁决
-            // 攻击方打断等级：严格由攻击方当前出招配置提供，未配表或找不到严格为 0，绝不擅自篡改为 1
+            // 攻击方打断等级：由本次命中效果提供，不依赖攻击者当前动作
             int interruptLevel = ctx.InterruptLevel;
 
-            // 受击方总韧性：基础韧性 + Buff属性加成 + 当前出招动作Luban韧性加成
+            // 受击方总韧性：基础韧性 + Buff 属性修正
             int totalResilience = ActionResilienceHelper.GetTotalResilience(ctx.Victim);
             ctx.TargetResilience = totalResilience;
 
@@ -39,7 +38,7 @@ namespace Game.GamePlay
             if (isInterrupted)
             {
                 ctx.ResultFlags |= HitResultFlags.Interrupted;
-                ctx.SelectedReactionType = ResolveHitReactionType(ctx?.HitEffectConfig?.Effects, ctx);
+                ctx.SelectedReactionType = ActionResilienceHelper.GetHitReactionEffect(ctx.HitEffectConfig)?.HitReaction ?? HitReactionType.None;
 
                 // 同步运行时受击数据
                 var hitData = ctx.Victim.DataModule?.Get<HitReactionRuntimeData>();
@@ -56,23 +55,6 @@ namespace Game.GamePlay
                 ctx.ResultFlags |= HitResultFlags.SuperArmor;
                 ctx.SelectedReactionType = HitReactionType.None;
             }
-        }
-        private HitReactionType ResolveHitReactionType(List<HitEffectData> hitEffects, HitPipelineContext ctx)
-        {
-            if (hitEffects == null || hitEffects.Count == 0) return HitReactionType.None;
-            HitReactionType result = HitReactionType.None;
-
-            foreach (var effect in hitEffects)
-            {
-                if (effect == null || effect.EffectTarget != EffectTarget.Victim) continue;
-                // 只取第一个匹配的受击效果类型，后续的忽略（Luban表格设计原则：同一招式不允许多种受击效果同时生效）
-                if(effect.HitReaction != HitReactionType.None)
-                {
-                    result = effect.HitReaction;
-                    break;
-                }
-            }
-            return result;
         }
     }
 }

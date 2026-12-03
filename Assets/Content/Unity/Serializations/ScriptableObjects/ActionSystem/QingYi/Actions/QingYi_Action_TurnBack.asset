@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: QingYi_Action_TurnBack
+  m_EditorClassIdentifier: 
+  ID: 142050
+  Name: 
+  actionTimelineSO: {fileID: 11400000, guid: 96e526ab367f04f48a0153f3508b2ace, type: 2}
+  Routes: []
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: b410f4b03cd57624096d39f4a060cfd4, type: 2}
+      BlendDuration: 0.083333336
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 1
+      EndTime: 1.3333334
+    - TargetAction: {fileID: 11400000, guid: f7d99d282c7ed9e43b627b8f7b3facc5, type: 2}
+      BlendDuration: 0.05
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 1
+      EndTime: 1.3
+  RouteSets:
+  - {fileID: 11400000, guid: 98a81e982e35dc34daf90cf938b81784, type: 2}
+  - {fileID: 11400000, guid: aeb35e894d6337d42ae933c576a6ce0f, type: 2}
+  - {fileID: 11400000, guid: f9929a37e61e0e84b9150e36ee9e3310, type: 2}
+  - {fileID: 11400000, guid: e78c065d5af6cba4785c9f392c8b8224, type: 2}
+  - {fileID: 11400000, guid: 65e0f066c2d752145b5c17e119ad8b5f, type: 2}
+  - {fileID: 11400000, guid: 40b560b44ae4a3e4da6c6d2fc3f88a4f, type: 2}
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: b410f4b03cd57624096d39f4a060cfd4, type: 2}
+  references:
+    version: 2
+    RefIds: []

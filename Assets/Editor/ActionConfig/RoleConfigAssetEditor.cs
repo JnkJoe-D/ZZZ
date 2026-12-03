@@ -4,6 +4,8 @@ using Game.Framework;
 using Game.GamePlay;
 using UnityEditor;
 using UnityEngine;
+using Game.GamePlay.ActionSystemIntegration;
+using AS = global::ActionSystem;
 
 namespace Game.Editor.ActionConfig
 {
@@ -18,7 +20,6 @@ namespace Game.Editor.ActionConfig
         private SerializedProperty _idProp;
         private SerializedProperty _nameProp;
         private SerializedProperty _prefabProp;
-        private SerializedProperty _actionRootProp;
         private SerializedProperty _hitReactionConfigProp;
 
         // 手感与输入属性
@@ -57,10 +58,10 @@ namespace Game.Editor.ActionConfig
         private bool _physicsCheckExpanded = false;
 
         // 动作拓扑网络分析缓存
-        private readonly List<ActionConfigAsset> _cachedActionList = new();
-        private readonly Dictionary<ActionDomainId, List<ActionConfigAsset>> _domainBuckets = new();
+        private readonly List<AS.ActionConfigAsset> _newActions = new();
+        private static IActionPartyMember NewMember(RoleConfigAsset config) => config.Prefab != null ? config.Prefab.GetComponent<IActionPartyMember>() : null;
+        private static UnityEngine.Object RootAsset(RoleConfigAsset config) => NewMember(config)?.RootAction;
         private bool _topologyDirty = true;
-        private readonly Dictionary<ActionDomainId, bool> _domainFoldoutStates = new();
 
         private void OnEnable()
         {
@@ -68,7 +69,6 @@ namespace Game.Editor.ActionConfig
             _idProp = serializedObject.FindProperty("ID");
             _nameProp = serializedObject.FindProperty("Name");
             _prefabProp = serializedObject.FindProperty("Prefab");
-            _actionRootProp = serializedObject.FindProperty("ActionRoot");
             _hitReactionConfigProp = serializedObject.FindProperty("hitReactionConfig");
 
             // 绑定手感与输入
@@ -157,7 +157,7 @@ namespace Game.Editor.ActionConfig
 
             EditorGUILayout.Space(10f);
 
-            serializedObject.ApplyModifiedProperties();
+            if (serializedObject.ApplyModifiedProperties()) _topologyDirty = true;
         }
 
         // 核心看板
@@ -200,8 +200,9 @@ namespace Game.Editor.ActionConfig
 
                 string idDesc = $"编号 {roleAsset.ID}";
                 string assistDesc = $"支援形态 {assistTypeName}";
-                string countDesc = $"拓扑动作 {_cachedActionList.Count} 项";
-                string rootStatus = roleAsset.ActionRoot != null ? $"根动作 {roleAsset.ActionRoot.name}" : "未配置根动作";
+                string countDesc = $"拓扑动作 {(_newActions.Count)} 项";
+                var rootAsset = RootAsset(roleAsset);
+                string rootStatus = rootAsset != null ? $"根动作 {rootAsset.name}" : "未配置根动作";
 
                 string metaLine = $"{idDesc}     {assistDesc}     {countDesc}     {rootStatus}";
                 Rect metaRect = new Rect(rect.x + 12f, rect.y + 26f, rect.width - 20f, 18f);
@@ -222,14 +223,14 @@ namespace Game.Editor.ActionConfig
                 }
 
                 GUIContent pingRootBtn = new GUIContent("定位动作根节点", "在工程资源目录中高亮并选中当前角色的动作树根资产");
-                using (new EditorGUI.DisabledScope(roleAsset.ActionRoot == null))
+                using (new EditorGUI.DisabledScope(RootAsset(roleAsset) == null))
                 {
                     if (GUILayout.Button(pingRootBtn, EditorStyles.miniButtonMid, GUILayout.Height(24f)))
                     {
-                        if (roleAsset.ActionRoot != null)
+                        if (RootAsset(roleAsset) != null)
                         {
-                            EditorGUIUtility.PingObject(roleAsset.ActionRoot);
-                            Selection.activeObject = roleAsset.ActionRoot;
+                            EditorGUIUtility.PingObject(RootAsset(roleAsset));
+                            Selection.activeObject = RootAsset(roleAsset);
                         }
                     }
                 }
@@ -256,21 +257,19 @@ namespace Game.Editor.ActionConfig
             if (_coreAssetsExpanded)
             {
                 EditorGUI.indentLevel++;
-                EditorGUILayout.PropertyField(_idProp, new GUIContent("角色编号", "角色在战斗数值与数据系统中的唯一编号"));
-                EditorGUILayout.PropertyField(_nameProp, new GUIContent("角色标识", "角色的描述性文本别名"));
-                EditorGUILayout.PropertyField(_prefabProp, new GUIContent("角色预制体", "角色的视觉模型 骨骼与物理渲染预制体"));
-
+                EditorGUILayout.PropertyField(_idProp, new GUIContent("角色编号"));
+                EditorGUILayout.PropertyField(_nameProp, new GUIContent("角色标识"));
+                EditorGUILayout.PropertyField(_prefabProp, new GUIContent("角色预制体"));
                 EditorGUILayout.Space(4f);
-                EditorGUILayout.PropertyField(_actionRootProp, new GUIContent("动作树根节点", "全角色动作状态流转的起始入口 通常为基础待机动作"));
-
-                if (roleAsset.ActionRoot == null)
-                {
-                    EditorGUILayout.HelpBox("尚未配置动作树根节点 实体初始化时将无法启动默认动作与派生路由网络", MessageType.Warning);
-                }
-
+                var member = NewMember(roleAsset);
+                using (new EditorGUI.DisabledScope(true))
+                    EditorGUILayout.ObjectField("动作根节点", member?.RootAction, typeof(AS.ActionConfigAsset), false);
+                if (member?.RootAction == null)
+                    EditorGUILayout.HelpBox("角色Prefab需要配置动作实体及根动作。", MessageType.Warning);
+                if (roleAsset.Prefab != null && GUILayout.Button("编辑动作装配预制体"))
+                    Selection.activeObject = roleAsset.Prefab;
                 EditorGUILayout.Space(4f);
-                EditorGUILayout.PropertyField(_hitReactionConfigProp, new GUIContent("受击表现配置", "角色的受击方位 浮空与击飞表现资产引用"));
-
+                EditorGUILayout.PropertyField(_hitReactionConfigProp, new GUIContent("受击表现配置"));
                 EditorGUI.indentLevel--;
             }
             EndCard(_coreAssetsExpanded);
@@ -447,52 +446,12 @@ namespace Game.Editor.ActionConfig
         // 模块四 全角色动作拓扑全景图
         private void DrawActionTopologyCard(RoleConfigAsset roleAsset)
         {
-            Color accentColor = new Color(0.85f, 0.45f, 0.95f, 1f);
-            string countText = $"共搜集 {_cachedActionList.Count} 个动作资产";
-            BeginCard($"全角色动作拓扑全景图  {countText}", ref _actionTopologyExpanded, accentColor);
+            BeginCard($"动作拓扑：可达 {_newActions.Count} 项", ref _actionTopologyExpanded, new Color(0.85f, 0.45f, 0.95f, 1f));
             if (_actionTopologyExpanded)
             {
-                if (_cachedActionList.Count == 0)
-                {
-                    EditorGUILayout.HelpBox("当前尚未解析到任何动作资产 请先配置动作树根节点并点击上方刷新动作拓扑按钮", MessageType.Warning);
-                }
-                else
-                {
-                    EditorGUILayout.HelpBox("基于动作树根节点与派生路由网络自动递归收集 按宏观动作领域分桶归类 可点击右侧定位按钮直接在工程中选中对应动作资产", MessageType.None);
-
-                    foreach (var kvp in _domainBuckets)
-                    {
-                        ActionDomainId domainId = kvp.Key;
-                        List<ActionConfigAsset> actions = kvp.Value;
-                        if (actions.Count == 0) continue;
-
-                        if (!_domainFoldoutStates.TryGetValue(domainId, out bool foldout))
-                        {
-                            foldout = true;
-                            _domainFoldoutStates[domainId] = foldout;
-                        }
-
-                        string domainTitle = GetDomainDisplayName(domainId);
-                        string domainHeader = $"{domainTitle}  包含 {actions.Count} 项动作";
-
-                        using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
-                        {
-                            _domainFoldoutStates[domainId] = EditorGUILayout.Foldout(foldout, domainHeader, true, EditorStyles.boldLabel);
-                            if (_domainFoldoutStates[domainId])
-                            {
-                                EditorGUILayout.Space(2f);
-                                for (int i = 0; i < actions.Count; i++)
-                                {
-                                    var act = actions[i];
-                                    if (act == null) continue;
-
-                                    DrawActionTopologyRow(act, i);
-                                }
-                            }
-                        }
-                        EditorGUILayout.Space(2f);
-                    }
-                }
+                EditorGUILayout.HelpBox("从角色根动作与业务外部入口收集，再递归路由集和完成动作。", MessageType.None);
+                foreach (var action in _newActions)
+                    EditorGUILayout.ObjectField(action.name, action, typeof(AS.ActionConfigAsset), false);
             }
             EndCard(_actionTopologyExpanded);
         }
@@ -576,38 +535,6 @@ namespace Game.Editor.ActionConfig
         }
 
         // 辅助绘制 拓扑动作单行
-        private void DrawActionTopologyRow(ActionConfigAsset act, int index)
-        {
-            Rect rowRect = EditorGUILayout.GetControlRect(false, 22f);
-
-            Color rowBg = (index % 2 == 0)
-                ? (EditorGUIUtility.isProSkin ? new Color(0.18f, 0.22f, 0.25f, 0.5f) : new Color(0.92f, 0.94f, 0.96f, 0.6f))
-                : (EditorGUIUtility.isProSkin ? new Color(0.14f, 0.17f, 0.20f, 0.5f) : new Color(0.88f, 0.90f, 0.92f, 0.6f));
-
-            EditorGUI.DrawRect(rowRect, rowBg);
-
-            // 状态徽标与名称
-            bool hasTimeline = act.actionTimelineSO != null || act.TimelineAsset != null;
-            string statusIcon = hasTimeline ? "●" : "▲";
-            Color iconColor = hasTimeline ? new Color(0.35f, 0.85f, 0.45f, 1f) : new Color(0.95f, 0.45f, 0.35f, 1f);
-
-            GUIStyle iconStyle = new GUIStyle(EditorStyles.boldLabel);
-            iconStyle.normal.textColor = iconColor;
-            Rect iconRect = new Rect(rowRect.x + 6f, rowRect.y + 2f, 16f, 18f);
-            EditorGUI.LabelField(iconRect, statusIcon, iconStyle);
-
-            string actionLabel = act.ID > 0 ? $"{act.name}  编号 {act.ID}" : act.name;
-            Rect nameRect = new Rect(rowRect.x + 24f, rowRect.y + 2f, rowRect.width - 90f, 18f);
-            EditorGUI.LabelField(nameRect, actionLabel, EditorStyles.label);
-
-            // 右侧快捷定位按钮
-            Rect btnRect = new Rect(rowRect.xMax - 60f, rowRect.y + 2f, 56f, 18f);
-            if (GUI.Button(btnRect, "定位资产", EditorStyles.miniButton))
-            {
-                EditorGUIUtility.PingObject(act);
-                Selection.activeObject = act;
-            }
-        }
 
         // 辅助绘制 手感标尺槽
         private static void DrawFeelGaugeBar(float currentVal, float minVal, float maxVal, float recMin, float recMax, string label, string lowDesc, string midDesc, string highDesc)
@@ -673,68 +600,14 @@ namespace Game.Editor.ActionConfig
         // 拓扑收集引擎
         private void RebuildActionTopology(RoleConfigAsset roleAsset)
         {
-            _cachedActionList.Clear();
-            _domainBuckets.Clear();
-
-            // 初始化所有领域分桶
-            foreach (ActionDomainId d in Enum.GetValues(typeof(ActionDomainId)))
-            {
-                _domainBuckets[d] = new List<ActionConfigAsset>();
-            }
-
-            if (roleAsset != null && roleAsset.ActionRoot != null)
-            {
-                HashSet<ActionConfigAsset> set = new();
-                CollectActionRecursive(roleAsset.ActionRoot, set);
-
-                foreach (var act in set)
-                {
-                    if (act == null) continue;
-                    _cachedActionList.Add(act);
-                    if (!_domainBuckets.ContainsKey(act.DomainId))
-                    {
-                        _domainBuckets[act.DomainId] = new List<ActionConfigAsset>();
-                    }
-                    _domainBuckets[act.DomainId].Add(act);
-                }
-            }
-
+            _newActions.Clear();
+            var member = roleAsset != null ? NewMember(roleAsset) : null;
+            if (member?.RootAction != null)
+                _newActions.AddRange(AS.ActionDependencyCollector.Collect(ActionCatalog.Collect(roleAsset, member.RootAction)));
             _topologyDirty = false;
         }
 
-        private static void CollectActionRecursive(ActionConfigAsset action, HashSet<ActionConfigAsset> collected)
-        {
-            if (action == null || !collected.Add(action)) return;
 
-            if (action.CompleteAction != null)
-            {
-                CollectActionRecursive(action.CompleteAction, collected);
-            }
-
-            List<ActionRoute> routes = new();
-            action.CollectEffectiveRoutes(routes);
-            foreach (var r in routes)
-            {
-                if (r?.ExecuteAction != null)
-                {
-                    CollectActionRecursive(r.ExecuteAction, collected);
-                }
-            }
-        }
-
-        private static string GetDomainDisplayName(ActionDomainId domainId)
-        {
-            return domainId switch
-            {
-                ActionDomainId.Locomotion => "地面与空间位移领域",
-                ActionDomainId.Combat => "战斗与技能领域",
-                ActionDomainId.Defense => "防御与招架领域",
-                ActionDomainId.HitReaction => "受击防御与倒地领域",
-                ActionDomainId.Evasion => "闪避与冲刺领域",
-                ActionDomainId.Switch => "角色切换领域",
-                _ => "其他扩展动作领域"
-            };
-        }
 
         // 角色大盘健康体检
         private void PerformRoleHealthCheck(RoleConfigAsset roleAsset)
@@ -747,33 +620,35 @@ namespace Game.Editor.ActionConfig
             List<string> passes = new();
 
             // 1. 检查根动作
-            if (roleAsset.ActionRoot == null)
+            if (RootAsset(roleAsset) == null)
             {
                 issues.Add("未配置动作树根节点 角色初始化时无法进入默认动作");
             }
             else
             {
-                passes.Add($"动作树根节点正常 挂载根动作为 {roleAsset.ActionRoot.name}");
+                passes.Add($"动作树根节点正常 挂载根动作为 {RootAsset(roleAsset).name}");
             }
 
             // 2. 检查拓扑规模
-            if (_cachedActionList.Count == 0)
+            int actionCount = _newActions.Count;
+            if (actionCount == 0)
             {
                 issues.Add("动作拓扑网络为空 未搜集到任何有效派生动作");
             }
             else
             {
-                passes.Add($"动作拓扑网络连通良好 共递归搜集 {_cachedActionList.Count} 项派生动作");
+                passes.Add($"动作拓扑网络共递归搜集 {actionCount} 项派生动作（静态结果）");
             }
 
             // 3. 检查缺失时间轴的动作
             int missingTimelineCount = 0;
-            foreach (var act in _cachedActionList)
+            var member = NewMember(roleAsset);
+            foreach (var action in _newActions) if (action.Timeline == null) missingTimelineCount++;
+            if (member?.RootAction == null) issues.Add("角色Prefab缺少ActionSystem根动作。");
+            else
             {
-                if (act != null && act.actionTimelineSO == null && act.TimelineAsset == null)
-                {
-                    missingTimelineCount++;
-                }
+                try { ActionCatalog.Collect(roleAsset, member.RootAction); }
+                catch (InvalidOperationException error) { issues.Add(error.Message); }
             }
             if (missingTimelineCount > 0)
             {
@@ -784,24 +659,25 @@ namespace Game.Editor.ActionConfig
                 passes.Add("全部拓扑动作均已绑定有效时间轴资源");
             }
 
+            bool hasParryStart = roleAsset.AssistConfig?.ParryStartAction != null;
+            bool hasParryLight = roleAsset.AssistConfig?.ParryLight?.Action != null;
+            bool hasParryHeavy = roleAsset.AssistConfig?.ParryHeavy?.Action != null;
             // 4. 检查招架配置
             if (roleAsset.AssistConfig != null && roleAsset.AssistConfig.SupportType == RoleAssistType.ParryAid)
             {
-                if (roleAsset.AssistConfig.ParryStartAction == null)
+                if (!hasParryStart)
                 {
                     issues.Add("招架支援形态未配置招架起手动作");
                 }
-                if (roleAsset.AssistConfig.ParryLight == null || roleAsset.AssistConfig.ParryLight.Action == null)
+                if (!hasParryLight)
                 {
                     issues.Add("未配置轻招架反制动作资产");
                 }
-                if (roleAsset.AssistConfig.ParryHeavy == null || roleAsset.AssistConfig.ParryHeavy.Action == null)
+                if (!hasParryHeavy)
                 {
                     issues.Add("未配置重招架反制动作资产");
                 }
-                if (roleAsset.AssistConfig.ParryStartAction != null &&
-                    roleAsset.AssistConfig.ParryLight?.Action != null &&
-                    roleAsset.AssistConfig.ParryHeavy?.Action != null)
+                if (hasParryStart && hasParryLight && hasParryHeavy)
                 {
                     passes.Add("近战招架矩阵起手与轻重反制动作配置完整");
                 }

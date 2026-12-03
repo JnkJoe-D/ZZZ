@@ -74,6 +74,10 @@ namespace Game.Framework
         // ── 初始化状态 ──────────────────────────
         public bool IsInitialized { get; private set; }
 
+        /// <summary>创建由调用方持有和释放的资源句柄。</summary>
+        public AssetHandle OpenAssetAsync<T>(string location) where T : UnityEngine.Object =>
+            _package.LoadAssetAsync<T>(location);
+
         // ────────────────────────────────────────
         // 初始化
         // ────────────────────────────────────────
@@ -583,6 +587,8 @@ namespace Game.Framework
             IsInitialized = false;
             ReleaseAllAssets();
             YooAssets.Destroy();
+            _package = null;
+            _config = null;
             GLog.Info(LogTags.Resource, "已关闭");
         }
 

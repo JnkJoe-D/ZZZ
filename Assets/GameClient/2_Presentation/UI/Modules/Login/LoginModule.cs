@@ -5,8 +5,8 @@ using Game.Network.Protocol;
 
 namespace Game.UI
 {
-    // 假设你的登录预制体放在 Assets/Resources/Prefab/UI/PanelView/Login/LoginPanel.prefab，可根据实际情况修改
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/Login/LoginPanel.prefab", Layer = UILayer.Window)]
+    // 假设你的登录预制体放在 Assets/Content/Unity/Prefab/UI/PanelView/Login/LoginPanel.prefab，可根据实际情况修改
+    [UIPanel(ViewAddress = "LoginPanel", Layer = UILayer.Window)]
     public class LoginModule : UIModule<LoginView, LoginModel>
     {
         protected override void OnCreate()

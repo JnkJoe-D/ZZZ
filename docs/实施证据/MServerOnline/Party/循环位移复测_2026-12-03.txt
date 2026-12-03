@@ -1,0 +1,57 @@
+Editor 同路线修改前
+[loop-correction] action=Ellen_Action_Run_Loop seq=41 phase=66667 x=-5.00 z=7.64 dx=0.000 dz=-0.372
+[loop-correction] action=Ellen_Action_Run_Loop seq=49 phase=33334 x=-5.00 z=10.95 dx=0.000 dz=-0.329
+[loop-correction] action=Ellen_Action_Run_Loop seq=50 phase=83334 x=-5.00 z=11.12 dx=0.000 dz=-0.501
+[loop-correction] action=Ellen_Action_Run_Loop seq=58 phase=1 x=-5.00 z=14.15 dx=0.000 dz=-0.360
+[loop-correction] action=Ellen_Action_Run_Loop seq=59 phase=50001 x=-5.00 z=14.21 dx=0.000 dz=-0.419
+[loop-correction] action=Ellen_Action_Run_Loop seq=67 phase=16668 x=-5.00 z=17.43 dx=0.000 dz=-0.343
+[loop-correction] action=Ellen_Action_Run_Loop seq=68 phase=66668 x=-5.00 z=17.51 dx=0.000 dz=-0.420
+[loop-correction] action=Ellen_Action_Walk_Loop seq=119 phase=100000 x=-4.94 z=12.46 dx=0.000 dz=0.626
+[loop-correction] action=Ellen_Action_Walk_Loop seq=159 phase=100000 x=-4.94 z=0.69 dx=0.000 dz=0.506
+[loop-correction] action=Ellen_Action_Attack_Dash_Loop_01 seq=207 phase=50000 x=-4.87 z=10.03 dx=0.000 dz=-0.801
+[loop-correction] action=Ellen_Action_Attack_Dash_Loop_01 seq=213 phase=66667 x=-4.87 z=12.59 dx=0.000 dz=-0.533
+[loop-correction] action=Ellen_Action_Attack_Dash_Loop_01 seq=225 phase=50001 x=-4.87 z=18.70 dx=0.000 dz=-0.578
+
+Editor 同路线修改后
+[loop-correction] action=Ellen_Action_Walk_Loop seq=139 phase=0 x=-6.93 z=9.29 dx=0.000 dz=0.310
+[loop-correction] action=Ellen_Action_Attack_Dash_Loop_01 seq=208 phase=100000 x=-6.86 z=12.28 dx=0.000 dz=-1.515
+
+最终双 Windows 服务端
+Party displacement rejected. asset=fe22a4088350af64e8bf90c0477d70fd instance=10 phase=0/66667 position=-6.85,-6.82 sample=-6.85,-5.02 travel=1.809 budget=0.351 credit=0.035
+Party displacement rejected. asset=18f29dc89b86abe4dbd592a08a8c9b5d instance=8 phase=0/66667 position=-4.92,-6.50 sample=-4.92,-7.05 travel=0.550 budget=0.297 credit=0.035
+Party displacement rejected. asset=b410f4b03cd57624096d39f4a060cfd4 instance=12 phase=3266668/3283334 position=-4.89,17.58 sample=-4.89,17.89 travel=0.304 budget=0.146 credit=-0.242
+Party displacement rejected. asset=b410f4b03cd57624096d39f4a060cfd4 instance=12 phase=3333334/3350001 position=-4.89,18.20 sample=-4.89,18.50 travel=0.303 budget=0.151 credit=-0.247
+Party displacement rejected. asset=18f29dc89b86abe4dbd592a08a8c9b5d instance=15 phase=1900001/1966667 position=-4.79,3.18 sample=-4.79,2.84 travel=0.334 budget=0.330 credit=-0.157
+
+双端 A
+5.652 LOCAL Ellen_Action_Idle position=(-7.00, 0.00, 0.00) entity=1
+6.789 LOCAL Ellen_Action_Walk_Start position=(-7.00, 0.00, 0.00) entity=1
+8.256 LOCAL Ellen_Action_Walk_Loop position=(-6.91, 0.00, -7.93) entity=1
+9.657 LOCAL Ellen_Action_Walk_End position=(-6.91, 0.00, -14.98) entity=1
+12.507 LOCAL Ellen_Action_Idle position=(-6.91, 0.00, -15.62) entity=1
+12.973 LOCAL Ellen_Action_Walk_Start position=(-6.91, 0.00, -15.62) entity=1
+13.129 LOCAL Ellen_Action_Evade_Front position=(-6.85, 0.00, -15.43) entity=1
+13.459 LOCAL Ellen_Action_Run_Loop position=(-6.85, 0.00, -12.41) entity=1
+13.523 LOCAL Ellen_Action_Attack_Dash_Start_Front position=(-6.85, 0.00, -11.75) entity=1
+13.955 LOCAL Ellen_Action_Attack_Dash_Loop_01 position=(-6.85, 0.00, -5.59) entity=1
+16.506 LOCAL Ellen_Action_Run_End position=(-6.85, 0.00, 18.82) entity=1
+18.740 LOCAL Ellen_Action_Walk_Start position=(-6.85, 0.00, 20.12) entity=1
+20.240 LOCAL Ellen_Action_Walk_Loop position=(-6.76, 0.00, 12.19) entity=1
+24.657 LOCAL Ellen_Action_Walk_End position=(-6.76, 0.00, -12.71) entity=1
+27.508 LOCAL Ellen_Action_Idle position=(-6.76, 0.00, -13.32) entity=1
+45.276 RESULT EXIT
+
+双端 B
+5.705 LOCAL QingYi_Action_Idle position=(-5.00, 0.00, 0.00) entity=2
+26.569 LOCAL QingYi_Action_Walk_Start position=(-5.00, 0.00, 0.00) entity=2
+27.994 LOCAL QingYi_Action_Walk_Loop position=(-4.92, 0.00, -6.79) entity=2
+29.411 LOCAL QingYi_Action_Walk_End position=(-4.92, 0.00, -13.34) entity=2
+32.727 LOCAL QingYi_Action_Walk_Start position=(-4.92, 0.00, -13.92) entity=2
+32.853 LOCAL QingYi_Action_Evade_Front position=(-4.89, 0.00, -13.83) entity=2
+33.013 LOCAL QingYi_Action_Run_Loop position=(-4.89, 0.00, -12.04) entity=2
+36.360 LOCAL QingYi_Action_Run_End position=(-4.89, 0.00, 18.65) entity=2
+38.611 LOCAL QingYi_Action_Walk_Start position=(-4.89, 0.00, 19.39) entity=2
+40.111 LOCAL QingYi_Action_Walk_Loop position=(-4.79, 0.00, 12.60) entity=2
+44.512 LOCAL QingYi_Action_Walk_End position=(-4.79, 0.00, -9.06) entity=2
+45.695 RESULT EXIT
+

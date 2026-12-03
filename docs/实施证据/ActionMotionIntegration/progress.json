@@ -1,0 +1,63 @@
+{
+  "MR01": "完成",
+  "MR02": "完成",
+  "MR03": "完成",
+  "MR04": "通过：M04 17/17，采样源3/3",
+  "MR05": "完成：Unity资产API写入3个正式Prefab，编译/制作退出0",
+  "MR06": "通过：1/1，真实ActionDemo连续两轮，Unity退出0",
+  "playerBuild": "未执行",
+  "manualVisualAcceptance": "未执行",
+  "MR04-first-results.xml": {
+    "total": "20",
+    "passed": "19",
+    "failed": "1",
+    "duration": "2.5879749",
+    "result": "Failed(Child)"
+  },
+  "MR04-source-results.xml": {
+    "total": "3",
+    "passed": "3",
+    "failed": "0",
+    "duration": "2.3892721",
+    "result": "Passed"
+  },
+  "MR06-first-results.xml": {
+    "total": "1",
+    "passed": "0",
+    "failed": "1",
+    "duration": "14.5640976",
+    "result": "Failed(Child)"
+  },
+  "MR06-diagnostic-results.xml": {
+    "total": "1",
+    "passed": "0",
+    "failed": "1",
+    "duration": "13.7083821",
+    "result": "Failed(Child)"
+  },
+  "MR06-results.xml": {
+    "total": "1",
+    "passed": "0",
+    "failed": "1",
+    "duration": "28.6170784",
+    "result": "Failed(Child)"
+  },
+  "assetFilesChecked": 1372,
+  "changedAssets": [
+    "Assets/Resources/Prefab/Role/ActionSystem/Ellen.prefab",
+    "Assets/Resources/Prefab/Role/ActionSystem/QingYi.prefab",
+    "Assets/Resources/Prefab/Monster/ActionSystem/TyrfingInfested.prefab",
+    "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/TyrfingInfested/SourceConfigs/TyrfingInfested_BT.asset"
+  ],
+  "unchangedFormalBT": false,
+  "AI-MR06-01": "已修复并复核：正式HasTarget BOTH→SELF；MR06不再出现该断言",
+  "MR06-AI-fixed-results.xml": {
+    "total": "1",
+    "passed": "1",
+    "failed": "0",
+    "duration": "29.0777149",
+    "result": "Passed"
+  },
+  "formalBTChange": "仅HasTarget的stopsOnChange:3→1，meta/GUID不变",
+  "batchStatus": "MR01—MR06完成；人工观感、Player构建、性能和全量回归未执行"
+}

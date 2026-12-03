@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 53
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bb12837ceb9437d9a2b1e3626bfadd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Global:
+    ActionConfigRoot: Assets/GameClient/Dependencies/ActionSystem/Sample/Workbench/Actions
+    NamingTemplate: '{WorkspaceName}_Action_{FilterName}'
+    DefaultConflictPolicy: 1
+    GlobalSources:
+    - {fileID: 11400000, guid: a9c40eb49dbe4d499e1826e8b0b05384, type: 2}
+    - {fileID: 11400000, guid: 94a9f31e707a4141a4ac22a6acc88a87, type: 2}
+    - {fileID: 11400000, guid: d067f010eaf0c6e498ead17daba8e939, type: 2}
+    DefaultSource: {fileID: 11400000, guid: a9c40eb49dbe4d499e1826e8b0b05384, type: 2}
+  Workspaces:
+  - WorkspaceId: Role_Ellen
+    ActionDirectory: Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/Ellen/Actions
+    NamingTemplate: '{WorkspaceName}_Action_{FilterName}'
+    Sources:
+    - {fileID: 11400000, guid: e7b13bf006071ce4ab26da682fa0d106, type: 2}
+  - WorkspaceId: ActionSystem_WorkbenchSample_Demo
+    ActionDirectory: 
+    NamingTemplate: 
+    Sources:
+    - {fileID: 11400000, guid: a9c40eb49dbe4d499e1826e8b0b05384, type: 2}
+  - WorkspaceId: Workspace_New2
+    ActionDirectory: 
+    NamingTemplate: 
+    Sources: []
+  - WorkspaceId: Role_NewCharacter
+    ActionDirectory: 
+    NamingTemplate: 
+    Sources:
+    - {fileID: 11400000, guid: 94a9f31e707a4141a4ac22a6acc88a87, type: 2}
+  - WorkspaceId: Role_QingYi
+    ActionDirectory: Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/QingYi/Actions
+    NamingTemplate: '{WorkspaceName}_Action_{FilterName}'
+    Sources:
+    - {fileID: 11400000, guid: e7b13bf006071ce4ab26da682fa0d106, type: 2}
+  - WorkspaceId: Monster_TyrfingInfested
+    ActionDirectory: Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/TyrfingInfested/Actions
+    NamingTemplate: '{WorkspaceName}_Action_{FilterName}'
+    Sources:
+    - {fileID: 11400000, guid: e7b13bf006071ce4ab26da682fa0d106, type: 2}

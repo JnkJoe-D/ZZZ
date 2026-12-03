@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  - component: {fileID: 1003}
+  m_Layer: 0
+  m_Name: LifecycleSample
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e113707a575c2a4b8add897ea3d37c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _timeline: {fileID: 11400000, guid: 8ba0c9d0c0354396a27bbb764e709769, type: 2}
+  _playOnEnable: 0
+  _updateAutomatically: 1
+  _useUnscaledTime: 0
+  _speed: 1
+  _applyRootMotion: 0
+--- !u!114 &1003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d9002e44114399b0e734faae2a02fd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _defaultSource: {fileID: 11400000, guid: 2442daf817044d37827bd73987901d48, type: 2}
+  _staySource: {fileID: 11400000, guid: cfa45747633a4170b6a0898eca6234aa, type: 2}
+  _followSource: {fileID: 11400000, guid: 653e89e5e8974ff58b203dba0b336d39, type: 2}
+  _bufferSource: {fileID: 11400000, guid: ca41e9f884234469af87f94ad53960d5, type: 2}
+  _autoSource: {fileID: 11400000, guid: ad3dde192e19424db482e541c9450933, type: 2}
+  _eventSource: {fileID: 11400000, guid: 13c978ce214845aa81058c4ed845409a, type: 2}
+  _earlySource: {fileID: 11400000, guid: 5b9bbfcae34c4c36a516a405b387372b, type: 2}
+  _zeroSelf: {fileID: 11400000, guid: 02e3ad636b954518a1c1ece16a2f1c08, type: 2}
+  _missingFollowSource: {fileID: 11400000, guid: 6315ce93b753486fb40ef330faae0503, type: 2}
+  _root: {fileID: 11400000, guid: 2004d66234934bd484e1149f60fc6587, type: 2}
+  _replacement: {fileID: 11400000, guid: bdb3e834665f4845aec43b2714e95844, type: 2}
+  _input: {fileID: 11400000, guid: 85bc308d72da48bc8d16795dfe73c99c, type: 2}
+  _event: {fileID: 11400000, guid: 1f68f4d038704026b154b917b70cb394, type: 2}

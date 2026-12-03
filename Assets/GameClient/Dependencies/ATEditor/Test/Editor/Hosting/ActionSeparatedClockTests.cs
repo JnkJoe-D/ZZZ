@@ -193,11 +193,11 @@ namespace ATEditor.Test
         public IEnumerator RealEllenPresentationUsesPlayerLoopWithoutAuthorizingLogicOrRootMotion()
         {
             yield return new EnterPlayMode();
-            var source = AssetDatabase.LoadAssetAtPath<Game.GamePlay.RoleActionConfigAsset>(
-                "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_01.asset");
+            var source = AssetDatabase.LoadAssetAtPath<global::ActionSystem.ActionConfigAsset>(
+                "Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/Ellen/Actions/Ellen_Action_Attack_Normal_01_01.asset");
             var owner = new GameObject("EllenDisplayProbe"); owner.SetActive(false); actors.Add(owner);
             var visual = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/Resources/Prefab/Role/Ellen/Avatar_Female_Size02_Ellen.prefab"), owner.transform);
+                "Assets/Content/Unity/Prefab/Role/ActionSystem/Ellen.prefab"), owner.transform);
             var scripts = visual.GetComponentsInChildren<MonoBehaviour>(true);
             for (int i = scripts.Length - 1; i >= 0; i--) if (scripts[i] != null) Object.DestroyImmediate(scripts[i]);
             var animator = visual.GetComponentInChildren<Animator>(); animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;

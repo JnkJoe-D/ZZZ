@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Failed(Child)" total="9" passed="4" failed="5" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:09Z" duration="8.9724419">
+  <test-suite type="TestSuite" id="1403" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="328" result="Failed" site="Child" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:09Z" duration="8.972442" total="9" passed="4" failed="5" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1783" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="328" result="Failed" site="Child" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:09Z" duration="8.951058" total="9" passed="4" failed="5" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9696" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1790" name="ActionSystem" fullname="ActionSystem" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:09Z" duration="8.936565" total="9" passed="4" failed="5" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1791" name="Tests" fullname="ActionSystem.Tests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:09Z" duration="8.932843" total="9" passed="4" failed="5" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1792" name="Editor" fullname="ActionSystem.Tests.Editor" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:09Z" duration="8.928491" total="9" passed="4" failed="5" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1663" name="ActionSystemInputAcceptanceTests" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:09Z" duration="8.922957" total="9" passed="4" failed="5" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1672" name="CapabilityAnalysis_TracksActualOrdinaryAndHoldMappings" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.CapabilityAnalysis_TracksActualOrdinaryAndHoldMappings" methodname="CapabilityAnalysis_TracksActualOrdinaryAndHoldMappings" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="1619955460" result="Passed" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:00Z" duration="0.067456" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1671" name="GeneratedAccess_InvalidNameAndCollision_DoNotOverwriteExistingCode" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.GeneratedAccess_InvalidNameAndCollision_DoNotOverwriteExistingCode" methodname="GeneratedAccess_InvalidNameAndCollision_DoNotOverwriteExistingCode" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="1435938381" result="Passed" start-time="2026-10-19 09:48:00Z" end-time="2026-10-19 09:48:03Z" duration="2.993651" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1670" name="GeneratedAccess_NoChangeAndPathMove_PreserveTimestampAndMetaGuid" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.GeneratedAccess_NoChangeAndPathMove_PreserveTimestampAndMetaGuid" methodname="GeneratedAccess_NoChangeAndPathMove_PreserveTimestampAndMetaGuid" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="1473966061" result="Passed" start-time="2026-10-19 09:48:03Z" end-time="2026-10-19 09:48:06Z" duration="3.226085" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1669" name="GeneratedAccess_TwoRenamesAndReorder_KeepIdentityAndStableOutput" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.GeneratedAccess_TwoRenamesAndReorder_KeepIdentityAndStableOutput" methodname="GeneratedAccess_TwoRenamesAndReorder_KeepIdentityAndStableOutput" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="1011796511" result="Passed" start-time="2026-10-19 09:48:06Z" end-time="2026-10-19 09:48:08Z" duration="2.282400" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1665" name="HeldOnly_UpdatesPhysicalState_AndEmitsOnlyOneHeld" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.HeldOnly_UpdatesPhysicalState_AndEmitsOnlyOneHeld" methodname="HeldOnly_UpdatesPhysicalState_AndEmitsOnlyOneHeld" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="2123389818" result="Failed" start-time="2026-10-19 09:48:08Z" end-time="2026-10-19 09:48:09Z" duration="0.050823" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.HeldOnly_UpdatesPhysicalState_AndEmitsOnlyOneHeld () [0x00034] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemInputAcceptanceTests.cs:145
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1668" name="RuntimeFilterAndDisable_PreserveOtherRequestsStateAndBorrowedController" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.RuntimeFilterAndDisable_PreserveOtherRequestsStateAndBorrowedController" methodname="RuntimeFilterAndDisable_PreserveOtherRequestsStateAndBorrowedController" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="804892028" result="Failed" start-time="2026-10-19 09:48:09Z" end-time="2026-10-19 09:48:09Z" duration="0.028162" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.RuntimeFilterAndDisable_PreserveOtherRequestsStateAndBorrowedController () [0x0016c] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemInputAcceptanceTests.cs:222
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1664" name="ShortPress_DoesNotGenerateHeld" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.ShortPress_DoesNotGenerateHeld" methodname="ShortPress_DoesNotGenerateHeld" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="1094128036" result="Failed" start-time="2026-10-19 09:48:09Z" end-time="2026-10-19 09:48:09Z" duration="0.130408" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.ShortPress_DoesNotGenerateHeld () [0x0004e] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemInputAcceptanceTests.cs:132
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1667" name="SourceDisableRestart_DoesNotReplayClicksOrDisableOriginalAsset" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.SourceDisableRestart_DoesNotReplayClicksOrDisableOriginalAsset" methodname="SourceDisableRestart_DoesNotReplayClicksOrDisableOriginalAsset" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="580901595" result="Failed" start-time="2026-10-19 09:48:09Z" end-time="2026-10-19 09:48:09Z" duration="0.010053" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[  已有按住基线不算新点击。
+  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.SourceDisableRestart_DoesNotReplayClicksOrDisableOriginalAsset () [0x000bd] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemInputAcceptanceTests.cs:187
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1666" name="TapCancellation_WhileStillPressed_DoesNotClearPhysicalState" fullname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.TapCancellation_WhileStillPressed_DoesNotClearPhysicalState" methodname="TapCancellation_WhileStillPressed_DoesNotClearPhysicalState" classname="ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests" runstate="Runnable" seed="110667888" result="Failed" start-time="2026-10-19 09:48:09Z" end-time="2026-10-19 09:48:09Z" duration="0.113415" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at ActionSystem.Tests.Editor.ActionSystemInputAcceptanceTests.TapCancellation_WhileStillPressed_DoesNotClearPhysicalState () [0x0005a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemInputAcceptanceTests.cs:165
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -64,6 +64,31 @@ namespace ATEditor.Test
         }
 
         [Test]
+        public void Tick_SmallFinalStep_LoopsAtEnd()
+        {
+            var timeline = TestTimelineBuilder.Create(1f, isLoop: true);
+            try
+            {
+                float start = timeline.Duration - 0.000005f;
+                int loops = 0;
+                _runner.OnLoopComplete += () => loops++;
+
+                _runner.Play(timeline, _context, startTime: start);
+                _runner.Tick(timeline.Duration - start);
+
+                Assert.AreEqual(1, loops);
+                Assert.AreEqual(0f, _runner.CurrentTime);
+                _runner.Tick(0.016f);
+                Assert.AreEqual(0.016f, _runner.CurrentTime);
+            }
+            finally
+            {
+                _runner.Stop();
+                Object.DestroyImmediate(timeline);
+            }
+        }
+
+        [Test]
         public void Tick_CrossingEndTime_ForcesTerminalClampUpdate()
         {
             // 片段 [0.0, 0.5]，步长为 0.3s

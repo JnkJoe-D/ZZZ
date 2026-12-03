@@ -28,9 +28,9 @@ namespace Game.Editor.Workspace
         private static readonly char[] SlashChars = new[] { '/', '\\' };
 
         // 默认根目录常量
-        public const string DEFAULT_CHARACTER_CONFIG_ROOT = "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig";
-        public const string DEFAULT_TIMELINE_JSON_ROOT = "Assets/Resources/Serializations/JSON/ActionTimelines";
-        public const string DEFAULT_TIMELINE_SO_ROOT = "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines";
+        public const string DEFAULT_CHARACTER_CONFIG_ROOT = "Assets/Content/Unity/Serializations/ScriptableObjects/CharacterConfig";
+        public const string DEFAULT_TIMELINE_JSON_ROOT = "Assets/Content/Unity/Serializations/JSON/ActionTimelines";
+        public const string DEFAULT_TIMELINE_SO_ROOT = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines";
 
         /// <summary>
         /// ActionConfig 默认根目录别名（等价于 DEFAULT_CHARACTER_CONFIG_ROOT）
@@ -68,7 +68,7 @@ namespace Game.Editor.Workspace
         #region 根目录属性 (Root Properties)
 
         /// <summary>
-        /// ActionConfig 根目录（默认: Assets/Resources/Serializations/ScriptableObjects/CharacterConfig）
+        /// ActionConfig 根目录（默认: Assets/Content/Unity/Serializations/ScriptableObjects/CharacterConfig）
         /// </summary>
         public static string CharacterConfigRoot
         {
@@ -90,7 +90,7 @@ namespace Game.Editor.Workspace
         public static string ActionConfigRoot => CharacterConfigRoot;
 
         /// <summary>
-        /// Timeline JSON 根目录（默认: Assets/Resources/Serializations/JSON/ActionTimelines）
+        /// Timeline JSON 根目录（默认: Assets/Content/Unity/Serializations/JSON/ActionTimelines）
         /// </summary>
         public static string TimelineJsonRoot
         {
@@ -107,7 +107,7 @@ namespace Game.Editor.Workspace
         }
 
         /// <summary>
-        /// Timeline SO 根目录（默认: Assets/Resources/Serializations/ScriptableObjects/ActionTimelines）
+        /// Timeline SO 根目录（默认: Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines）
         /// </summary>
         public static string TimelineSoRoot
         {

@@ -33,21 +33,21 @@ namespace ATEditor.Editor
 
         [Header("工作区全局路径配置")]
         [SerializeField]
-        private string jsonRootDirectory = "Assets/Resources/Serializations/JSON/ActionTimelines";
+        private string jsonRootDirectory = "Assets/Content/Unity/Serializations/JSON/ActionTimelines";
 
         [SerializeField]
-        private string soRootDirectory = "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines";
+        private string soRootDirectory = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines";
 
         [SerializeField]
         private string sharedWorkspaceJsonPath = "Assets/Editor/Settings/Workspace/SharedWorkspaces.json";
 
         public string JsonRootDirectory
         {
-            get => string.IsNullOrEmpty(jsonRootDirectory) ? "Assets/Resources/Serializations/JSON/ActionTimelines" : jsonRootDirectory;
+            get => string.IsNullOrEmpty(jsonRootDirectory) ? "Assets/Content/Unity/Serializations/JSON/ActionTimelines" : jsonRootDirectory;
             set
             {
                 string normalized = value?.Trim().Replace('\\', '/').TrimEnd('/');
-                if (string.IsNullOrEmpty(normalized)) normalized = "Assets/Resources/Serializations/JSON/ActionTimelines";
+                if (string.IsNullOrEmpty(normalized)) normalized = "Assets/Content/Unity/Serializations/JSON/ActionTimelines";
                 if (jsonRootDirectory != normalized)
                 {
                     jsonRootDirectory = normalized;
@@ -59,11 +59,11 @@ namespace ATEditor.Editor
 
         public string SoRootDirectory
         {
-            get => string.IsNullOrEmpty(soRootDirectory) ? "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines" : soRootDirectory;
+            get => string.IsNullOrEmpty(soRootDirectory) ? "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines" : soRootDirectory;
             set
             {
                 string normalized = value?.Trim().Replace('\\', '/').TrimEnd('/');
-                if (string.IsNullOrEmpty(normalized)) normalized = "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines";
+                if (string.IsNullOrEmpty(normalized)) normalized = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines";
                 if (soRootDirectory != normalized)
                 {
                     soRootDirectory = normalized;
@@ -258,12 +258,12 @@ namespace ATEditor.Editor
 
             string[] candidatePaths = new[]
             {
-                $"Assets/Resources/Prefab/Role/{charName}/Avatar_Female_Size02_{charName}.prefab",
-                $"Assets/Resources/Prefab/Role/{charName}/{charName}.prefab",
-                $"Assets/Resources/Prefab/Role/{charName}/Unagi.prefab",
-                $"Assets/Resources/Prefab/Role/Anbi/Anbi.prefab",
-                $"Assets/Resources/Prefab/Monster/Monster_{charName}.prefab",
-                $"Assets/Resources/Prefab/Monster/{charName}.prefab"
+                $"Assets/Content/Unity/Prefab/Role/{charName}/Avatar_Female_Size02_{charName}.prefab",
+                $"Assets/Content/Unity/Prefab/Role/{charName}/{charName}.prefab",
+                $"Assets/Content/Unity/Prefab/Role/{charName}/Unagi.prefab",
+                $"Assets/Content/Unity/Prefab/Role/Anbi/Anbi.prefab",
+                $"Assets/Content/Unity/Prefab/Monster/Monster_{charName}.prefab",
+                $"Assets/Content/Unity/Prefab/Monster/{charName}.prefab"
             };
 
             foreach (var p in candidatePaths)
@@ -567,11 +567,11 @@ namespace ATEditor.Editor
                 workspaces.Add(new ATWorkspaceDefinition(id, category, displayName, folderName, prefab));
             }
 
-            TryAddDefault("Role_Ellen", "Role", "艾莲 (Ellen)", "Role/Ellen", "Assets/Resources/Prefab/Role/Ellen/Avatar_Female_Size02_Ellen.prefab");
-            TryAddDefault("Role_Anby", "Role", "安比 (Anby)", "Role/Anby", "Assets/Resources/Prefab/Role/Anbi/Anbi.prefab");
-            TryAddDefault("Role_Unagi", "Role", "星见雅 (Unagi)", "Role/Unagi", "Assets/Resources/Prefab/Role/Unagi/Unagi.prefab");
-            TryAddDefault("Role_QingYi", "Role", "青衣 (QingYi)", "Role/QingYi", "Assets/Resources/Prefab/Role/QingYi/QingYi.prefab");
-            TryAddDefault("Monster_TyrfingInfested", "Monster", "侵蚀提尔锋 (TyrfingInfested)", "Monster/TyrfingInfested", "Assets/Resources/Prefab/Monster/Monster_TyrfingInfested.prefab");
+            TryAddDefault("Role_Ellen", "Role", "艾莲 (Ellen)", "Role/Ellen", "Assets/Content/Unity/Prefab/Role/Ellen/Avatar_Female_Size02_Ellen.prefab");
+            TryAddDefault("Role_Anby", "Role", "安比 (Anby)", "Role/Anby", "Assets/Content/Unity/Prefab/Role/Anbi/Anbi.prefab");
+            TryAddDefault("Role_Unagi", "Role", "星见雅 (Unagi)", "Role/Unagi", "Assets/Content/Unity/Prefab/Role/Unagi/Unagi.prefab");
+            TryAddDefault("Role_QingYi", "Role", "青衣 (QingYi)", "Role/QingYi", "Assets/Content/Unity/Prefab/Role/QingYi/QingYi.prefab");
+            TryAddDefault("Monster_TyrfingInfested", "Monster", "侵蚀提尔锋 (TyrfingInfested)", "Monster/TyrfingInfested", "Assets/Content/Unity/Prefab/Monster/Monster_TyrfingInfested.prefab");
             TryAddDefault("Common_Shared", "Common", "通用模板 (Common)", "Common", null);
         }
     }

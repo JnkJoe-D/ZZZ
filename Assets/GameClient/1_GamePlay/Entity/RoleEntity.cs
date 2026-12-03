@@ -15,10 +15,8 @@ namespace Game.GamePlay
 
         // ── 内部装配的核心模块与组件 ──
         public IRolePresentation Presentation { get; private set; }
-        public RoleInputAdapterModule InputAdapter { get; private set; }
-        public ActionDomainContextModule DomainContext { get; private set; }
         public RoleTeamContext TeamContext { get; private set; }
-        public IInputProvider InputProvider => InputAdapter?.BoundInputProvider ?? TeamContext?.InputProvider;
+        public virtual IInputProvider InputProvider => null;
         public ICameraController CameraController => Presentation?.CameraController;
         public bool IsControlActive { get; private set; }
 
@@ -36,7 +34,7 @@ namespace Game.GamePlay
 
             HitReactionComponent = GetComponent<RoleHitReactionComponent>()
 
-                ?? gameObject.AddComponent<RoleHitReactionComponent>();
+                ?? gameObject.AddComponent<Game.GamePlay.ActionSystemIntegration.ActionRoleHitReactionComponent>();
 
             LifecycleComponent = GetComponent<LifecycleComponent>()
 
@@ -61,7 +59,6 @@ namespace Game.GamePlay
 
             // 阶段 2: 集中注册玩家特有运行时状态数据容器
             DataModule[typeof(EvadeRuntimeData)] ??= new EvadeRuntimeData();
-            DataModule[typeof(ComboRouteRuntimeData)] ??= new ComboRouteRuntimeData();
             DataModule[typeof(SwitchRuntimeData)] ??= new SwitchRuntimeData();
         }
 
@@ -78,61 +75,20 @@ namespace Game.GamePlay
             Presentation?.OnComponentInit(this);
         }
 
-        protected override void SetupDomainModulesAndFSM()
+        protected override void SetupGameplayModules()
         {
-            // 阶段 4: 领域模块、控制器中枢与状态机 (第四优先级)
             AttributeResolver = new RoleAttributeResolver(this);
-
-            var charId = (cfg.ZZZ.CharacterId)Config.ID;
             StatusModule ??= EntityModuleFactory.Create<StatusModule>(this);
-            StatusModule.Init(this, new RoleStatusDataProvider(charId), 1);
-
-            RouteArbitrator ??= new RouteArbitrator();
-
-            // 1. 构建并注册动作领域系统 (通过专职工厂封装装配)
-            DomainContext ??= RoleActionDomainBuilder.Build(this);
-
-            // 2. 装配并初始化 ActionController (内部自驱播放 ActionRoot，驱动 DomainContext 响应)
-            ActionController ??= EntityControllerFactory.Create<RoleActionController>(this);
-
-            // 3. 构建并装配输入适配器与目标查找
-            InputAdapter ??= EntityModuleFactory.Create<RoleInputAdapterModule>(this);
-            if (TeamContext != null)
-            {
-                InputAdapter.UpdateTeamContext(TeamContext);
-            }
-
+            StatusModule.Init(this, new RoleStatusDataProvider((cfg.ZZZ.CharacterId)Config.ID), 1);
             TargetFinder = TeamContext?.TargetFinder;
             TargetFinder?.Initialize(this);
         }
 
         public void EnsureRuntimeInitialized()
         {
-            if (IsRuntimeInitialized) return;
-
-            if (Config != null)
-            {
-                Init(Config);
-                return;
-            }
-
-            // 防御性兜底：在纯单元测试环境下未注入 Config 即调用 EnsureRuntimeInitialized 时，组装最小可用领域模块
-            EnsureMinimalDomainModules();
-            IsRuntimeInitialized = true;
-            ActionController?.PlayRootAction();
+            if (!IsRuntimeInitialized && Config != null) Init(Config);
         }
 
-        private void EnsureMinimalDomainModules()
-        {
-            RouteArbitrator ??= new RouteArbitrator();
-            DomainContext ??= RoleActionDomainBuilder.Build(this);
-            if (ActionController == null)
-            {
-                ActionController = EntityControllerFactory.Create<RoleActionController>(this);
-            }
-            InputAdapter ??= EntityModuleFactory.Create<RoleInputAdapterModule>(this);
-            StatusModule ??= EntityModuleFactory.Create<StatusModule>(this);
-        }
 
         protected override void Start()
         {
@@ -144,7 +100,6 @@ namespace Game.GamePlay
         {
             base.OnSubLogicTick(logicDeltaTime);
             DataModule.Get<EvadeRuntimeData>()?.Tick(logicDeltaTime);
-            DomainContext?.LogicTick(logicDeltaTime);
         }
 
         public void AssignTeamContext(RoleTeamContext teamContext)
@@ -152,7 +107,6 @@ namespace Game.GamePlay
             TeamContext = teamContext;
             TargetFinder = teamContext?.TargetFinder;
             TargetFinder?.Initialize(this);
-            InputAdapter?.UpdateTeamContext(teamContext);
         }
 
         public void SetTargetFinder(ITargetFinder targetFinder)
@@ -165,18 +119,13 @@ namespace Game.GamePlay
         {
             EnsureRuntimeInitialized();
             IsControlActive = active;
-            InputAdapter?.SetInputActive(active);
         }
 
         protected override void OnDestroy()
         {
             base.OnDestroy();
-            InputAdapter?.Dispose();
-            InputAdapter = null;
             CombatWarningManager.UnregisterContractsByRole(this);
 
-            DomainContext?.Dispose();
-            DomainContext = null;
         }
     }
 }

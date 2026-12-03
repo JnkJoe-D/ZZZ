@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ATEditor
 {
-    /// <summary>挂载于 Animator 节点的根运动桥接器；仅在所属 Director 需要拦截过滤时消费根运动，未绑定/未拦截时保留 Unity 原生根运动行为。</summary>
+    /// <summary>将 Animator 提取的根运动交给绑定方，并支持由外部位姿驱动的宿主丢弃增量。</summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("")]
     public sealed class AnimatorRootMotionBridge : MonoBehaviour
@@ -12,6 +12,8 @@ namespace ATEditor
         private Action<Animator> _consume;
         private Animator _animator;
         internal bool Capture { get; set; }
+        // 属于 Animator 宿主，跨播放会话生效。
+        internal bool DiscardRootMotion { get; set; }
 
         internal void Bind(object owner, Action<Animator> consume)
         {
@@ -32,12 +34,8 @@ namespace ATEditor
 
         private void OnAnimatorMove()
         {
-            if (_animator == null) return;
-            if (_owner == null)
-            {
-                if (_animator.applyRootMotion) _animator.ApplyBuiltinRootMotion();
-            }
-            else if (Capture) _consume?.Invoke(_animator);
+            if (DiscardRootMotion || _animator == null) return;
+            if (_owner != null && Capture) _consume?.Invoke(_animator);
             else if (_animator.applyRootMotion) _animator.ApplyBuiltinRootMotion();
         }
     }

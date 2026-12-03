@@ -5,7 +5,7 @@ namespace Game.UI
 {
     /// <summary>
     /// 全局 UI 总配置资产 (类似 YooAsset 的 SettingSO 模式)
-    /// 存放于 Assets/Resources/Settings/UIGlobalSettingSO.asset
+    /// 存放于 Assets/Content/Unity/Settings/UIGlobalSettingSO.asset
     /// </summary>
     [CreateAssetMenu(fileName = "UIGlobalSettingSO", menuName = "Config/UI/UI Global Setting")]
     public class UIGlobalSettingAsset : GameConfigAsset

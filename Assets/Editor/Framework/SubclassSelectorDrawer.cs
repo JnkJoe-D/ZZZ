@@ -203,18 +203,6 @@ namespace Game.Editor.Framework
         private static ConditionScope GetHostScope(SerializedProperty property)
         {
             UnityEngine.Object targetObj = property?.serializedObject?.targetObject;
-            if (targetObj is MonsterActionConfigAsset)
-            {
-                return ConditionScope.Monster;
-            }
-            if (targetObj is RoleActionConfigAsset)
-            {
-                return ConditionScope.Role;
-            }
-            if (targetObj is ActionRouteSetAsset setAsset)
-            {
-                return setAsset.TargetScope;
-            }
             return ConditionScope.All;
         }
 
@@ -275,30 +263,7 @@ namespace Game.Editor.Framework
             var attr = type.GetCustomAttribute<SubclassDisplayNameAttribute>();
             string name = (attr != null && !string.IsNullOrEmpty(attr.DisplayName)) ? attr.DisplayName : type.Name;
 
-            if (typeof(ITransitionCondition).IsAssignableFrom(type))
-            {
-                ConditionScope typeScope = GetTypeScope(type);
-                string tag = "[通用]";
-                if ((typeScope & ConditionScope.Role) != 0 && (typeScope & ConditionScope.Common) == 0)
-                {
-                    tag = "[角色]";
-                }
-                else if ((typeScope & ConditionScope.Monster) != 0 && (typeScope & ConditionScope.Common) == 0)
-                {
-                    tag = "[怪物]";
-                }
-                return $"{tag} {name}";
-            }
 
-            if (typeof(IRouteTrigger).IsAssignableFrom(type))
-            {
-                ConditionScope typeScope = GetTypeScope(type);
-                if ((typeScope & ConditionScope.Role) != 0 && (typeScope & ConditionScope.Common) == 0)
-                {
-                    return $"[角色] {name}";
-                }
-                return $"[通用] {name}";
-            }
 
             return name;
         }

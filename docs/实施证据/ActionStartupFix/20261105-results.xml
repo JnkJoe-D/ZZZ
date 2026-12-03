@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-05 08:57:26Z" end-time="2026-11-05 08:57:31Z" duration="4.2025154">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="252" result="Passed" start-time="2026-11-05 08:57:26Z" end-time="2026-11-05 08:57:31Z" duration="4.202515" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1299" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="252" result="Passed" start-time="2026-11-05 08:57:27Z" end-time="2026-11-05 08:57:31Z" duration="3.236295" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4504" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <output><![CDATA[[16:57:27.820] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+YooAssets initialize !
+Create resource package : Test1
+YooAsset use default settings.
+]]></output>
+      <test-suite type="TestSuite" id="1304" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="117" result="Passed" start-time="2026-11-05 08:57:28Z" end-time="2026-11-05 08:57:31Z" duration="2.660047" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+]]></output>
+        <test-suite type="TestSuite" id="1305" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="117" result="Passed" start-time="2026-11-05 08:57:28Z" end-time="2026-11-05 08:57:31Z" duration="2.644329" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <output><![CDATA[[16:57:28.402] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[16:57:28.403] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+]]></output>
+          <test-suite type="TestFixture" id="1243" name="NativeActionAcceptanceTests" fullname="ATEditor.Test.NativeActionAcceptanceTests" classname="ATEditor.Test.NativeActionAcceptanceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-05 08:57:28Z" end-time="2026-11-05 08:57:31Z" duration="2.624615" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1245" name="FormalSceneStartsAndMonsterAttacks" fullname="ATEditor.Test.NativeActionAcceptanceTests.FormalSceneStartsAndMonsterAttacks" methodname="FormalSceneStartsAndMonsterAttacks" classname="ATEditor.Test.NativeActionAcceptanceTests" runstate="Runnable" seed="2105744408" result="Passed" start-time="2026-11-05 08:57:20Z" end-time="2026-11-05 08:57:31Z" duration="10.545997" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[16:57:28.442] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[16:57:28.444] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[16:57:28.444] [INFO] [ActionDemoBootstrap] [4/9] Assets ... OK
+[16:57:28.567] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[16:57:28.569] [INFO] [ActionDemoBootstrap] [5/9] Config ... OK
+[16:57:28.613] [INFO] [ActionDemoBootstrap] [6/9] Lua ... (TODO: XLua)
+[16:57:28.619] [INFO] [ActionDemoBootstrap] [7/9] System Audio ... OK
+[16:57:28.621] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[16:57:28.622] [INFO] [ActionDemoBootstrap] [8/10] Scene ... OK
+[16:57:28.623] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[16:57:28.623] [INFO] [ActionDemoBootstrap] [9/11] Input ... OK
+[16:57:28.624] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[16:57:28.628] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[16:57:28.636] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[16:57:29.526] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[16:57:30.073] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[16:57:30.079] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+[16:57:30.081] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+[16:57:30.083] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+[16:57:30.357] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+[16:57:30.396] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+[16:57:30.571] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+[16:57:30.665] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+[NR07] 正式原生配置预加载、真实AI出刀及请求身份通过。
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

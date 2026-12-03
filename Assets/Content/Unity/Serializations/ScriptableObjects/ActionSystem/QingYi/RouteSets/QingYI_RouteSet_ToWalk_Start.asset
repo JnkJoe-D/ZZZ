@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: QingYI_RouteSet_ToWalk_Start
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807376797270298
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270299
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 6293807376797270300
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270301
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 6293807376797270302
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270303
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 6293807376797270304
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270305
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807376797270298
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 37d9662346b891f4991fe159517b7fa4, type: 2}
+    - rid: 6293807376797270299
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6293807376797270306
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270300
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 37d9662346b891f4991fe159517b7fa4, type: 2}
+    - rid: 6293807376797270301
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323,
+          type: 2}
+        RequiredPhase: 1
+        RequiredWindow:
+          rid: 6293807376797270307
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270302
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 37d9662346b891f4991fe159517b7fa4, type: 2}
+    - rid: 6293807376797270303
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323,
+          type: 2}
+        RequiredPhase: 3
+        RequiredWindow:
+          rid: 6293807376797270308
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270304
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 37d9662346b891f4991fe159517b7fa4, type: 2}
+    - rid: 6293807376797270305
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 10
+        RequiredWindow:
+          rid: 6293807376797270309
+        ConditionCombine: 0
+        InputConditions:
+        - InputCondition:
+            rid: 6293807376797270310
+          Inverse: 0
+    - rid: 6293807376797270306
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807376797270307
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807376797270308
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807376797270309
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Auto1
+    - rid: 6293807376797270310
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1

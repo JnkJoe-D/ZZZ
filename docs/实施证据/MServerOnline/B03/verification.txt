@@ -1,0 +1,38 @@
+B03_BUILD_PASS bytes=276657413 package=20261130184855165
+
+B03_SERVER action entity=1 instance=2 id=140140 tick=1530+0us
+B03_SERVER hit entity=1 instance=2 tick=1533+50000us clip=4842c7fd-5fab-42eb-866e-c9130fbe4e89 damage=80 hp=420 revision=1
+B03_SERVER sample entity=1 instance=2 tick=1533+50000us clip=4842c7fd-5fab-42eb-866e-c9130fbe4e89 X=-7.000000 Z=2.136985 yaw=0.000 hp=420
+B03_SERVER left entity=2 tick=1544 instance=1 phase=800000
+B03_SERVER action entity=1 instance=3 id=140000 tick=1608+33334us
+B03_SERVER action entity=3 instance=4 id=140000 tick=1633+0us
+B03_SERVER action entity=3 instance=5 id=140140 tick=1634+0us
+B03_SERVER sample entity=3 instance=5 tick=1637+50000us clip=4842c7fd-5fab-42eb-866e-c9130fbe4e89 X=-2.885376 Z=-6.367575 yaw=180.000 hp=420
+B03_SERVER action entity=3 instance=6 id=140000 tick=1712+33334us
+B03_SERVER action entity=1 instance=4 id=140140 tick=1713+0us
+B03_SERVER left entity=1 tick=1713 instance=4 phase=50000
+B03_SERVER left entity=3 tick=1721 instance=6 phase=466666
+
+B03_CLIENT a loopback press_to_action_ms=87.0
+B03_CLIENT a clip entity=1 instance=2 tick=1530+0us recovery=False native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01 time=0.051
+B03_CLIENT a hit entity=1 instance=2 tick=1533+50000us clip=4842c7fd-5fab-42eb-866e-c9130fbe4e89 hp=420 damage=80 hud=420/500
+B03_CLIENT a clip entity=1 instance=2 tick=1530+0us recovery=True native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01_End time=0.020
+B03_CLIENT a clip entity=3 instance=5 tick=1634+0us recovery=False native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01 time=0.050
+B03_CLIENT a clip entity=3 instance=5 tick=1634+0us recovery=True native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01_End time=0.021
+B03_CLIENT a hit recovery x=-7.000000 z=2.716257
+B03_CLIENT a clip entity=1 instance=4 tick=1713+0us recovery=False native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01 time=0.050
+B03_CLIENT a disconnect entity=1 instance=4 before 200ms phase=0.052
+B03_CLIENT a PASS designated hit, repeated presses, peer miss and disconnect
+
+B03_CLIENT b clip entity=1 instance=2 tick=1530+0us recovery=False native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01 time=0.051
+B03_CLIENT b hit entity=1 instance=2 tick=1533+50000us clip=4842c7fd-5fab-42eb-866e-c9130fbe4e89 hp=420 damage=80 hud=420/500
+B03_CLIENT b clip entity=1 instance=2 tick=1530+0us recovery=True native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01_End time=0.020
+B03_CLIENT b rejoin new=3 remote=1 instance=2 phase=1500000 clip_time=0.750 hp=420 replay=False
+B03_CLIENT b miss origin entity=3 x=-2.885 z=-4.231
+B03_CLIENT b clip entity=3 instance=5 tick=1634+0us recovery=False native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01 time=0.050
+B03_CLIENT b clip entity=3 instance=5 tick=1634+0us recovery=True native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01_End time=0.021
+B03_CLIENT b miss entity=3 instance=5 hp=420 revision=1
+B03_CLIENT b clip entity=1 instance=4 tick=1713+0us recovery=False native=Avatar_Female_Size02_Ellen_Ani_Attack_Normal_01_01 time=0.050
+B03_CLIENT b PASS observed both attack slots, joined with current phase and HP, miss and disconnected attacker did not change HP
+
+UnauthorizedAccessException: Access to the path 'ApplicationFootPrint.bytes' is denied.

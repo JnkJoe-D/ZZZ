@@ -1,0 +1,415 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185f6993d5150494d98da50e26cb1c25, type: 3}
+  m_Name: AssetsCollector
+  m_EditorClassIdentifier: 
+  ShowPackageView: 1
+  ShowEditorAlias: 0
+  UniqueBundleName: 1
+  Packages:
+  - PackageName: Test1
+    PackageDesc: ActionDemo
+    EnableAddressable: 1
+    SupportExtensionless: 1
+    LocationToLower: 0
+    IncludeAssetGUID: 1
+    AutoCollectShaders: 0
+    IgnoreRuleName: NormalIgnoreRule
+    Groups:
+    - GroupName: UI
+      GroupDesc:
+      AssetTags:
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Common/MessageBoxPanel.prefab
+        CollectorGUID: ddf75b3081a16f649a30a4e6b4d2dafd
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Common/NetWaitPanel.prefab
+        CollectorGUID: 37d2de439ff70814d9bdf4c532669251
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/HotUpdate/HotUpdatePanel.prefab
+        CollectorGUID: 489192844c00a0a4bbea3827025bf090
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Loading/LoadingPanel.prefab
+        CollectorGUID: e419fb1dd1a34994a9d6a37fbc5f4589
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Login/LoginBackgroundPanel.prefab
+        CollectorGUID: 064b7c69224dcf54bbf155e0ad8a9640
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Login/LoginPanel.prefab
+        CollectorGUID: 94af8f4ec240a3d4f997def08afa5cb1
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel.prefab
+        CollectorGUID: 85abd642d7d12c84aa123bfd49a8110c
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Register/RegisterPanel.prefab
+        CollectorGUID: f897abbe7c3d69c418e0d8c084749b66
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab
+        CollectorGUID: a4e5bedb82cefd64980d6c0f1550c925
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab
+        CollectorGUID: 01d4cbd300ffdeb4cbb6560a85ee0f97
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+    - GroupName: Config
+      GroupDesc:
+      AssetTags:
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Configs/demo_tbitem.json
+        CollectorGUID: 3fa21003b0d3d264da7ac26bdb98582c
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/zzz_tbbuff.json
+        CollectorGUID: a31a513e273f34c439948128feb0bfa8
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/zzz_tbcharacterbase.json
+        CollectorGUID: 14bbf450e32ce0f4b84659c0422b1c89
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/zzz_tbcharacterelement.json
+        CollectorGUID: 865f208dcb23010429e0d7b4492e81d2
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/zzz_tbcharacterenergy.json
+        CollectorGUID: e243b2ed3318d8a49b8c53a725fd5c98
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/zzz_tbcharacterspecial.json
+        CollectorGUID: 1f577e3333ad8804396b3e6aabb44056
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/zzz_tbskill.json
+        CollectorGUID: ec9f09169440aef489df3a50d48478f0
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Settings/UIGlobalSettingSO.asset
+        CollectorGUID: 8271e1634b3f46fca47596a7d5fa2ef5
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Settings/HitEffects/HitEffectCatalog.asset
+        CollectorGUID: f5e59911cb1947629c8269db99b65567
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Settings/GlobalAudioConfigSO.asset
+        CollectorGUID: b53a8c961f43f184c8fd34c0af3f0418
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Settings/CommonActionAudioSO.asset
+        CollectorGUID: 1ac9dd0dff8745642bad17265030ef72
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+    - GroupName: Characters
+      GroupDesc:
+      AssetTags:
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Content/Unity/Prefab/Role/ActionSystem
+        CollectorGUID: e55cd61bf61f07d4a9b2be7f516d109c
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/Monster/ActionSystem
+        CollectorGUID: 796a5ff6fba897642a0f0ecba6d56ba7
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+    - GroupName: Timeline Assets
+      GroupDesc:
+      AssetTags:
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Content/Source/Models/TyrfingInfested/Monster_TyrfingInfested.fbx
+        CollectorGUID: bbdd7cde32f1b904aae7542268cb541a
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
+        CollectorGUID: 769312a99595bf44f83906711cfb6784
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Source/RawArtAssets/Animation/Role/QingYi/Avatar_Female_Size01_QingYi_Ani.fbx
+        CollectorGUID: edeaa8d47572b824888e18124223782d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Source/RawArtAssets/SFX/Attack/Attack_Parry_SFX2.wav
+        CollectorGUID: e61f68ac027c90b4797cda64d434dadf
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+    - GroupName: Network Action Pilot
+      GroupDesc:
+      AssetTags:
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Content/Unity/Fonts/NotoSansSC-Regular SDF.asset
+        CollectorGUID: eb8bacd46357fb4418b3d529965e7b08
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Serializations/ScriptableObjects/Common/OnlineCharacterPresentation.asset
+        CollectorGUID: 29bac5d76ca34d5396ad78b5cd0f88e8
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Serializations/ScriptableObjects/Common/OnlineActionPilotSettings.asset
+        CollectorGUID: a6798154facf4ca18702dea8e74d3f8a
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/Online/world-actions-v1.json
+        CollectorGUID: 743e8b407e3944cb9e1e937a1ad6aef0
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/Online/world-actions-manifest.json
+        CollectorGUID: 6e55f94954254334978f1aa3547441cc
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/Online/Combat/world-actions-v2.json
+        CollectorGUID: 6eb71832fa3c4570a5f7be36bd366384
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/Online/Combat/world-combat-manifest.json
+        CollectorGUID: 77b86e8fcb034bdc84bf8db7e0b760c9
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Serializations/ScriptableObjects/Common/OnlineCharacterPilotSettings.asset
+        CollectorGUID: 167640e3ad7b2cc5d27be3ab9b3d7004
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/Online/Characters/qingyi-world-actions-v2.json
+        CollectorGUID: ae78b3add34dc297a203d2801d518e6d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/Online/Characters/qingyi-world-combat-manifest.json
+        CollectorGUID: 894522874d5c896cbfffcba58024d547
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Configs/Online/Characters/world-map-catalog.json
+        CollectorGUID: a3a7e1779f6907acf36257df9cf43f1f
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+  - PackageName: NetworkWorld
+    PackageDesc: NetworkWorld first install
+    EnableAddressable: 1
+    SupportExtensionless: 1
+    LocationToLower: 0
+    IncludeAssetGUID: 1
+    AutoCollectShaders: 0
+    IgnoreRuleName: NormalIgnoreRule
+    Groups:
+    - GroupName: Account UI
+      GroupDesc:
+      AssetTags:
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Login/LoginPanel.prefab
+        CollectorGUID: 94af8f4ec240a3d4f997def08afa5cb1
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Register/RegisterPanel.prefab
+        CollectorGUID: f897abbe7c3d69c418e0d8c084749b66
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Prefab/UI/PanelView/Common/MessageBoxPanel.prefab
+        CollectorGUID: ddf75b3081a16f649a30a4e6b4d2dafd
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+      - CollectPath: Assets/Content/Unity/Fonts/NotoSansSC-Regular SDF.asset
+        CollectorGUID: eb8bacd46357fb4418b3d529965e7b08
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:
+    - GroupName: Character Presentation
+      GroupDesc:
+      AssetTags:
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/Content/Unity/Serializations/ScriptableObjects/Common/OnlineCharacterPresentation.asset
+        CollectorGUID: 29bac5d76ca34d5396ad78b5cd0f88e8
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags:
+        UserData:

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: QingYI_RouteSet_ToRun
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807376797270251
+    Priority: 1
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270252
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807376797270253
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807376797270251
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: b410f4b03cd57624096d39f4a060cfd4, type: 2}
+    - rid: 6293807376797270252
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 0
+        RequiredWindow:
+          rid: 6293807376797270254
+        ConditionCombine: 0
+        InputConditions:
+        - InputCondition:
+            rid: 6293807376797270255
+          Inverse: 0
+    - rid: 6293807376797270253
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270254
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Auto1
+    - rid: 6293807376797270255
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1

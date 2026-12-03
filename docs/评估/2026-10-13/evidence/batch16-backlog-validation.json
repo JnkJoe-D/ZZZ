@@ -1,0 +1,65 @@
+{
+  "GeneratedAt": "2026-10-14T11:55:44.8941329+08:00",
+  "IssueCount": 140,
+  "BacklogCount": 140,
+  "UniqueIssueCount": 140,
+  "Unmapped": [],
+  "Workstreams": [
+    {
+      "Id": "A",
+      "Name": "可验证基线与交付链",
+      "Wave": "W0",
+      "Count": 14,
+      "Precondition": "隔离当前未提交工作；用户授权进入整改"
+    },
+    {
+      "Id": "B",
+      "Name": "时间域与 Tick 契约",
+      "Wave": "W1",
+      "Count": 10,
+      "Precondition": "W0 编译基线"
+    },
+    {
+      "Id": "C",
+      "Name": "基础设施生命周期与异步所有权",
+      "Wave": "W1",
+      "Count": 46,
+      "Precondition": "W0 编译基线；按资源/UI/网络/服务拆小批"
+    },
+    {
+      "Id": "D",
+      "Name": "动作时间轴与输入路由事务",
+      "Wave": "W2",
+      "Count": 16,
+      "Precondition": "W1 时间与生命周期契约稳定"
+    },
+    {
+      "Id": "E",
+      "Name": "战斗、队伍、属性与实体一致性",
+      "Wave": "W2",
+      "Count": 20,
+      "Precondition": "W1；涉及动作的部分依赖 D"
+    },
+    {
+      "Id": "F",
+      "Name": "AI 制作语义与运行校验",
+      "Wave": "W3",
+      "Count": 6,
+      "Precondition": "E 的实体/动作终态稳定"
+    },
+    {
+      "Id": "G",
+      "Name": "编辑器数据、资产与事务",
+      "Wave": "W2",
+      "Count": 25,
+      "Precondition": "W0；使用隔离测试资产与备份，不操作正式资产演练"
+    },
+    {
+      "Id": "H",
+      "Name": "程序集、目录与依赖迁移",
+      "Wave": "W4",
+      "Count": 3,
+      "Precondition": "W0 稳定；G 完成 SerializeReference/资产迁移方案"
+    }
+  ]
+}

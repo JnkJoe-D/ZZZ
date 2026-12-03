@@ -1,0 +1,65 @@
+{
+  "GeneratedAt": "2026-10-14T16:32:31.4722035+08:00",
+  "Head": "38773b48c24cca981559cf487e7ef15a54c2a65a",
+  "Compile": {
+    "Result": "Passed",
+    "Log": "evidence/w0/unity-compile-after-eng01.log"
+  },
+  "FirstEditMode": {
+    "Total": 240,
+    "Passed": 168,
+    "Failed": 72,
+    "Skipped": 0
+  },
+  "SecondEditMode": {
+    "Total": 240,
+    "Passed": 209,
+    "Failed": 31,
+    "Skipped": 0
+  },
+  "FinalEditMode": {
+    "Total": 242,
+    "Passed": 242,
+    "Failed": 0,
+    "Skipped": 0
+  },
+  "TargetedTests": {
+    "RotationFilter": "5/5 passed",
+    "CameraTarget": "5/5 passed",
+    "ProcessLifecycle": "8/8 passed"
+  },
+  "IssueCount": 143,
+  "BacklogCount": 143,
+  "GateStates": [
+    {
+      "GateId": "V00",
+      "CurrentState": "本轮通过"
+    },
+    {
+      "GateId": "V01",
+      "CurrentState": "通过（2026-10-14）"
+    },
+    {
+      "GateId": "V02",
+      "CurrentState": "通过：242/242通过/0失败（2026-10-14）"
+    }
+  ],
+  "ValidationTempRoots": 0,
+  "LilToonCurrentRPDiffLines": 0,
+  "ExcludedThirdPartyPaths": [
+    "Assets/Resources/Shaders/lilToon"
+  ],
+  "RealPlayerLoopCoverage": "1 visual lifecycle test via EnterPlayMode; isolated PlayMode assembly still empty",
+  "FinalEditModeXml": "evidence/w0/editmode-results-after-player-build.xml",
+  "WindowsDevelopmentBuild": {
+    "unityVersion": "2022.3.44f1c1",
+    "scene": "Assets/Scenes/Test_Player.unity",
+    "outputPath": "D:/Unity/ZZZ/docs/评估/2026-10-13/evidence/w0/windows-development/ZZZ.exe",
+    "result": "Succeeded",
+    "totalErrors": 1,
+    "totalWarnings": 113,
+    "totalSize": 1266332259,
+    "durationSeconds": 757.4125219
+  },
+  "WindowsStartup": "EXE launched; old Test1 manifest; missing tbcharacterbase, MonsterStatusPanel and UIGlobalSetting; V07 failed"
+}

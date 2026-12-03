@@ -24,7 +24,7 @@ namespace GameClient.Tests.Editor
             string dirtyPath = "Assets\\\\Resources//Serializations///JSON//ActionTimelines/";
             string normalized = WorkbenchPathResolver.NormalizePath(dirtyPath);
 
-            Assert.AreEqual("Assets/Resources/Serializations/JSON/ActionTimelines", normalized);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/JSON/ActionTimelines", normalized);
             Assert.IsFalse(normalized.EndsWith("/"));
             Assert.IsFalse(normalized.Contains("\\"));
             Assert.IsFalse(normalized.Contains("//"));
@@ -35,7 +35,7 @@ namespace GameClient.Tests.Editor
         {
             string traversalPath1 = "Assets/Resources/../../../Windows/System32";
             string traversalPath2 = "../SecretData.json";
-            string validPath = "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen";
+            string validPath = "Assets/Content/Unity/Serializations/JSON/ActionTimelines/Role/Ellen";
 
             Assert.IsTrue(WorkbenchPathResolver.IsPathTraversing(traversalPath1));
             Assert.IsTrue(WorkbenchPathResolver.IsPathTraversing(traversalPath2));
@@ -77,9 +77,9 @@ namespace GameClient.Tests.Editor
             string soDir = WorkbenchPathResolver.ResolveTimelineSoDirectory(ws);
             string actionDir = WorkbenchPathResolver.ResolveActionConfigDirectory(ws);
 
-            Assert.AreEqual("Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen", jsonDir);
-            Assert.AreEqual("Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen", soDir);
-            Assert.AreEqual("Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action", actionDir);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/JSON/ActionTimelines/Role/Ellen", jsonDir);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen", soDir);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action", actionDir);
         }
 
         [Test]
@@ -87,17 +87,17 @@ namespace GameClient.Tests.Editor
         {
             Assert.AreEqual(
                 WorkbenchAssetKind.TimelineJson,
-                WorkbenchPathResolver.DetectAssetKind("Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Atk_01.json")
+                WorkbenchPathResolver.DetectAssetKind("Assets/Content/Unity/Serializations/JSON/ActionTimelines/Role/Ellen/Atk_01.json")
             );
 
             Assert.AreEqual(
                 WorkbenchAssetKind.TimelineSo,
-                WorkbenchPathResolver.DetectAssetKind("Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Atk_01.asset")
+                WorkbenchPathResolver.DetectAssetKind("Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Atk_01.asset")
             );
 
             Assert.AreEqual(
                 WorkbenchAssetKind.ActionConfigAsset,
-                WorkbenchPathResolver.DetectAssetKind("Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Skill_01.asset")
+                WorkbenchPathResolver.DetectAssetKind("Assets/Content/Unity/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Skill_01.asset")
             );
 
             Assert.AreEqual(
@@ -110,7 +110,7 @@ namespace GameClient.Tests.Editor
         public void Test06_CounterpartResolution_EliminatesBrittleStringReplace()
         {
             // 场景 A: 给定 JSON 相对路径，推导对偶 SO 路径
-            string sourceJson = "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Atk_01.json";
+            string sourceJson = "Assets/Content/Unity/Serializations/JSON/ActionTimelines/Role/Ellen/Atk_01.json";
             bool ok1 = WorkbenchPathResolver.TryResolveCounterpartTimelinePath(
                 sourceJson,
                 WorkbenchAssetKind.TimelineSo,
@@ -118,10 +118,10 @@ namespace GameClient.Tests.Editor
             );
 
             Assert.IsTrue(ok1);
-            Assert.AreEqual("Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Atk_01.asset", resolvedSo);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Atk_01.asset", resolvedSo);
 
             // 场景 B: 给定 SO 相对路径，推导对偶 JSON 路径
-            string sourceSo = "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/Die.asset";
+            string sourceSo = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/Die.asset";
             bool ok2 = WorkbenchPathResolver.TryResolveCounterpartTimelinePath(
                 sourceSo,
                 WorkbenchAssetKind.TimelineJson,
@@ -129,7 +129,7 @@ namespace GameClient.Tests.Editor
             );
 
             Assert.IsTrue(ok2);
-            Assert.AreEqual("Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/Die.json", resolvedJson);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/Die.json", resolvedJson);
 
             // 场景 C: 显式提供 workspaceFolderName
             bool ok3 = WorkbenchPathResolver.TryResolveCounterpartTimelinePath(
@@ -140,7 +140,7 @@ namespace GameClient.Tests.Editor
             );
 
             Assert.IsTrue(ok3);
-            Assert.AreEqual("Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Anby/MyAction.asset", explicitSo);
+            Assert.AreEqual("Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines/Role/Anby/MyAction.asset", explicitSo);
         }
 
         [Test]

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Failed(Child)" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-21 12:01:40Z" end-time="2026-10-21 12:01:47Z" duration="6.7245201">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-21 12:01:40Z" end-time="2026-10-21 12:01:47Z" duration="6.724520" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1399" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-21 12:01:41Z" end-time="2026-10-21 12:01:47Z" duration="5.839157" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18820" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <output><![CDATA[[20:01:41.872] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+YooAssets initialize !
+Create resource package : Test1
+YooAsset use default settings.
+]]></output>
+      <test-suite type="TestSuite" id="1409" name="Game" fullname="Game" runstate="Runnable" testcasecount="105" result="Failed" site="Child" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:47Z" duration="5.083146" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <output><![CDATA[The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+]]></output>
+        <test-suite type="TestSuite" id="1419" name="GamePlay" fullname="Game.GamePlay" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:47Z" duration="5.065913" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <output><![CDATA[[20:01:42.614] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[20:01:42.614] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+]]></output>
+          <test-suite type="TestSuite" id="1420" name="ActionSystemIntegration" fullname="Game.GamePlay.ActionSystemIntegration" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:47Z" duration="5.062806" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestSuite" id="1421" name="Samples" fullname="Game.GamePlay.ActionSystemIntegration.Samples" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:47Z" duration="5.061971" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="TestSuite" id="1422" name="BusinessScene" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:47Z" duration="5.061203" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-suite type="TestSuite" id="1423" name="Editor" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:47Z" duration="5.060321" total="8" passed="2" failed="6" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <failure>
+                    <message><![CDATA[One or more child tests had errors]]></message>
+                  </failure>
+                  <test-suite type="TestFixture" id="1389" name="ActionReactionAcceptanceTests" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:42Z" duration="0.016583" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <failure>
+                      <message><![CDATA[One or more child tests had errors]]></message>
+                    </failure>
+                    <test-case id="1395" name="Death_CancelsPendingRequests_AndRootRecoveryIsExplicit" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Death_CancelsPendingRequests_AndRootRecoveryIsExplicit" methodname="Death_CancelsPendingRequests_AndRootRecoveryIsExplicit" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="1255525590" result="Passed" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:21Z" duration="0.209324" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1396" name="DeathWhilePreparing_CannotStartLatePlayback" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.DeathWhilePreparing_CannotStartLatePlayback" methodname="DeathWhilePreparing_CannotStartLatePlayback" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="48043031" result="Failed" label="Error" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:21Z" duration="0.004309" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                      <failure>
+                        <message><![CDATA[SetUp : System.InvalidOperationException : 已有活动的时间轴准备会话，请先结束它。]]></message>
+                        <stack-trace><![CDATA[--SetUp
+  at ATEditor.Runtime.ActionSystemContext.BeginPreparationSession (ATEditor.Runtime.IAssetLoader loader) [0x0000d] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\ActionSystemContext.cs:28 
+  at ActionSystem.ActionSystemHost.InitializeAsync (ActionSystem.ActionSystemConfig config, ATEditor.Runtime.IAssetLoader assetLoader) [0x0011a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Runtime\ActionSystemHost.cs:76 
+  at ActionSystem.Tests.Editor.ClosureHarness.Host (ActionSystem.InputSystem.InputBindingAsset bindings, ATEditor.Runtime.IAssetLoader loader) [0x00073] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemClosureAcceptanceTests.cs:153 
+  at Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.SetUp () [0x0000c] in D:\Unity\ZZZ\Assets\Test\ActionSystemBusinessScene\Editor\ActionReactionAcceptanceTests.cs:27 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                      </failure>
+                    </test-case>
+                    <test-case id="1392" name="Deferred_RechecksWindowsAndDoesNotMarkHitUntilStarted" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Deferred_RechecksWindowsAndDoesNotMarkHitUntilStarted" methodname="Deferred_RechecksWindowsAndDoesNotMarkHitUntilStarted" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="13388278" result="Failed" label="Error" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:21Z" duration="0.002658" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                      <failure>
+                        <message><![CDATA[SetUp : System.InvalidOperationException : 已有活动的时间轴准备会话，请先结束它。]]></message>
+                        <stack-trace><![CDATA[--SetUp
+  at ATEditor.Runtime.ActionSystemContext.BeginPreparationSession (ATEditor.Runtime.IAssetLoader loader) [0x0000d] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\ActionSystemContext.cs:28 
+  at ActionSystem.ActionSystemHost.InitializeAsync (ActionSystem.ActionSystemConfig config, ATEditor.Runtime.IAssetLoader assetLoader) [0x0011a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Runtime\ActionSystemHost.cs:76 
+  at ActionSystem.Tests.Editor.ClosureHarness.Host (ActionSystem.InputSystem.InputBindingAsset bindings, ATEditor.Runtime.IAssetLoader loader) [0x00073] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemClosureAcceptanceTests.cs:153 
+  at Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.SetUp () [0x0000c] in D:\Unity\ZZZ\Assets\Test\ActionSystemBusinessScene\Editor\ActionReactionAcceptanceTests.cs:27 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                      </failure>
+                    </test-case>
+                    <test-case id="1391" name="Immediate_RepeatedPlayback_AndTwoActorsUseIndependentSessions" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Immediate_RepeatedPlayback_AndTwoActorsUseIndependentSessions" methodname="Immediate_RepeatedPlayback_AndTwoActorsUseIndependentSessions" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="478150570" result="Failed" label="Error" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:21Z" duration="0.003596" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                      <failure>
+                        <message><![CDATA[SetUp : System.InvalidOperationException : 已有活动的时间轴准备会话，请先结束它。]]></message>
+                        <stack-trace><![CDATA[--SetUp
+  at ATEditor.Runtime.ActionSystemContext.BeginPreparationSession (ATEditor.Runtime.IAssetLoader loader) [0x0000d] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\ActionSystemContext.cs:28 
+  at ActionSystem.ActionSystemHost.InitializeAsync (ActionSystem.ActionSystemConfig config, ATEditor.Runtime.IAssetLoader assetLoader) [0x0011a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Runtime\ActionSystemHost.cs:76 
+  at ActionSystem.Tests.Editor.ClosureHarness.Host (ActionSystem.InputSystem.InputBindingAsset bindings, ATEditor.Runtime.IAssetLoader loader) [0x00073] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemClosureAcceptanceTests.cs:153 
+  at Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.SetUp () [0x0000c] in D:\Unity\ZZZ\Assets\Test\ActionSystemBusinessScene\Editor\ActionReactionAcceptanceTests.cs:27 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                      </failure>
+                    </test-case>
+                    <test-case id="1390" name="Map_UsesReferences_RejectsDuplicatesMissingTargetsAndTimelines" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Map_UsesReferences_RejectsDuplicatesMissingTargetsAndTimelines" methodname="Map_UsesReferences_RejectsDuplicatesMissingTargetsAndTimelines" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="699181974" result="Failed" label="Error" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:21Z" duration="0.002764" asserts="0">
+                      <properties />
+                      <failure>
+                        <message><![CDATA[SetUp : System.InvalidOperationException : 已有活动的时间轴准备会话，请先结束它。]]></message>
+                        <stack-trace><![CDATA[--SetUp
+  at ATEditor.Runtime.ActionSystemContext.BeginPreparationSession (ATEditor.Runtime.IAssetLoader loader) [0x0000d] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\ActionSystemContext.cs:28 
+  at ActionSystem.ActionSystemHost.InitializeAsync (ActionSystem.ActionSystemConfig config, ATEditor.Runtime.IAssetLoader assetLoader) [0x0011a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Runtime\ActionSystemHost.cs:76 
+  at ActionSystem.Tests.Editor.ClosureHarness.Host (ActionSystem.InputSystem.InputBindingAsset bindings, ATEditor.Runtime.IAssetLoader loader) [0x00073] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemClosureAcceptanceTests.cs:153 
+  at Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.SetUp () [0x0000c] in D:\Unity\ZZZ\Assets\Test\ActionSystemBusinessScene\Editor\ActionReactionAcceptanceTests.cs:27 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                      </failure>
+                    </test-case>
+                    <test-case id="1394" name="RequestStartTime_OverridesOnlyTheCurrentRequest_AndPureEventsStillExecute" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.RequestStartTime_OverridesOnlyTheCurrentRequest_AndPureEventsStillExecute" methodname="RequestStartTime_OverridesOnlyTheCurrentRequest_AndPureEventsStillExecute" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="1239506270" result="Failed" label="Error" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:21Z" duration="0.001653" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                      <failure>
+                        <message><![CDATA[SetUp : System.InvalidOperationException : 已有活动的时间轴准备会话，请先结束它。]]></message>
+                        <stack-trace><![CDATA[--SetUp
+  at ATEditor.Runtime.ActionSystemContext.BeginPreparationSession (ATEditor.Runtime.IAssetLoader loader) [0x0000d] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\ActionSystemContext.cs:28 
+  at ActionSystem.ActionSystemHost.InitializeAsync (ActionSystem.ActionSystemConfig config, ATEditor.Runtime.IAssetLoader assetLoader) [0x0011a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Runtime\ActionSystemHost.cs:76 
+  at ActionSystem.Tests.Editor.ClosureHarness.Host (ActionSystem.InputSystem.InputBindingAsset bindings, ATEditor.Runtime.IAssetLoader loader) [0x00073] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemClosureAcceptanceTests.cs:153 
+  at Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.SetUp () [0x0000c] in D:\Unity\ZZZ\Assets\Test\ActionSystemBusinessScene\Editor\ActionReactionAcceptanceTests.cs:27 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                      </failure>
+                    </test-case>
+                    <test-case id="1393" name="UnpreparedTarget_IsRejectedWithoutFallback_AndOldBridgeCannotUseNewController" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.UnpreparedTarget_IsRejectedWithoutFallback_AndOldBridgeCannotUseNewController" methodname="UnpreparedTarget_IsRejectedWithoutFallback_AndOldBridgeCannotUseNewController" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="1709697806" result="Failed" label="Error" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:21Z" duration="0.003028" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                      <failure>
+                        <message><![CDATA[SetUp : System.InvalidOperationException : 已有活动的时间轴准备会话，请先结束它。]]></message>
+                        <stack-trace><![CDATA[--SetUp
+  at ATEditor.Runtime.ActionSystemContext.BeginPreparationSession (ATEditor.Runtime.IAssetLoader loader) [0x0000d] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\ActionSystemContext.cs:28 
+  at ActionSystem.ActionSystemHost.InitializeAsync (ActionSystem.ActionSystemConfig config, ATEditor.Runtime.IAssetLoader assetLoader) [0x0011a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Runtime\ActionSystemHost.cs:76 
+  at ActionSystem.Tests.Editor.ClosureHarness.Host (ActionSystem.InputSystem.InputBindingAsset bindings, ATEditor.Runtime.IAssetLoader loader) [0x00073] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemClosureAcceptanceTests.cs:153 
+  at Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.SetUp () [0x0000c] in D:\Unity\ZZZ\Assets\Test\ActionSystemBusinessScene\Editor\ActionReactionAcceptanceTests.cs:27 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                      </failure>
+                    </test-case>
+                  </test-suite>
+                  <test-suite type="TestFixture" id="1397" name="BusinessSceneAcceptanceTests" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-21 12:01:42Z" end-time="2026-10-21 12:01:47Z" duration="5.031936" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1398" name="CopiedScene_UsesFormalServices_AndRealPlayerLoop" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests.CopiedScene_UsesFormalServices_AndRealPlayerLoop" methodname="CopiedScene_UsesFormalServices_AndRealPlayerLoop" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests" runstate="Runnable" seed="1221902519" result="Passed" start-time="2026-10-21 12:01:21Z" end-time="2026-10-21 12:01:47Z" duration="26.116356" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                      <output><![CDATA[[BusinessScene] 隔离场景准备完成：Assets/Test/ActionSystemBusinessScene/BusinessScene.unity
+[20:01:42.668] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[20:01:42.670] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[20:01:42.670] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+[20:01:42.688] [INFO] <color=#4DABF7>[GameRoot]</color> [4.5/9] SkillEditor AssetLoader Injected ... OK
+[20:01:42.901] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[20:01:42.904] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+[20:01:42.919] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+[20:01:42.922] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+[20:01:42.923] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[20:01:42.923] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+[20:01:42.923] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[20:01:42.923] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+[20:01:42.924] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[20:01:42.927] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[20:01:42.932] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[20:01:43.767] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[20:01:43.967] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[20:01:43.968] [INFO] <color=#51CF66>[Player]</color> [BusinessScene] 真实业务实体已生成；本副本不打开仍读取旧动作控制器的 UI。
+[BusinessScene acceptance] 真实实体／属性／默认动画及单一动作所有权通过。
+[BusinessScene acceptance] 真实输入采集、移动路由和松手停步通过。
+[BusinessScene acceptance] 输入响应开关与攻击路由通过。
+[20:01:46.979] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Monster_TyrfingInfested(Clone) → Ellen(Clone) | 造成伤害: 1 (倍率: 1) | 目标剩余HP: 11999
+[20:01:46.989] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Ellen(Clone) | 类型: Light | 动作: Ellen_Hit_L_Front_MigrationDescriptor | 转向方向: (0.00, 0.00, 1.00) (角:0.0°) | 攻击来源: Monster_TyrfingInfested(Clone)
+[BusinessScene RE07] 旧怪物定向命中→原裁决／选择器→显式映射→新受击动作实际开始通过。
+[20:01:47.313] [INFO] <color=#FF6B6B>[Combat]</color> [TimelineParryWindowHandler] 实体 Ellen(Clone) 开启招架防御窗口: 招架防御窗口片段, 时长: 0.683333s
+[20:01:47.328] [INFO] <color=#FF6B6B>[Combat]</color> [TimelineParryWindowHandler] 实体 Ellen(Clone) 退出招架防御窗口 (被打断: True)
+[20:01:47.340] [INFO] <color=#FF6B6B>[Combat]</color> [TimelineParryWindowHandler] 实体 Ellen(Clone) 开启招架防御窗口: 招架防御窗口片段, 时长: 1.033333s
+[20:01:47.512] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Monster_TyrfingInfested(Clone) | 类型: Parried | 动作: TyrfingInfested_Action_Hit_Front_Up | 转向方向: (-0.11, 0.00, -0.99) (角:5.6°) | 攻击来源: Ellen(Clone)
+[20:01:47.513] [INFO] <color=#FF6B6B>[Combat]</color> 怪物播放受击动作: Monster_TyrfingInfested(Clone) → TyrfingInfested_Action_Hit_Front_Up (类型: Parried)
+[BusinessScene acceptance] 真实预警／契约、招架片段、管线来袭、生成事件切招及顿帧恢复通过；来袭为定向注入。
+[20:01:47.524] [WARN] <color=#FF6B6B>[Combat]</color> [TimelineParryWindowHandler] 新攻击者反震出口未就绪：未提供旧动作引用。
+[20:01:47.525] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Ellen(Clone) | 类型: Parried | 动作: Ellen_Hit_H_Back_MigrationDescriptor | 转向方向: (0.00, 0.00, -1.00) (角:180.0°) | 攻击来源: Ellen(Clone)
+[BusinessScene RE07] 新攻击者缺项拒绝、显式内存测试配置下真实反震管线→新受击出口通过；未补造正式 Parried 动画。
+[20:01:47.529] [INFO] <color=#FF6B6B>[Combat]</color> [TimelineParryWindowHandler] 实体 Ellen(Clone) 退出招架防御窗口 (被打断: True)
+[BusinessScene RE07] 原死亡通知关闭新输入／播放、复活不自动重播、显式恢复根动作通过。
+[BusinessScene acceptance] 正式命中／预警／招架服务装配和关闭身份通过；未宣称完成实际交战验收。
+]]></output>
+                    </test-case>
+                  </test-suite>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

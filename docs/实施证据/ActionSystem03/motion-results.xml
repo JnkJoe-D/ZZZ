@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="33" result="Failed(Child)" total="33" passed="31" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 10:33:58Z" end-time="2026-10-14 10:34:00Z" duration="1.3926381">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="275" result="Failed" site="Child" start-time="2026-10-14 10:33:58Z" end-time="2026-10-14 10:34:00Z" duration="1.392638" total="33" passed="31" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1319" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="275" result="Failed" site="Child" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:34:00Z" duration="0.660644" total="33" passed="31" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1324" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="66" result="Failed" site="Child" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:34:00Z" duration="0.616850" total="33" passed="31" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1325" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="66" result="Failed" site="Child" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:34:00Z" duration="0.615504" total="33" passed="31" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1142" name="ActionDirectorTests" fullname="ATEditor.Test.ActionDirectorTests" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:33:59Z" duration="0.147415" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1150" name="CleanupCannotNestPlaybackAndPublicNotificationCan" fullname="ATEditor.Test.ActionDirectorTests.CleanupCannotNestPlaybackAndPublicNotificationCan" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:33:59Z" duration="0.016806" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1148" name="CleanupCannotNestPlaybackAndPublicNotificationCan(False)" fullname="ATEditor.Test.ActionDirectorTests.CleanupCannotNestPlaybackAndPublicNotificationCan(False)" methodname="CleanupCannotNestPlaybackAndPublicNotificationCan" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="257868475" result="Passed" start-time="2026-10-14 10:32:48Z" end-time="2026-10-14 10:32:48Z" duration="0.032946" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1149" name="CleanupCannotNestPlaybackAndPublicNotificationCan(True)" fullname="ATEditor.Test.ActionDirectorTests.CleanupCannotNestPlaybackAndPublicNotificationCan(True)" methodname="CleanupCannotNestPlaybackAndPublicNotificationCan" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1697955404" result="Passed" start-time="2026-10-14 10:32:48Z" end-time="2026-10-14 10:32:48Z" duration="0.001496" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1146" name="CompletionCallbackCanStartNextSessionWithoutOldTickAdvancingIt" fullname="ATEditor.Test.ActionDirectorTests.CompletionCallbackCanStartNextSessionWithoutOldTickAdvancingIt" methodname="CompletionCallbackCanStartNextSessionWithoutOldTickAdvancingIt" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1755101274" result="Passed" start-time="2026-10-14 10:32:48Z" end-time="2026-10-14 10:32:48Z" duration="0.001387" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1152" name="DefaultAnimation_PlayerLoopUsesOneClockAndReleasesGraph" fullname="ATEditor.Test.ActionDirectorTests.DefaultAnimation_PlayerLoopUsesOneClockAndReleasesGraph" methodname="DefaultAnimation_PlayerLoopUsesOneClockAndReleasesGraph" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="938875715" result="Passed" start-time="2026-10-14 10:32:48Z" end-time="2026-10-14 10:32:53Z" duration="5.284679" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[18:32:53.428] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.75, dt=0, processes=1
+Can't call Animator.Update on inactive object
+]]></output>
+            </test-case>
+            <test-case id="1144" name="ExternalAnimationWinsAndRemainsOwnedByCaller" fullname="ATEditor.Test.ActionDirectorTests.ExternalAnimationWinsAndRemainsOwnedByCaller" methodname="ExternalAnimationWinsAndRemainsOwnedByCaller" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="151624032" result="Passed" start-time="2026-10-14 10:32:53Z" end-time="2026-10-14 10:32:53Z" duration="0.009158" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1147" name="InterruptionCallbackNewRequestTakesPrecedence" fullname="ATEditor.Test.ActionDirectorTests.InterruptionCallbackNewRequestTakesPrecedence" methodname="InterruptionCallbackNewRequestTakesPrecedence" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1639010014" result="Passed" start-time="2026-10-14 10:32:53Z" end-time="2026-10-14 10:32:53Z" duration="0.002293" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1156" name="LateAnimationEntryDoesNotApplyFrameDeltaTwice" fullname="ATEditor.Test.ActionDirectorTests.LateAnimationEntryDoesNotApplyFrameDeltaTwice" methodname="LateAnimationEntryDoesNotApplyFrameDeltaTwice" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="96478691" result="Passed" start-time="2026-10-14 10:32:53Z" end-time="2026-10-14 10:33:00Z" duration="6.492715" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[Can't call Animator.Update on inactive object
+]]></output>
+            </test-case>
+            <test-case id="1145" name="MissingAnimatorFailsAndReleasesSession" fullname="ATEditor.Test.ActionDirectorTests.MissingAnimatorFailsAndReleasesSession" methodname="MissingAnimatorFailsAndReleasesSession" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1604135086" result="Passed" start-time="2026-10-14 10:33:00Z" end-time="2026-10-14 10:33:00Z" duration="0.007017" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1143" name="ReplayCreatesFreshSessionAndClearsOldContext" fullname="ATEditor.Test.ActionDirectorTests.ReplayCreatesFreshSessionAndClearsOldContext" methodname="ReplayCreatesFreshSessionAndClearsOldContext" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1476483383" result="Passed" start-time="2026-10-14 10:33:00Z" end-time="2026-10-14 10:33:00Z" duration="0.007156" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1155" name="SampleCreatesReloadablePrefabWithoutGameplayDependencies" fullname="ATEditor.Test.ActionDirectorTests.SampleCreatesReloadablePrefabWithoutGameplayDependencies" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:33:59Z" duration="0.030748" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1153" name="SampleCreatesReloadablePrefabWithoutGameplayDependencies(False)" fullname="ATEditor.Test.ActionDirectorTests.SampleCreatesReloadablePrefabWithoutGameplayDependencies(False)" methodname="SampleCreatesReloadablePrefabWithoutGameplayDependencies" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1539785409" result="Passed" start-time="2026-10-14 10:33:00Z" end-time="2026-10-14 10:33:01Z" duration="1.122822" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1154" name="SampleCreatesReloadablePrefabWithoutGameplayDependencies(True)" fullname="ATEditor.Test.ActionDirectorTests.SampleCreatesReloadablePrefabWithoutGameplayDependencies(True)" methodname="SampleCreatesReloadablePrefabWithoutGameplayDependencies" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1695525761" result="Passed" start-time="2026-10-14 10:33:01Z" end-time="2026-10-14 10:33:03Z" duration="2.184865" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1151" name="StopRequestedFromProcessTickIsAppliedAfterDispatch" fullname="ATEditor.Test.ActionDirectorTests.StopRequestedFromProcessTickIsAppliedAfterDispatch" methodname="StopRequestedFromProcessTickIsAppliedAfterDispatch" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1380771836" result="Passed" start-time="2026-10-14 10:33:03Z" end-time="2026-10-14 10:33:03Z" duration="0.006865" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1157" name="ActionMotionTests" fullname="ATEditor.Test.ActionMotionTests" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:33:59Z" duration="0.031381" total="10" passed="8" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1161" name="CompletedRotationWindowBlendsUsingActionTime" fullname="ATEditor.Test.ActionMotionTests.CompletedRotationWindowBlendsUsingActionTime" methodname="CompletedRotationWindowBlendsUsingActionTime" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1624574996" result="Passed" start-time="2026-10-14 10:33:03Z" end-time="2026-10-14 10:33:03Z" duration="0.009598" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1158" name="LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" fullname="ATEditor.Test.ActionMotionTests.LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" methodname="LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1977581433" result="Passed" start-time="2026-10-14 10:33:03Z" end-time="2026-10-14 10:33:03Z" duration="0.003467" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1163" name="MovementTrackReachesEndAndSupportsPausedSeek" fullname="ATEditor.Test.ActionMotionTests.MovementTrackReachesEndAndSupportsPausedSeek" methodname="MovementTrackReachesEndAndSupportsPausedSeek" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="85179602" result="Passed" start-time="2026-10-14 10:33:03Z" end-time="2026-10-14 10:33:03Z" duration="0.021074" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1166" name="NativeRootMotion_PlayerLoopUsesSingleClockAndWindowBoundaries" fullname="ATEditor.Test.ActionMotionTests.NativeRootMotion_PlayerLoopUsesSingleClockAndWindowBoundaries" methodname="NativeRootMotion_PlayerLoopUsesSingleClockAndWindowBoundaries" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1623945223" result="Failed" label="Error" start-time="2026-10-14 10:33:03Z" end-time="2026-10-14 10:33:24Z" duration="20.810774" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[UnityEngine.UnassignedReferenceException : The variable _animator of AnimComponent has not been assigned.
+You probably need to assign the _animator variable of the AnimComponent script in the inspector.]]></message>
+                <stack-trace><![CDATA[  at (wrapper managed-to-native) UnityEngine.Component.GetComponentFastPath(UnityEngine.Component,System.Type,intptr)
+  at UnityEngine.Component.GetComponent[T] () [0x00021] in <84fae633fb384fae986669d4f013e8a4>:0 
+  at ATEditor.DefaultActionServices.GetService (System.Type type) [0x00078] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Extensions\Unity\Runtime\DefaultActionServices.cs:42 
+  at ATEditor.ActionDirector+<>c__DisplayClass68_0.<Play>b__0 (System.Type type, UnityEngine.GameObject owner) [0x00000] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Extensions\Unity\Runtime\ActionDirector.cs:103 
+  at ATEditor.ProcessContext.GetService[T] () [0x0003d] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\Playback\Core\ProcessContext.cs:198 
+  at ATEditor.RuntimeAnimationProcess.OnEnable () [0x00001] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\Playback\Processes\RuntimeAnimationProcess.cs:18 
+  at ATEditor.ActionRunner.Play (ATEditor.ActionTimeline timeline, ATEditor.ProcessContext context, System.Single startTime) [0x0009e] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Runtime\Playback\Core\ActionRunner.cs:163 
+  at ATEditor.ActionDirector+<>c__DisplayClass68_0.<Play>b__2 () [0x00000] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Extensions\Unity\Runtime\ActionDirector.cs:116 
+  at ATEditor.ActionDirector.Drive (System.Action operation) [0x00009] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Extensions\Unity\Runtime\ActionDirector.cs:220 
+  at ATEditor.ActionDirector.Play (ATEditor.ActionTimeline timeline, System.Single startTime) [0x001c7] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Extensions\Unity\Runtime\ActionDirector.cs:121 
+  at ATEditor.Test.ActionMotionTests+<NativeRootMotion_PlayerLoopUsesSingleClockAndWindowBoundaries>d__17.MoveNext () [0x00084] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Test\Editor\Hosting\ActionMotionTests.cs:218 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1167" name="NativeRootMotionCanBeOverriddenWithoutMovingDefaultTransform" fullname="ATEditor.Test.ActionMotionTests.NativeRootMotionCanBeOverriddenWithoutMovingDefaultTransform" methodname="NativeRootMotionCanBeOverriddenWithoutMovingDefaultTransform" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1782693990" result="Failed" label="Error" start-time="2026-10-14 10:33:24Z" end-time="2026-10-14 10:33:31Z" duration="6.783229" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at ATEditor.Test.ActionMotionTests+<NativeRootMotionCanBeOverriddenWithoutMovingDefaultTransform>d__18.MoveNext () [0x0005a] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Test\Editor\Hosting\ActionMotionTests.cs:250 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1159" name="OverlappingWindowsReleaseOnlyTheirOwnRegistration" fullname="ATEditor.Test.ActionMotionTests.OverlappingWindowsReleaseOnlyTheirOwnRegistration" methodname="OverlappingWindowsReleaseOnlyTheirOwnRegistration" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="190400977" result="Passed" start-time="2026-10-14 10:33:31Z" end-time="2026-10-14 10:33:31Z" duration="0.030650" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1160" name="RotationLimitsJitterAndInterruptedWindowDoesNotAlign" fullname="ATEditor.Test.ActionMotionTests.RotationLimitsJitterAndInterruptedWindowDoesNotAlign" methodname="RotationLimitsJitterAndInterruptedWindowDoesNotAlign" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="2047639217" result="Passed" start-time="2026-10-14 10:33:31Z" end-time="2026-10-14 10:33:31Z" duration="0.007789" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1164" name="RotationOnceAtExitUsesBoundInputOnlyAtExit" fullname="ATEditor.Test.ActionMotionTests.RotationOnceAtExitUsesBoundInputOnlyAtExit" methodname="RotationOnceAtExitUsesBoundInputOnlyAtExit" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1992342851" result="Passed" start-time="2026-10-14 10:33:31Z" end-time="2026-10-14 10:33:31Z" duration="0.050668" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1162" name="SeekAndStopDoNotApplyRotationExitAlignment" fullname="ATEditor.Test.ActionMotionTests.SeekAndStopDoNotApplyRotationExitAlignment" methodname="SeekAndStopDoNotApplyRotationExitAlignment" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1752340539" result="Passed" start-time="2026-10-14 10:33:31Z" end-time="2026-10-14 10:33:31Z" duration="0.007808" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1165" name="StopAtObstacleUsesControllerAndIgnoresSelfCollider" fullname="ATEditor.Test.ActionMotionTests.StopAtObstacleUsesControllerAndIgnoresSelfCollider" methodname="StopAtObstacleUsesControllerAndIgnoresSelfCollider" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1166360998" result="Passed" start-time="2026-10-14 10:33:31Z" end-time="2026-10-14 10:33:31Z" duration="0.009136" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1168" name="ActionPresentationTests" fullname="ATEditor.Test.ActionPresentationTests" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-14 10:33:59Z" end-time="2026-10-14 10:34:00Z" duration="0.416686" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1176" name="Audio_PlayerLoopSupportsSpeedPauseReuseAndRejectsOldIds" fullname="ATEditor.Test.ActionPresentationTests.Audio_PlayerLoopSupportsSpeedPauseReuseAndRejectsOldIds" methodname="Audio_PlayerLoopSupportsSpeedPauseReuseAndRejectsOldIds" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="265051110" result="Passed" start-time="2026-10-14 10:33:31Z" end-time="2026-10-14 10:33:37Z" duration="5.876355" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1173" name="CacheCapacityIsBoundedPerAsset" fullname="ATEditor.Test.ActionPresentationTests.CacheCapacityIsBoundedPerAsset" methodname="CacheCapacityIsBoundedPerAsset" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="575268982" result="Passed" start-time="2026-10-14 10:33:37Z" end-time="2026-10-14 10:33:37Z" duration="0.009006" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1169" name="DelayedReturnCannotAffectReusedLeaseAndDuplicateReturnIsHarmless" fullname="ATEditor.Test.ActionPresentationTests.DelayedReturnCannotAffectReusedLeaseAndDuplicateReturnIsHarmless" methodname="DelayedReturnCannotAffectReusedLeaseAndDuplicateReturnIsHarmless" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="789764874" result="Passed" start-time="2026-10-14 10:33:37Z" end-time="2026-10-14 10:33:37Z" duration="0.002488" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1170" name="DelayedReturnUsesActionTimeAndFreezesWhenPaused" fullname="ATEditor.Test.ActionPresentationTests.DelayedReturnUsesActionTimeAndFreezesWhenPaused" methodname="DelayedReturnUsesActionTimeAndFreezesWhenPaused" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="507064345" result="Passed" start-time="2026-10-14 10:33:37Z" end-time="2026-10-14 10:33:37Z" duration="0.000895" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1179" name="DestroyingOwnerCleansDetachedInstances" fullname="ATEditor.Test.ActionPresentationTests.DestroyingOwnerCleansDetachedInstances" methodname="DestroyingOwnerCleansDetachedInstances" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1865522566" result="Passed" start-time="2026-10-14 10:33:37Z" end-time="2026-10-14 10:33:42Z" duration="5.538877" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1174" name="ExternalPresentationServicesOverrideDefaultsWithoutTransferringOwnership" fullname="ATEditor.Test.ActionPresentationTests.ExternalPresentationServicesOverrideDefaultsWithoutTransferringOwnership" methodname="ExternalPresentationServicesOverrideDefaultsWithoutTransferringOwnership" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="126066472" result="Passed" start-time="2026-10-14 10:33:42Z" end-time="2026-10-14 10:33:42Z" duration="0.013681" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1172" name="NaturalCompletionReturnsUnfinishedTail" fullname="ATEditor.Test.ActionPresentationTests.NaturalCompletionReturnsUnfinishedTail" methodname="NaturalCompletionReturnsUnfinishedTail" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1391063499" result="Passed" start-time="2026-10-14 10:33:42Z" end-time="2026-10-14 10:33:42Z" duration="0.009597" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1175" name="Particle_PlayerLoopUsesActionClockAndConfiguredActivation" fullname="ATEditor.Test.ActionPresentationTests.Particle_PlayerLoopUsesActionClockAndConfiguredActivation" methodname="Particle_PlayerLoopUsesActionClockAndConfiguredActivation" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="223332334" result="Passed" start-time="2026-10-14 10:33:42Z" end-time="2026-10-14 10:33:48Z" duration="5.469285" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1178" name="ParticleReleaseWaitsForEmissionDurationInsteadOfGuessingLifetime" fullname="ATEditor.Test.ActionPresentationTests.ParticleReleaseWaitsForEmissionDurationInsteadOfGuessingLifetime" methodname="ParticleReleaseWaitsForEmissionDurationInsteadOfGuessingLifetime" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="897390405" result="Passed" start-time="2026-10-14 10:33:48Z" end-time="2026-10-14 10:33:53Z" duration="5.863865" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1171" name="StopReturnsDetachedEffectsAndReplayReusesCache" fullname="ATEditor.Test.ActionPresentationTests.StopReturnsDetachedEffectsAndReplayReusesCache" methodname="StopReturnsDetachedEffectsAndReplayReusesCache" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1570890197" result="Passed" start-time="2026-10-14 10:33:53Z" end-time="2026-10-14 10:33:53Z" duration="0.003345" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1177" name="TracksPlaySeekAndCompleteWithoutGameplayServices" fullname="ATEditor.Test.ActionPresentationTests.TracksPlaySeekAndCompleteWithoutGameplayServices" methodname="TracksPlaySeekAndCompleteWithoutGameplayServices" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1916236203" result="Passed" start-time="2026-10-14 10:33:53Z" end-time="2026-10-14 10:34:00Z" duration="6.107108" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[18:33:59.957] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.5, dt=0, processes=2
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

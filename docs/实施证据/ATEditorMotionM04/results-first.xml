@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Failed(Child)" total="17" passed="14" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 09:28:05Z" end-time="2026-10-27 09:28:07Z" duration="2.0582782">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="349" result="Failed" site="Child" start-time="2026-10-27 09:28:05Z" end-time="2026-10-27 09:28:07Z" duration="2.058278" total="17" passed="14" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1409" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="349" result="Failed" site="Child" start-time="2026-10-27 09:28:05Z" end-time="2026-10-27 09:28:07Z" duration="1.363871" total="17" passed="14" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11368" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1414" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="111" result="Failed" site="Child" start-time="2026-10-27 09:28:06Z" end-time="2026-10-27 09:28:07Z" duration="1.218607" total="17" passed="14" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1415" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="111" result="Failed" site="Child" start-time="2026-10-27 09:28:06Z" end-time="2026-10-27 09:28:07Z" duration="1.216693" total="17" passed="14" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1179" name="ActionBuiltinMotionAcceptanceTests" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-27 09:28:06Z" end-time="2026-10-27 09:28:07Z" duration="1.078073" total="8" passed="6" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1188" name="NativeExternalMotionOverrideDoesNotInstallDefaultBridge" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.NativeExternalMotionOverrideDoesNotInstallDefaultBridge" methodname="NativeExternalMotionOverrideDoesNotInstallDefaultBridge" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="294589056" result="Failed" label="Error" start-time="2026-10-27 09:27:51Z" end-time="2026-10-27 09:28:01Z" duration="9.267669" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at ATEditor.Test.ActionBuiltinMotionAcceptanceTests+<NativeExternalMotionOverrideDoesNotInstallDefaultBridge>d__19.MoveNext () [0x00074] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Test\Editor\Hosting\ActionBuiltinMotionAcceptanceTests.cs:245 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1187" name="NativePlayerLoopUsesDefaultAnimationMotionAndCompensation" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.NativePlayerLoopUsesDefaultAnimationMotionAndCompensation" methodname="NativePlayerLoopUsesDefaultAnimationMotionAndCompensation" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1719459588" result="Failed" start-time="2026-10-27 09:28:01Z" end-time="2026-10-27 09:28:07Z" duration="6.087072" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[Unhandled log message: '[Error] EditMode test can only yield null'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                <stack-trace><![CDATA[UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[EditMode test can only yield null
+]]></output>
+            </test-case>
+            <test-case id="1180" name="NonTopFilterExitKeepsOtherProcessRegistration" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.NonTopFilterExitKeepsOtherProcessRegistration" methodname="NonTopFilterExitKeepsOtherProcessRegistration" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1403300811" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.006605" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1181" name="RawVisualOffsetAndRecoveryUseBoundPoseAndActionTime" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.RawVisualOffsetAndRecoveryUseBoundPoseAndActionTime" methodname="RawVisualOffsetAndRecoveryUseBoundPoseAndActionTime" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="377020481" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.008862" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1185" name="RotationAlignmentAdvancesThroughDirectorAndRespectsPause" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.RotationAlignmentAdvancesThroughDirectorAndRespectsPause" methodname="RotationAlignmentAdvancesThroughDirectorAndRespectsPause" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1354557977" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.002832" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1186" name="UnenteredAndAlreadyExitedProcessesDoNotCloseLegacyWindows" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.UnenteredAndAlreadyExitedProcessesDoNotCloseLegacyWindows" methodname="UnenteredAndAlreadyExitedProcessesDoNotCloseLegacyWindows" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="145976053" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.003305" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1184" name="VisualYawCurveSeekAndEndRestoreNonzeroBaseline" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.VisualYawCurveSeekAndEndRestoreNonzeroBaseline" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.008705" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1182" name="VisualYawCurveSeekAndEndRestoreNonzeroBaseline(False)" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.VisualYawCurveSeekAndEndRestoreNonzeroBaseline(False)" methodname="VisualYawCurveSeekAndEndRestoreNonzeroBaseline" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="2106842425" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.003979" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1183" name="VisualYawCurveSeekAndEndRestoreNonzeroBaseline(True)" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.VisualYawCurveSeekAndEndRestoreNonzeroBaseline(True)" methodname="VisualYawCurveSeekAndEndRestoreNonzeroBaseline" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="918263648" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.001382" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1205" name="ActionMotionTests" fullname="ATEditor.Test.ActionMotionTests" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.067818" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1211" name="CompletedRotationWindowBlendsUsingActionTime" fullname="ATEditor.Test.ActionMotionTests.CompletedRotationWindowBlendsUsingActionTime" methodname="CompletedRotationWindowBlendsUsingActionTime" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="813135730" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.001697" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1208" name="LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" fullname="ATEditor.Test.ActionMotionTests.LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" methodname="LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="493908185" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.000880" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1214" name="MovementTrackReachesEndAndSupportsPausedSeek" fullname="ATEditor.Test.ActionMotionTests.MovementTrackReachesEndAndSupportsPausedSeek" methodname="MovementTrackReachesEndAndSupportsPausedSeek" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1225564885" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.005994" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1213" name="NaturalCompletionFinalizesExitAlignmentBeforeReleasingSession" fullname="ATEditor.Test.ActionMotionTests.NaturalCompletionFinalizesExitAlignmentBeforeReleasingSession" methodname="NaturalCompletionFinalizesExitAlignmentBeforeReleasingSession" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1467238350" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.000884" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1209" name="OverlappingWindowsReleaseOnlyTheirOwnRegistration" fullname="ATEditor.Test.ActionMotionTests.OverlappingWindowsReleaseOnlyTheirOwnRegistration" methodname="OverlappingWindowsReleaseOnlyTheirOwnRegistration" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="326809480" result="Failed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.007789" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[  Expected: (1.00, 1.00, 0.00)
+  But was:  (0.00, 1.00, 1.00)
+]]></message>
+                <stack-trace><![CDATA[at ATEditor.Test.ActionMotionTests.OverlappingWindowsReleaseOnlyTheirOwnRegistration () [0x00037] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Test\Editor\Hosting\ActionMotionTests.cs:94
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1210" name="RotationLimitsJitterAndInterruptedWindowDoesNotAlign" fullname="ATEditor.Test.ActionMotionTests.RotationLimitsJitterAndInterruptedWindowDoesNotAlign" methodname="RotationLimitsJitterAndInterruptedWindowDoesNotAlign" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1399374801" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.001286" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1215" name="RotationOnceAtExitUsesBoundInputOnlyAtExit" fullname="ATEditor.Test.ActionMotionTests.RotationOnceAtExitUsesBoundInputOnlyAtExit" methodname="RotationOnceAtExitUsesBoundInputOnlyAtExit" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="960170108" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.002480" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1212" name="SeekAndStopDoNotApplyRotationExitAlignment" fullname="ATEditor.Test.ActionMotionTests.SeekAndStopDoNotApplyRotationExitAlignment" methodname="SeekAndStopDoNotApplyRotationExitAlignment" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="473989442" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.001026" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1216" name="StopAtObstacleUsesControllerAndIgnoresSelfCollider" fullname="ATEditor.Test.ActionMotionTests.StopAtObstacleUsesControllerAndIgnoresSelfCollider" methodname="StopAtObstacleUsesControllerAndIgnoresSelfCollider" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="819693897" result="Passed" start-time="2026-10-27 09:28:07Z" end-time="2026-10-27 09:28:07Z" duration="0.008836" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

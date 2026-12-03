@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/HotUpdate/HotUpdatePanel.prefab", Layer = UILayer.Loading, IsFullScreen = true)]
+    [UIPanel(ViewAddress = "HotUpdatePanel", Layer = UILayer.Loading, IsFullScreen = true)]
     public class HotUpdateModule : UIModule<HotUpdateView, HotUpdateModel>
     {
         protected override void OnCreate()

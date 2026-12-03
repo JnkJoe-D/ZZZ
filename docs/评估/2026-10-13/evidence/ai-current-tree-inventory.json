@@ -1,0 +1,84 @@
+{
+  "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_BT.asset",
+  "Scope": "仅此行为树 YAML 的 rootNode/child/children 本地引用；不验证外部动作内容或 Unity 运行",
+  "RootFileId": "-7204024587018398188",
+  "NodeCount": 11,
+  "ReachableCount": 11,
+  "Cycles": [],
+  "MissingLocalRefs": [],
+  "Unreachable": [],
+  "Nodes": [
+    {
+      "FileId": "-7016642917051295104",
+      "Name": "BBCheckBoolData",
+      "Children": [
+        "-6124572325404063387"
+      ]
+    },
+    {
+      "FileId": "-2287995687045240616",
+      "Name": "BBCheckBoolData",
+      "Children": [
+        "-8170295703514271999"
+      ]
+    },
+    {
+      "FileId": "-5343752128221874489",
+      "Name": "BBCheckFloatData",
+      "Children": [
+        "8953947204227578429"
+      ]
+    },
+    {
+      "FileId": "9153738116685318141",
+      "Name": "MonsterApproachData",
+      "Children": []
+    },
+    {
+      "FileId": "3000000000000000001",
+      "Name": "MonsterAttackSequenceData",
+      "Children": []
+    },
+    {
+      "FileId": "3000000000000000002",
+      "Name": "MonsterCoolingStrafeData",
+      "Children": []
+    },
+    {
+      "FileId": "-7204024587018398188",
+      "Name": "RootData",
+      "Children": [
+        "1999599061708079822"
+      ]
+    },
+    {
+      "FileId": "-6124572325404063387",
+      "Name": "SelectorData",
+      "Children": [
+        "-2287995687045240616",
+        "-5343752128221874489",
+        "3000000000000000002"
+      ]
+    },
+    {
+      "FileId": "8953947204227578429",
+      "Name": "SequenceData",
+      "Children": [
+        "9153738116685318141",
+        "3000000000000000001"
+      ]
+    },
+    {
+      "FileId": "1999599061708079822",
+      "Name": "ServiceData",
+      "Children": [
+        "-7016642917051295104"
+      ]
+    },
+    {
+      "FileId": "-8170295703514271999",
+      "Name": "WaitUntilStoppedData",
+      "Children": []
+    }
+  ]
+}

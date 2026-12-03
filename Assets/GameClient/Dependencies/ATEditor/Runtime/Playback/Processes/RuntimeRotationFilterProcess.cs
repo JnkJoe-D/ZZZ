@@ -1,39 +1,15 @@
 namespace ATEditor
 {
-    /* 旋转过滤窗口不直接旋转角色，它负责把当前窗口的旋转约束策略注册到运行时运动解算中。 */
     [ProcessBinding(typeof(RotationFilterClip), PlayMode.Runtime)]
-    public class RuntimeRotationFilterProcess : ProcessBase<RotationFilterClip>
+    public class RuntimeRotationFilterProcess : MotionWindowProcess<RotationFilterClip>
     {
-        private IMotionWindowHandler _motionWindowHandler;
-
-        public override void OnEnable()
+        protected override void EnterLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler = context.GetService<IMotionWindowHandler>();
+            handler.EnableRotationFilter(clip);
         }
-
-        public override void OnEnter()
+        protected override void ExitLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler?.EnableRotationFilter(clip);
-        }
-
-        public override void OnUpdate(float currentTime, float deltaTime)
-        {
-        }
-
-        public override void OnExit()
-        {
-            _motionWindowHandler?.DisableRotationFilter();
-        }
-
-        public override void OnStop()
-        {
-            _motionWindowHandler?.DisableRotationFilter();
-        }
-
-        public override void Reset()
-        {
-            _motionWindowHandler = null;
-            base.Reset();
+            handler.DisableRotationFilter();
         }
     }
 }

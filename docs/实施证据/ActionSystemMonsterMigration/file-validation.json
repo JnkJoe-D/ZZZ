@@ -1,0 +1,38 @@
+{
+  "scope": "第四批本轮差异／UTF-8／meta／原Party资产静态核对；未运行测试",
+  "changedExistingCode": [
+    "Assets/GameClient/1_GamePlay/ActionSystemIntegration/ActionRoleHitReactionComponent.cs",
+    "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineParryWindowHandler.cs",
+    "Assets/GameClient/1_GamePlay/AI/MonsterTacticalContext.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/TreeActionAgent.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NPBehave/Extensions/MonsterAttackSequenceTask.cs",
+    "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NPBehave/Extensions/MonsterAttackTask.cs",
+    "Assets/GameClient/1_GamePlay/Combat/MonsterHitReactionComponent.cs",
+    "Assets/GameClient/1_GamePlay/Entity/MonsterEntity.cs",
+    "Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterAttackState.cs",
+    "Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterBrakeState.cs",
+    "Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterRunState.cs",
+    "Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStateBase.cs",
+    "Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStunState.cs",
+    "Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterWalkState.cs",
+    "Assets/GameClient/1_GamePlay/MonsterMgr/MonsterManager.cs"
+  ],
+  "newCode": [
+    "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterEntity.cs",
+    "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterHitReactionComponent.cs",
+    "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/MonsterActionAccess.cs",
+    "Assets/GameClient/1_GamePlay/Entity/Monster/IMonsterActionAccess.cs",
+    "Assets/GameClient/1_GamePlay/ActionSystemIntegration/IActionHitReactionReceiver.cs",
+    "Assets/Test/ActionSystemMonsterScene/Editor/MonsterPrefabAssets.cs",
+    "Assets/Test/ActionSystemMonsterScene/Editor/MonsterRouteConverter.cs",
+    "Assets/Test/ActionSystemMonsterScene/Editor/MonsterSceneAssets.cs",
+    "Assets/Test/ActionSystemMonsterScene/Editor/MonsterSceneBuilder.cs",
+    "Assets/Test/ActionSystemMonsterScene/Editor/MonsterSceneValidation.cs",
+    "Assets/Test/ActionSystemMonsterScene/Runtime/MonsterSceneBootstrap.cs"
+  ],
+  "utf8Checked": 26,
+  "partyFiles": 463,
+  "partyChanged": 0,
+  "duplicateNewGuids": 0,
+  "errors": []
+}

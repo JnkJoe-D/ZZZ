@@ -7,7 +7,7 @@ namespace Game.GamePlay
         public bool InHitReaction => Get<bool>(nameof(InHitReaction));
         public float CurrentHitStunDuration => Get<float>(nameof(CurrentHitStunDuration));
         public cfg.ZZZ.HitReactionType CurrentReactionType => Get<cfg.ZZZ.HitReactionType>(nameof(CurrentReactionType));
-        public ActionConfigAsset ResolvedHitAction => Get<ActionConfigAsset>(nameof(ResolvedHitAction));
+        public global::ActionSystem.ActionConfigAsset ResolvedHitAction => Get<global::ActionSystem.ActionConfigAsset>(nameof(ResolvedHitAction));
         public int HitTriggerTimestamp => Get<int>(nameof(HitTriggerTimestamp), -1);
         public int HitSequenceId => Get<int>(nameof(HitSequenceId), 0);
 

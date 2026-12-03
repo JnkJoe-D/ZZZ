@@ -1,3 +1,4 @@
+using ActionConfigAsset = global::ActionSystem.ActionConfigAsset;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -90,22 +91,22 @@ namespace Game.GamePlay
 
         [Header("基础方向动作插槽")]
         [Tooltip("正面受击动作 (核心必填，作为保底动作)")]
-        public ActionConfigAsset frontAction;
+        public global::ActionSystem.ActionConfigAsset frontAction;
 
         [Tooltip("背面受击动作 (选填。有此动作且背后受击时，角色将不转向直接播放前倾踉跄受击)")]
-        public ActionConfigAsset backAction;
+        public global::ActionSystem.ActionConfigAsset backAction;
 
         [Tooltip("左侧受击动作 (选填)")]
-        public ActionConfigAsset leftAction;
+        public global::ActionSystem.ActionConfigAsset leftAction;
 
         [Tooltip("右侧受击动作 (选填)")]
-        public ActionConfigAsset rightAction;
+        public global::ActionSystem.ActionConfigAsset rightAction;
 
         [Header("高精细高低位动作插槽 (可选，用于怪物的 8 向细分受击)")]
-        public ActionConfigAsset frontUpAction;
-        public ActionConfigAsset frontDownAction;
-        public ActionConfigAsset backUpAction;
-        public ActionConfigAsset backDownAction;
+        public global::ActionSystem.ActionConfigAsset frontUpAction;
+        public global::ActionSystem.ActionConfigAsset frontDownAction;
+        public global::ActionSystem.ActionConfigAsset backUpAction;
+        public global::ActionSystem.ActionConfigAsset backDownAction;
 
         [Header("缺省回退")]
         [Tooltip("当该受击类型所有插槽均为空时（例如怪物无击飞 Launch），回退到的备选受击类型")]
@@ -135,6 +136,7 @@ namespace Game.GamePlay
     [CreateAssetMenu(fileName = "HitReactionConfig", menuName = "Config/Role/Hit Reaction Config")]
     public class HitReactionConfig : GameConfigAsset
     {
+
         [Header("多方向受击动作分组配置")]
         [SerializeField]
         public List<HitReactionTypeEntry> reactionEntries = new List<HitReactionTypeEntry>();
@@ -205,100 +207,46 @@ namespace Game.GamePlay
         /// <param name="resolvedAction">最终匹配出的动作资产</param>
         /// <param name="needFaceAttacker">是否需要让电机面向攻击袭来矢量</param>
         /// <returns>是否成功解析出可用动作</returns>
-        public bool TryResolveHitAction(
-            HitReactionType requestType,
-            float signedHorizontalAngle,
-            float verticalAngle,
-            out ActionConfigAsset resolvedAction)
+        private static readonly Func<HitReactionTypeEntry, int, global::ActionSystem.ActionConfigAsset> Slot = (e, i) => i switch
         {
-            InitializeCache();
-            resolvedAction = null;
+            0 => e.frontAction, 1 => e.backAction, 2 => e.leftAction, 3 => e.rightAction,
+            4 => e.frontUpAction, 5 => e.frontDownAction, 6 => e.backUpAction, _ => e.backDownAction
+        };
 
-            if (requestType == HitReactionType.None)
-            {
-                return false;
-            }
-
-            // 1. 查找配置条目，若缺失则尝试回退
-            if (!_entryMap.TryGetValue(requestType, out var entry) || !entry.HasAnyAction)
-            {
-                // 声明式回退
-                if (entry != null && entry.fallbackType != HitReactionType.None && entry.fallbackType != requestType)
-                {
-                    return TryResolveHitAction(entry.fallbackType, signedHorizontalAngle, verticalAngle, out resolvedAction);
-                }
-
-                // 规则保底自动回退链：KnockDown -> Launch -> Heavy -> Light
-                var autoFallback = requestType switch
-                {
-                    HitReactionType.KnockDown => HitReactionType.Launch,
-                    HitReactionType.Launch => HitReactionType.Heavy,
-                    HitReactionType.Heavy => HitReactionType.Light,
-                    _ => HitReactionType.None
-                };
-
-                if (autoFallback != HitReactionType.None && autoFallback != requestType && _entryMap.ContainsKey(autoFallback))
-                {
-                    return TryResolveHitAction(autoFallback, signedHorizontalAngle, verticalAngle, out resolvedAction);
-                }
-
-                return false;
-            }
-
-            // 2. 方位与动作细分裁决
-            resolvedAction = ResolveDirectionalAction(entry, signedHorizontalAngle, verticalAngle, out _);
-            return resolvedAction != null;
+        public bool TryResolveHitAction(HitReactionType type, float horizontal, float vertical, out global::ActionSystem.ActionConfigAsset action)
+        {
+            InitializeCache(); action = Resolve(type, horizontal, vertical, Slot); return action != null;
         }
 
-        public bool TryResolveHitAction(
-            HitReactionType requestType,
-            float signedHorizontalAngle,
-            float verticalAngle,
-            out ActionConfigAsset resolvedAction,
-            out bool needFaceAttacker)
+        public bool TryResolveHitAction(HitReactionType type, float horizontal, float vertical, out global::ActionSystem.ActionConfigAsset action, out bool face)
+        { face = false; return TryResolveHitAction(type, horizontal, vertical, out action); }
+        // 共用原选择顺序；只替换动作槽位类型，不改变阈值、缺省回退或转向规则。
+        private T Resolve<T>(HitReactionType type, float horizontal, float vertical, Func<HitReactionTypeEntry, int, T> slot) where T : UnityEngine.Object
         {
-            needFaceAttacker = false;
-            return TryResolveHitAction(requestType, signedHorizontalAngle, verticalAngle, out resolvedAction);
+            if (type == HitReactionType.None) return null;
+            _entryMap.TryGetValue(type, out var entry);
+            bool any = false;
+            if (entry != null) for (int i = 0; i < 8; i++) if (slot(entry, i) != null) { any = true; break; }
+            if (!any)
+            {
+                if (entry != null && entry.fallbackType != HitReactionType.None && entry.fallbackType != type)
+                    return Resolve(entry.fallbackType, horizontal, vertical, slot);
+                var fallback = type switch { HitReactionType.KnockDown => HitReactionType.Launch,
+                    HitReactionType.Launch => HitReactionType.Heavy, HitReactionType.Heavy => HitReactionType.Light, _ => HitReactionType.None };
+                return fallback != HitReactionType.None && _entryMap.ContainsKey(fallback) ? Resolve(fallback, horizontal, vertical, slot) : null;
+            }
+            bool back = Mathf.Abs(horizontal) > 90f;
+            if (vertical > 25f && slot(entry, back ? 6 : 4) != null) return slot(entry, back ? 6 : 4);
+            if (vertical < -25f && slot(entry, back ? 7 : 5) != null) return slot(entry, back ? 7 : 5);
+            if (horizontal < -45f && horizontal > -135f && slot(entry, 2) != null) return slot(entry, 2);
+            if (horizontal > 45f && horizontal < 135f && slot(entry, 3) != null) return slot(entry, 3);
+            if (back && slot(entry, 1) != null) return slot(entry, 1);
+            return slot(entry, 0) != null ? slot(entry, 0) : slot(entry, 1);
         }
-
-        private ActionConfigAsset ResolveDirectionalAction(
-            HitReactionTypeEntry entry,
-            float signedHorizontalAngle,
-            float verticalAngle,
-            out bool isHitFromBack)
+        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetActionDependencies()
         {
-            isHitFromBack = Mathf.Abs(signedHorizontalAngle) > 90f;
-
-            // 1. 高低位细分（仰角/俯角）
-            if (verticalAngle > 25f)
-            {
-                if (isHitFromBack && entry.backUpAction != null) return entry.backUpAction;
-                if (!isHitFromBack && entry.frontUpAction != null) return entry.frontUpAction;
-            }
-            else if (verticalAngle < -25f)
-            {
-                if (isHitFromBack && entry.backDownAction != null) return entry.backDownAction;
-                if (!isHitFromBack && entry.frontDownAction != null) return entry.frontDownAction;
-            }
-
-            // 2. 四向侧向判定（若配置了左右侧受击）
-            if (entry.leftAction != null && signedHorizontalAngle < -45f && signedHorizontalAngle > -135f)
-            {
-                return entry.leftAction;
-            }
-            if (entry.rightAction != null && signedHorizontalAngle > 45f && signedHorizontalAngle < 135f)
-            {
-                return entry.rightAction;
-            }
-
-            // 3. 前后二向判定
-            if (isHitFromBack && entry.backAction != null)
-            {
-                return entry.backAction;
-            }
-
-            // 4. 核心保底：优先 Front，若 Front 缺失则退到 Back
-            return entry.frontAction ?? entry.backAction;
+            if (reactionEntries != null) foreach (var entry in reactionEntries)
+                if (entry != null) for (int i = 0; i < 8; i++) if (Slot(entry, i) != null) yield return Slot(entry, i);
         }
 
         /// <summary>
@@ -313,24 +261,5 @@ namespace Game.GamePlay
             return null;
         }
 
-        public IEnumerable<ActionConfigAsset> GetAllActionConfigs()
-        {
-            var yielded = new HashSet<ActionConfigAsset>();
-
-            if (reactionEntries != null)
-            {
-                foreach (var entry in reactionEntries)
-                {
-                    if (entry == null) continue;
-                    foreach (var act in entry.GetAllActions())
-                    {
-                        if (act != null && yielded.Add(act))
-                        {
-                            yield return act;
-                        }
-                    }
-                }
-            }
-        }
     }
 }

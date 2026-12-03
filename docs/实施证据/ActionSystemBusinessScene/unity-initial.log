@@ -1,0 +1,1039 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-86173" at "2026-10-21T10:51:04.2677716Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 10224, path: "D:/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.15.5'. Current supported versions are: 1.0,1.1,1.2,1.3,1.4,1.4.1,1.5,1.6,1.7,1.8,1.9,1.10
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-86173"
+[Licensing::IpcConnector] License Client channel disconnected successfully.
+[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-86173-2022.3.44" failed because channel doesn't exist; code: "0x80000002"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 19644)
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-86173-2022.3.44" at "2026-10-21T10:51:05.8950072Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 19644, path: "D:/Unity/2022.3.44f1c1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.15.5+a2f8afb
+  Session Id:              4da8d57d359846e2b981a152fa51ba18
+  Correlation Id:          d832c1dfa16899243f68868a8fa096d8
+  External correlation Id: 6242672694787876564
+  Machine Id:              TEFXZgptuWkSKqmNQlIpsoAkXEQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-86173-2022.3.44" (connect: 1.49s, validation: 0.06s, handshake: 0.01s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-86173-2022.3.44-notifications" at "2026-10-21T10:51:05.9602835Z"
+[Licensing::Module] Connected to LicensingClient (PId: 19644, launch time: 0.02, total connection time: 1.56s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully updated license
+Built from '2022.3/china_unity/release' branch; Version is '2022.3.44f1c1 (3b7236a27678) revision 3895862'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit CoreCountrySpecific' Language: 'zh' Physical Memory: 16214 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "F4-73C6-BH89-C8SP-3HBE-XXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+D:\Unity\2022.3.44f1c1\Editor\Unity.exe
+-batchmode
+-projectPath
+D:/Unity/ZZZ
+-force-d3d11
+--burst-disable-compilation
+-runTests
+-testPlatform
+EditMode
+-testFilter
+Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests
+-testResults
+D:/Unity/ZZZ/docs/实施证据/ActionSystemBusinessScene/results-initial.xml
+-logFile
+D:/Unity/ZZZ/docs/实施证据/ActionSystemBusinessScene/unity-initial.log
+Successfully changed project path to: D:/Unity/ZZZ
+D:/Unity/ZZZ
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [17836]  Target information:
+
+Player connection [17836]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 2189699849 [EditorId] 2189699849 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-GP6OSA3Q) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17836]  * "[IP] 192.168.1.205 [Port] 55504 [Flags] 2 [Guid] 2189699849 [EditorId] 2189699849 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-GP6OSA3Q) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17836]  * "[IP] 192.168.137.1 [Port] 55504 [Flags] 2 [Guid] 2189699849 [EditorId] 2189699849 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-GP6OSA3Q) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17836] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [17836] Host joined alternative multi-casting on [225.0.0.222:34997]...
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[Package Manager] UpmClient::Connect -- Connected to IPC stream "Upm-8576" after 0.4 seconds.
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 61 packages:
+  Packages from [https://package.openupm.com]:
+    com.tuyoogame.yooasset@2.3.17 (location: D:\Unity\ZZZ\Library\PackageCache\com.tuyoogame.yooasset@2.3.17)
+  Packages from [https://packages.unity.cn]:
+    com.unity.animation.rigging@1.2.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.animation.rigging@1.2.1)
+    com.unity.cinemachine@2.10.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.cinemachine@2.10.6)
+    com.unity.collab-proxy@2.4.4 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.collab-proxy@2.4.4)
+    com.unity.device-simulator.devices@1.0.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.device-simulator.devices@1.0.1)
+    com.unity.formats.fbx@4.2.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.formats.fbx@4.2.1)
+    com.unity.ide.rider@3.0.31 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ide.rider@3.0.31)
+    com.unity.ide.visualstudio@2.0.22 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ide.visualstudio@2.0.22)
+    com.unity.ide.vscode@1.2.5 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ide.vscode@1.2.5)
+    com.unity.inputsystem@1.7.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.inputsystem@1.7.0)
+    com.unity.terrain-tools@5.0.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.terrain-tools@5.0.6)
+    com.unity.test-framework@1.1.33 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.test-framework@1.1.33)
+    com.unity.textmeshpro@3.0.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.textmeshpro@3.0.6)
+    com.unity.timeline@1.7.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.timeline@1.7.6)
+    com.unity.visualscripting@1.9.4 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.visualscripting@1.9.4)
+    com.unity.ext.nunit@1.0.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ext.nunit@1.0.6)
+    com.unity.mathematics@1.2.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.mathematics@1.2.6)
+    com.unity.burst@1.8.17 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.burst@1.8.17)
+    com.autodesk.fbx@4.2.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.autodesk.fbx@4.2.1)
+    com.unity.scriptablebuildpipeline@1.21.25 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.scriptablebuildpipeline@1.21.25)
+    com.unity.searcher@4.9.2 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.searcher@4.9.2)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.2d.sprite@1.0.0)
+    com.unity.render-pipelines.universal@14.0.11 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.render-pipelines.universal@14.0.11)
+    com.unity.ugui@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ugui@1.0.0)
+    com.unity.modules.ai@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.ai@1.0.0)
+    com.unity.modules.androidjni@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.androidjni@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.assetbundle@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.cloth@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.cloth@1.0.0)
+    com.unity.modules.director@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.director@1.0.0)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.imageconversion@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.modules.physics@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.physics2d@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.physics2d@1.0.0)
+    com.unity.modules.screencapture@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.screencapture@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.terrainphysics@1.0.0)
+    com.unity.modules.tilemap@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.tilemap@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.uielements@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.uielements@1.0.0)
+    com.unity.modules.umbra@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.umbra@1.0.0)
+    com.unity.modules.unityanalytics@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unityanalytics@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle@1.0.0)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequestaudio@1.0.0)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequesttexture@1.0.0)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequestwww@1.0.0)
+    com.unity.modules.vehicles@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.vehicles@1.0.0)
+    com.unity.modules.video@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.video@1.0.0)
+    com.unity.modules.vr@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.vr@1.0.0)
+    com.unity.modules.wind@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.wind@1.0.0)
+    com.unity.modules.xr@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.xr@1.0.0)
+    com.unity.modules.subsystems@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.subsystems@1.0.0)
+    com.unity.render-pipelines.core@14.0.11 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.render-pipelines.core@14.0.11)
+    com.unity.shadergraph@14.0.11 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.shadergraph@14.0.11)
+    com.unity.render-pipelines.universal-config@14.0.10 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.render-pipelines.universal-config@14.0.10)
+  Git packages:
+    com.code-philosophy.luban@https://github.com/focus-creative-games/luban_unity.git (location: D:\Unity\ZZZ\Library\PackageCache\com.code-philosophy.luban@d870def77c)
+    com.greenbamboogames.playablegraphmonitor@https://github.com/SolarianZ/UnityPlayableGraphMonitorTool.git (location: D:\Unity\ZZZ\Library\PackageCache\com.greenbamboogames.playablegraphmonitor@97526c745a)
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.43 seconds
+Refreshing native plugins compatible for Editor in 295.45 ms, found 5 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2022.3.44f1c1 (3b7236a27678)
+[Subsystems] Discovering subsystems at path D:/Unity/2022.3.44f1c1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Unity/ZZZ/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce MX350 (ID=0x1c94)
+    Vendor:   NVIDIA
+    VRAM:     1964 MB
+    Driver:   31.0.15.5123
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'D:/Unity/2022.3.44f1c1/Editor/Data/Managed'
+Mono path[1] = 'D:/Unity/2022.3.44f1c1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Unity/2022.3.44f1c1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56576
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/Unity/2022.3.44f1c1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.019800 seconds.
+- Loaded All Assemblies, in  0.534 seconds
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.312 seconds
+Domain Reload Profiling: 836ms
+	BeginReloadAssembly (171ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (41ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (108ms)
+	LoadAllAssembliesAndSetupDomain (192ms)
+		LoadAssemblies (152ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (188ms)
+			TypeCache.Refresh (187ms)
+				TypeCache.ScanAssembly (171ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (313ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (258ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (16ms)
+			SetLoadedEditorAssemblies (11ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (2ms)
+			ProcessInitializeOnLoadAttributes (170ms)
+			ProcessInitializeOnLoadMethodAttributes (59ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Assembly for Assembly Definition File 'Assets/Test/PlayMode/Tests/Tests.asmdef' will not be compiled, because it has no scripts associated with it.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:LogFormat (UnityEngine.LogType,string,object[])
+UnityEngine.Debug:LogWarningFormat (string,object[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilation:WarnIfThereAreAssembliesWithoutAnyScripts (UnityEditor.Scripting.ScriptCompilation.ScriptAssemblySettings,UnityEditor.Scripting.ScriptCompilation.ScriptAssembly[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilation:CompileScriptsWithSettings (UnityEditor.Scripting.ScriptCompilation.ScriptAssemblySettings)
+UnityEditor.Scripting.ScriptCompilation.EditorCompilation:CompileScripts (UnityEditor.Scripting.ScriptCompilation.EditorScriptCompilationOptions,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,string[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface/<>c__DisplayClass21_0:<CompileScripts>b__0 ()
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface:EmitExceptionAsError<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus> (System.Func`1<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus>,UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus)
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface:CompileScripts (UnityEditor.Scripting.ScriptCompilation.EditorScriptCompilationOptions,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,string[])
+
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Unity\ZZZ\
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 78.6380ms
+Starting: D:\Unity\2022.3.44f1c1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/Unity/ZZZ
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@1.8.17\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 51.6461ms
+DisplayProgressbar: Compiling Scripts
+ExitCode: 4 Duration: 0s384ms
+[622/806    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aEDbg-inputdata.json
+*** Tundra requires additional run (0.33 seconds), 1 items updated, 621 evaluated
+Starting: D:\Unity\2022.3.44f1c1\Editor\Data\Tools\netcorerun\netcorerun.exe "D:\Unity\2022.3.44f1c1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aEDbg.dag.json" "Library/Bee/1900b0aEDbg-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/Unity/ZZZ
+ExitCode: 0 Duration: 0s790ms
+Starting: D:\Unity\2022.3.44f1c1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aEDbg.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: D:/Unity/ZZZ
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Current configuration matches the requested one, skipping
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 1.2560ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll, with 118 defines and 267 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil.Rocks, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst@1.8.17\Unity.Burst.CodeGen\Unity.Burst.Cecil.Rocks.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc - - 200 - application/grpc 1802.6276ms
+ExitCode: 3 Duration: 5s818ms
+Finished compiling graph: 809 nodes, 11460 flattened edges (9242 ToBuild, 134 ToUse), maximum node priority 802
+[419/806    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.rsp
+[430/806    0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.rsp
+[620/806    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[798/806    3s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll (+2 others)
+[799/806    1s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll, with 118 defines and 267 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[800/806    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[801/806    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[802/806    2s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll (+2 others)
+##### CommandLine
+"D:\Unity\2022.3.44f1c1\Editor\Data\NetCoreRuntime\dotnet.exe" exec "D:/Unity/2022.3.44f1c1/Editor/Data/DotNetSdkRoslyn/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.rsp" "@Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.rsp2"
+##### Contents of Library\Bee\artifacts\1900b0aEDbg.dag\Assembly-CSharp-Editor.rsp
+-target:library
+-out:"Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll"
+-refout:"Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.ref.dll"
+-define:UNITY_2022_3_44
+-define:UNITY_2022_3
+-define:UNITY_2022
+-define:UNITY_5_3_OR_NEWER
+-define:UNITY_5_4_OR_NEWER
+-define:UNITY_5_5_OR_NEWER
+-define:UNITY_5_6_OR_NEWER
+-define:UNITY_2017_1_OR_NEWER
+-define:UNITY_2017_2_OR_NEWER
+-define:UNITY_2017_3_OR_NEWER
+-define:UNITY_2017_4_OR_NEWER
+-define:UNITY_2018_1_OR_NEWER
+-define:UNITY_2018_2_OR_NEWER
+-define:UNITY_2018_3_OR_NEWER
+-define:UNITY_2018_4_OR_NEWER
+-define:UNITY_2019_1_OR_NEWER
+-define:UNITY_2019_2_OR_NEWER
+-define:UNITY_2019_3_OR_NEWER
+-define:UNITY_2019_4_OR_NEWER
+-define:UNITY_2020_1_OR_NEWER
+-define:UNITY_2020_2_OR_NEWER
+-define:UNITY_2020_3_OR_NEWER
+-define:UNITY_2021_1_OR_NEWER
+-define:UNITY_2021_2_OR_NEWER
+-define:UNITY_2021_3_OR_NEWER
+-define:UNITY_2022_1_OR_NEWER
+-define:UNITY_2022_2_OR_NEWER
+-define:UNITY_2022_3_OR_NEWER
+-define:PLATFORM_ARCH_64
+-define:UNITY_64
+-define:UNITY_INCLUDE_TESTS
+-define:ENABLE_AR
+-define:ENABLE_AUDIO
+-define:ENABLE_CACHING
+-define:ENABLE_CLOTH
+-define:ENABLE_EVENT_QUEUE
+-define:ENABLE_MICROPHONE
+-define:ENABLE_MULTIPLE_DISPLAYS
+-define:ENABLE_PHYSICS
+-define:ENABLE_TEXTURE_STREAMING
+-define:ENABLE_VIRTUALTEXTURING
+-define:ENABLE_LZMA
+-define:ENABLE_UNITYEVENTS
+-define:ENABLE_VR
+-define:ENABLE_WEBCAM
+-define:ENABLE_UNITYWEBREQUEST
+-define:ENABLE_WWW
+-define:ENABLE_CLOUD_SERVICES
+-define:ENABLE_CLOUD_SERVICES_ADS
+-define:ENABLE_CLOUD_SERVICES_USE_WEBREQUEST
+-define:ENABLE_CLOUD_SERVICES_CRASH_REPORTING
+-define:ENABLE_CLOUD_SERVICES_PURCHASING
+-define:ENABLE_CLOUD_SERVICES_ANALYTICS
+-define:ENABLE_CLOUD_SERVICES_BUILD
+-define:ENABLE_EDITOR_GAME_SERVICES
+-define:ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT
+-define:ENABLE_CLOUD_LICENSE
+-define:ENABLE_EDITOR_HUB_LICENSE
+-define:ENABLE_WEBSOCKET_CLIENT
+-define:ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API
+-define:ENABLE_DIRECTOR_AUDIO
+-define:ENABLE_DIRECTOR_TEXTURE
+-define:ENABLE_MANAGED_JOBS
+-define:ENABLE_MANAGED_TRANSFORM_JOBS
+-define:ENABLE_MANAGED_ANIMATION_JOBS
+-define:ENABLE_MANAGED_AUDIO_JOBS
+-define:ENABLE_MANAGED_UNITYTLS
+-define:INCLUDE_DYNAMIC_GI
+-define:ENABLE_SCRIPTING_GC_WBARRIERS
+-define:PLATFORM_SUPPORTS_MONO
+-define:RENDER_SOFTWARE_CURSOR
+-define:ENABLE_VIDEO
+-define:ENABLE_ACCELERATOR_CLIENT_DEBUGGING
+-define:ENABLE_NAVIGATION_PACKAGE_DEBUG_VISUALIZATION
+-define:ENABLE_NAVIGATION_HEIGHTMESH_RUNTIME_SUPPORT
+-define:ENABLE_NAVIGATION_UI_REQUIRES_PACKAGE
+-define:PLATFORM_STANDALONE
+-define:TEXTCORE_1_0_OR_NEWER
+-define:PLATFORM_STANDALONE_WIN
+-define:UNITY_STANDALONE_WIN
+-define:UNITY_STANDALONE
+-define:UNITY_UGP_API
+-define:ENABLE_RUNTIME_GI
+-define:ENABLE_MOVIES
+-define:ENABLE_NETWORK
+-define:ENABLE_NVIDIA
+-define:ENABLE_CRUNCH_TEXTURE_COMPRESSION
+-define:ENABLE_OUT_OF_PROCESS_CRASH_HANDLER
+-define:ENABLE_CLUSTER_SYNC
+-define:ENABLE_CLUSTERINPUT
+-define:PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP
+-define:GFXDEVICE_WAITFOREVENT_MESSAGEPUMP
+-define:PLATFORM_INITIALIZES_MEMORY_MANAGER_EXPLICITLY
+-define:ENABLE_MONO
+-define:NET_4_6
+-define:NET_UNITY_4_8
+-define:ENABLE_PROFILER
+-define:DEBUG
+-define:TRACE
+-define:UNITY_ASSERTIONS
+-define:UNITY_EDITOR
+-define:UNITY_EDITOR_64
+-define:UNITY_EDITOR_WIN
+-define:ENABLE_UNITY_COLLECTIONS_CHECKS
+-define:ENABLE_BURST_AOT
+-define:UNITY_TEAM_LICENSE
+-define:ENABLE_CUSTOM_RENDER_TEXTURE
+-define:ENABLE_DIRECTOR
+-define:ENABLE_LOCALIZATION
+-define:ENABLE_SPRITES
+-define:ENABLE_TERRAIN
+-define:ENABLE_TILEMAP
+-define:ENABLE_TIMELINE
+-define:ENABLE_INPUT_SYSTEM
+-define:ENABLE_LEGACY_INPUT_MANAGER
+-define:TEXTCORE_FONT_ENGINE_1_5_OR_NEWER
+-define:CSHARP_7_OR_LATER
+-define:CSHARP_7_3_OR_NEWER
+-define:UNITY_EDITOR_ONLY_COMPILATION
+-r:"Assets/Plugins/Protobuf/Google.Protobuf.dll"
+-r:"Assets/Plugins/Protobuf/System.Runtime.CompilerServices.Unsafe.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEditor.Graphs.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.CoreModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.DeviceSimulatorModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.DiagnosticsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.EditorToolbarModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.GraphViewModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.PresetsUIModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.QuickSearchModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.SceneTemplateModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.SceneViewModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.TextCoreFontEngineModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.TextCoreTextEngineModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.UIBuilderModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.UIElementsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.UIElementsSamplesModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEditor.UnityConnectModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.AccessibilityModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.AIModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.AndroidJNIModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.AnimationModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ARModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.AudioModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ClothModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterInputModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterRendererModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ContentLoadModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.CoreModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.CrashReportingModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.DirectorModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.DSPGraphModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.GameCenterModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.GIModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.GridModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.HotReloadModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ImageConversionModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.IMGUIModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.InputModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.LocalizationModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.NVIDIAModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.PerformanceReportingModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.Physics2DModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ProfilerModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.PropertiesModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.ScreenCaptureModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.SharedInternalsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteMaskModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteShapeModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.StreamingModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.SubstanceModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.SubsystemsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainPhysicsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreFontEngineModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreTextEngineModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.TextRenderingModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.TilemapModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.TLSModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UIElementsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UIModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UmbraModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsCommonModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityConnectModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityCurlModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityTestProtocolModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAssetBundleModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAudioModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestTextureModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestWWWModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.VehiclesModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.VFXModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.VideoModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.VirtualTexturingModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.VRModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/netstandard.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Buffers.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.Concurrent.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.NonGeneric.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Collections.Specialized.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.Annotations.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.EventBasedAsync.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ComponentModel.TypeConverter.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Console.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Data.Common.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Contracts.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Debug.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.FileVersionInfo.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Process.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.StackTrace.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.TextWriterTraceListener.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.Tools.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Diagnostics.TraceSource.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Drawing.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Dynamic.Runtime.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Globalization.Calendars.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Globalization.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Globalization.Extensions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.Compression.ZipFile.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.DriveInfo.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.FileSystem.Watcher.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.IsolatedStorage.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.MemoryMappedFiles.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.Pipes.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.IO.UnmanagedMemoryStream.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.Expressions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.Parallel.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Linq.Queryable.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Memory.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Http.Rtc.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.NameResolution.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.NetworkInformation.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Ping.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Requests.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Security.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.Sockets.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.WebHeaderCollection.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.WebSockets.Client.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Net.WebSockets.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ObjectModel.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.DispatchProxy.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Emit.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Emit.ILGeneration.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Emit.Lightweight.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Extensions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Reflection.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Resources.Reader.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Resources.ResourceManager.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Resources.Writer.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.CompilerServices.VisualC.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Extensions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Handles.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.RuntimeInformation.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.WindowsRuntime.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Numerics.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Formatters.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Json.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.Serialization.Xml.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Claims.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Algorithms.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Csp.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Encoding.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Cryptography.X509Certificates.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.Principal.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Security.SecureString.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Duplex.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Http.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.NetTcp.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Primitives.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ServiceModel.Security.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Text.Encoding.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Text.Encoding.Extensions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Text.RegularExpressions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Overlapped.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Tasks.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Tasks.Extensions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Tasks.Parallel.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Thread.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.ThreadPool.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Threading.Timer.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.ValueTuple.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.ReaderWriter.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XDocument.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XmlDocument.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XmlSerializer.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XPath.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Xml.XPath.XDocument.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Microsoft.CSharp.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/mscorlib.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.ComponentModel.Composition.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Core.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Data.DataSetExtensions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Data.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Drawing.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.IO.Compression.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.IO.Compression.FileSystem.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Net.Http.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Numerics.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Numerics.Vectors.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Runtime.Serialization.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Transactions.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Xml.dll"
+-r:"D:/Unity/2022.3.44f1c1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.Xml.Linq.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@2.4.4/Lib/Editor/PlasticSCM/log4netPlastic.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@2.4.4/Lib/Editor/PlasticSCM/Unity.Plastic.Antlr3.Runtime.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@2.4.4/Lib/Editor/PlasticSCM/Unity.Plastic.Newtonsoft.Json.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@2.4.4/Lib/Editor/PlasticSCM/unityplastic.dll"
+-r:"Library/PackageCache/com.unity.ext.nunit@1.0.6/net35/unity-custom/nunit.framework.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@1.9.4/Editor/VisualScripting.Core/Dependencies/DotNetZip/Unity.VisualScripting.IonicZip.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@1.9.4/Editor/VisualScripting.Core/Dependencies/YamlDotNet/Unity.VisualScripting.YamlDotNet.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@1.9.4/Editor/VisualScripting.Core/EditorAssetResources/Unity.VisualScripting.TextureAssets.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@1.9.4/Runtime/VisualScripting.Flow/Dependencies/NCalc/Unity.VisualScripting.Antlr3.Runtime.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Autodesk.Fbx.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Autodesk.Fbx.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Cinemachine.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/com.unity.cinemachine.editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/GBG.PlayableGraphMonitor.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/GBG.PlayableGraphMonitor.Tests.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/lilToon.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Luban.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Luban.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/PPv2URPConverters.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.2D.Sprite.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Animation.Rigging.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Animation.Rigging.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Burst.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Burst.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Formats.Fbx.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Formats.Fbx.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Mathematics.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Mathematics.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.PlasticSCM.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipeline.Universal.ShaderLibrary.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.Core.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.Core.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.Core.ShaderLibrary.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.Universal.Config.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.Universal.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.Universal.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.RenderPipelines.Universal.Shaders.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Rider.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.ScriptableBuildPipeline.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.ScriptableBuildPipeline.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Searcher.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.ShaderGraph.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TerrainTools.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TerrainTools.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Timeline.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Timeline.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.Core.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.Core.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.Flow.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.Flow.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.SettingsProvider.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.Shared.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.State.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualScripting.State.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VisualStudio.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/Unity.VSCode.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.TestRunner.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.TestRunner.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.UI.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/YooAsset.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aEDbg.dag/YooAsset.ref.dll"
+-analyzer:"D:/Unity/2022.3.44f1c1/Editor/Data/Tools/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll"
+-analyzer:"D:/Unity/2022.3.44f1c1/Editor/Data/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll"
+"Assets/Editor/ActionConfig/ActionConfigAssetEditor.cs"
+"Assets/Editor/ActionConfig/ActionRouteSetAssetEditor.cs"
+"Assets/Editor/ActionConfig/RoleConfigAssetEditor.cs"
+"Assets/Editor/ActionRouteDrawer.cs"
+"Assets/Editor/ActionTagOptions.cs"
+"Assets/Editor/ActionTimelineWindowValidatorWindow.cs"
+"Assets/Editor/ActionTransitionWorkbench/ActionClipInfoExtractor.cs"
+"Assets/Editor/ActionTransitionWorkbench/ActionTransitionMiniSlider.cs"
+"Assets/Editor/ActionTransitionWorkbench/ActionTransitionPreviewPlayer.cs"
+"Assets/Editor/ActionTransitionWorkbench/ActionTransitionPreviewViewport.cs"
+"Assets/Editor/ActionTransitionWorkbench/ActionTransitionTimelineDrawer.cs"
+"Assets/Editor/ActionTransitionWorkbench/ActionTransitionWorkbenchWindow.cs"
+"Assets/Editor/ActionTransitionWorkbench/ActionTransitionWorkspaceService.cs"
+"Assets/Editor/AnimationUtils/FBXPrefixRenamer.cs"
+"Assets/Editor/CrossFlashTesterEditor.cs"
+"Assets/Editor/Framework/ComboWindowTagDrawer.cs"
+"Assets/Editor/Framework/GameConfigAssetEditor.cs"
+"Assets/Editor/Framework/HitEffectIdDrawer.cs"
+"Assets/Editor/Framework/ShowIfDrawer.cs"
+"Assets/Editor/Framework/SubclassSelectorDrawer.cs"
+"Assets/Editor/GraphTools/NodeEditor/BehaviorTreeNodeSearchWindow.cs"
+"Assets/Editor/GraphTools/NodeEditor/InspectorViewr.cs"
+"Assets/Editor/GraphTools/NodeEditor/TreeGraphViewr.cs"
+"Assets/Editor/GraphTools/NodeEditor/TreeNodeEditor.cs"
+"Assets/Editor/GraphTools/NodeEditor/TreeNodeView.cs"
+"Assets/Editor/HandwritingShaderGUI.cs"
+"Assets/Editor/RouteWindowValidatorWindow.cs"
+"Assets/Editor/Tools/AnimationClipMergeTool.cs"
+"Assets/Editor/Tools/FBXAnimationBakeTool.cs"
+"Assets/Editor/Tools/SkeletonPoseCopier.cs"
+"Assets/Editor/Tools/UI/UiAutoBindWindow.cs"
+"Assets/Editor/Workbench/Config/EffectiveConfigResolver.cs"
+"Assets/Editor/Workbench/Config/Models/CharacterOverrideConfig.cs"
+"Assets/Editor/Workbench/Config/Models/ConfigSource.cs"
+"Assets/Editor/Workbench/Config/Models/ConflictPolicy.cs"
+"Assets/Editor/Workbench/Config/Models/EffectiveWorkbenchConfig.cs"
+"Assets/Editor/Workbench/Config/Models/TaskOverrideParams.cs"
+"Assets/Editor/Workbench/Config/Models/WorkbenchWorkspaceConfig.cs"
+"Assets/Editor/Workbench/Config/Storage/WorkbenchConfigStorage.cs"
+"Assets/Editor/Workbench/DataSource/LubanCharacterSourceAdapter.cs"
+"Assets/Editor/Workbench/DataSource/SkillTableDataSourceAdapter.cs"
+"Assets/Editor/Workbench/DataSource/ZZZActionContentSource.cs"
+"Assets/Editor/Workbench/Pipeline/Execution/BatchExecutionReport.cs"
+"Assets/Editor/Workbench/Pipeline/Execution/WorkbenchBatchExecutor.cs"
+"Assets/Editor/Workbench/Pipeline/Models/ActionAssetIndexItem.cs"
+"Assets/Editor/Workbench/Pipeline/Models/ActionMappingDiagnosticItem.cs"
+"Assets/Editor/Workbench/Pipeline/Models/TimelineAssetIndexItem.cs"
+"Assets/Editor/Workbench/Pipeline/Models/WorkbenchCharacterContext.cs"
+"Assets/Editor/Workbench/Pipeline/Planning/ChangePlan.cs"
+"Assets/Editor/Workbench/Pipeline/Planning/ChangePlanner.cs"
+"Assets/Editor/Workbench/Pipeline/Services/ActionMappingDiagnosticService.cs"
+"Assets/Editor/Workbench/Pipeline/Services/ActionTimelineMatcher.cs"
+"Assets/Editor/Workbench/Pipeline/Services/WorkbenchAssetScanner.cs"
+"Assets/Editor/Workbench/UI/Common/WorkbenchUIStyles.cs"
+"Assets/Editor/Workbench/UI/Dialogs/ChangePlanReviewWindow.cs"
+"Assets/Editor/Workbench/UI/Views/WorkbenchActionMappingView.cs"
+"Assets/Editor/Workbench/UI/Views/WorkbenchActionsView.cs"
+"Assets/Editor/Workbench/UI/Views/WorkbenchOverviewView.cs"
+"Assets/Editor/Workbench/UI/Views/WorkbenchSettingsView.cs"
+"Assets/Editor/Workbench/UI/Views/WorkbenchSkillsView.cs"
+"Assets/Editor/Workbench/UI/Views/WorkbenchTimelinesView.cs"
+"Assets/Editor/Workbench/UI/Views/ZZZWorkbenchSettingsView.cs"
+"Assets/Editor/Workbench/UI/WorkbenchMainWindow.cs"
+"Assets/Editor/Workbench/Validation/WorkbenchConfigValidator.cs"
+"Assets/Editor/Workbench/ZZZWorkbenchModule.cs"
+"Assets/Editor/Workspace/SharedWorkspaceData.cs"
+"Assets/Editor/Workspace/SharedWorkspaceDefinition.cs"
+"Assets/Editor/Workspace/SharedWorkspaceFileIO.cs"
+"Assets/Editor/Workspace/SharedWorkspaceWatcher.cs"
+"Assets/Editor/Workspace/WorkbenchPathResolver.cs"
+"Assets/Editor/ZZZBuildValidation.cs"
+"Assets/GameClient/0_Framework/Logger/Editor/GLogConsoleWindow.cs"
+"Assets/GameClient/1_GamePlay/Config/Character/Editor/TeamConfigAssetEditor.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionConfigAssetEditor.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionEditorSources.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionRouteDrawer.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionRouteSetAssetEditor.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionSerializeReferenceSanitizer.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionSystemConfigEditor.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionClipInfoExtractor.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionTransitionMiniSlider.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionTransitionPreviewPlayer.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionTransitionPreviewViewport.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionTransitionTimelineDrawer.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionTransitionTopologyService.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionTransitionWorkbenchWindow.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionTransitionWorkbench/ActionTransitionWorkspaceService.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ActionWorkspaceNavigation.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/ATEditorActionWorkspaceSource.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/IActionWorkspaceSource.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/ActionInputEditorSettings.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/ActionInputEditorWindow.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputAccessCodeGenerator.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputAccessDependencyValidation.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputAssetNamePopup.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputBindingAssetEditor.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputBindingValidation.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputDefinitionCatalog.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputEditorContext.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/InputRouteFieldDrawers.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Input/NativeInputSampleAssets.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/RouteImplementationDrawer.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/RouteShowIfDrawer.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/RouteWindowReferenceDrawer.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/SelectionPopup.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/ActionContentCatalog.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/ActionContentMapping.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/ActionContentSource.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/ActionWorkbenchModule.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/ActionWorkbenchSettings.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/ATEditorWorkbenchModule.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/Core/WorkbenchContracts.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/Core/WorkbenchUIStyles.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/Core/WorkbenchWindow.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/Core/WorkspaceDefinition.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/Core/WorkspaceSettingsPage.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/Core/WorkspaceStore.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/JsonActionContentSourceAsset.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/WorkbenchActionWorkspaceSource.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Sample/Editor/WorkbenchSampleSetup.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Tests/Editor/ActionSystemClosureAcceptanceTests.cs"
+"Assets/GameClient/Dependencies/ActionSystem/Tests/Editor/ActionSystemInputAcceptanceTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/ActionDirectorEditor.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/ActionDirectorSampleMenu.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/ActionTimelineEditor.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/ATEditorSettingsWindow.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/ATEditorWindow.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Core/ATEditorEvents.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Core/ATEditorGlobalSettings.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Core/ATEditorState.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Core/TrackRegistry.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/ATEditorStyles.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Base/ActionInspectorBase.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Base/ClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Base/TrackDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/CardDrawContext.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/CardDrawerBase.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/CombatDetectionCardDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/HitBoxHandlesRenderer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/ICardDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/LifecycleCardDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/ProjectileMovementCardDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Cards/TransformBindCardDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/CustomDrawerAttribute.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/AnimationClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/AnimationTrackDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/AttackClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/AttackWarningClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/AudioClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/BuffClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/CameraClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/CameraTargetClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/ComboWindowClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/CrossFlashClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/EventClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/HitClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/MotionFilterClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/MovementClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/ParryWindowClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/PhysicsClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/RotationClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/RotationFilterClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/SpawnClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/VFXClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/VFXTrackDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/VisualOffsetClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Drawers/Impl/VisualRotationOffsetClipDrawer.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Enums/EditorEnums.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/ImportTimelineWindow.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Language/ILanguages.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Language/Lan.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Language/LanCHS.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Language/LanEN.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/ATEditorWindow.Preview.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorAnimationProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorAttackProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorAudioProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorCameraAnimationProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorCameraControlProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorCameraTargetProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorEventProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorHitProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorMotionFilterProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorMovementProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorRotationFilterProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorRotationProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorSpawnProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorVFXProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorVisualOffsetProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorVisualOffsetRecoverProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Playback/Processes/EditorVisualRotationOffsetProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/TrackObjectWrapper.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Utils/ActionTimelineWindowOperations.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Utils/EditorAnimationUtils.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Utils/EditorAudioManager.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Utils/EditorMotionUtils.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Utils/EditorVFXManager.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Views/TimelineClipInteraction.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Views/TimelineClipOperations.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Views/TimelineCoordinates.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Views/TimelineView.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Views/ToolbarView.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Views/TrackListView.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Workspace/ATEditorWorkspaceDatabase.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Workspace/ATWorkspaceDefinition.cs"
+"Assets/GameClient/Dependencies/ATEditor/Editor/Workspace/ATWorkspaceManagerWindow.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Context/ProcessContextTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Factory/ProcessFactoryPoolTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionAttackTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionDirectorTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionMotionTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionPoseClockProbeTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionPresentationTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/ActionSeparatedClockTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Infrastructure/ATEditorTestStandaloneRunner.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Infrastructure/MockAnimationHandler.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Infrastructure/MockCameraHandler.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Infrastructure/MockClip.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Infrastructure/MockProcess.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Infrastructure/MockTrack.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Infrastructure/TestTimelineBuilder.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Lifecycle/CameraTargetClipTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Lifecycle/ProcessLifecycleTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Runner/ActionRunnerConcurrencyTests.cs"
+"Assets/GameClient/Dependencies/ATEditor/Test/Editor/Runner/ActionRunnerTickEdgeTests.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/DebuggerEditor.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/DebuggerWindow.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/BlackboardTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/ClockTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Composite/ParallelTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Composite/RandomSelectorTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Composite/RandomSequenceTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Composite/SelectorTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Composite/SequenceTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Decorator/BlackboardQueryTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Decorator/CooldownTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/Decorator/RepeaterTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/GeneralTest.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/_utils/MockNode.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/_utils/Test.cs"
+"Assets/GameClient/Dependencies/NPBehave/Editor/Tests/_utils/TestRoot.cs"
+"Assets/GameClient/Tests/Editor/ActionConfigAssetEditorTests.cs"
+"Assets/GameClient/Tests/Editor/ActionMappingDiagnosticTests.cs"
+"Assets/GameClient/Tests/Editor/ActionRouteCombineAndTapConditionTests.cs"
+"Assets/GameClient/Tests/Editor/ActionRouteTargetsAndQuotaTests.cs"
+"Assets/GameClient/Tests/Editor/ActionTimeDomainTests.cs"
+"Assets/GameClient/Tests/Editor/ActionTransitionWorkbenchTests.cs"
+"Assets/GameClient/Tests/Editor/ActionWindowRouteAndDomainTests.cs"
+"Assets/GameClient/Tests/Editor/ArchitectureNamingRulesTest.cs"
+"Assets/GameClient/Tests/Editor/EffectiveConfigResolverTests.cs"
+"Assets/GameClient/Tests/Editor/HierarchicalClockTreeTests.cs"
+"Assets/GameClient/Tests/Editor/InputTapTrackerTests.cs"
+"Assets/GameClient/Tests/Editor/InputTurnRoutingTests.cs"
+"Assets/GameClient/Tests/Editor/MonsterStunAndActionControllerTests.cs"
+"Assets/GameClient/Tests/Editor/ParryWorkflowTests.cs"
+"Assets/GameClient/Tests/Editor/RotationFilterTests.cs"
+"Assets/GameClient/Tests/Editor/SharedWorkspacePhase0Tests.cs"
+"Assets/GameClient/Tests/Editor/TargetLockerTests.cs"
+"Assets/GameClient/Tests/Editor/VisualRotationOffsetTests.cs"
+"Assets/GameClient/Tests/Editor/WorkbenchChangePlanTests.cs"
+"Assets/GameClient/Tests/Editor/WorkbenchPathResolverTests.cs"
+"Assets/GameClient/Tests/Editor/WorkbenchPhase6IntegrationTests.cs"
+"Assets/GameClient/Tests/Editor/WorkbenchPipelineTests.cs"
+"Assets/Test/ActionSystemBusinessScene/Editor/BusinessSceneAcceptanceTests.cs"
+"Assets/Test/ActionSystemBusinessScene/Editor/BusinessSceneAssets.cs"
+"Assets/Test/ActionSystemEllenPilot/Editor/EllenPilotCombatAssets.cs"
+"Assets/Test/ActionSystemEllenPilot/Editor/EllenPilotInputAssets.cs"
+"Assets/XLua/Editor/ExampleConfig.cs"
+"Assets/XLua/Editor/XLuaUnityDefaultConfig.cs"
+"Assets/XLua/Src/Editor/Generator.cs"
+"Assets/XLua/Src/Editor/Hotfix.cs"
+"Assets/XLua/Src/Editor/LinkXmlGen/LinkXmlGen.cs"
+"Assets/XLua/Src/Editor/Report.cs"
+"Assets/XLua/Src/Editor/TemplateRef.cs"
+-langversion:9.0
+/unsafe+
+/deterministic
+/optimize-
+/debug:portable
+/nologo
+/RuntimeMetadataVersion:v4.0.30319
+/nowarn:0169
+/nowarn:0649
+/nowarn:0282
+/nowarn:1701
+/nowarn:1702
+/utf8output
+/preferreduilang:en-US
+/additionalfile:"Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.UnityAdditionalFile.txt"
+##### Custom Environment Variables
+DOTNET_MULTILEVEL_LOOKUP=0
+##### ExitCode
+1
+##### Output
+Assets\Test\ActionSystemBusinessScene\Editor\BusinessSceneAssets.cs(122,109): error CS1950: The best overloaded Add method 'List<IRouteCondition>.Add(IRouteCondition)' for the collection initializer has some invalid arguments
+
+Assets\Test\ActionSystemBusinessScene\Editor\BusinessSceneAssets.cs(122,109): error CS1503: Argument 1: cannot convert from 'Game.GamePlay.KeyTapCountCondition' to 'ActionSystem.IRouteCondition'
+*** Tundra build failed (5.78 seconds), 8 items updated, 806 evaluated
+## Script Compilation Error for: Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll (+2 others)
+## CmdLine: "D:\Unity\2022.3.44f1c1\Editor\Data\NetCoreRuntime\dotnet.exe" exec "D:/Unity/2022.3.44f1c1/Editor/Data/DotNetSdkRoslyn/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.rsp" "@Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.rsp2"
+## Output:
+Assets\Test\ActionSystemBusinessScene\Editor\BusinessSceneAssets.cs(122,109): error CS1950: The best overloaded Add method 'List<IRouteCondition>.Add(IRouteCondition)' for the collection initializer has some invalid arguments
+Assets\Test\ActionSystemBusinessScene\Editor\BusinessSceneAssets.cs(122,109): error CS1503: Argument 1: cannot convert from 'Game.GamePlay.KeyTapCountCondition' to 'ActionSystem.IRouteCondition'
+
+Assets\Test\ActionSystemBusinessScene\Editor\BusinessSceneAssets.cs(122,109): error CS1950: The best overloaded Add method 'List<IRouteCondition>.Add(IRouteCondition)' for the collection initializer has some invalid arguments
+Assets\Test\ActionSystemBusinessScene\Editor\BusinessSceneAssets.cs(122,109): error CS1503: Argument 1: cannot convert from 'Game.GamePlay.KeyTapCountCondition' to 'ActionSystem.IRouteCondition'
+AssetDatabase: script compilation time: 8.075413s
+Scripts have compiler errors.
+Exiting without the bug reporter. Application will terminate with return code 1Total cache size 267374068
+Total cache size after purge 267374068

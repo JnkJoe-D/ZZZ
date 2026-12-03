@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 07:31:19Z" end-time="2026-10-14 07:31:20Z" duration="0.1512477">
+  <test-suite type="TestSuite" id="1299" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="240" result="Passed" start-time="2026-10-14 07:31:19Z" end-time="2026-10-14 07:31:20Z" duration="0.151248" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1578" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="240" result="Passed" start-time="2026-10-14 07:31:19Z" end-time="2026-10-14 07:31:20Z" duration="0.125069" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11964" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1585" name="Game" fullname="Game" runstate="Runnable" testcasecount="96" result="Passed" start-time="2026-10-14 07:31:19Z" end-time="2026-10-14 07:31:20Z" duration="0.107117" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1586" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="96" result="Passed" start-time="2026-10-14 07:31:19Z" end-time="2026-10-14 07:31:20Z" duration="0.103630" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1589" name="Movement" fullname="Game.Tests.Movement" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 07:31:19Z" end-time="2026-10-14 07:31:20Z" duration="0.098634" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1481" name="RotationFilterTests" fullname="Game.Tests.Movement.RotationFilterTests" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 07:31:19Z" end-time="2026-10-14 07:31:20Z" duration="0.055029" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1486" name="RotationFilter_AllAxesFiltered_SuppressesExitAlignment" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_AllAxesFiltered_SuppressesExitAlignment" methodname="RotationFilter_AllAxesFiltered_SuppressesExitAlignment" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="1930022458" result="Passed" start-time="2026-10-14 07:31:20Z" end-time="2026-10-14 07:31:20Z" duration="0.026040" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1482" name="RotationFilter_AxisMask_FiltersPitchAndRoll" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_AxisMask_FiltersPitchAndRoll" methodname="RotationFilter_AxisMask_FiltersPitchAndRoll" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="1930238833" result="Passed" start-time="2026-10-14 07:31:20Z" end-time="2026-10-14 07:31:20Z" duration="0.005725" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1485" name="RotationFilter_ExitAlign_SnapsTo180Degrees" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_ExitAlign_SnapsTo180Degrees" methodname="RotationFilter_ExitAlign_SnapsTo180Degrees" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="396723411" result="Passed" start-time="2026-10-14 07:31:20Z" end-time="2026-10-14 07:31:20Z" duration="0.001376" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1483" name="RotationFilter_MaxAngleLimit_ClampsAt180Degrees" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_MaxAngleLimit_ClampsAt180Degrees" methodname="RotationFilter_MaxAngleLimit_ClampsAt180Degrees" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="14470479" result="Passed" start-time="2026-10-14 07:31:20Z" end-time="2026-10-14 07:31:20Z" duration="0.001139" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1484" name="RotationFilter_UnidirectionalLock_DiscardsReverseJitter" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_UnidirectionalLock_DiscardsReverseJitter" methodname="RotationFilter_UnidirectionalLock_DiscardsReverseJitter" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="1232696887" result="Passed" start-time="2026-10-14 07:31:20Z" end-time="2026-10-14 07:31:20Z" duration="0.001324" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

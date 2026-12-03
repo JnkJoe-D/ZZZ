@@ -14,11 +14,11 @@ namespace Game.GamePlay
     {
         public override void OnEnter()
         {
-            var runAction = LocoConfig?.RunStart != null ? LocoConfig.RunStart : LocoConfig?.RunLoop;
-            if (runAction != null)
-            {
-                SendCommand(runAction);
-            }
+            if (LocoConfig == null) return;
+            if (HasConfiguredAction(LocoConfig.RunStart))
+                SendConfiguredAction(LocoConfig.RunStart);
+            else if (HasConfiguredAction(LocoConfig.RunLoop))
+                SendConfiguredAction(LocoConfig.RunLoop);
         }
 
         public override void OnUpdate(float deltaTime)
@@ -83,12 +83,13 @@ namespace Game.GamePlay
 
         private void EnsureRunLoopPlaying()
         {
-            if (LocoConfig?.RunLoop == null || Entity.ActionController == null) return;
+            if ((LocoConfig == null || !HasConfiguredAction(LocoConfig.RunLoop)) || !HasActionPlayback) return;
 
-            var current = Entity.ActionController.CurrentPlayingAction;
-            if (current != LocoConfig.RunStart && current != LocoConfig.RunLoop)
+            if (Entity.ActionAccess != null && LastActionRequest?.State == MonsterActionState.Pending) return;
+            var current = CurrentPlayingAction;
+            if (!IsConfiguredPlaying(LocoConfig.RunStart) && !IsConfiguredPlaying(LocoConfig.RunLoop))
             {
-                SendCommand(LocoConfig.RunLoop);
+                SendConfiguredAction(LocoConfig.RunLoop);
             }
         }
     }

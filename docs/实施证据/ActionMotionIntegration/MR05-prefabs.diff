@@ -1,0 +1,100 @@
+--- Assets/Resources/Prefab/Role/ActionSystem/Ellen.prefab (baseline)
++++ Assets/Resources/Prefab/Role/ActionSystem/Ellen.prefab
+@@ -4591,6 +4591,7 @@
+   - component: {fileID: 4849574592364889649}
+   - component: {fileID: 1789596910136198269}
+   - component: {fileID: 8148575836635877893}
++  - component: {fileID: 2875234495997619887}
+   m_Layer: 9
+   m_Name: Ellen
+   m_TagString: LocalRole
+@@ -4720,6 +4721,19 @@
+   _initializeOnStart: 0
+   _inputEnabled: 0
+   _updateMode: 1
++--- !u!114 &2875234495997619887
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5158763610275107262}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: c6580700f4024d0cb040c08580545890, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
++  _visualRoot: {fileID: 6878238839722302797}
+ --- !u!1 &5196999053846985474
+ GameObject:
+   m_ObjectHideFlags: 0
+--- Assets/Resources/Prefab/Role/ActionSystem/QingYi.prefab (baseline)
++++ Assets/Resources/Prefab/Role/ActionSystem/QingYi.prefab
+@@ -433,6 +433,7 @@
+   - component: {fileID: 8062119200441627109}
+   - component: {fileID: 7763354181912159332}
+   - component: {fileID: 2636606133688855857}
++  - component: {fileID: 1520266307010066715}
+   m_Layer: 9
+   m_Name: QingYi
+   m_TagString: LocalRole
+@@ -562,6 +563,19 @@
+   _initializeOnStart: 0
+   _inputEnabled: 0
+   _updateMode: 1
++--- !u!114 &1520266307010066715
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 439019796899693374}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: c6580700f4024d0cb040c08580545890, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
++  _visualRoot: {fileID: 1655235612684323032}
+ --- !u!1 &441207108399573491
+ GameObject:
+   m_ObjectHideFlags: 0
+--- Assets/Resources/Prefab/Monster/ActionSystem/TyrfingInfested.prefab (baseline)
++++ Assets/Resources/Prefab/Monster/ActionSystem/TyrfingInfested.prefab
+@@ -447,7 +447,17 @@
+         type: 3}
+       insertIndex: -1
+       addedObject: {fileID: 558600031086697945}
++    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bbdd7cde32f1b904aae7542268cb541a,
++        type: 3}
++      insertIndex: -1
++      addedObject: {fileID: 5895515158696970596}
+   m_SourcePrefab: {fileID: 100100000, guid: bbdd7cde32f1b904aae7542268cb541a, type: 3}
++--- !u!4 &4102891129701916182 stripped
++Transform:
++  m_CorrespondingSourceObject: {fileID: -4343972434155382270, guid: bbdd7cde32f1b904aae7542268cb541a,
++    type: 3}
++  m_PrefabInstance: {fileID: 8883202555525432340}
++  m_PrefabAsset: {fileID: 0}
+ --- !u!1 &8612589450643552581 stripped
+ GameObject:
+   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: bbdd7cde32f1b904aae7542268cb541a,
+@@ -523,6 +533,19 @@
+   m_Script: {fileID: 11500000, guid: 18463569175a481fab5349cd73d48410, type: 3}
+   m_Name: 
+   m_EditorClassIdentifier: 
++--- !u!114 &5895515158696970596
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 8612589450643552581}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: c6580700f4024d0cb040c08580545890, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
++  _visualRoot: {fileID: 4102891129701916182}
+ --- !u!4 &8993056055400522751 stripped
+ Transform:
+   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bbdd7cde32f1b904aae7542268cb541a,

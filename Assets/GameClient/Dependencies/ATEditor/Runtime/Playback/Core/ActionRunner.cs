@@ -398,8 +398,8 @@ namespace ATEditor
 
             OnTick?.Invoke(CurrentTime);
 
-            // 播放结束检测（首帧 Tick(0f) 探测时绝不应触发结束判定）
-            if (Math.Abs(deltaTime) > 0.00001f && Timeline != null && !_pendingSeekTime.HasValue && 
+            // Tick(0f) 只采样。正向或反向的小步长到达边界时，仍须完成或回卷。
+            if (deltaTime != 0f && Timeline != null && !_pendingSeekTime.HasValue &&
             ((!isReversing && CurrentTime >= Timeline.Duration)||(isReversing && CurrentTime <= 0f)))
             {
                 OvershootTime = !isReversing ? CurrentTime - Timeline.Duration : CurrentTime;

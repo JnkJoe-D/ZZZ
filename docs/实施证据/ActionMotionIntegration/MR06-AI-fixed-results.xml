@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 11:07:37Z" end-time="2026-10-27 11:08:06Z" duration="29.0777149">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="353" result="Passed" start-time="2026-10-27 11:07:37Z" end-time="2026-10-27 11:08:06Z" duration="29.077715" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1415" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="353" result="Passed" start-time="2026-10-27 11:07:38Z" end-time="2026-10-27 11:08:06Z" duration="28.189337" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9336" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <output><![CDATA[[19:07:38.498] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+YooAssets initialize !
+Create resource package : Test1
+YooAsset use default settings.
+]]></output>
+      <test-suite type="TestSuite" id="1420" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-10-27 11:07:39Z" end-time="2026-10-27 11:08:06Z" duration="27.575247" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+]]></output>
+        <test-suite type="TestSuite" id="1421" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-10-27 11:07:39Z" end-time="2026-10-27 11:08:06Z" duration="27.564313" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1245" name="FormalMotionAcceptanceTests" fullname="ATEditor.Test.FormalMotionAcceptanceTests" classname="ATEditor.Test.FormalMotionAcceptanceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-27 11:07:39Z" end-time="2026-10-27 11:08:06Z" duration="27.556362" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <output><![CDATA[[19:07:39.116] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[19:07:39.116] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+]]></output>
+            <test-case id="1246" name="FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" fullname="ATEditor.Test.FormalMotionAcceptanceTests.FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" methodname="FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" classname="ATEditor.Test.FormalMotionAcceptanceTests" runstate="Runnable" seed="1678440863" result="Passed" start-time="2026-10-27 11:07:31Z" end-time="2026-10-27 11:08:06Z" duration="35.430809" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[19:07:39.219] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[19:07:39.220] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[19:07:39.220] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+[19:07:39.330] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[19:07:39.331] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+[19:07:39.373] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+[19:07:39.377] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+[19:07:39.379] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[19:07:39.379] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+[19:07:39.381] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[19:07:39.381] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+[19:07:39.382] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[19:07:39.386] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[19:07:39.391] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[19:07:40.198] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[19:07:40.413] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[19:07:40.417] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+[19:07:40.418] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+[19:07:40.422] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+[19:07:40.465] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+[19:07:40.513] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+[19:07:40.575] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+[19:07:40.690] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+[MR06 fall begin] actor=Ellen(Clone) scale=1 gravity=1 vertical=0 grounded=False enabled=True animator=True/AlwaysAnimate root=True playing=True
+[MR06 fall end] y=1.538162 scale=1 gravity=1 vertical=-2.942575 grounded=False root=True
+[19:07:51.877] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:07:51.881] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[19:07:51.884] [INFO] <color=#FD7E14>[Team]</color> Outgoing 动作托管退场入队: 
+[19:07:51.887] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (9.36, 0.00, 7.93)
+[19:07:51.889] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:07:51.890] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[19:07:51.892] [INFO] <color=#FD7E14>[Team]</color> 提交切入事件（启动结果独立观察）: NormalSwitch
+[19:07:51.898] [INFO] <color=#FD7E14>[Team]</color> SwitchOutDisableLogic:  → PlayingExit
+[19:07:51.902] [INFO] <color=#FD7E14>[Team]</color> 切入动作实际启动：QingYi(Clone)，PlaybackId=14
+[19:07:52.894] [INFO] <color=#FD7E14>[Team]</color> Completed switch-out: 
+[19:07:52.969] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: QingYi(Clone) → TyrfingInfested(Clone) | 造成伤害: 850 (倍率: 1) | 目标剩余HP: 99149
+[19:07:52.976] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: TyrfingInfested(Clone) | 类型: Light | 动作: TyrfingInfested_Action_Hit_Front_Up | 转向方向: (-1.00, 0.00, 0.00) (角:-90.1°) | 攻击来源: QingYi(Clone)
+[MR06] Round 0：正式双角色、移动／停步／转向／攻击／切人、落地、定向受击、怪物回池复用通过。
+[19:07:53.147] [INFO] <color=#FFD43B>[UI]</color> 关闭面板: StatusPanelModule
+[19:07:53.149] [INFO] <color=#FFD43B>[UI]</color> 关闭面板: SkillBtnModule
+[19:07:53.149] [INFO] <color=#FFD43B>[UI]</color> 已关闭
+[19:07:53.156] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Shutdown completed.
+[19:07:53.157] [INFO] <color=#FCC419>[Input]</color> 已关闭
+[19:07:53.157] [INFO] <color=#DA77F2>[Camera]</color> Shutdown.
+[19:07:53.158] [INFO] <color=#339AF0>[FSM]</color> 已关闭
+[19:07:53.162] [INFO] <color=#20C997>[Resource]</color> 已关闭
+[19:07:53.190] [INFO] <color=#4DABF7>[GameRoot]</color> ===== Game Start =====
+[19:07:53.190] [INFO] <color=#4DABF7>[GameRoot]</color> [1/9] Pool ... OK
+[19:07:53.214] [INFO] <color=#339AF0>[FSM]</color> 初始化完成
+[19:07:53.214] [INFO] <color=#4DABF7>[GameRoot]</color> [2/11] FSM ... OK
+[19:07:53.215] [INFO] <color=#FFD43B>[UI]</color> 初始化完成
+[19:07:53.215] [INFO] <color=#4DABF7>[GameRoot]</color> [4/11] UI ... OK
+[19:07:53.217] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+YooAssets initialize !
+Create resource package : Test1
+The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+[19:07:53.534] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[19:07:53.535] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+[19:07:53.573] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[19:07:53.573] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[19:07:53.574] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+[19:07:53.617] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[19:07:53.634] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+[19:07:53.655] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+[19:07:53.656] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+[19:07:53.656] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[19:07:53.656] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+[19:07:53.656] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[19:07:53.656] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+[19:07:53.657] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[19:07:53.657] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[19:07:53.657] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[19:07:54.168] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[19:07:54.219] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[19:07:54.219] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+[19:07:54.220] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+[19:07:54.220] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+[19:07:54.239] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+[19:07:54.243] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+[19:07:54.256] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+[19:07:54.259] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+[MR06 fall begin] actor=Ellen(Clone) scale=1 gravity=1 vertical=0 grounded=False enabled=True animator=True/AlwaysAnimate root=True playing=True
+[MR06 fall end] y=1.5379 scale=1 gravity=1 vertical=-2.943402 grounded=False root=True
+[19:08:05.361] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:08:05.362] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[19:08:05.363] [INFO] <color=#FD7E14>[Team]</color> Outgoing 动作托管退场入队: 
+[19:08:05.364] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (9.35, 0.00, 6.80)
+[19:08:05.365] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:08:05.366] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[19:08:05.367] [INFO] <color=#FD7E14>[Team]</color> 提交切入事件（启动结果独立观察）: NormalSwitch
+[19:08:05.377] [INFO] <color=#FD7E14>[Team]</color> SwitchOutDisableLogic:  → PlayingExit
+[19:08:05.378] [INFO] <color=#FD7E14>[Team]</color> 切入动作实际启动：QingYi(Clone)，PlaybackId=32
+[19:08:06.393] [INFO] <color=#FD7E14>[Team]</color> Completed switch-out: 
+[19:08:06.417] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: QingYi(Clone) → TyrfingInfested(Clone) | 造成伤害: 850 (倍率: 1) | 目标剩余HP: 99149
+[19:08:06.418] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: TyrfingInfested(Clone) | 类型: Light | 动作: TyrfingInfested_Action_Hit_Front_Up | 转向方向: (-1.00, 0.00, 0.00) (角:-90.1°) | 攻击来源: QingYi(Clone)
+[MR06] Round 1：正式双角色、移动／停步／转向／攻击／切人、落地、定向受击、怪物回池复用通过。
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

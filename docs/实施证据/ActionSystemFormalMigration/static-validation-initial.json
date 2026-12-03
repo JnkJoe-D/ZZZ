@@ -1,0 +1,30 @@
+{
+    "scope": "F07 编译与静态资产／接线校验；未运行测试、Play Mode 或 Player 构建。",
+    "actions": 102,
+    "routeSets": 49,
+    "timelines": 98,
+    "mappings": 102,
+    "sourceFiles": 1332,
+    "checks": [
+        "逐字段／主资产与子资产引用对照；新 GUID；实际动作图、路由、过渡与映射完整；制作来源文件哈希未变。",
+        "唯一正式启动入口；成员与怪物唯一 Player／新受击装配；External 驱动、输入关闭；场景依赖不进入 Assets/Test。",
+        "正式工作区复用 JSON 数据源；现有 InputDefinition／生成访问器和系统配置复用，不复制输入身份。"
+    ],
+    "errors": [
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/Timelines/Ellen_Timeline_Attack_Normal_01_01.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/Timelines/Ellen_Timeline_Attack_Normal_01_02.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/Timelines/Ellen_Timeline_Attack_Normal_01_02.asset/groups.Array.data[1].tracks.Array.data[1].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_01_595697d7.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_02_4778452f.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_04_4721061b.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_05_02_daee04d2.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_05_c25cc375.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_06_9166712e.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "缺失引用：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_07_e06e7fff.asset/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab"
+    ],
+    "limitations": [
+        "未运行启动、UI、玩家输入、切人、AI、命中、死亡／回池、退出再进、Player 构建或性能验证。",
+        "青衣受击条目为空、Ellen 临时受击 ID 缺技能表、青衣跨 Ellen 动作引用按原配置保留。",
+        "旧动作身份／迁移映射继续保留；本批未删除旧系统或开展 HitEffect／韧性改造。"
+    ]
+}

@@ -12,7 +12,7 @@ namespace Game.UI
     ///   4. 按需加载和管理 Widget 预制体
     ///
     /// Module 本身是纯 C# 对象，不是 MonoBehaviour。
-    /// 它的主 View 预制体路径通过 [UIPanel] Attribute 声明。
+    /// 它的主 View 预制体地址通过 [UIPanel] Attribute 声明。
     /// </summary>
     public abstract class UIModuleBase
     {
@@ -95,7 +95,7 @@ namespace Game.UI
     /// 强类型绑定 View 和 Model，省去每次手动类型转换
     /// 
     /// 用法：
-    ///   [UIPanel(ViewPrefab = "Assets/UI/Panels/BagPanel.prefab", Layer = UILayer.Window)]
+    ///   [UIPanel(ViewAddress = "BagPanel", Layer = UILayer.Window)]
     ///   public class BagModule : UIModule&lt;BagView, BagModel&gt;
     ///   {
     ///       protected override void OnCreate()

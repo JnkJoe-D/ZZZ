@@ -41,29 +41,25 @@ namespace Game.GamePlay
             }
 
             // 3. 受击动作多向细分
-            ActionConfigAsset resolvedAction = null;
+            global::ActionSystem.ActionConfigAsset nativeAction = null;
 
             var hitReactionConfig = ctx.Victim.Config?.hitReactionConfig;
             if (hitReactionConfig != null && ctx.SelectedReactionType != HitReactionType.None)
             {
-                hitReactionConfig.TryResolveHitAction(
-                    ctx.SelectedReactionType,
-                    signedHorizontalAngle,
-                    verticalAngle,
-                    out resolvedAction);
+                hitReactionConfig.TryResolveHitAction(ctx.SelectedReactionType, signedHorizontalAngle, verticalAngle, out nativeAction);
             }
 
             // 兜底保障：若受击配置未能匹配到动作，但在招架反制语境下契约已预解析出受击动作，则采用预裁决动作
-            if (resolvedAction == null && ctx.ResultFlags.HasFlag(HitResultFlags.Parried))
+            if (nativeAction == null && ctx.ResultFlags.HasFlag(HitResultFlags.Parried))
             {
                 var contract = CombatWarningManager.GetActiveContract(ctx.Victim);
-                if (contract?.PrecomputedData != null && contract.PrecomputedData.TargetHitAction != null)
+                if (contract?.PrecomputedData != null)
                 {
-                    resolvedAction = contract.PrecomputedData.TargetHitAction;
+                    nativeAction = contract.PrecomputedData.TargetHitAction;
                 }
             }
 
-            ctx.ResolvedHitAction = resolvedAction;
+            ctx.ResolvedHitAction = nativeAction;
 
             // 4. 受控物理转向：受击转向严格以 ctx.HitDirection 的反方向为受击朝向进行转向（怎么转向完全取决于 HitDirection）
             if (faceDir.sqrMagnitude > 0.0001f)
@@ -88,10 +84,10 @@ namespace Game.GamePlay
                 if (hitData != null)
                 {
                     hitData.Set(nameof(hitData.CurrentReactionType), ctx.SelectedReactionType);
-                    hitData.Set(nameof(hitData.ResolvedHitAction), resolvedAction);
+                    hitData.Set(nameof(hitData.ResolvedHitAction), nativeAction);
                 }
 
-                GLog.Info(LogTags.Combat, $"受击表现: {ctx.Victim.name} | 类型: {ctx.SelectedReactionType} | 动作: {resolvedAction?.name ?? "None"} | 转向方向: {faceDir.normalized} (角:{signedHorizontalAngle:F1}°) | 攻击来源: {ctx.Attacker?.name}");
+                GLog.Info(LogTags.Combat, $"受击表现: {ctx.Victim.name} | 类型: {ctx.SelectedReactionType} | 动作: {nativeAction?.name ?? "None"} | 转向方向: {faceDir.normalized} (角:{signedHorizontalAngle:F1}°) | 攻击来源: {ctx.Attacker?.name}");
 
                 ctx.Victim.HitReactionComponent?.TriggerInterruptedHook(ctx);
             }

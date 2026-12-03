@@ -1,0 +1,1822 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-86173" at "2026-10-27T10:14:11.7126986Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 18776, path: "D:/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.15.5'. Current supported versions are: 1.0,1.1,1.2,1.3,1.4,1.4.1,1.5,1.6,1.7,1.8,1.9,1.10
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-86173"
+[Licensing::IpcConnector] License Client channel disconnected successfully.
+[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-86173-2022.3.44" failed because channel doesn't exist; code: "0x80000002"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 17372)
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-86173-2022.3.44" at "2026-10-27T10:14:12.6675707Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 17372, path: "D:/Unity/2022.3.44f1c1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.15.5+a2f8afb
+  Session Id:              c6b27786066a416faad32afab2b19a25
+  Correlation Id:          04e30c8fe43f9f02a76600284557bbd9
+  External correlation Id: 2687947404532978806
+  Machine Id:              TEFXZgptuWkSKqmNQlIpsoAkXEQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-86173-2022.3.44" (connect: 0.87s, validation: 0.05s, handshake: 0.01s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-86173-2022.3.44-notifications" at "2026-10-27T10:14:12.7236992Z"
+[Licensing::Module] Connected to LicensingClient (PId: 17372, launch time: 0.00, total connection time: 0.93s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully updated license
+Built from '2022.3/china_unity/release' branch; Version is '2022.3.44f1c1 (3b7236a27678) revision 3895862'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit CoreCountrySpecific' Language: 'zh' Physical Memory: 16214 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "F4-73C6-BH89-C8SP-3HBE-XXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+D:\Unity\2022.3.44f1c1\Editor\Unity.exe
+-batchmode
+-force-d3d11
+--burst-disable-compilation
+-projectPath
+D:/Unity/ZZZ
+-runTests
+-testPlatform
+EditMode
+-testFilter
+ATEditor.Test.FormalMotionAcceptanceTests
+-testResults
+D:/Unity/ZZZ/docs/实施证据/ActionMotionIntegration/MR06-results.xml
+-logFile
+D:/Unity/ZZZ/docs/实施证据/ActionMotionIntegration/MR06.log
+Successfully changed project path to: D:/Unity/ZZZ
+D:/Unity/ZZZ
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [17960]  Target information:
+
+Player connection [17960]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 1136087217 [EditorId] 1136087217 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-GP6OSA3Q) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17960]  * "[IP] 192.168.1.205 [Port] 55504 [Flags] 2 [Guid] 1136087217 [EditorId] 1136087217 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-GP6OSA3Q) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17960]  * "[IP] 192.168.137.1 [Port] 55504 [Flags] 2 [Guid] 1136087217 [EditorId] 1136087217 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-GP6OSA3Q) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17960] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [17960] Host joined alternative multi-casting on [225.0.0.222:34997]...
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[Package Manager] UpmClient::Connect -- Connected to IPC stream "Upm-11260" after 0.4 seconds.
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 61 packages:
+  Packages from [https://package.openupm.com]:
+    com.tuyoogame.yooasset@2.3.17 (location: D:\Unity\ZZZ\Library\PackageCache\com.tuyoogame.yooasset@2.3.17)
+  Packages from [https://packages.unity.cn]:
+    com.unity.animation.rigging@1.2.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.animation.rigging@1.2.1)
+    com.unity.cinemachine@2.10.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.cinemachine@2.10.6)
+    com.unity.collab-proxy@2.4.4 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.collab-proxy@2.4.4)
+    com.unity.device-simulator.devices@1.0.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.device-simulator.devices@1.0.1)
+    com.unity.formats.fbx@4.2.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.formats.fbx@4.2.1)
+    com.unity.ide.rider@3.0.31 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ide.rider@3.0.31)
+    com.unity.ide.visualstudio@2.0.22 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ide.visualstudio@2.0.22)
+    com.unity.ide.vscode@1.2.5 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ide.vscode@1.2.5)
+    com.unity.inputsystem@1.7.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.inputsystem@1.7.0)
+    com.unity.terrain-tools@5.0.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.terrain-tools@5.0.6)
+    com.unity.test-framework@1.1.33 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.test-framework@1.1.33)
+    com.unity.textmeshpro@3.0.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.textmeshpro@3.0.6)
+    com.unity.timeline@1.7.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.timeline@1.7.6)
+    com.unity.visualscripting@1.9.4 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.visualscripting@1.9.4)
+    com.unity.ext.nunit@1.0.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ext.nunit@1.0.6)
+    com.unity.mathematics@1.2.6 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.mathematics@1.2.6)
+    com.unity.burst@1.8.17 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.burst@1.8.17)
+    com.autodesk.fbx@4.2.1 (location: D:\Unity\ZZZ\Library\PackageCache\com.autodesk.fbx@4.2.1)
+    com.unity.scriptablebuildpipeline@1.21.25 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.scriptablebuildpipeline@1.21.25)
+    com.unity.searcher@4.9.2 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.searcher@4.9.2)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.2d.sprite@1.0.0)
+    com.unity.render-pipelines.universal@14.0.11 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.render-pipelines.universal@14.0.11)
+    com.unity.ugui@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.ugui@1.0.0)
+    com.unity.modules.ai@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.ai@1.0.0)
+    com.unity.modules.androidjni@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.androidjni@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.assetbundle@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.cloth@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.cloth@1.0.0)
+    com.unity.modules.director@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.director@1.0.0)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.imageconversion@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.modules.physics@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.physics2d@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.physics2d@1.0.0)
+    com.unity.modules.screencapture@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.screencapture@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.terrainphysics@1.0.0)
+    com.unity.modules.tilemap@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.tilemap@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.uielements@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.uielements@1.0.0)
+    com.unity.modules.umbra@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.umbra@1.0.0)
+    com.unity.modules.unityanalytics@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unityanalytics@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle@1.0.0)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequestaudio@1.0.0)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequesttexture@1.0.0)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.unitywebrequestwww@1.0.0)
+    com.unity.modules.vehicles@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.vehicles@1.0.0)
+    com.unity.modules.video@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.video@1.0.0)
+    com.unity.modules.vr@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.vr@1.0.0)
+    com.unity.modules.wind@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.wind@1.0.0)
+    com.unity.modules.xr@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.xr@1.0.0)
+    com.unity.modules.subsystems@1.0.0 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.modules.subsystems@1.0.0)
+    com.unity.render-pipelines.core@14.0.11 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.render-pipelines.core@14.0.11)
+    com.unity.shadergraph@14.0.11 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.shadergraph@14.0.11)
+    com.unity.render-pipelines.universal-config@14.0.10 (location: D:\Unity\ZZZ\Library\PackageCache\com.unity.render-pipelines.universal-config@14.0.10)
+  Git packages:
+    com.code-philosophy.luban@https://github.com/focus-creative-games/luban_unity.git (location: D:\Unity\ZZZ\Library\PackageCache\com.code-philosophy.luban@d870def77c)
+    com.greenbamboogames.playablegraphmonitor@https://github.com/SolarianZ/UnityPlayableGraphMonitorTool.git (location: D:\Unity\ZZZ\Library\PackageCache\com.greenbamboogames.playablegraphmonitor@97526c745a)
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.40 seconds
+Refreshing native plugins compatible for Editor in 94.81 ms, found 5 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2022.3.44f1c1 (3b7236a27678)
+[Subsystems] Discovering subsystems at path D:/Unity/2022.3.44f1c1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Unity/ZZZ/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce MX350 (ID=0x1c94)
+    Vendor:   NVIDIA
+    VRAM:     1964 MB
+    Driver:   31.0.15.5123
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'D:/Unity/2022.3.44f1c1/Editor/Data/Managed'
+Mono path[1] = 'D:/Unity/2022.3.44f1c1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Unity/2022.3.44f1c1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56260
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/Unity/2022.3.44f1c1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.022650 seconds.
+- Loaded All Assemblies, in  0.598 seconds
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.309 seconds
+Domain Reload Profiling: 894ms
+	BeginReloadAssembly (185ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (2ms)
+	RebuildCommonClasses (63ms)
+	RebuildNativeTypeToScriptingClass (28ms)
+	initialDomainReloadingComplete (130ms)
+	LoadAllAssembliesAndSetupDomain (178ms)
+		LoadAssemblies (172ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (175ms)
+			TypeCache.Refresh (173ms)
+				TypeCache.ScanAssembly (159ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (310ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (253ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (16ms)
+			SetLoadedEditorAssemblies (9ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (3ms)
+			ProcessInitializeOnLoadAttributes (170ms)
+			ProcessInitializeOnLoadMethodAttributes (57ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+Assembly for Assembly Definition File 'Assets/Test/PlayMode/Tests/Tests.asmdef' will not be compiled, because it has no scripts associated with it.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:LogFormat (UnityEngine.LogType,string,object[])
+UnityEngine.Debug:LogWarningFormat (string,object[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilation:WarnIfThereAreAssembliesWithoutAnyScripts (UnityEditor.Scripting.ScriptCompilation.ScriptAssemblySettings,UnityEditor.Scripting.ScriptCompilation.ScriptAssembly[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilation:CompileScriptsWithSettings (UnityEditor.Scripting.ScriptCompilation.ScriptAssemblySettings)
+UnityEditor.Scripting.ScriptCompilation.EditorCompilation:CompileScripts (UnityEditor.Scripting.ScriptCompilation.EditorScriptCompilationOptions,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,string[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface/<>c__DisplayClass21_0:<CompileScripts>b__0 ()
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface:EmitExceptionAsError<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus> (System.Func`1<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus>,UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus)
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface:CompileScripts (UnityEditor.Scripting.ScriptCompilation.EditorScriptCompilationOptions,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,string[])
+
+Starting: D:\Unity\2022.3.44f1c1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/Unity/ZZZ
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s521ms
+[622/806    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.47 seconds), 1 items updated, 806 evaluated
+AssetDatabase: script compilation time: 1.388064s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.272 seconds
+Refreshing native plugins compatible for Editor in 48.67 ms, found 5 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Refreshing native plugins compatible for Editor in 62.83 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+[com.unity.burst] Burst is disabled entirely from the command line
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+Unity.Burst.Editor.BurstLoader:.cctor () (at ./Library/PackageCache/com.unity.burst@1.8.17/Runtime/Editor/BurstLoader.cs:108)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: ./Library/PackageCache/com.unity.burst@1.8.17/Runtime/Editor/BurstLoader.cs Line: 108)
+
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-ZZZ
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  3.519 seconds
+Domain Reload Profiling: 4768ms
+	BeginReloadAssembly (224ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (6ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (33ms)
+	RebuildCommonClasses (41ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (62ms)
+	LoadAllAssembliesAndSetupDomain (908ms)
+		LoadAssemblies (694ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (351ms)
+			TypeCache.Refresh (277ms)
+				TypeCache.ScanAssembly (251ms)
+			ScanForSourceGeneratedMonoScriptInfo (51ms)
+			ResolveRequiredComponents (21ms)
+	FinalizeReload (3520ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (3182ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (10ms)
+			SetLoadedEditorAssemblies (7ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (259ms)
+			ProcessInitializeOnLoadAttributes (2691ms)
+			ProcessInitializeOnLoadMethodAttributes (172ms)
+			AfterProcessingInitializeOnLoad (42ms)
+			EditorAssembliesLoaded (1ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (11ms)
+Asset Pipeline Refresh (id=e600371eb253e4d40b4bff7efd6a1076): Total: 12.382 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=50 (actual=0, local cache=50, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=5530 ms
+		Asset DB Callback time: managed=38 ms, native=2 ms
+		Scripting: domain reloads=1, domain reload time=5196 ms, compile time=1388 ms, other=225 ms
+		Project Asset Count: scripts=9410, non-scripts=5164
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 2.731ms
+	ApplyChangesToAssetFolders: 0.058ms
+	Scan: 180.325ms
+	OnSourceAssetsModified: 0.005ms
+	GetAllGuidsForCategorization: 2.780ms
+	CategorizeAssets: 436.404ms
+	ImportOutOfDateAssets: 3759.653ms (2267.994ms without children)
+		CompileScripts: 1388.196ms
+		ReloadNativeAssets: 0.024ms
+		UnloadImportedAssets: 91.915ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 6.963ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 4.559ms
+	PostProcessAllAssets: 38.461ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 2.802ms
+	PersistCurrentRevisions: 0.890ms
+	UnloadStreamsEnd: 0.112ms
+	GenerateScriptTypeHashes: 6.845ms
+	Untracked: 7957.698ms
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.08 seconds
+Scanning for USB devices : 4.546ms
+Initializing Unity extensions:
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ProgressiveSceneManager::Cancel()
+Unloading 59 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 222 unused Assets / (15.6 MB). Loaded Objects now: 8266.
+Memory consumption went from 229.6 MB to 214.0 MB.
+Total: 23.167700 ms (FindLiveObjects: 0.914000 ms CreateObjectMapping: 0.948900 ms MarkObjects: 10.445600 ms  DeleteObjects: 10.857300 ms)
+
+[Project] Loading completed in 23.773 seconds
+	Project init time: 				18.092 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.410 seconds
+		Asset Database init time: 		0.692 seconds
+		Global illumination init time: 	0.004 seconds
+		Assemblies load time: 			0.958 seconds
+		Unity extensions init time: 	0.030 seconds
+		Asset Database refresh time: 	0.000 seconds
+	Scene opening time: 			0.265 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1793096075470,"processId":11260,"projectLoad":23.7729398,"projectInit":18.0922248,"templateInit":0.0,"packageManagerInit":0.4102717,"assetDatabaseInit":0.6915056,"globalIlluminationInit":0.004219,"assembliesLoad":0.9576069,"unityExtensionsInit":0.0297628,"assetDatabaseRefresh":0.0,"sceneOpening":0.2651214}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1793096075470,"processId":11260,"editorVersion":"2022.3.44f1c1 (3b7236a27678)","branch":"2022.3/china_unity/release","buildType":"Release","platform":"Windows"}
+Running tests for EditMode
+With test filter: ATEditor.Test.FormalMotionAcceptanceTests
+Executing tests with settings: test mode = EditMode
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEditor.TestRunner/CommandLineTest/Executer.cs:47)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:UpdateWatch () (at ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:50)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 47)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/86173/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.133s, timestamps: [23.805 - 23.938]
+gi::BakeBackendSwitch: switching bake backend from 3 to 1.
+[00:00:00] Builtin Sky manager started.
+[00:00:01] Finished 1 Bake Ambient Probe job (0.00s execute, 0.00s integrate, 0.40s wallclock)
+[00:00:01] Finished 1 Bake Ambient Probe job (0.00s execute, 0.00s integrate, 0.27s wallclock)
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Unloading 50 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 68 unused Assets / (22.2 KB). Loaded Objects now: 8362.
+Memory consumption went from 228.0 MB to 228.0 MB.
+Total: 9.282900 ms (FindLiveObjects: 0.463800 ms CreateObjectMapping: 0.474000 ms MarkObjects: 8.235800 ms  DeleteObjects: 0.108600 ms)
+
+[00:00:00] Finished 1 Bake Ambient Probe job (0.00s execute, 0.00s integrate, 0.05s wallclock)
+DisplayProgressbar: Test Runner
+Opening scene 'Assets/Scenes/ActionDemo.unity'
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Unloading 642 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/ActionDemo.unity'
+	Deserialize:            922.971 ms
+	Integration:            373.013 ms
+	Integration of assets:  458.623 ms
+	Thread Wait Time:       1.750 ms
+	Total Operation Time:   1756.357 ms
+Unloading 1 unused Assets / (0.5 KB). Loaded Objects now: 14849.
+Memory consumption went from 463.8 MB to 463.8 MB.
+Total: 14.844400 ms (FindLiveObjects: 1.780100 ms CreateObjectMapping: 1.394300 ms MarkObjects: 11.618800 ms  DeleteObjects: 0.049800 ms)
+
+Reloading assemblies for play mode.
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.817 seconds
+Refreshing native plugins compatible for Editor in 71.14 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+[com.unity.burst] Burst is disabled entirely from the command line
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+Unity.Burst.Editor.BurstLoader:.cctor () (at ./Library/PackageCache/com.unity.burst@1.8.17/Runtime/Editor/BurstLoader.cs:108)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: ./Library/PackageCache/com.unity.burst@1.8.17/Runtime/Editor/BurstLoader.cs Line: 108)
+
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-ZZZ
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.899 seconds
+Domain Reload Profiling: 3695ms
+	BeginReloadAssembly (444ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (11ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (1ms)
+		CreateAndSetChildDomain (105ms)
+	RebuildCommonClasses (68ms)
+	RebuildNativeTypeToScriptingClass (18ms)
+	initialDomainReloadingComplete (92ms)
+	LoadAllAssembliesAndSetupDomain (173ms)
+		LoadAssemblies (317ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (42ms)
+			TypeCache.Refresh (8ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (29ms)
+	FinalizeReload (2900ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1821ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (11ms)
+			SetLoadedEditorAssemblies (11ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (239ms)
+			ProcessInitializeOnLoadAttributes (1205ms)
+			ProcessInitializeOnLoadMethodAttributes (324ms)
+			AfterProcessingInitializeOnLoad (32ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (591ms)
+Asset Pipeline Refresh (id=5416c7401235d7246a5433651e3738c6): Total: 4.928 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=964 ms
+		Asset DB Callback time: managed=25 ms, native=4 ms
+		Scripting: domain reloads=1, domain reload time=3933 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=9410, non-scripts=5164
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeBeforeRefreshCallbacks: 4.407ms
+	ApplyChangesToAssetFolders: 0.078ms
+	Scan: 0.001ms
+	OnSourceAssetsModified: 0.002ms
+	GetAllGuidsForCategorization: 2.949ms
+	CategorizeAssets: 400.475ms
+	ImportOutOfDateAssets: 3055.203ms (2975.664ms without children)
+		CompileScripts: 0.021ms
+		CollectScriptTypesHashes: 65.216ms
+		ReloadNativeAssets: 2.147ms
+		UnloadImportedAssets: 2.122ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.438ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 5.594ms
+	PostProcessAllAssets: 25.420ms
+	GatherAllCurrentPrimaryArtifactRevisions: 1.867ms
+	UnloadStreamsBegin: 1.094ms
+	PersistCurrentRevisions: 0.768ms
+	UnloadStreamsEnd: 0.142ms
+	GenerateScriptTypeHashes: 8.362ms
+	Untracked: 1435.756ms
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            107.862 ms
+	Integration:            136.361 ms
+	Integration of assets:  8.117 ms
+	Thread Wait Time:       -0.137 ms
+	Total Operation Time:   252.204 ms
+[18:14:45.281] [INFO] <color=#4DABF7>[GameRoot]</color> ===== Game Start =====
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:121)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.App.ActionDemoBootstrap:Start () (at Assets/GameClient/App/ActionDemoBootstrap.cs:48)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:45.299] [INFO] <color=#4DABF7>[GameRoot]</color> [1/9] Pool ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:124)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.App.ActionDemoBootstrap:Start () (at Assets/GameClient/App/ActionDemoBootstrap.cs:48)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:45.548] [INFO] <color=#339AF0>[FSM]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.FSMManager:Initialize () (at Assets/GameClient/0_Framework/FSM/FSMManager.cs:19)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:127)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:45.549] [INFO] <color=#4DABF7>[GameRoot]</color> [2/11] FSM ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:128)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:45.552] [INFO] <color=#FFD43B>[UI]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager:Initialize (UnityEngine.MonoBehaviour) (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:77)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:130)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:45.552] [INFO] <color=#4DABF7>[GameRoot]</color> [4/11] UI ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:131)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:45.586] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:89)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:134)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+YooAssets initialize !
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.YooAssets:Initialize (YooAsset.ILogger) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:55)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:92)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:134)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs Line: 55)
+
+Create resource package : Test1
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.YooAssets:CreatePackage (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:122)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:95)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:134)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs Line: 122)
+
+YooAsset use default settings.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.YooAssetSettingsData:LoadSettingData () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs:35)
+YooAsset.YooAssetSettingsData:get_Setting () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs:22)
+YooAsset.YooAssetSettingsData:GetYooDefaultBuildinRoot () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs:196)
+YooAsset.Editor.AssetBundleBuilderHelper:GetStreamingAssetsRoot () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Editor/AssetBundleBuilder/AssetBundleBuilderHelper.cs:25)
+YooAsset.Editor.AssetBundleSimulateBuilder:SimulateBuild (YooAsset.PackageInvokeBuildParam) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Editor/AssetBundleBuilder/AssetBundleSimulateBuilder.cs:20)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+YooAsset.PackageInvokeBuilder:InvokePublicStaticMethod (System.Type,string,object[]) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/PackageInvokeBuilder/PackageInvokeBuilder.cs:28)
+YooAsset.PackageInvokeBuilder:InvokeBuilder (YooAsset.PackageInvokeBuildParam) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/PackageInvokeBuilder/PackageInvokeBuilder.cs:17)
+YooAsset.EditorSimulateModeHelper:SimulateBuild (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/PlayMode/EditorSimulateModeHelper.cs:13)
+Game.Framework.ResourceManager:InitEditorSimulate () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:192)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:107)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:134)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs Line: 35)
+
+The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.FileSystemParameters:CreateFileSystem (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/FileSystemParameters.cs:45)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:87)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/FileSystemParameters.cs Line: 45)
+
+[18:14:46.438] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:136)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.438] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:160)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.492] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:178)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.494] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at Assets/GameClient/0_Framework/Resource/ResourceManager.cs:184)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.495] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:141)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.756] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.GamePlay.ConfigManager/<InitializeAsync>d__4:MoveNext () (at Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:42)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>:TrySetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.VoidTaskResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetResult (System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult>)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetResult ()
+Game.GamePlay.ConfigManager/<LoadGlobalSOConfigsAsync>d__5:MoveNext () (at Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:56)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Runtime.CompilerServices.YieldAwaitable/YieldAwaiter:RunAction (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.758] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:150)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.797] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:159)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.802] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:162)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.803] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.SceneManager:Initialize (UnityEngine.MonoBehaviour) (at Assets/GameClient/0_Framework/Scene/SceneManager.cs:46)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:164)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.803] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:165)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.804] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.GamePlay.InputManager:Initialize () (at Assets/GameClient/1_GamePlay/Input/InputManager.cs:18)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:167)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.804] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:168)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.804] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.GameCameraManager:Initialize () (at Assets/GameClient/0_Framework/Camera/GameCameraManager.cs:29)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:170)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.808] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Presentation.VFX.CrossFlash.CrossFlashManager:Initialize () (at Assets/GameClient/2_Presentation/VFX/CrossFlash/CrossFlashManager.cs:49)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:172)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:46.813] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.GamePlay.TeamManager:Initialize () (at Assets/GameClient/1_GamePlay/Team/TeamManager.cs:148)
+Game.App.ActionDemoBootstrap/<InitializeSequence>d__26:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:174)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:47.637] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<SpawnRoutine>d__25:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:85)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:47.860] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.GameCameraManager:SetTarget (UnityEngine.Transform) (at Assets/GameClient/0_Framework/Camera/GameCameraManager.cs:65)
+Game.GamePlay.TeamManager:ActivatePartyMember (Game.GamePlay.PartyMember,UnityEngine.Vector3,UnityEngine.Quaternion,bool) (at Assets/GameClient/1_GamePlay/Team/TeamManager.cs:602)
+Game.GamePlay.TeamManager/<BuildPartyAsync>d__61:MoveNext () (at Assets/GameClient/1_GamePlay/Team/TeamManager.cs:486)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Game.GamePlay.RoleEntity>:Start<Game.GamePlay.TeamManager/<BuildPartyAsync>d__61> (Game.GamePlay.TeamManager/<BuildPartyAsync>d__61&)
+Game.GamePlay.TeamManager:BuildPartyAsync (System.Collections.Generic.IReadOnlyList`1<Game.GamePlay.CharacterConfigAsset>,int,UnityEngine.Vector3,UnityEngine.Quaternion,Game.GamePlay.TeamConfigAsset,int)
+Game.GamePlay.TeamManager/<InitializePartyAsync>d__60:MoveNext () (at Assets/GameClient/1_GamePlay/Team/TeamManager.cs:396)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Game.GamePlay.RoleEntity>:Start<Game.GamePlay.TeamManager/<InitializePartyAsync>d__60> (Game.GamePlay.TeamManager/<InitializePartyAsync>d__60&)
+Game.GamePlay.TeamManager:InitializePartyAsync (System.Collections.Generic.IReadOnlyList`1<Game.GamePlay.CharacterConfigAsset>,int,UnityEngine.Vector3,UnityEngine.Quaternion,Game.GamePlay.TeamConfigAsset)
+Game.GamePlay.TeamManager/<InitializePartyAsync>d__56:MoveNext () (at Assets/GameClient/1_GamePlay/Team/TeamManager.cs:259)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Game.GamePlay.RoleEntity>:Start<Game.GamePlay.TeamManager/<InitializePartyAsync>d__56> (Game.GamePlay.TeamManager/<InitializePartyAsync>d__56&)
+Game.GamePlay.TeamManager:InitializePartyAsync (Game.GamePlay.TeamConfigAsset,UnityEngine.Vector3,UnityEngine.Quaternion)
+Game.App.ActionDemoBootstrap/<SpawnRoutine>d__25:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:86)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:47.864] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:303)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.UI.UIManager:Open (System.Type,object) (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:151)
+Game.UI.UIManager:Open<Game.UI.StatusPanelModule> (object) (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:89)
+Game.App.ActionDemoBootstrap/<SpawnRoutine>d__25:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:108)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:47.865] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:303)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Game.UI.UIManager:Open (System.Type,object) (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:151)
+Game.UI.UIManager:Open<Game.UI.SkillBtnModule> (object) (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:89)
+Game.App.ActionDemoBootstrap/<SpawnRoutine>d__25:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:109)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:47.869] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.ActionDemoBootstrap/<SpawnRoutine>d__25:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:115)
+Game.App.ActionDemoBootstrap/<Guard>d__27:MoveNext () (at Assets/GameClient/App/ActionDemoBootstrap.cs:189)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:47.912] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:326)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:47.960] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:405)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:48.025] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:326)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[18:14:48.205] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:405)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Unloading 312 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            7.337 ms
+	Integration:            21.536 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.053 ms
+	Total Operation Time:   28.930 ms
+Unloading 665 unused Assets / (302.9 KB). Loaded Objects now: 14934.
+Memory consumption went from 496.3 MB to 496.0 MB.
+Total: 13.312700 ms (FindLiveObjects: 1.209000 ms CreateObjectMapping: 0.963600 ms MarkObjects: 10.384000 ms  DeleteObjects: 0.755500 ms)
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 2410 unused Assets / (8.9 MB). Loaded Objects now: 10335.
+Memory consumption went from 489.1 MB to 480.1 MB.
+Total: 19.477700 ms (FindLiveObjects: 0.759100 ms CreateObjectMapping: 0.836000 ms MarkObjects: 13.984100 ms  DeleteObjects: 3.897400 ms)
+
+Saving results to: D:/Unity/ZZZ/docs/实施证据/ActionMotionIntegration/MR06-results.xml
+Start importing ProjectSettings/EditorBuildSettings.asset using Guid(0000000000000000b000000000000000) Importer(-1,00000000000000000000000000000000) [PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '0285c1c30cffba14f9835371f16be65d') in 0.013204 seconds
+Refreshing native plugins compatible for Editor in 54.17 ms, found 5 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=250c675ba4f38184393a1bdcd72d20fc): Total: 0.206 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[Licensing::IpcConnector] License Notification channel disconnected successfully.
+[Licensing::IpcConnector] License Client channel disconnected successfully.
+Cleanup mono
+[Performance] WinEditorMain                                                                                                                           :        1 samples, Peak.  5.32 s (1.0x), Avg.  5.32 s, Total. 5.323 s (11.0%)
+[Performance] WinEditorMain.ConfigureCrashHandler                                                                                                     :        1 samples, Peak.  31.6 us (1.0x), Avg.  31.6 us, Total. 31.60 us (0.0%)
+[Performance] WinEditorMain.CurlRequestInitialize                                                                                                     :        1 samples, Peak.  2.12 ms (1.0x), Avg.  2.12 ms, Total. 2.120 ms (0.0%)
+[Performance] WinEditorMain.SetupLogFile                                                                                                              :        1 samples, Peak.  1.17 ms (1.0x), Avg.  1.17 ms, Total. 1.168 ms (0.0%)
+[Performance] WinEditorMain.RunNativeTestsIfRequiredAndExit                                                                                           :        1 samples, Peak.   200 ns (1.0x), Avg.   200 ns, Total. 200.0 ns (0.0%)
+[Performance] WinEditorMain.Licensing                                                                                                                 :        1 samples, Peak.  5.26 s (1.0x), Avg.  5.26 s, Total. 5.261 s (10.9%)
+[Performance] WinEditorMain.InitializeCrashHandler                                                                                                    :        1 samples, Peak.  26.9 ms (1.0x), Avg.  26.9 ms, Total. 26.92 ms (0.1%)
+[Performance] WinEditorMain.CreateApplication                                                                                                         :        1 samples, Peak.  27.4 ms (1.0x), Avg.  27.4 ms, Total. 27.39 ms (0.1%)
+[Performance] Application.InitializeProject                                                                                                           :        1 samples, Peak.  18.1 s (1.0x), Avg.  18.1 s, Total. 18.09 s (37.3%)
+[Performance] Application.PackageManager.StartServer                                                                                                  :        1 samples, Peak.  18.5 ms (1.0x), Avg.  18.5 ms, Total. 18.52 ms (0.0%)
+[Performance] Application.AcquireProjectLock                                                                                                          :        1 samples, Peak.  33.2 ms (1.0x), Avg.  33.2 ms, Total. 33.15 ms (0.1%)
+[Performance] Application.InitializeEngineNoGraphics                                                                                                  :        1 samples, Peak.  65.3 ms (1.0x), Avg.  65.3 ms, Total. 65.33 ms (0.1%)
+[Performance] Application.PackageManager.Initialize                                                                                                   :        1 samples, Peak.   410 ms (1.0x), Avg.   410 ms, Total. 410.3 ms (0.8%)
+[Performance] Connecting to Package Manager                                                                                                           :       42 samples, Peak.   169 us (21.3x), Avg.  7.94 us, Total. 333.3 us (0.0%)
+[Performance] Application.EngineGraphics.Initialize                                                                                                   :        1 samples, Peak.   514 ms (1.0x), Avg.   514 ms, Total. 514.4 ms (1.1%)
+[Performance] Application.GI.Initialize                                                                                                               :        1 samples, Peak.  4.22 ms (1.0x), Avg.  4.22 ms, Total. 4.220 ms (0.0%)
+[Performance] Application.LoadAllDefaultResourcesFromEditor                                                                                           :        1 samples, Peak.  2.56 ms (1.0x), Avg.  2.56 ms, Total. 2.557 ms (0.0%)
+[Performance] Application.LoadMonoAssemblies                                                                                                          :        1 samples, Peak.   958 ms (1.0x), Avg.   958 ms, Total. 957.6 ms (2.0%)
+[Performance] RestoreManagedReferences                                                                                                                :        3 samples, Peak.   300 ms (2.1x), Avg.   146 ms, Total. 438.8 ms (0.9%)
+[Performance] InitializeOnLoad MixerEffectDefinitionReloader                                                                                          :        3 samples, Peak.  4.88 ms (1.3x), Avg.  3.86 ms, Total. 11.58 ms (0.0%)
+[Performance] InitializeOnLoad SettingsService                                                                                                        :        3 samples, Peak.  33.7 us (1.6x), Avg.  21.0 us, Total. 63.10 us (0.0%)
+[Performance] InitializeOnLoad AssetStoreContext                                                                                                      :        3 samples, Peak.  32.2 ms (1.1x), Avg.  30.4 ms, Total. 91.24 ms (0.2%)
+[Performance] InitializeOnLoad ObjectSelectorSearch                                                                                                   :        3 samples, Peak.   211 us (1.2x), Avg.   175 us, Total. 524.9 us (0.0%)
+[Performance] InitializeOnLoad SceneSearch                                                                                                            :        3 samples, Peak.   367 us (1.1x), Avg.   347 us, Total. 1.041 ms (0.0%)
+[Performance] InitializeOnLoad ProjectSearch                                                                                                          :        3 samples, Peak.  72.9 us (1.1x), Avg.  63.9 us, Total. 191.8 us (0.0%)
+[Performance] InitializeOnLoad WindowLayout                                                                                                           :        3 samples, Peak.   738 us (1.2x), Avg.   622 us, Total. 1.865 ms (0.0%)
+[Performance] InitializeOnLoad CacheServerWindow                                                                                                      :        3 samples, Peak.  22.2 us (1.2x), Avg.  18.6 us, Total. 55.80 us (0.0%)
+[Performance] InitializeOnLoad NativeFormatImporterUtility                                                                                            :        3 samples, Peak.  3.04 ms (1.2x), Avg.  2.44 ms, Total. 7.317 ms (0.0%)
+[Performance] InitializeOnLoad DrivenRectTransformUndo                                                                                                :        3 samples, Peak.   270 us (1.0x), Avg.   260 us, Total. 781.3 us (0.0%)
+[Performance] InitializeOnLoad CloudBuild                                                                                                             :        3 samples, Peak.  7.00 us (1.1x), Avg.  6.17 us, Total. 18.50 us (0.0%)
+[Performance] InitializeOnLoad ManagedDebuggerWindow                                                                                                  :        3 samples, Peak.   920 us (1.7x), Avg.   539 us, Total. 1.618 ms (0.0%)
+[Performance] InitializeOnLoad PrefabInstanceChangedListener                                                                                          :        3 samples, Peak.   196 us (1.1x), Avg.   171 us, Total. 513.4 us (0.0%)
+[Performance] InitializeOnLoad AddComponentWindow                                                                                                     :        3 samples, Peak.   153 us (1.1x), Avg.   137 us, Total. 410.3 us (0.0%)
+[Performance] InitializeOnLoad ManagedDebugger                                                                                                        :        3 samples, Peak.  1.20 us (1.1x), Avg.  1.13 us, Total. 3.400 us (0.0%)
+[Performance] InitializeOnLoad MenuItems                                                                                                              :        3 samples, Peak.   125 us (1.1x), Avg.   109 us, Total. 328.3 us (0.0%)
+[Performance] InitializeOnLoad EditMode                                                                                                               :        3 samples, Peak.   466 us (1.0x), Avg.   456 us, Total. 1.367 ms (0.0%)
+[Performance] InitializeOnLoad UISystemProfilerRenderService                                                                                          :        3 samples, Peak.  15.4 us (1.4x), Avg.  11.3 us, Total. 33.80 us (0.0%)
+[Performance] InitializeOnLoad PlayModeDownload                                                                                                       :        3 samples, Peak.  7.92 ms (2.8x), Avg.  2.88 ms, Total. 8.637 ms (0.0%)
+[Performance] InitializeOnLoad ShortcutIntegration                                                                                                    :        3 samples, Peak.  76.1 us (1.1x), Avg.  72.4 us, Total. 217.2 us (0.0%)
+[Performance] InitializeOnLoad UnityConnect                                                                                                           :        3 samples, Peak.  84.8 us (1.1x), Avg.  74.8 us, Total. 224.3 us (0.0%)
+[Performance] InitializeOnLoad SearchService                                                                                                          :        3 samples, Peak.   165 us (1.1x), Avg.   145 us, Total. 434.6 us (0.0%)
+[Performance] InitializeOnLoad EditorMonitor                                                                                                          :        3 samples, Peak.   780 us (1.2x), Avg.   635 us, Total. 1.905 ms (0.0%)
+[Performance] InitializeOnLoad RetainedMode                                                                                                           :        3 samples, Peak.  9.66 ms (2.0x), Avg.  4.75 ms, Total. 14.25 ms (0.0%)
+[Performance] InitializeOnLoad EditorShaderLoader                                                                                                     :        3 samples, Peak.  1.67 ms (1.7x), Avg.   989 us, Total. 2.967 ms (0.0%)
+[Performance] InitializeOnLoad EditorDelegateRegistration                                                                                             :        3 samples, Peak.  1.23 ms (1.6x), Avg.   762 us, Total. 2.287 ms (0.0%)
+[Performance] InitializeOnLoad UIDocumentHierarchyWatcher                                                                                             :        3 samples, Peak.   159 us (1.4x), Avg.   110 us, Total. 330.4 us (0.0%)
+[Performance] InitializeOnLoad LiveReloadTrackerCreator                                                                                               :        3 samples, Peak.   372 us (1.6x), Avg.   234 us, Total. 702.7 us (0.0%)
+[Performance] InitializeOnLoad UxmlObjectEditorFactories                                                                                              :        3 samples, Peak.  1.09 ms (1.7x), Avg.   650 us, Total. 1.950 ms (0.0%)
+[Performance] InitializeOnLoad UXMLEditorFactories                                                                                                    :        3 samples, Peak.   104 ms (1.3x), Avg.  81.9 ms, Total. 245.6 ms (0.5%)
+[Performance] InitializeOnLoad CloudBuildPoller                                                                                                       :        3 samples, Peak.   444 us (1.2x), Avg.   365 us, Total. 1.095 ms (0.0%)
+[Performance] InitializeOnLoad AdsService                                                                                                             :        3 samples, Peak.  4.39 ms (1.6x), Avg.  2.76 ms, Total. 8.295 ms (0.0%)
+[Performance] InitializeOnLoad EditorGameServicesAnalytics                                                                                            :        3 samples, Peak.  2.96 ms (2.0x), Avg.  1.47 ms, Total. 4.407 ms (0.0%)
+[Performance] InitializeOnLoad UDPService                                                                                                             :        3 samples, Peak.   477 us (1.3x), Avg.   354 us, Total. 1.063 ms (0.0%)
+[Performance] InitializeOnLoad BuildService                                                                                                           :        3 samples, Peak.   408 us (1.5x), Avg.   263 us, Total. 790.1 us (0.0%)
+[Performance] InitializeOnLoad ServicesRepository                                                                                                     :        3 samples, Peak.  2.40 us (1.5x), Avg.  1.60 us, Total. 4.800 us (0.0%)
+[Performance] InitializeOnLoad PurchasingService                                                                                                      :        3 samples, Peak.  7.20 ms (1.1x), Avg.  6.27 ms, Total. 18.82 ms (0.0%)
+[Performance] InitializeOnLoad AnalyticsService                                                                                                       :        3 samples, Peak.   221 us (1.1x), Avg.   200 us, Total. 599.4 us (0.0%)
+[Performance] InitializeOnLoad CrashService                                                                                                           :        3 samples, Peak.   300 us (1.3x), Avg.   226 us, Total. 676.7 us (0.0%)
+[Performance] InitializeOnLoad SearchWindow                                                                                                           :        3 samples, Peak.   192 us (1.2x), Avg.   154 us, Total. 460.9 us (0.0%)
+[Performance] InitializeOnLoad CustomIndexers                                                                                                         :        3 samples, Peak.  25.1 ms (1.1x), Avg.  23.2 ms, Total. 69.64 ms (0.1%)
+[Performance] InitializeOnLoad SearchMonitor                                                                                                          :        3 samples, Peak.  1.91 ms (1.4x), Avg.  1.41 ms, Total. 4.227 ms (0.0%)
+[Performance] InitializeOnLoad ParameterControllerEditor                                                                                              :        3 samples, Peak.  35.6 us (1.1x), Avg.  33.7 us, Total. 101.0 us (0.0%)
+[Performance] InitializeOnLoad LayerSettingsWindow                                                                                                    :        3 samples, Peak.  89.7 us (2.0x), Avg.  44.1 us, Total. 132.2 us (0.0%)
+[Performance] InitializeOnLoad PackageManagerHookGUIDConverter.RegisterPackagesEventHandler                                                           :        3 samples, Peak.   968 us (2.3x), Avg.   425 us, Total. 1.276 ms (0.0%)
+[Performance] InitializeOnLoad EditorDragAndDrop.RegisterEditorClient                                                                                 :        3 samples, Peak.   723 us (1.6x), Avg.   460 us, Total. 1.381 ms (0.0%)
+[Performance] InitializeOnLoad EditorEventCallbacks.InitializeFontAssetResourceChangeCallBacks                                                        :        3 samples, Peak.  3.06 ms (1.6x), Avg.  1.91 ms, Total. 5.729 ms (0.0%)
+[Performance] InitializeOnLoad SceneTemplateService.Init                                                                                              :        3 samples, Peak.  3.00 ms (1.6x), Avg.  1.84 ms, Total. 5.514 ms (0.0%)
+[Performance] InitializeOnLoad DiagnosticSwitchesConsoleMessage.Init                                                                                  :        3 samples, Peak.  11.4 ms (1.5x), Avg.  7.52 ms, Total. 22.55 ms (0.0%)
+[Performance] InitializeOnLoad ScopedRegistryAddedPopup.SubscribeToRegistriesAdded                                                                    :        3 samples, Peak.  29.8 ms (1.6x), Avg.  18.6 ms, Total. 55.91 ms (0.1%)
+[Performance] InitializeOnLoad ToolShortcutContext.Init                                                                                               :        3 samples, Peak.   422 us (1.6x), Avg.   271 us, Total. 813.9 us (0.0%)
+[Performance] InitializeOnLoad PackageManagerWindow.EditorInitializedInSafeMode                                                                       :        3 samples, Peak.   301 us (1.2x), Avg.   252 us, Total. 757.1 us (0.0%)
+[Performance] InitializeOnLoad SceneVisibilityManager.Initialize                                                                                      :        3 samples, Peak.  6.15 ms (2.2x), Avg.  2.74 ms, Total. 8.225 ms (0.0%)
+[Performance] InitializeOnLoad SceneViewMotion.RegisterShortcutContexts                                                                               :        3 samples, Peak.   285 us (1.3x), Avg.   213 us, Total. 637.8 us (0.0%)
+[Performance] InitializeOnLoad RectSelection.RegisterShortcutContext                                                                                  :        3 samples, Peak.   362 us (1.2x), Avg.   294 us, Total. 883.5 us (0.0%)
+[Performance] InitializeOnLoad SysrootManager.Initialize                                                                                              :        3 samples, Peak.   683 us (1.3x), Avg.   544 us, Total. 1.632 ms (0.0%)
+[Performance] InitializeOnLoad EditorWindow.Initialize                                                                                                :        3 samples, Peak.   803 us (1.5x), Avg.   530 us, Total. 1.590 ms (0.0%)
+[Performance] InitializeOnLoad MemoryProfilerCompilationGuard.InjectCompileGuard                                                                      :        3 samples, Peak.   599 us (1.6x), Avg.   370 us, Total. 1.109 ms (0.0%)
+[Performance] InitializeOnLoad AssetPostprocessingInternal.RefreshCustomDependencies                                                                  :        3 samples, Peak.  4.36 ms (1.3x), Avg.  3.34 ms, Total. 10.01 ms (0.0%)
+[Performance] AssemblyReloadEvents.afterAssemblyReload: UnityEditor.SceneTemplate.SceneTemplateService.AfterAssemblyReload                            :        3 samples, Peak.  26.7 ms (2.5x), Avg.  10.8 ms, Total. 32.30 ms (0.1%)
+[Performance] ProcessService.EditorAfterLoadAllAssemblies                                                                                             :        3 samples, Peak.   526 us (1.2x), Avg.   428 us, Total. 1.285 ms (0.0%)
+[Performance] Application.ReadLicenseInfo                                                                                                             :        1 samples, Peak.  15.8 ms (1.0x), Avg.  15.8 ms, Total. 15.78 ms (0.0%)
+[Performance] Application.InitialRefresh                                                                                                              :        1 samples, Peak.  12.4 s (1.0x), Avg.  12.4 s, Total. 12.39 s (25.5%)
+[Performance] Compiling Scripts                                                                                                                       :        1 samples, Peak.  1.39 s (1.0x), Avg.  1.39 s, Total. 1.388 s (2.9%)
+[Performance] AssemblyReloadEvents.beforeAssemblyReload: UnityEditor.SceneTemplate.SceneTemplateService.BeforeAssemblyReload                          :        2 samples, Peak.   554 us (1.2x), Avg.   474 us, Total. 947.3 us (0.0%)
+[Performance] InitializeOnLoad InputSystem                                                                                                            :        2 samples, Peak.  83.2 ms (1.1x), Avg.  72.4 ms, Total. 144.8 ms (0.3%)
+[Performance] InitializeOnLoad TouchSimulation                                                                                                        :        2 samples, Peak.   190 us (1.0x), Avg.   187 us, Total. 373.6 us (0.0%)
+[Performance] InitializeOnLoad BurstLoader                                                                                                            :        2 samples, Peak.  2.32 ms (1.1x), Avg.  2.20 ms, Total. 4.397 ms (0.0%)
+[Performance] InitializeOnLoad ShadowCasterGroup2DManager                                                                                             :        2 samples, Peak.   140 us (1.1x), Avg.   122 us, Total. 244.0 us (0.0%)
+[Performance] InitializeOnLoad OnDomainReload                                                                                                         :        2 samples, Peak.   447 us (1.0x), Avg.   435 us, Total. 870.2 us (0.0%)
+[Performance] InitializeOnLoad EditorInitialize                                                                                                       :        8 samples, Peak.  25.4 ms (4.1x), Avg.  6.18 ms, Total. 49.40 ms (0.1%)
+[Performance] InitializeOnLoad CanvasesAndTheirOwners                                                                                                 :        2 samples, Peak.   336 us (1.2x), Avg.   273 us, Total. 545.0 us (0.0%)
+[Performance] InitializeOnLoad PrefabLayoutRebuilder                                                                                                  :        2 samples, Peak.   408 us (1.2x), Avg.   337 us, Total. 673.6 us (0.0%)
+[Performance] InitializeOnLoad BackgroundWatcher                                                                                                      :        2 samples, Peak.   238 us (1.2x), Avg.   192 us, Total. 383.2 us (0.0%)
+[Performance] InitializeOnLoad UnityTestProtocolStarter                                                                                               :        2 samples, Peak.   584 us (1.3x), Avg.   456 us, Total. 912.7 us (0.0%)
+[Performance] InitializeOnLoad TestStarter                                                                                                            :        2 samples, Peak.  15.4 ms (1.1x), Avg.  14.5 ms, Total. 29.10 ms (0.1%)
+[Performance] InitializeOnLoad RerunCallbackInitializer                                                                                               :        2 samples, Peak.  8.64 ms (1.7x), Avg.  5.22 ms, Total. 10.45 ms (0.0%)
+[Performance] InitializeOnLoad WorkbenchSampleSetup                                                                                                   :        2 samples, Peak.   391 us (1.1x), Avg.   352 us, Total. 704.3 us (0.0%)
+[Performance] InitializeOnLoad InputAccessDependencyValidation                                                                                        :        2 samples, Peak.  77.0 us (1.0x), Avg.  75.6 us, Total. 151.1 us (0.0%)
+[Performance] InitializeOnLoad FormalWorkspaces                                                                                                       :        2 samples, Peak.  63.4 us (1.0x), Avg.  61.0 us, Total. 122.1 us (0.0%)
+[Performance] InitializeOnLoad InputEditorContext                                                                                                     :        2 samples, Peak.   410 us (1.1x), Avg.   378 us, Total. 756.9 us (0.0%)
+[Performance] InitializeOnLoad ATEditorWorkbenchModule                                                                                                :        2 samples, Peak.  2.28 ms (1.2x), Avg.  1.96 ms, Total. 3.914 ms (0.0%)
+[Performance] InitializeOnLoad ActionTagOptions                                                                                                       :        2 samples, Peak.   384 us (1.0x), Avg.   384 us, Total. 768.8 us (0.0%)
+[Performance] InitializeOnLoad ActionWorkbenchModule                                                                                                  :        2 samples, Peak.  1.26 ms (1.1x), Avg.  1.10 ms, Total. 2.194 ms (0.0%)
+[Performance] InitializeOnLoad Report                                                                                                                 :        2 samples, Peak.   116 ms (2.0x), Avg.  59.6 ms, Total. 119.2 ms (0.2%)
+[Performance] InitializeOnLoad ProbeGIBaking                                                                                                          :        2 samples, Peak.  3.38 ms (1.0x), Avg.  3.37 ms, Total. 6.745 ms (0.0%)
+[Performance] InitializeOnLoad FilterWindow                                                                                                           :        2 samples, Peak.  59.2 us (1.0x), Avg.  57.7 us, Total. 115.5 us (0.0%)
+[Performance] InitializeOnLoad RealtimeProbeSubdivisionDebug                                                                                          :        2 samples, Peak.   368 us (1.5x), Avg.   238 us, Total. 476.5 us (0.0%)
+[Performance] InitializeOnLoad CinemachineStoryboardMute                                                                                              :        2 samples, Peak.   552 us (1.2x), Avg.   472 us, Total. 943.8 us (0.0%)
+[Performance] InitializeOnLoad SaveDuringPlay                                                                                                         :        2 samples, Peak.   114 us (1.1x), Avg.   102 us, Total. 203.5 us (0.0%)
+[Performance] InitializeOnLoad CollectGizmoDrawers                                                                                                    :        2 samples, Peak.  34.3 ms (1.1x), Avg.  31.5 ms, Total. 63.01 ms (0.1%)
+[Performance] InitializeOnLoad CinemachineScreenComposerGuidesGlobalDraggable                                                                         :        2 samples, Peak.   408 us (1.0x), Avg.   395 us, Total. 790.7 us (0.0%)
+[Performance] InitializeOnLoad CinemachineEditorAnalytics                                                                                             :        2 samples, Peak.  65.8 us (1.0x), Avg.  63.4 us, Total. 126.7 us (0.0%)
+[Performance] InitializeOnLoad CreateRigWithUndo                                                                                                      :        2 samples, Peak.   209 us (1.1x), Avg.   194 us, Total. 387.3 us (0.0%)
+[Performance] InitializeOnLoad CreatePipelineWithUndo                                                                                                 :        2 samples, Peak.   193 us (1.0x), Avg.   190 us, Total. 380.4 us (0.0%)
+[Performance] InitializeOnLoad SyncCacheEnabledSetting                                                                                                :        2 samples, Peak.   794 us (1.0x), Avg.   761 us, Total. 1.522 ms (0.0%)
+[Performance] InitializeOnLoad CinemachineColliderPrefs                                                                                               :        2 samples, Peak.   380 us (1.3x), Avg.   301 us, Total. 601.7 us (0.0%)
+[Performance] InitializeOnLoad RigEffectorRenderer                                                                                                    :        2 samples, Peak.  2.54 ms (1.0x), Avg.  2.45 ms, Total. 4.908 ms (0.0%)
+[Performance] InitializeOnLoad BoneRendererUtils                                                                                                      :        2 samples, Peak.   201 ms (1.3x), Avg.   160 ms, Total. 319.6 ms (0.7%)
+[Performance] Menu.BuildRegisteredMenuInterfaces                                                                                                      :        2 samples, Peak.   107 ms (2.0x), Avg.  53.6 ms, Total. 107.2 ms (0.2%)
+[Performance] InitializeOnLoad AnimationWindowUtils                                                                                                   :        2 samples, Peak.  11.9 us (1.3x), Avg.  8.95 us, Total. 17.90 us (0.0%)
+[Performance] InitializeOnLoad RiderScriptEditor                                                                                                      :        2 samples, Peak.  16.3 ms (1.2x), Avg.  13.3 ms, Total. 26.68 ms (0.1%)
+[Performance] InitializeOnLoad CallbackInitializer                                                                                                    :        2 samples, Peak.  3.13 ms (1.9x), Avg.  1.62 ms, Total. 3.249 ms (0.0%)
+[Performance] InitializeOnLoad SpriteEditorWindow                                                                                                     :        2 samples, Peak.   834 us (1.2x), Avg.   672 us, Total. 1.344 ms (0.0%)
+[Performance] InitializeOnLoad VSCodeScriptEditor                                                                                                     :        2 samples, Peak.  11.4 ms (1.3x), Avg.  8.46 ms, Total. 16.91 ms (0.0%)
+[Performance] InitializeOnLoad NodeClassCache                                                                                                         :        2 samples, Peak.  18.6 us (1.4x), Avg.  13.1 us, Total. 26.20 us (0.0%)
+[Performance] InitializeOnLoad ShaderGraphMaterialsUpdater                                                                                            :        4 samples, Peak.   630 us (2.1x), Avg.   306 us, Total. 1.225 ms (0.0%)
+[Performance] InitializeOnLoad EditorToolManager                                                                                                      :        2 samples, Peak.   382 us (1.1x), Avg.   343 us, Total. 685.6 us (0.0%)
+[Performance] InitializeOnLoad Renderer2DAnalytics                                                                                                    :        2 samples, Peak.   153 us (1.2x), Avg.   124 us, Total. 248.2 us (0.0%)
+[Performance] InitializeOnLoad SamplesLinkPackageManagerExtension                                                                                     :        2 samples, Peak.   725 us (1.4x), Avg.   523 us, Total. 1.047 ms (0.0%)
+[Performance] InitializeOnLoad NoiseLib                                                                                                               :        2 samples, Peak.   288 ms (1.4x), Avg.   212 ms, Total. 423.9 ms (0.9%)
+[Performance] InitializeOnLoad PlasticPlugin                                                                                                          :        2 samples, Peak.   502 ms (1.4x), Avg.   355 ms, Total. 709.1 ms (1.5%)
+[Performance] InitializeOnLoad VSUsageUtility                                                                                                         :        2 samples, Peak.   112 ms (2.0x), Avg.  56.8 ms, Total. 113.6 ms (0.2%)
+[Performance] InitializeOnLoad ToolbarBootstrap                                                                                                       :        2 samples, Peak.  1.02 s (1.4x), Avg.   719 ms, Total. 1.438 s (3.0%)
+[Performance] Package.AsyncRequest                                                                                                                    :       13 samples, Peak.  6.22 ms (7.9x), Avg.   785 us, Total. 10.20 ms (0.0%)
+[Performance] InitializeOnLoad VisualStudioEditor                                                                                                     :        2 samples, Peak.  12.1 ms (1.3x), Avg.  9.17 ms, Total. 18.35 ms (0.0%)
+[Performance] InitializeOnLoad TestRunnerApiListener                                                                                                  :        2 samples, Peak.  1.00 ms (1.2x), Avg.   828 us, Total. 1.657 ms (0.0%)
+[Performance] InitializeOnLoad VisualStudioIntegration                                                                                                :        2 samples, Peak.  1.41 ms (1.3x), Avg.  1.08 ms, Total. 2.165 ms (0.0%)
+[Performance] InitializeOnLoad VisualStudioEditor.LegacyVisualStudioCodePackageDisabler                                                               :        2 samples, Peak.  6.74 ms (1.1x), Avg.  6.28 ms, Total. 12.56 ms (0.0%)
+[Performance] InitializeOnLoad MaterialReimporter.RegisterUpgraderReimport                                                                            :        4 samples, Peak.   906 us (2.3x), Avg.   396 us, Total. 1.583 ms (0.0%)
+[Performance] InitializeOnLoad TestJobDataHolder.ResumeRunningJobs                                                                                    :        2 samples, Peak.   214 ms (2.0x), Avg.   108 ms, Total. 216.6 ms (0.4%)
+[Performance] InitializeOnLoad AnalyticsReporter.RegisterCallbacks                                                                                    :        2 samples, Peak.  2.44 ms (1.4x), Avg.  1.71 ms, Total. 3.426 ms (0.0%)
+[Performance] InitializeOnLoad CoreRenderPipelinePreferences.InitPreferenceProviders                                                                  :        2 samples, Peak.  69.3 ms (1.3x), Avg.  53.9 ms, Total. 107.9 ms (0.2%)
+[Performance] InitializeOnLoad VolumeGizmoDrawer.InitVolumeGizmoCallbacks                                                                             :        2 samples, Peak.  1.18 ms (1.4x), Avg.   829 us, Total. 1.657 ms (0.0%)
+[Performance] InitializeOnLoad DebugManagerWindowLifetimeAnalytic.SubscribeToDebugManagerOpenCloseWindows                                             :        2 samples, Peak.  1.55 ms (1.4x), Avg.  1.12 ms, Total. 2.245 ms (0.0%)
+[Performance] InitializeOnLoad lilStartup.lilStartupMethod                                                                                            :        2 samples, Peak.  52.8 ms (1.4x), Avg.  38.6 ms, Total. 77.24 ms (0.2%)
+[Performance] InitializeOnLoad ATEditorWorkspaceDatabase.InitWatcher                                                                                  :        2 samples, Peak.   396 us (1.0x), Avg.   386 us, Total. 771.0 us (0.0%)
+[Performance] InitializeOnLoad ActionTransitionWorkbenchWindow.RegisterEntryPoint                                                                     :        2 samples, Peak.   611 us (1.2x), Avg.   530 us, Total. 1.059 ms (0.0%)
+[Performance] InitializeOnLoad GLogBootstrap.InitOnEditorLoad                                                                                         :        2 samples, Peak.  2.22 ms (1.2x), Avg.  1.87 ms, Total. 3.744 ms (0.0%)
+[Performance] InitializeOnLoad RolePresentationComponent.AutoRegisterPresentationBinder                                                               :        2 samples, Peak.   358 us (1.2x), Avg.   288 us, Total. 575.2 us (0.0%)
+[Performance] DidReloadScriptsCinemachineExtension.OnScriptReload                                                                                     :        2 samples, Peak.  1.55 ms (1.0x), Avg.  1.53 ms, Total. 3.063 ms (0.0%)
+[Performance] DidReloadScriptsCinemachineVirtualCameraBase.OnScriptReload                                                                             :        2 samples, Peak.   283 us (1.1x), Avg.   266 us, Total. 532.5 us (0.0%)
+[Performance] DidReloadScriptsAdvancedDropdownWindow.OnScriptReload                                                                                   :        4 samples, Peak.   404 us (1.2x), Avg.   350 us, Total. 1.399 ms (0.0%)
+[Performance] DidReloadScriptsTestRunnerWindow.CompilationCallback                                                                                    :        2 samples, Peak.   427 us (1.2x), Avg.   347 us, Total. 693.7 us (0.0%)
+[Performance] DidReloadScriptsTestListCache.ScriptReloaded                                                                                            :        2 samples, Peak.  2.61 ms (1.9x), Avg.  1.41 ms, Total. 2.813 ms (0.0%)
+[Performance] DidReloadScriptsVolumeComponentEditor.OnEditorReload                                                                                    :        2 samples, Peak.  32.1 ms (1.1x), Avg.  28.3 ms, Total. 56.68 ms (0.1%)
+[Performance] DidReloadScriptsDebugWindow.OnEditorReload                                                                                              :        2 samples, Peak.  8.44 ms (1.2x), Avg.  7.28 ms, Total. 14.55 ms (0.0%)
+[Performance] DidReloadScriptsLookDev.OnEditorReload                                                                                                  :        2 samples, Peak.   452 us (1.1x), Avg.   398 us, Total. 796.4 us (0.0%)
+[Performance] AssemblyReloadEvents.afterAssemblyReload: Game.Editor.ActionConfig.ActionTagOptions.InvalidateCache                                     :        2 samples, Peak.   522 us (1.5x), Avg.   357 us, Total. 713.4 us (0.0%)
+[Performance] CinemachineSettings.OnPostprocessAllAssets                                                                                              :        6 samples, Peak.   448 us (1.9x), Avg.   240 us, Total. 1.438 ms (0.0%)
+[Performance] UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets                                                               :        6 samples, Peak.  1.82 ms (2.1x), Avg.   853 us, Total. 5.118 ms (0.0%)
+[Performance] SyncVS.PostprocessSyncProject                                                                                                           :        3 samples, Peak.  22.3 ms (1.6x), Avg.  13.7 ms, Total. 41.01 ms (0.1%)
+[Performance] Application.ImportPackagesAndSetTemplateWhenCreatingProject                                                                             :        1 samples, Peak.  22.1 ms (1.0x), Avg.  22.1 ms, Total. 22.11 ms (0.0%)
+[Performance] Application.SyncCurrentColorSpace                                                                                                       :        1 samples, Peak.  1.13 s (1.0x), Avg.  1.13 s, Total. 1.128 s (2.3%)
+[Performance] Application.OnUsbDevicesChanged                                                                                                         :        1 samples, Peak.  4.65 ms (1.0x), Avg.  4.65 ms, Total. 4.650 ms (0.0%)
+[Performance] Application.AssetInstanceCacheUpdate                                                                                                    :        1 samples, Peak.   700 ns (1.0x), Avg.   700 ns, Total. 700.0 ns (0.0%)
+[Performance] Application.UnityExtensions.Initialize                                                                                                  :        1 samples, Peak.  29.8 ms (1.0x), Avg.  29.8 ms, Total. 29.77 ms (0.1%)
+[Performance] CodeEditorProjectSync.SyncEditorProject                                                                                                 :        1 samples, Peak.  1.19 s (1.0x), Avg.  1.19 s, Total. 1.188 s (2.4%)
+[Performance] Application.ExecuteStartups                                                                                                             :        1 samples, Peak.   169 ms (1.0x), Avg.   169 ms, Total. 168.7 ms (0.3%)
+[Performance] Menu.RegisterMenuInterface                                                                                                              :       26 samples, Peak.  4.20 us (7.9x), Avg.   531 ns, Total. 13.80 us (0.0%)
+[Performance] Gizmo.RebuildRenderers                                                                                                                  :        4 samples, Peak.   165 ms (3.8x), Avg.  43.0 ms, Total. 172.1 ms (0.4%)
+[Performance] Gizmo.AddGizmoRenderers                                                                                                                 :      408 samples, Peak.  2.21 ms (65.1x), Avg.  34.0 us, Total. 13.86 ms (0.0%)
+[Performance] Application.editorInitializingProject                                                                                                   :        1 samples, Peak.  32.5 us (1.0x), Avg.  32.5 us, Total. 32.50 us (0.0%)
+[Performance] Application.FinishLoadingProject                                                                                                        :        1 samples, Peak.   265 ms (1.0x), Avg.   265 ms, Total. 265.1 ms (0.5%)
+[Performance] Application.InitializeMenu                                                                                                              :        1 samples, Peak.   117 ms (1.0x), Avg.   117 ms, Total. 117.1 ms (0.2%)
+[Performance] Menu.RebuildAll                                                                                                                         :        1 samples, Peak.   117 ms (1.0x), Avg.   117 ms, Total. 117.1 ms (0.2%)
+[Performance] Menu.FilterMenuItem                                                                                                                     :     1027 samples, Peak.   618 us (272.9x), Avg.  2.26 us, Total. 2.326 ms (0.0%)
+[Performance] UpdateAllMenus                                                                                                                          :        1 samples, Peak.  1.75 ms (1.0x), Avg.  1.75 ms, Total. 1.752 ms (0.0%)
+[Performance] Menu.RebuildOSMainMenu                                                                                                                  :        1 samples, Peak.  7.14 ms (1.0x), Avg.  7.14 ms, Total. 7.144 ms (0.0%)
+[Performance] EditorSceneManager.sceneClosing: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneClosing                                    :        6 samples, Peak.   980 us (4.4x), Avg.   220 us, Total. 1.323 ms (0.0%)
+[Performance] GUIView.RepaintAll.PlayerLoopController                                                                                                 :   106369 samples, Peak.  50.1 us (194.6x), Avg.   257 ns, Total. 27.39 ms (0.1%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneTemplate.SceneTemplateService.OnNewSceneCreated                                    :        3 samples, Peak.   589 us (2.1x), Avg.   280 us, Total. 841.3 us (0.0%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnNewSceneCreated                              :        3 samples, Peak.   472 us (2.0x), Avg.   234 us, Total. 701.4 us (0.0%)
+[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneManagement.StageNavigationManager.OnNewSceneCreated                                :        3 samples, Peak.   110 us (1.9x), Avg.  57.7 us, Total. 173.1 us (0.0%)
+[Performance] Application.InvokeFinishedLoadingProject                                                                                                :        1 samples, Peak.  46.8 ms (1.0x), Avg.  46.8 ms, Total. 46.82 ms (0.1%)
+[Performance] ProcessService.OnProjectLoaded                                                                                                          :        1 samples, Peak.   147 us (1.0x), Avg.   147 us, Total. 147.2 us (0.0%)
+[Performance] VersionControl.Task.Wait                                                                                                                :        1 samples, Peak.  17.3 us (1.0x), Avg.  17.3 us, Total. 17.30 us (0.0%)
+[Performance] Application.InvokeProjectWasLoaded                                                                                                      :        1 samples, Peak.  87.2 us (1.0x), Avg.  87.2 us, Total. 87.20 us (0.0%)
+[Performance] Application.Message                                                                                                                     :   106386 samples, Peak.   181 us (1029.3x), Avg.   176 ns, Total. 18.68 ms (0.0%)
+[Performance] Application.Message.Timer                                                                                                               :       35 samples, Peak.  20.6 us (2.3x), Avg.  8.81 us, Total. 308.2 us (0.0%)
+[Performance] Application.Message.WM_0031F                                                                                                            :        1 samples, Peak.  14.3 us (1.0x), Avg.  14.3 us, Total. 14.30 us (0.0%)
+[Performance] Application.Tick                                                                                                                        :   106385 samples, Peak.  5.35 s (25260.3x), Avg.   212 us, Total. 22.54 s (46.5%)
+[Performance] CheckLicensingClient                                                                                                                    :        4 samples, Peak.  30.6 us (1.6x), Avg.  19.7 us, Total. 78.70 us (0.0%)
+[Performance] CheckLicensingClientNotification                                                                                                        :        4 samples, Peak.  55.4 us (1.7x), Avg.  33.0 us, Total. 132.1 us (0.0%)
+[Performance] Application.TickVersionControl                                                                                                          :   106386 samples, Peak.  76.3 us (277.3x), Avg.   275 ns, Total. 29.28 ms (0.1%)
+[Performance] MonoCompiler.Tick                                                                                                                       :       71 samples, Peak.  2.78 ms (65.5x), Avg.  42.4 us, Total. 3.012 ms (0.0%)
+[Performance] UnityConnect.Tick                                                                                                                       :       11 samples, Peak.  18.7 ms (10.8x), Avg.  1.72 ms, Total. 18.96 ms (0.0%)
+[Performance] UnityVersionControl.Tick                                                                                                                :       11 samples, Peak.  2.10 us (3.7x), Avg.   564 ns, Total. 6.200 us (0.0%)
+[Performance] CurlRequest.Tick                                                                                                                        :      128 samples, Peak.   374 us (84.1x), Avg.  4.45 us, Total. 569.2 us (0.0%)
+[Performance] HubClient.Tick                                                                                                                          :      128 samples, Peak.  1.80 us (7.9x), Avg.   229 ns, Total. 29.30 us (0.0%)
+[Performance] AssetDatabase.Tick                                                                                                                      :      128 samples, Peak.   272 us (113.4x), Avg.  2.40 us, Total. 306.7 us (0.0%)
+[Performance] SceneBackgroundTask.Tick                                                                                                                :       90 samples, Peak.   800 ns (3.2x), Avg.   249 ns, Total. 22.40 us (0.0%)
+[Performance] Scheduler.Tick                                                                                                                          :     1144 samples, Peak.  6.59 ms (448.4x), Avg.  14.7 us, Total. 16.82 ms (0.0%)
+[Performance] RepaintAllProfilerWindows                                                                                                               :       31 samples, Peak.   991 us (22.6x), Avg.  43.9 us, Total. 1.360 ms (0.0%)
+[Performance] PlayerUpdates.Tick                                                                                                                      :      245 samples, Peak.  47.5 us (2.3x), Avg.  20.5 us, Total. 5.015 ms (0.0%)
+[Performance] Application.TickGlobalCallbacks                                                                                                         :   106386 samples, Peak.   455 ms (19385.8x), Avg.  23.4 us, Total. 2.495 s (5.1%)
+[Performance] CoreBusinessMetrics.Tick                                                                                                                :        1 samples, Peak.   106 us (1.0x), Avg.   106 us, Total. 105.5 us (0.0%)
+[Performance] EditorAnalytics.Tick                                                                                                                    :       57 samples, Peak.  26.7 us (36.8x), Avg.   725 ns, Total. 41.30 us (0.0%)
+[Performance] GI.Tick                                                                                                                                 :       11 samples, Peak.   455 ms (10.8x), Avg.  42.0 ms, Total. 461.6 ms (1.0%)
+[Performance] Video.Update                                                                                                                            :   106386 samples, Peak.  40.0 us (173.6x), Avg.   230 ns, Total. 24.51 ms (0.1%)
+[Performance] UnitySynchronization.ExecuteTasks                                                                                                       :       10 samples, Peak.  16.9 us (2.3x), Avg.  7.32 us, Total. 73.20 us (0.0%)
+[Performance] Application.TickPreloadManager                                                                                                          :       31 samples, Peak.  16.1 us (3.2x), Avg.  5.10 us, Total. 158.2 us (0.0%)
+[Performance] Application.TickProgress                                                                                                                :   106386 samples, Peak.  8.16 ms (27735.4x), Avg.   294 ns, Total. 31.29 ms (0.1%)
+[Performance] Application.TickSceneTracker                                                                                                            :   106385 samples, Peak.  1.78 s (20635.0x), Avg.  86.3 us, Total. 9.176 s (18.9%)
+[Performance] EditorApplication.update                                                                                                                :   106385 samples, Peak.  1.78 s (24434.4x), Avg.  72.8 us, Total. 7.749 s (16.0%)
+[Performance] EditorApplication.update: UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter.UpdateWatch                                      :        1 samples, Peak.   134 ms (1.0x), Avg.   134 ms, Total. 134.1 ms (0.3%)
+[Performance] EditorApplication.update: UnityEngine.Rendering.ProbeSubdivisionContext+RealtimeProbeSubdivisionDebug.UpdateRealtimeSubdivisionDebug    :   106386 samples, Peak.  5.27 ms (6921.3x), Avg.   762 ns, Total. 81.03 ms (0.2%)
+[Performance] EditorApplication.update: Unity.PlasticSCM.Editor.Hub.ProcessCommand.RunOnceWhenAccessTokenIsInitialized                                :   106386 samples, Peak.   431 us (600.4x), Avg.   718 ns, Total. 76.39 ms (0.2%)
+[Performance] EditorApplication.update: Unity.PlasticSCM.Editor.CollabMigration.MigrateCollabProject.RunOnceWhenAccessTokenAndProjectIdAreInitialized :   106386 samples, Peak.   185 us (585.6x), Avg.   316 ns, Total. 33.65 ms (0.1%)
+[Performance] EditorApplication.update: callback in UnityEditor.Rendering.Universal.MaterialReimporter                                                :   106386 samples, Peak.  2.25 ms (2227.3x), Avg.  1.01 us, Total. 107.5 ms (0.2%)
+[Performance] EditorApplication.update: UnityEditor.PackageManager.UI.Internal.ApplicationProxy.OnUpdate                                              :   106386 samples, Peak.   791 us (843.2x), Avg.   938 ns, Total. 99.80 ms (0.2%)
+[Performance] EditorApplication.update: UnityEditor.SceneManagement.StageNavigationManager.Update                                                     :   106386 samples, Peak.   586 us (2384.3x), Avg.   246 ns, Total. 26.16 ms (0.1%)
+[Performance] ConsoleLog.Tick                                                                                                                         :       70 samples, Peak.   452 us (38.9x), Avg.  11.6 us, Total. 814.7 us (0.0%)
+[Performance] HierarchyWindow.Tick                                                                                                                    :       90 samples, Peak.  1.41 ms (31.9x), Avg.  44.2 us, Total. 3.977 ms (0.0%)
+[Performance] EditorApplication.hierarchyChanged: Unity.UIElements.Editor.UIDocumentHierarchyWatcher.OnHierarchyChanged                               :       10 samples, Peak.   357 us (5.8x), Avg.  61.8 us, Total. 618.4 us (0.0%)
+[Performance] EditorApplication.hierarchyChanged: UnityEditor.Animations.Rigging.BoneRendererUtils.OnHierarchyChanged                                 :       10 samples, Peak.   394 us (5.4x), Avg.  72.7 us, Total. 726.8 us (0.0%)
+[Performance] Inspector.Tick                                                                                                                          :       90 samples, Peak.   292 ms (60.6x), Avg.  4.81 ms, Total. 433.2 ms (0.9%)
+[Performance] EditorApplication.delayCall: UnityEditor.ShortcutManagement.ShortcutIntegration.EnsureShortcutsAreInitialized                           :        2 samples, Peak.  19.2 ms (1.4x), Avg.  13.7 ms, Total. 27.43 ms (0.1%)
+[Performance] EditorApplication.delayCall: UnityEngine.InputSystem.InputSystem.SetUpRemotingInternal                                                  :        2 samples, Peak.  14.5 ms (1.9x), Avg.  7.73 ms, Total. 15.46 ms (0.0%)
+[Performance] EditorApplication.delayCall: callback in UnityEngine.InputSystem.EnhancedTouch.TouchSimulation                                          :        2 samples, Peak.   994 us (1.8x), Avg.   544 us, Total. 1.089 ms (0.0%)
+[Performance] EditorApplication.delayCall: ActionSystem.Samples.Editor.WorkbenchSampleSetup.ConfigureProfiles                                         :        2 samples, Peak.  12.4 ms (1.5x), Avg.  8.48 ms, Total. 16.96 ms (0.0%)
+[Performance] EditorApplication.delayCall: ActionSystem.Editor.InputAccessDependencyValidation.ReportAll                                              :        2 samples, Peak.   240 ms (1.3x), Avg.   183 ms, Total. 365.5 ms (0.8%)
+[Performance] EditorApplication.delayCall: Game.GamePlay.ActionSystemIntegration.Editor.FormalWorkspaces.UseProjectCatalog                            :        2 samples, Peak.   348 us (1.1x), Avg.   331 us, Total. 662.9 us (0.0%)
+[Performance] EditorApplication.delayCall: callback in UnityEditor.EditorTools.ToolShortcutContext                                                    :        2 samples, Peak.  2.17 ms (1.6x), Avg.  1.39 ms, Total. 2.783 ms (0.0%)
+[Performance] EditorApplication.delayCall: callback in UnityEditor.SceneVisibilityManager                                                             :        2 samples, Peak.   428 us (1.6x), Avg.   270 us, Total. 540.8 us (0.0%)
+[Performance] EditorApplication.delayCall: callback in UnityEditor.SceneViewMotion                                                                    :        2 samples, Peak.   840 us (1.3x), Avg.   656 us, Total. 1.312 ms (0.0%)
+[Performance] EditorApplication.delayCall: callback in UnityEditor.RectSelection                                                                      :        2 samples, Peak.   131 us (1.2x), Avg.   108 us, Total. 216.5 us (0.0%)
+[Performance] EditorApplication.delayCall: callback in UnityEditor.EditorWindow                                                                       :        2 samples, Peak.  89.5 us (1.3x), Avg.  69.0 us, Total. 138.0 us (0.0%)
+[Performance] Tooltip.Tick                                                                                                                            :      243 samples, Peak.   300 us (100.5x), Avg.  2.99 us, Total. 725.5 us (0.0%)
+[Performance] Application.RequestRepaintForPanels                                                                                                     :   106385 samples, Peak.   593 us (440.6x), Avg.  1.35 us, Total. 143.1 ms (0.3%)
+[Performance] Application.UpdateScene                                                                                                                 :   106385 samples, Peak.   831 ms (21869.4x), Avg.  38.0 us, Total. 4.044 s (8.3%)
+[Performance] Application.UpdateTextureStreaming                                                                                                      :       30 samples, Peak.   800 ns (2.1x), Avg.   383 ns, Total. 11.50 us (0.0%)
+[Performance] Application.UpdateVideoTextures                                                                                                         :       30 samples, Peak.   800 ns (3.3x), Avg.   240 ns, Total. 7.200 us (0.0%)
+[Performance] PackageImporter.Tick                                                                                                                    :       69 samples, Peak.  1.20 us (3.2x), Avg.   380 ns, Total. 26.20 us (0.0%)
+[Performance] InspectorBackground.Tick                                                                                                                :       88 samples, Peak.  1.60 us (4.0x), Avg.   399 ns, Total. 35.10 us (0.0%)
+[Performance] BurstDebug.Tick                                                                                                                         :       30 samples, Peak.  1.60 us (3.0x), Avg.   537 ns, Total. 16.10 us (0.0%)
+[Performance] Application.ChangeLayoutIfNeeded                                                                                                        :   106385 samples, Peak.  26.6 us (551.1x), Avg.  48.3 ns, Total. 5.135 ms (0.0%)
+[Performance] AsyncReadManager.ForceCloseFiles                                                                                                        :       17 samples, Peak.   414 us (4.6x), Avg.  90.0 us, Total. 1.530 ms (0.0%)
+[Performance] EditorApplication.update: UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner.ExecuteStep                                            :   106385 samples, Peak.   716 ms (31704.9x), Avg.  22.6 us, Total. 2.403 s (5.0%)
+[Performance] GUIView.RepaintAll.RepaintScene                                                                                                         :       21 samples, Peak.  1.10 us (1.8x), Avg.   605 ns, Total. 12.70 us (0.0%)
+[Performance] Application.Idle                                                                                                                        :        8 samples, Peak.  3.96 ms (1.4x), Avg.  2.81 ms, Total. 22.49 ms (0.0%)
+[Performance] EditorApplication.update: UnityEditor.Rendering.Universal.SceneViewDrawMode.UpdateSceneViewStates                                       :       23 samples, Peak.   376 us (19.4x), Avg.  19.3 us, Total. 444.1 us (0.0%)
+[Performance] EditorApplication.update: UnityEditor.TestTools.TestRunner.EditModeRunnerCallback.DisplayProgressBar                                    :   106366 samples, Peak.   223 us (1126.1x), Avg.   198 ns, Total. 21.09 ms (0.0%)
+[Performance] EditorApplication.update: UnityEditor.TestTools.TestRunner.EditModeRunner.TestConsumer                                                  :   106365 samples, Peak.  1.78 s (42394.3x), Avg.  42.0 us, Total. 4.465 s (9.2%)
+[Performance] EditorSceneManager.sceneOpening: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneOpening                                    :        1 samples, Peak.   176 us (1.0x), Avg.   176 us, Total. 176.2 us (0.0%)
+[Performance] Inspector.InitOrRebuild                                                                                                                 :        3 samples, Peak.   841 us (1.3x), Avg.   653 us, Total. 1.960 ms (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneTemplate.SceneTemplateService.OnSceneOpened                                            :        1 samples, Peak.   246 us (1.0x), Avg.   246 us, Total. 246.5 us (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneOpened                                      :        1 samples, Peak.   132 us (1.0x), Avg.   132 us, Total. 132.5 us (0.0%)
+[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneManagement.StageNavigationManager.OnSceneOpened                                        :        1 samples, Peak.  73.4 us (1.0x), Avg.  73.4 us, Total. 73.40 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged                                                                                                  :        2 samples, Peak.  12.0 ms (1.4x), Avg.  8.32 ms, Total. 16.65 ms (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.PackageManager.UI.Internal.PlayModeDownload.PlayModeStateChanged                    :        4 samples, Peak.   530 us (3.1x), Avg.   170 us, Total. 681.5 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEngine.InputSystem.LowLevel.NativeInputRuntime.OnPlayModeStateChanged                      :        4 samples, Peak.   588 us (1.6x), Avg.   364 us, Total. 1.457 ms (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEngine.Rendering.Universal.ShadowCasterGroup2DManager.OnPlayModeStateChanged               :        4 samples, Peak.   126 us (2.4x), Avg.  52.4 us, Total. 209.5 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.TestTools.TestRunner.PlaymodeLauncher+BackgroundWatcher.OnPlayModeStateChanged      :        4 samples, Peak.   558 us (2.1x), Avg.   271 us, Total. 1.083 ms (0.0%)
+[Performance] EditorApplication.playModeStateChanged: SaveDuringPlay.SaveDuringPlay.OnPlayStateChanged                                                :        4 samples, Peak.  11.6 ms (2.9x), Avg.  4.05 ms, Total. 16.19 ms (0.0%)
+[Performance] EditorApplication.playModeStateChanged: Cinemachine.Editor.CinemachineEditorAnalytics.SendAnalyticsOnPlayEnter                          :        4 samples, Peak.   593 us (2.6x), Avg.   229 us, Total. 914.3 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.SceneManagement.EditorSceneManager.PlayModeStateChangedCallback                     :        4 samples, Peak.   108 us (2.6x), Avg.  41.1 us, Total. 164.3 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.PackageManager.UI.Internal.ApplicationProxy.PlayModeStateChanged                    :        4 samples, Peak.   365 us (2.5x), Avg.   146 us, Total. 582.5 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.SceneVisibilityManager.EditorApplicationPlayModeStateChanged                        :        4 samples, Peak.  66.7 us (2.2x), Avg.  29.9 us, Total. 119.7 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.TestTools.TestRunner.TestRunnerWindow.OnPlayModeStateChanged                        :        4 samples, Peak.   158 us (2.4x), Avg.  66.2 us, Total. 265.0 us (0.0%)
+[Performance] EditorApplication.playModeStateChanged: UnityEditor.TestTools.TestRunner.EditModeRunnerCallback.WaitForExitPlaymode                     :        4 samples, Peak.   300 us (2.6x), Avg.   116 us, Total. 464.4 us (0.0%)
+[Performance] Application.EnterPlayMode                                                                                                               :        1 samples, Peak.  5.34 s (1.0x), Avg.  5.34 s, Total. 5.340 s (11.0%)
+[Performance] Application.Reload                                                                                                                      :        1 samples, Peak.  4.93 s (1.0x), Avg.  4.93 s, Total. 4.928 s (10.2%)
+[Performance] AssemblyReloadEvents.beforeAssemblyReload: UnityEditor.Rendering.Analytics.DebugManagerWindowLifetimeAnalytic.OnBeforeAssemblyReload    :        1 samples, Peak.   595 us (1.0x), Avg.   595 us, Total. 595.0 us (0.0%)
+[Performance] AssemblyReloadEvents.beforeAssemblyReload: UnityEditor.TestTools.TestRunner.EditModeRunnerCallback.BeforeAssemblyReload                 :        1 samples, Peak.  91.4 us (1.0x), Avg.  91.4 us, Total. 91.40 us (0.0%)
+[Performance] AssemblyReloadEvents.beforeAssemblyReload: UnityEditor.TestTools.TestRunner.EditModeRunner.OnBeforeAssemblyReload                       :        1 samples, Peak.   322 us (1.0x), Avg.   322 us, Total. 322.0 us (0.0%)
+[Performance] TimelineAnalyticsProcess.OnProcessScene                                                                                                 :        1 samples, Peak.  3.03 ms (1.0x), Avg.  3.03 ms, Total. 3.029 ms (0.0%)
+[Performance] UnityBuildPostprocessor.OnProcessScene                                                                                                  :        1 samples, Peak.  1.34 ms (1.0x), Avg.  1.34 ms, Total. 1.341 ms (0.0%)
+[Performance] SceneDataContainer.TransformHierarchyChangedSetParentCallback                                                                           :       96 samples, Peak.  26.4 us (20.8x), Avg.  1.27 us, Total. 121.7 us (0.0%)
+[Performance] SceneVisibilityState.IsFlagSetInParents                                                                                                 :      261 samples, Peak.  1.60 us (5.1x), Avg.   312 ns, Total. 81.50 us (0.0%)
+[Performance] Application.ExitPlayMode                                                                                                                :        1 samples, Peak.   104 ms (1.0x), Avg.   104 ms, Total. 103.7 ms (0.2%)
+[Performance] ObjectChangeEvents.changesPublished: UnityEditor.PrefabInstanceChangedListener.OnObjectChanged                                          :        1 samples, Peak.  1.33 ms (1.0x), Avg.  1.33 ms, Total. 1.329 ms (0.0%)
+[Performance] Application.Shutdown.SaveDefaultWindowPreferences                                                                                       :        1 samples, Peak.   143 us (1.0x), Avg.   143 us, Total. 143.1 us (0.0%)
+[Performance] Application.Shutdown.SaveSceneManagerSetup                                                                                              :        1 samples, Peak.   664 us (1.0x), Avg.   664 us, Total. 663.5 us (0.0%)
+[Performance] Application.Shutdown.CleanupAllContainerWindows                                                                                         :        1 samples, Peak.   900 ns (1.0x), Avg.   900 ns, Total. 900.0 ns (0.0%)
+[Performance] EditorApplication.quitting: callback in UnityEditor.TextCore.Text.EditorEventCallbacks                                                  :        1 samples, Peak.  13.7 ms (1.0x), Avg.  13.7 ms, Total. 13.69 ms (0.0%)
+[Performance] Application.Shutdown.PauseProfilerSession                                                                                               :        1 samples, Peak.  57.1 us (1.0x), Avg.  57.1 us, Total. 57.10 us (0.0%)
+[Performance] Application.Shutdown.PauseAssetImportWorkers                                                                                            :        1 samples, Peak.   499 us (1.0x), Avg.   499 us, Total. 498.6 us (0.0%)
+[Performance] Application.Shutdown.SaveAssets                                                                                                         :        1 samples, Peak.   222 ms (1.0x), Avg.   222 ms, Total. 222.3 ms (0.5%)
+[Performance] StateMacroSavedEvent.OnWillSaveAssets                                                                                                   :        1 samples, Peak.   297 us (1.0x), Avg.   297 us, Total. 296.8 us (0.0%)
+[Performance] FlowMacroSavedEvent.OnWillSaveAssets                                                                                                    :        1 samples, Peak.   190 us (1.0x), Avg.   190 us, Total. 190.5 us (0.0%)
+[Performance] AssetModificationProcessor.OnWillSaveAssets                                                                                             :        1 samples, Peak.   367 us (1.0x), Avg.   367 us, Total. 366.8 us (0.0%)
+[Performance] ActionSerializeReferenceSanitizer.OnWillSaveAssets                                                                                      :        1 samples, Peak.  1.41 ms (1.0x), Avg.  1.41 ms, Total. 1.408 ms (0.0%)
+[Performance] BuilderAssetModificationProcessor.OnWillSaveAssets                                                                                      :        1 samples, Peak.   544 us (1.0x), Avg.   544 us, Total. 544.3 us (0.0%)
+[Performance] TerrainModificationProcessor.OnWillSaveAssets                                                                                           :        1 samples, Peak.   820 us (1.0x), Avg.   820 us, Total. 819.9 us (0.0%)
+[Performance] AssetDatabase.ImportAssets                                                                                                              :        3 samples, Peak.   206 ms (3.0x), Avg.  68.6 ms, Total. 205.8 ms (0.4%)
+[Performance] PresetManagerPostProcessor.OnPreprocessAsset                                                                                            :        1 samples, Peak.   460 us (1.0x), Avg.   460 us, Total. 459.8 us (0.0%)
+[Performance] CancelSplashScreenOnAssetChange.OnPreprocessAsset                                                                                       :        1 samples, Peak.   188 us (1.0x), Avg.   188 us, Total. 188.0 us (0.0%)
+[Performance] ShaderGraphAssetPostProcessor.OnPreprocessAsset                                                                                         :        1 samples, Peak.   223 us (1.0x), Avg.   223 us, Total. 223.1 us (0.0%)
+[Performance] ActionTagConfigPostprocessor.OnPostprocessAllAssets                                                                                     :        2 samples, Peak.   345 us (1.0x), Avg.   340 us, Total. 680.9 us (0.0%)
+[Performance] SharedWorkspaceWatcher.OnPostprocessAllAssets                                                                                           :        2 samples, Peak.   242 us (1.0x), Avg.   240 us, Total. 480.1 us (0.0%)
+[Performance] lilShaderContainerAssetPostprocessor.OnPostprocessAllAssets                                                                             :        2 samples, Peak.   619 us (1.0x), Avg.   617 us, Total. 1.233 ms (0.0%)
+[Performance] lilToonAssetPostprocessor.OnPostprocessAllAssets                                                                                        :        2 samples, Peak.   189 us (1.0x), Avg.   187 us, Total. 374.7 us (0.0%)
+[Performance] TMPro_TexturePostProcessor.OnPostprocessAllAssets                                                                                       :        2 samples, Peak.   334 us (1.0x), Avg.   332 us, Total. 663.5 us (0.0%)
+[Performance] AssetPostprocessor.OnPostprocessAllAssets                                                                                               :        2 samples, Peak.   336 us (1.0x), Avg.   335 us, Total. 669.2 us (0.0%)
+[Performance] BuilderAssetPostprocessor.OnPostprocessAllAssets                                                                                        :        2 samples, Peak.  2.80 ms (1.0x), Avg.  2.80 ms, Total. 5.603 ms (0.0%)
+[Performance] ArtifactBrowserPostProcessor.OnPostprocessAllAssets                                                                                     :        2 samples, Peak.   501 us (1.0x), Avg.   498 us, Total. 995.9 us (0.0%)
+[Performance] AssetEvents.OnPostprocessAllAssets                                                                                                      :        4 samples, Peak.   250 us (1.5x), Avg.   164 us, Total. 657.5 us (0.0%)
+[Performance] AudioMixerPostprocessor.OnPostprocessAllAssets                                                                                          :        2 samples, Peak.   387 us (1.0x), Avg.   385 us, Total. 769.8 us (0.0%)
+[Performance] StyleCatalogPostProcessor.OnPostprocessAllAssets                                                                                        :        2 samples, Peak.  36.1 ms (1.0x), Avg.  36.1 ms, Total. 72.28 ms (0.1%)
+[Performance] BuildCatalog                                                                                                                            :        1 samples, Peak.  35.1 ms (1.0x), Avg.  35.1 ms, Total. 35.13 ms (0.1%)
+[Performance] ModelImporterPostProcessor.OnPostprocessAllAssets                                                                                       :        2 samples, Peak.  1.64 ms (1.0x), Avg.  1.63 ms, Total. 3.261 ms (0.0%)
+[Performance] MaterialPostprocessor.OnPostprocessAllAssets                                                                                            :        4 samples, Peak.   671 us (1.0x), Avg.   663 us, Total. 2.654 ms (0.0%)
+[Performance] RetainedModeAssetPostprocessor.OnPostprocessAllAssets                                                                                   :        2 samples, Peak.  3.17 ms (1.0x), Avg.  3.17 ms, Total. 6.343 ms (0.0%)
+[Performance] AssetChangedListener.OnPostprocessAllAssets                                                                                             :        2 samples, Peak.  2.28 ms (1.0x), Avg.  2.28 ms, Total. 4.553 ms (0.0%)
+[Performance] PostProcessor.OnPostprocessAllAssets                                                                                                    :        2 samples, Peak.   375 us (1.0x), Avg.   372 us, Total. 743.7 us (0.0%)
+[Performance] ShaderGraphAssetPostProcessor.OnPostprocessAllAssets                                                                                    :        2 samples, Peak.  1.94 ms (1.0x), Avg.  1.94 ms, Total. 3.880 ms (0.0%)
+[Performance] SpeedTreePostProcessor.OnPostprocessAllAssets                                                                                           :        2 samples, Peak.   253 us (1.0x), Avg.   251 us, Total. 502.8 us (0.0%)
+[Performance] TextAssetPostProcessor.OnPostprocessAllAssets                                                                                           :        2 samples, Peak.   554 us (1.0x), Avg.   552 us, Total. 1.105 ms (0.0%)
+[Performance] SpriteEditorTexturePostprocessor.OnPostprocessAllAssets                                                                                 :        2 samples, Peak.   522 us (1.0x), Avg.   520 us, Total. 1.040 ms (0.0%)
+[Performance] Application.Shutdown.CleanupRenderPipeline                                                                                              :        1 samples, Peak.  3.10 us (1.0x), Avg.  3.10 us, Total. 3.100 us (0.0%)
+[Performance] Application.Shutdown.StopPreloadManager                                                                                                 :        1 samples, Peak.  9.90 ms (1.0x), Avg.  9.90 ms, Total. 9.896 ms (0.0%)
+[Performance] Application.Shutdown.DestroyWorld                                                                                                       :        1 samples, Peak.  1.21 ms (1.0x), Avg.  1.21 ms, Total. 1.214 ms (0.0%)
+[Performance] Application.Shutdown.CleanupAfterLoad                                                                                                   :        1 samples, Peak.  10.4 ms (1.0x), Avg.  10.4 ms, Total. 10.43 ms (0.0%)
+[Performance] Application.Shutdown.Progress                                                                                                           :        1 samples, Peak.  2.40 us (1.0x), Avg.  2.40 us, Total. 2.400 us (0.0%)
+[Performance] Application.Shutdown.GICleanupManagers                                                                                                  :        1 samples, Peak.   447 us (1.0x), Avg.   447 us, Total. 446.9 us (0.0%)
+[Performance] Application.Shutdown.MenuCleanupClass                                                                                                   :        1 samples, Peak.   371 us (1.0x), Avg.   371 us, Total. 370.7 us (0.0%)
+[Performance] Application.Shutdown.ADBSaveStateBeforeShutdown                                                                                         :        1 samples, Peak.  6.20 us (1.0x), Avg.  6.20 us, Total. 6.200 us (0.0%)
+[Performance] Application.Shutdown.RemoteShutdown                                                                                                     :        1 samples, Peak.   900 ns (1.0x), Avg.   900 ns, Total. 900.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupVCProvider                                                                                                  :        1 samples, Peak.  11.6 us (1.0x), Avg.  11.6 us, Total. 11.60 us (0.0%)
+[Performance] Application.Shutdown.InputShutdown                                                                                                      :        1 samples, Peak.   400 ns (1.0x), Avg.   400 ns, Total. 400.0 ns (0.0%)
+[Performance] Application.Shutdown.GizmoManagerDestroy                                                                                                :        1 samples, Peak.   624 us (1.0x), Avg.   624 us, Total. 624.4 us (0.0%)
+[Performance] Application.Shutdown.ProfilerSession                                                                                                    :        1 samples, Peak.   210 us (1.0x), Avg.   210 us, Total. 209.8 us (0.0%)
+[Performance] Application.Shutdown.ReleaseGfxWindowOnAllGUIViews                                                                                      :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupEngine                                                                                                      :        1 samples, Peak.   315 ms (1.0x), Avg.   315 ms, Total. 314.9 ms (0.6%)
+[Performance] Application.Shutdown.CleanupAssetDatabase                                                                                               :        1 samples, Peak.  15.9 ms (1.0x), Avg.  15.9 ms, Total. 15.88 ms (0.0%)
+[Performance] Application.Shutdown.ScriptCompilationCleanUp                                                                                           :        1 samples, Peak.  12.4 ms (1.0x), Avg.  12.4 ms, Total. 12.41 ms (0.0%)
+[Performance] Application.Shutdown.DestroyJobSystem                                                                                                   :        1 samples, Peak.   197 us (1.0x), Avg.   197 us, Total. 197.0 us (0.0%)
+[Performance] Application.Shutdown.CleanupPersistentManager                                                                                           :        1 samples, Peak.  4.54 ms (1.0x), Avg.  4.54 ms, Total. 4.538 ms (0.0%)
+[Performance] Application.Shutdown.CleanupAsyncReadManager                                                                                            :        1 samples, Peak.   296 us (1.0x), Avg.   296 us, Total. 296.1 us (0.0%)
+[Performance] Application.Shutdown.CleanupProgressBar                                                                                                 :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupMono                                                                                                        :        1 samples, Peak.   109 ms (1.0x), Avg.   109 ms, Total. 109.2 ms (0.2%)
+[Performance] Application.Shutdown.CleanupStdConverters                                                                                               :        1 samples, Peak.  8.50 us (1.0x), Avg.  8.50 us, Total. 8.500 us (0.0%)
+[Performance] Application.Shutdown.UnloadAllPlatformSupportModuleNativeDlls                                                                           :        1 samples, Peak.   900 ns (1.0x), Avg.   900 ns, Total. 900.0 ns (0.0%)
+[Performance] Application.Shutdown.UnloadAllPlatformSupportNativeLibraries                                                                            :        1 samples, Peak.   100 ns (1.0x), Avg.   100 ns, Total. 100.0 ns (0.0%)
+[Performance] Application.Shutdown.CleanupAutoDocumentation                                                                                           :        1 samples, Peak.   443 us (1.0x), Avg.   443 us, Total. 443.3 us (0.0%)
+[Performance] Application.Shutdown.ShaderNameManagerDestroy                                                                                           :        1 samples, Peak.  52.9 us (1.0x), Avg.  52.9 us, Total. 52.90 us (0.0%)
+[Performance] Application.Shutdown.CleanupCacheServer                                                                                                 :        1 samples, Peak.   200 ns (1.0x), Avg.   200 ns, Total. 200.0 ns (0.0%)
+[Performance] Application.Shutdown.Virtualization_Shutdown                                                                                            :        1 samples, Peak.   200 ns (1.0x), Avg.   200 ns, Total. 200.0 ns (0.0%)
+[Performance] Application.Shutdown.DevConnections                                                                                                     :        1 samples, Peak.   115 us (1.0x), Avg.   115 us, Total. 114.6 us (0.0%)
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server::Kill -- Server was shutdown
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_CurlRequest]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 29 frames, [8.0 KB-16.0 KB]: 646 frames, [64.0 KB-128.0 KB]: 10 frames, [128.0 KB-256.0 KB]: 3 frames, [256.0 KB-0.5 MB]: 1 frames, [0.5 MB-1.0 MB]: 2 frames, [1.0 MB-2.0 MB]: 1 frames, [2.0 MB-4.0 MB]: 1 frames, [4.0 MB-8.0 MB]: 2 frames, [8.0 MB-16.0 MB]: 2 frames, [64.0 MB-128.0 MB]: 1 frames
+      Initial Block Size 16.0 MB
+      Current Block Size 74.7 MB
+      Peak Allocated Bytes 74.7 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 79.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_AUDIO_FMOD mixer thread]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CoreBusinessMetricsCache]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 8.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_REST Message Handler]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetDatabase.IOService]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 1.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager] x 3
+      Initial Block Size 32.0 MB
+      Current Block Size 32.0 MB
+      Peak Allocated Bytes 2.1 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Profiler.Dispatcher]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 85.5 KB
+      Overflow Count 1
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CurlRequest]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 1.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 1.0 MB
+      Peak Allocated Bytes 1.0 MB
+      Overflow Count 1
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 85.5 KB
+      Overflow Count 1
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 79.2 KB
+      Overflow Count 1
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 79.3 KB
+      Overflow Count 1
+    [ALLOC_TEMP_ReadCacheIndex] x 3
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 483 B
+      Overflow Count 0
+    [ALLOC_TEMP_EnlightenWorker] x 2
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_DirMonitor]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 1.0 MB
+      Peak Allocated Bytes 1.0 MB
+      Overflow Count 2
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 128 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AUDIO_FMOD (WASAPI) feeder thread]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 168 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 128.5 KB
+      Overflow Count 531
+    [ALLOC_TEMP_AUDIO_FMOD stream thread]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 1.0 MB
+      Peak Allocated Bytes 1.0 MB
+      Overflow Count 1
+    [ALLOC_TEMP_BakingJobs.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BakingJobs.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_EditorTaskManager]
+      Initial Block Size 64.0 KB
+      Current Block Size 68.0 KB
+      Peak Allocated Bytes 64.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_HTTP REST Server]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 76 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 7
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_MEMORYPROFILER]
+  Peak usage frame count: [0.5 MB-1.0 MB]: 697 frames, [1.0 MB-2.0 MB]: 1 frames
+  Requested Block Size 1.0 MB
+  Peak Block count 2
+  Peak Allocated memory 1.3 MB
+  Peak Large allocation bytes 0 B
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 1938
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 2
+      Peak Allocated bytes 18.9 MB
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [128.0 MB-256.0 MB]: 698 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 11
+      Peak Allocated memory 158.8 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 4 frames, [8.0 MB-16.0 MB]: 693 frames, [128.0 MB-256.0 MB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 128.0 MB
+      Peak Large allocation bytes 128.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 3
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 24
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 2
+      Peak Allocated bytes 18.9 MB
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 5 frames, [16.0 MB-32.0 MB]: 13 frames, [32.0 MB-64.0 MB]: 680 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 43.2 MB
+      Peak Large allocation bytes 16.0 MB
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 1 frames, [2.0 KB-4.0 KB]: 1 frames, [128.0 KB-256.0 KB]: 3 frames, [256.0 KB-0.5 MB]: 3 frames, [4.0 MB-8.0 MB]: 690 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 6.2 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 3292
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 2
+      Peak Allocated bytes 18.9 MB
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [32.0 MB-64.0 MB]: 4 frames, [64.0 MB-128.0 MB]: 4 frames, [128.0 MB-256.0 MB]: 690 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 51
+      Peak Allocated memory 168.7 MB
+      Peak Large allocation bytes 38.3 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 1 frames, [1.0 KB-2.0 KB]: 1 frames, [128.0 KB-256.0 KB]: 3 frames, [64.0 MB-128.0 MB]: 2 frames, [128.0 MB-256.0 MB]: 691 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 38
+      Peak Allocated memory 143.3 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 2069
+    [ALLOC_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 2
+      Peak Allocated bytes 18.9 MB
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [1.0 MB-2.0 MB]: 8 frames, [4.0 MB-8.0 MB]: 689 frames, [32.0 MB-64.0 MB]: 1 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 20
+      Peak Allocated memory 35.3 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [1.0 KB-2.0 KB]: 2 frames, [8.0 KB-16.0 KB]: 3 frames, [128.0 KB-256.0 KB]: 2 frames, [0.5 MB-1.0 MB]: 690 frames, [1.0 MB-2.0 MB]: 1 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 1.0 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_PROFILER]
+  Peak usage frame count: [0.5 MB-1.0 MB]: 698 frames
+  Requested Block Size 16.0 MB
+  Peak Block count 1
+  Peak Allocated memory 0.6 MB
+  Peak Large allocation bytes 0 B
+    [ALLOC_PROFILER_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 19.3 KB
+[ALLOC_PROFILER_EDITOR]
+  Peak usage frame count: [0-1.0 KB]: 698 frames
+  Requested Block Size 1.0 MB
+  Peak Block count 0
+  Peak Allocated memory 0 B
+  Peak Large allocation bytes 0 B
+    [ALLOC_PROFILER_BUCKET]
+      Large Block size 32.0 MB
+      Used Block count 1
+      Peak Allocated bytes 19.3 KB
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1793096100260,"processId":11260,"allocatedMemory":34776704,"memoryLabels":[{"Default":20391},{"Permanent":15559},{"NewDelete":82216},{"Thread":4229076},{"Manager":28798},{"VertexData":204},{"Geometry":560},{"Texture":176},{"Shader":79556},{"Material":24},{"GfxDevice":57200},{"Animation":296},{"Audio":3928},{"FontEngine":272},{"Physics":513},{"Serialization":948},{"Input":14736},{"JobScheduler":33008},{"Mono":40},{"ScriptingNativeRuntime":191848},{"BaseObject":1627276},{"Resource":1360},{"Renderer":2304},{"Transform":16},{"File":96324},{"WebCam":96},{"Culling":40},{"Terrain":1137},{"Wind":24},{"STL":48},{"String":15665},{"DynamicArray":96884},{"HashMap":4418162},{"Utility":2661634},{"Curl":1424},{"PoolAlloc":1728},{"AI":104},{"TypeTree":4565},{"ScriptManager":640},{"RuntimeInitializeOnLoadManager":80},{"SpriteAtlas":128},{"GI":4552},{"Director":7960},{"CloudService":168},{"WebRequest":688},{"VR":46081},{"SceneManager":568},{"Video":72},{"LazyScriptCache":40},{"NativeArray":12},{"Camera":25},{"Secure":1},{"SerializationCache":1584},{"APIUpdating":11872},{"Subsystems":392},{"VirtualTexturing":57896},{"StaticSafetyDebugInfo":327680},{"EditorGui":56},{"EditorUtility":29271},{"VersionControl":4},{"Undo":704},{"AssetDatabase":20549480},{"RestService":1414},{"EditorGi":376},{"License":3584},{"UnityConnect":25344},{"Collab":593},{"Upm":2032},{"DrivenProperties":96},{"LocalIPC":296},{"ProfilerEditor":10943},{"CoreBusinessMetrics":3852},{"AssetReference":40},{"IPCStream":40}]}

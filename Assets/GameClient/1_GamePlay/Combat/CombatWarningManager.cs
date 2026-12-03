@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using ATEditor;
 using Game.Framework;
+using PlaybackState = global::Game.GamePlay.ActionSystemIntegration.Timeline.PlaybackStateAccess;
 
 namespace Game.GamePlay
 {
@@ -40,7 +41,7 @@ namespace Game.GamePlay
         public bool IsTargetInArea(CharacterEntity target)
         {
             if (target == null || Attacker == null) return false;
-            if (!Attacker.gameObject.activeInHierarchy || (Attacker.ActionPlayer != null && !Attacker.ActionPlayer.IsPlaying))
+            if (!Attacker.gameObject.activeInHierarchy || (PlaybackState.HasPlaybackSource(Attacker) && !PlaybackState.IsPlaying(Attacker)))
                 return false;
 
             Vector3 dirToTarget = target.transform.position - Attacker.transform.position;
@@ -69,7 +70,7 @@ namespace Game.GamePlay
         /// </summary>
         public bool IsPositionInCoverage(Vector3 worldPos)
         {
-            if (Attacker == null || !Attacker.gameObject.activeInHierarchy || (Attacker.ActionPlayer != null && !Attacker.ActionPlayer.IsPlaying))
+            if (Attacker == null || !Attacker.gameObject.activeInHierarchy || (PlaybackState.HasPlaybackSource(Attacker) && !PlaybackState.IsPlaying(Attacker)))
                 return false;
 
             if (CoverageShape == null)
@@ -260,8 +261,8 @@ namespace Game.GamePlay
             }
             else
             {
-                if (Attacker == null || Attacker.ActionPlayer == null) return true;
-                curTime = Attacker.ActionPlayer.CurrentTime;
+                if (!PlaybackState.HasPlaybackSource(Attacker)) return true;
+                curTime = PlaybackState.GetCurrentTime(Attacker);
             }
 
             return curTime >= DirectClashStartTime;
@@ -450,7 +451,7 @@ namespace Game.GamePlay
                     var m = _activeMarkers[i];
                     if (m.Attacker != null && m.Attacker.transform == lockedTrans && m.SignalType == type)
                     {
-                        if (m.Attacker.gameObject.activeInHierarchy && (m.Attacker.ActionPlayer == null || m.Attacker.ActionPlayer.IsPlaying))
+                        if (m.Attacker.gameObject.activeInHierarchy && (!PlaybackState.HasPlaybackSource(m.Attacker) || PlaybackState.IsPlaying(m.Attacker)))
                         {
                             return m;
                         }
@@ -501,7 +502,7 @@ namespace Game.GamePlay
                     var m = _activeMarkers[i];
                     if (m.Attacker != null && m.Attacker.transform == lockedTrans)
                     {
-                        if (m.Attacker.gameObject.activeInHierarchy && (m.Attacker.ActionPlayer == null || m.Attacker.ActionPlayer.IsPlaying))
+                        if (m.Attacker.gameObject.activeInHierarchy && (!PlaybackState.HasPlaybackSource(m.Attacker) || PlaybackState.IsPlaying(m.Attacker)))
                         {
                             return m;
                         }

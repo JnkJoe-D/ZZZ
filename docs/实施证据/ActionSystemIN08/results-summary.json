@@ -1,0 +1,41 @@
+{
+  "scope": "IN-08 定向验收",
+  "editor_cases": [
+    {
+      "name": "CapabilityAnalysis_TracksActualOrdinaryAndHoldMappings",
+      "result": "Passed"
+    },
+    {
+      "name": "GeneratedAccess_InvalidNameAndCollision_DoNotOverwriteExistingCode",
+      "result": "Passed"
+    },
+    {
+      "name": "GeneratedAccess_NoChangeAndPathMove_PreserveTimestampAndMetaGuid",
+      "result": "Passed"
+    },
+    {
+      "name": "GeneratedAccess_TwoRenamesAndReorder_KeepIdentityAndStableOutput",
+      "result": "Passed"
+    }
+  ],
+  "native_runner_result": {
+    "result": "Passed",
+    "total": "1",
+    "passed": "1",
+    "failed": "0",
+    "duration": "1.3081579"
+  },
+  "native_checks": [
+    "PASS 短按不触发Held",
+    "PASS 仅Held的物理状态与一次事件",
+    "PASS Tap取消仍保持真实按住",
+    "PASS 来源禁用重启与原资产隔离",
+    "PASS 业务门控与待执行请求归属"
+  ],
+  "user_feedback": "用户反馈样例测试正常，未细分具体手动用例",
+  "limits": [
+    "原生输入使用Play Mode内虚拟键盘与手动Input System更新，不是硬件注入或完整角色手感验收",
+    "未单列生成文件的独立编译、Editor Undo/重导入交互、跨场景完整角色重启、Player构建和性能测试"
+  ],
+  "fixture_sha256": "25bba08fa23b80e254e8285afde8ea410e702eecfb7953971edbc37422731e5b"
+}

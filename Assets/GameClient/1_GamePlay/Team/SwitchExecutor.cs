@@ -47,6 +47,9 @@ namespace Game.GamePlay
 
         /// <summary> 任务已流逝时间（秒）。 </summary>
         public float ElapsedTime;
+        public IPartyActionRequest ActionRequest;
+        public long SourcePlaybackId;
+        public long ExitPlaybackId;
 
         /// <summary> 退场最大保护超时（秒），超时仍未收到隐藏关键帧则强制完成退场。 </summary>
         public const float MaxSwitchOutTimeout = 2.5f;
@@ -68,7 +71,14 @@ namespace Game.GamePlay
 
         // ─── 字段 ───
         private readonly TeamManager _manager;
-        private readonly SwitchPipeline _pipeline;
+        private SwitchPipeline _pipeline;
+        private bool _subscribed;
+
+        internal void ConfigurePipeline(SwitchPipeline pipeline)
+        {
+            if (_switchOutQueue.Count != 0) throw new System.InvalidOperationException("退场队列非空，不能替换管线。");
+            _pipeline = pipeline ?? SwitchPipeline.CreateDefaultPipeline();
+        }
         private readonly List<SwitchOutTask> _switchOutQueue = new();
 
         /// <summary> 是否有正在进行中的切出任务。 </summary>
@@ -86,18 +96,28 @@ namespace Game.GamePlay
         /// <summary> 订阅全局事件。 </summary>
         public void Subscribe()
         {
+            if (_subscribed) return;
+            _subscribed = true;
             EventCenter.Subscribe<ActionRouteExecuteEvent>(OnActionRouteEvent);
         }
 
         /// <summary> 退订全局事件。 </summary>
         public void Unsubscribe()
         {
+            if (!_subscribed) return;
+            _subscribed = false;
             EventCenter.Unsubscribe<ActionRouteExecuteEvent>(OnActionRouteEvent);
         }
 
         /// <summary> 清空队列与状态（场景切换 / 小队重建时调用）。 </summary>
         public void Reset()
         {
+            if (_manager.ActionAccess != null)
+                foreach (var task in _switchOutQueue)
+                {
+                    task.Phase = SwitchOutPhase.Cancelled;
+                    ClearPending(task.Member?.Entity);
+                }
             _switchOutQueue.Clear();
         }
 
@@ -121,7 +141,13 @@ namespace Game.GamePlay
                 {
                     task.ElapsedTime += deltaTime;
                     var entity = task.Member?.Entity;
-                    bool isActionPlaying = entity != null && entity.ActionPlayer != null && entity.ActionPlayer.IsPlaying;
+                    bool isActionPlaying = false;
+
+                    if (_manager.ActionAccess != null)
+                    {
+                        UpdateActionTask(task);
+                        isActionPlaying = task.ExitPlaybackId != 0 && _manager.ActionAccess.IsPlaybackActive(entity, task.ExitPlaybackId);
+                    }
 
                     // 1. 动作自动托管策略
                     if (task.ExitPolicy == OutgoingExitPolicy.AutoByRoute)
@@ -233,6 +259,9 @@ namespace Game.GamePlay
         public bool RequestSwitch(SwitchType type, RoleEntity sourceEntity, int slotHint = -1, CharacterEntity targetAttacker = null, AttackWarningMarker warningMarker = null)
         {
             if (sourceEntity == null) return false;
+            if (_manager.ActionAccess != null &&
+                (sourceEntity != _manager.LocalCharacter || !sourceEntity.IsControlActive || !_manager.ActionAccess.IsReady(sourceEntity)))
+                return false;
             PartyMember outgoing = _manager.FindPartyMember(sourceEntity);
             if (outgoing == null) return false;
 
@@ -252,12 +281,24 @@ namespace Game.GamePlay
         /// Timeline 事件的回调入口（向下兼容存量配置了 SwitchOutDisableLogic / HideOutgoingRole 的动作）。
         /// 由 TeamManager.HandleTimelineEvent 转发。
         /// </summary>
-        public bool HandleTimelineEvent(RoleEntity sourceEntity, string eventName)
+        public bool HandleTimelineEvent(RoleEntity sourceEntity, string eventName, long playbackId = 0)
         {
             if (sourceEntity == null || string.IsNullOrEmpty(eventName)) return false;
 
             SwitchOutTask task = FindActiveTask(sourceEntity);
             if (task == null) return false;
+            if (task.Member.ActivationVersion != task.CreationVersion) return false;
+            if (_manager.ActionAccess != null)
+            {
+                if ((sourceEntity == _manager.LocalCharacter && sourceEntity.IsControlActive) || playbackId == 0) return false;
+                if (eventName == EventSwitchOutDisableLogic && task.Phase == SwitchOutPhase.Pending)
+                {
+                    // beforePlay 可早于 Controller.Started；使用真实 Runner 身份而非最近一次会话。
+                    if (playbackId <= task.SourcePlaybackId || _manager.ActionAccess.GetPlaybackId(sourceEntity) != playbackId) return false;
+                    task.ExitPlaybackId = playbackId;
+                }
+                else if (playbackId != task.ExitPlaybackId) return false;
+            }
 
             switch (eventName)
             {
@@ -306,7 +347,8 @@ namespace Game.GamePlay
                 Member = member,
                 Phase = SwitchOutPhase.Pending,
                 ExitPolicy = policy,
-                CreationVersion = member.ActivationVersion
+                CreationVersion = member.ActivationVersion,
+                SourcePlaybackId = _manager.ActionAccess?.GetPlaybackId(member.Entity) ?? 0
             });
 
             GLog.Info(LogTags.Team, $"Enqueued switch-out: {member.Config?.Name}, Policy={policy}, Version={member.ActivationVersion}");
@@ -345,10 +387,7 @@ namespace Game.GamePlay
                     // 中断切出动作，回到根动作，时序在切入动作裁决前
                     // 如果切出动作没配转窗口不同切入动作的窗口的话，需要先转到根动作保证切入动作能顺利切入
                     // 如果配了的话，此处可以不转到根动作后续管线也能顺利切换切入动作
-                    if (member.Entity.Config?.ActionRoot != null)
-                    {
-                        member.Entity.ActionController?.PlayRootAction();
-                    }
+                    if (_manager.ActionAccess != null) _manager.ActionAccess.ReturnToRoot(member.Entity);
                 }
 
                 GLog.Info(LogTags.Team, $"Cancelled switch-out: {member.Config?.Name}, wasPlayingExit={wasPlayingExit}");
@@ -360,6 +399,9 @@ namespace Game.GamePlay
         /// <summary> 完成切出任务：隐藏渲染并转入 Standby 状态。 </summary>
         public void CompleteSwitchOut(SwitchOutTask task)
         {
+            if (_manager.ActionAccess != null && (task.Member == null ||
+                task.Member.ActivationVersion != task.CreationVersion || task.Member.Entity == _manager.LocalCharacter))
+            { task.Phase = SwitchOutPhase.Cancelled; return; }
             task.Phase = SwitchOutPhase.Completed;
 
             RoleEntity entity = task.Member?.Entity;
@@ -372,19 +414,16 @@ namespace Game.GamePlay
             }
             entity.Presentation?.SetPresentationVisible(false);
             entity.Presentation?.SetColliderActive(false);
-            entity.SetControlActive(false);
+            _manager.SetMemberInput(entity, false);
 
             // 播放 ActionRoot 使角色回到待机循环（Standby 维护需要）
-            if (entity.Config?.ActionRoot != null)
-            {
-                entity.ActionController?.PlayRootAction();
-            }
+            if (_manager.ActionAccess != null) _manager.ActionAccess.ReturnToRoot(entity);
 
             GLog.Info(LogTags.Team, $"Completed switch-out: {task.Member.Config?.Name}");
         }
 
         // ═══════════════════════════════════════════
-        //  Timeline 事件处理（存量兼容）
+        //  时间轴退场事件处理
         // ═══════════════════════════════════════════
 
         private bool HandleSwitchOutDisableLogic(SwitchOutTask task)
@@ -409,6 +448,47 @@ namespace Game.GamePlay
         // ═══════════════════════════════════════════
         //  辅助方法
         // ═══════════════════════════════════════════
+
+        public void ObserveSwitchOutRequest(RoleEntity role, IPartyActionRequest request)
+        {
+            var task = FindActiveTask(role);
+            if (task != null) task.ActionRequest = request;
+        }
+
+        private void UpdateActionTask(SwitchOutTask task)
+        {
+            var entity = task.Member?.Entity;
+            if (entity == null || entity.LifecycleComponent?.IsDead == true)
+            {
+                task.Phase = SwitchOutPhase.Cancelled;
+                ClearPending(entity);
+                return;
+            }
+            var request = task.ActionRequest;
+            if (task.Phase == SwitchOutPhase.Pending && request?.IsResolved == true)
+            {
+                if (request.Started && request.PlaybackId != 0)
+                {
+                    task.ExitPlaybackId = request.PlaybackId;
+                    task.Phase = SwitchOutPhase.PlayingExit;
+                    entity.Presentation?.SetColliderActive(false);
+                }
+                else GLog.Warning(LogTags.Team, "退场事件未启动动作，继续等待原自动路由：" + request.Reason);
+                task.ActionRequest = null;
+            }
+            if ((task.Phase == SwitchOutPhase.Pending || task.Phase == SwitchOutPhase.PlayingExit) &&
+                task.ElapsedTime >= SwitchOutTask.MaxSwitchOutTimeout)
+            {
+                GLog.Warning(LogTags.Team, "退场请求超时，收束后台角色：" + entity.name);
+                CompleteSwitchOut(task);
+            }
+        }
+
+        private static void ClearPending(RoleEntity entity)
+        {
+            var state = entity?.DataModule?[typeof(SwitchRuntimeData)] as SwitchRuntimeData;
+            state?.Set(nameof(state.IsSwitchOutPending), false);
+        }
 
         private SwitchOutTask FindActiveTask(RoleEntity entity)
         {

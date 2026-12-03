@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 10:11:01Z" end-time="2026-10-14 10:11:02Z" duration="1.0095277">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="265" result="Passed" start-time="2026-10-14 10:11:01Z" end-time="2026-10-14 10:11:02Z" duration="1.009528" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1308" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="265" result="Passed" start-time="2026-10-14 10:11:01Z" end-time="2026-10-14 10:11:02Z" duration="0.281345" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5044" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1313" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-10-14 10:11:01Z" end-time="2026-10-14 10:11:02Z" duration="0.265397" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1314" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-10-14 10:11:01Z" end-time="2026-10-14 10:11:02Z" duration="0.259900" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1157" name="ActionPresentationTests" fullname="ATEditor.Test.ActionPresentationTests" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-14 10:11:01Z" end-time="2026-10-14 10:11:02Z" duration="0.252253" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1165" name="Audio_PlayerLoopSupportsSpeedPauseReuseAndRejectsOldIds" fullname="ATEditor.Test.ActionPresentationTests.Audio_PlayerLoopSupportsSpeedPauseReuseAndRejectsOldIds" methodname="Audio_PlayerLoopSupportsSpeedPauseReuseAndRejectsOldIds" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="79752653" result="Passed" start-time="2026-10-14 10:10:32Z" end-time="2026-10-14 10:10:39Z" duration="6.248937" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1162" name="CacheCapacityIsBoundedPerAsset" fullname="ATEditor.Test.ActionPresentationTests.CacheCapacityIsBoundedPerAsset" methodname="CacheCapacityIsBoundedPerAsset" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="514455873" result="Passed" start-time="2026-10-14 10:10:39Z" end-time="2026-10-14 10:10:39Z" duration="0.010469" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1158" name="DelayedReturnCannotAffectReusedLeaseAndDuplicateReturnIsHarmless" fullname="ATEditor.Test.ActionPresentationTests.DelayedReturnCannotAffectReusedLeaseAndDuplicateReturnIsHarmless" methodname="DelayedReturnCannotAffectReusedLeaseAndDuplicateReturnIsHarmless" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="848369375" result="Passed" start-time="2026-10-14 10:10:39Z" end-time="2026-10-14 10:10:39Z" duration="0.002680" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1159" name="DelayedReturnUsesActionTimeAndFreezesWhenPaused" fullname="ATEditor.Test.ActionPresentationTests.DelayedReturnUsesActionTimeAndFreezesWhenPaused" methodname="DelayedReturnUsesActionTimeAndFreezesWhenPaused" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1872463704" result="Passed" start-time="2026-10-14 10:10:39Z" end-time="2026-10-14 10:10:39Z" duration="0.000773" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1168" name="DestroyingOwnerCleansDetachedInstances" fullname="ATEditor.Test.ActionPresentationTests.DestroyingOwnerCleansDetachedInstances" methodname="DestroyingOwnerCleansDetachedInstances" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1215187230" result="Passed" start-time="2026-10-14 10:10:39Z" end-time="2026-10-14 10:10:44Z" duration="5.649951" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1163" name="ExternalPresentationServicesOverrideDefaultsWithoutTransferringOwnership" fullname="ATEditor.Test.ActionPresentationTests.ExternalPresentationServicesOverrideDefaultsWithoutTransferringOwnership" methodname="ExternalPresentationServicesOverrideDefaultsWithoutTransferringOwnership" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1050981902" result="Passed" start-time="2026-10-14 10:10:44Z" end-time="2026-10-14 10:10:44Z" duration="0.012275" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1161" name="NaturalCompletionReturnsUnfinishedTail" fullname="ATEditor.Test.ActionPresentationTests.NaturalCompletionReturnsUnfinishedTail" methodname="NaturalCompletionReturnsUnfinishedTail" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="673361092" result="Passed" start-time="2026-10-14 10:10:44Z" end-time="2026-10-14 10:10:44Z" duration="0.003509" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1164" name="Particle_PlayerLoopUsesActionClockAndConfiguredActivation" fullname="ATEditor.Test.ActionPresentationTests.Particle_PlayerLoopUsesActionClockAndConfiguredActivation" methodname="Particle_PlayerLoopUsesActionClockAndConfiguredActivation" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1891023581" result="Passed" start-time="2026-10-14 10:10:44Z" end-time="2026-10-14 10:10:50Z" duration="5.766308" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1167" name="ParticleReleaseWaitsForEmissionDurationInsteadOfGuessingLifetime" fullname="ATEditor.Test.ActionPresentationTests.ParticleReleaseWaitsForEmissionDurationInsteadOfGuessingLifetime" methodname="ParticleReleaseWaitsForEmissionDurationInsteadOfGuessingLifetime" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1332034113" result="Passed" start-time="2026-10-14 10:10:50Z" end-time="2026-10-14 10:10:56Z" duration="5.595455" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1160" name="StopReturnsDetachedEffectsAndReplayReusesCache" fullname="ATEditor.Test.ActionPresentationTests.StopReturnsDetachedEffectsAndReplayReusesCache" methodname="StopReturnsDetachedEffectsAndReplayReusesCache" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="208707873" result="Passed" start-time="2026-10-14 10:10:56Z" end-time="2026-10-14 10:10:56Z" duration="0.004214" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1166" name="TracksPlaySeekAndCompleteWithoutGameplayServices" fullname="ATEditor.Test.ActionPresentationTests.TracksPlaySeekAndCompleteWithoutGameplayServices" methodname="TracksPlaySeekAndCompleteWithoutGameplayServices" classname="ATEditor.Test.ActionPresentationTests" runstate="Runnable" seed="1240114805" result="Passed" start-time="2026-10-14 10:10:56Z" end-time="2026-10-14 10:11:02Z" duration="5.810654" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[18:11:01.960] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.5, dt=0, processes=2
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

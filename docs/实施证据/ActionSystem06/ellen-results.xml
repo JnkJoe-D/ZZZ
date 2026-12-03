@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:57Z" duration="6.8231666">
+  <test-suite type="TestSuite" id="1416" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:57Z" duration="6.823167" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1810" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:57Z" duration="6.761019" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22508" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1811" name="GameClient" fullname="GameClient" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:57Z" duration="6.740148" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1812" name="Tests" fullname="GameClient.Tests" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:57Z" duration="6.734665" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1813" name="Editor" fullname="GameClient.Tests.Editor" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:57Z" duration="6.727207" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1464" name="ZZZActionPilotTests" fullname="GameClient.Tests.Editor.ZZZActionPilotTests" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:57Z" duration="6.718861" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1465" name="RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" fullname="GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" methodname="RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" seed="1895223516" result="Failed" label="Error" start-time="2026-10-14 12:12:50Z" end-time="2026-10-14 12:12:54Z" duration="3.645684" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[System.InvalidOperationException : This can only be used during play mode, please use EditorSceneManager.NewScene() instead.]]></message>
+                  <stack-trace><![CDATA[  at (wrapper managed-to-native) UnityEngine.SceneManagement.SceneManager.CreateScene_Injected(string,UnityEngine.SceneManagement.CreateSceneParameters&,UnityEngine.SceneManagement.Scene&)
+  at UnityEngine.SceneManagement.SceneManager.CreateScene (System.String sceneName, UnityEngine.SceneManagement.CreateSceneParameters parameters) [0x00000] in <84fae633fb384fae986669d4f013e8a4>:0 
+  at UnityEngine.SceneManagement.SceneManager.CreateScene (System.String sceneName) [0x00009] in <84fae633fb384fae986669d4f013e8a4>:0 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.BuildScene (System.String folder) [0x00007] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:135 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.CreateAssets (System.String folder) [0x003d2] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:64 
+  at GameClient.Tests.Editor.ZZZActionPilotTests.CreateAssets () [0x00027] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:26 
+  at GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness () [0x0002a] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:45 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1466" name="RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" fullname="GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" methodname="RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" seed="555547013" result="Failed" label="Error" start-time="2026-10-14 12:12:54Z" end-time="2026-10-14 12:12:57Z" duration="3.038879" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.InvalidOperationException : This can only be used during play mode, please use EditorSceneManager.NewScene() instead.]]></message>
+                  <stack-trace><![CDATA[  at (wrapper managed-to-native) UnityEngine.SceneManagement.SceneManager.CreateScene_Injected(string,UnityEngine.SceneManagement.CreateSceneParameters&,UnityEngine.SceneManagement.Scene&)
+  at UnityEngine.SceneManagement.SceneManager.CreateScene (System.String sceneName, UnityEngine.SceneManagement.CreateSceneParameters parameters) [0x00000] in <84fae633fb384fae986669d4f013e8a4>:0 
+  at UnityEngine.SceneManagement.SceneManager.CreateScene (System.String sceneName) [0x00009] in <84fae633fb384fae986669d4f013e8a4>:0 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.BuildScene (System.String folder) [0x00007] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:135 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.CreateAssets (System.String folder) [0x003d2] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:64 
+  at GameClient.Tests.Editor.ZZZActionPilotTests.CreateAssets () [0x00027] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:26 
+  at GameClient.Tests.Editor.ZZZActionPilotTests+<RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds>d__8.MoveNext () [0x0002b] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:62 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46 ]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

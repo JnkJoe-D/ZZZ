@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: QingYI_RouteSet_ToAttack_Rush
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807376797270164
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270165
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807376797270166
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807376797270164
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: fdbc253b744c4144d968c3c5971b8c6c, type: 2}
+    - rid: 6293807376797270165
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6293807376797270167
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270166
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270167
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1

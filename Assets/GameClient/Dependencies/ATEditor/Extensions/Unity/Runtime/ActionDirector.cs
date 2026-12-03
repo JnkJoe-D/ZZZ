@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ATEditor
@@ -26,10 +27,12 @@ namespace ATEditor
         private bool _isDriving;
         private bool _isReleasing;
         private bool _stopRequested;
-        private ActionTimeline _pendingCompletion;
+        private readonly Queue<TimelinePlaybackEvent> _pendingNotifications = new();
+        private bool _isNotifying;
         private float _presentationTimeScale = 1f;
 
         public ActionTimeline Timeline { get => _timeline; set => _timeline = value; }
+        public bool PlayOnEnable { get => _playOnEnable; set => _playOnEnable = value; }
         public bool UpdateAutomatically { get => _updateAutomatically; set => _updateAutomatically = value; }
         public bool IsPlaying => _runner != null && _runner.CurrentState == ActionRunner.State.Playing;
         public bool IsPaused => _runner != null && _runner.CurrentState == ActionRunner.State.Paused;
@@ -63,6 +66,8 @@ namespace ATEditor
         public event Action<ActionTimeline> Started;
         public event Action<ActionTimeline> Completed;
         public event Action<ActionTimeline> Interrupted;
+        /// <summary>带播放身份的通知；在片段调度退出后按发生顺序分发。</summary>
+        public event Action<TimelinePlaybackEvent> PlaybackChanged;
         public event Action<AttackObservation> AttackObserved;
 
         void IAttackObservationHandler.OnObserved(AttackObservation observation) => AttackObserved?.Invoke(observation);
@@ -113,6 +118,12 @@ namespace ATEditor
                 return prepared != null && prepared.Start();
         }
 
+        public bool PlayRequest(TimelinePlaybackRequest request)
+        {
+            using (var prepared = PrepareRequest(request))
+                return prepared != null && prepared.Start();
+        }
+
         /// <summary>准备期间允许创建后端，但不执行开始事件/片段。调用方提交业务后显式 Start；未开始的句柄 Dispose 会取消。</summary>
         public PreparedPlayback Prepare(ActionTimeline timeline, float startTime = 0f, object metadata = null)
         {
@@ -120,10 +131,24 @@ namespace ATEditor
             if (float.IsNaN(startTime) || float.IsInfinity(startTime))
                 throw new ArgumentOutOfRangeException(nameof(startTime));
 
+            // 旧入口保留负起点归零以及宿主当前 Speed 的行为。
+            return PrepareRequest(new TimelinePlaybackRequest(timeline,
+                time: new TimelineTimeParameters(Mathf.Max(0f, startTime), _speed), metadata: metadata));
+        }
+
+        public PreparedPlayback PrepareRequest(TimelinePlaybackRequest request)
+        {
+            if (request == null || request.Timeline == null || !isActiveAndEnabled || _isDriving || _isReleasing)
+                return null;
+
+            var timeline = request.Timeline;
+
             int generation = unchecked(++_generation);
             ReleaseCurrent(interrupted: true);
             // 旧播放结束的回调可以发起新播放，外层请求不再覆盖它。
             if (_generation != generation || !isActiveAndEnabled) return null;
+
+            _speed = request.Time.Speed;
 
             var runner = new ActionRunner(PlayMode.Runtime);
             var defaults = new DirectorDefaultServices(this, GetPool);
@@ -132,7 +157,8 @@ namespace ATEditor
             var context = new ProcessContext(gameObject, PlayMode.Runtime,
                 (type, owner) => provider?.Invoke(type, owner) ?? defaults.GetService(type));
             context.UserData = this;
-            context.PlaybackMetadata = metadata;
+            context.PlaybackMetadata = request.Metadata;
+            context.TransitionCrossfadeOverride = request.Transition.CrossfadeDuration;
             defaults.Context = context;
             // 后端接收真实秒到动作秒的速率；逻辑采样后端接收片段局部速度，避免重复缩放。
             context.SetPresentationPlayback(_presentationTimeScale * _speed, false);
@@ -141,44 +167,45 @@ namespace ATEditor
             _context = context;
             _defaults = defaults;
             runner.OnComplete += () => Finish(runner, timeline);
+            runner.OnStart += () => Publish(Snapshot(context, timeline, TimelinePlaybackPhase.Started));
 
             try
             {
-                Drive(() => runner.Prepare(timeline, context, startTime));
+                Drive(() => runner.Prepare(timeline, context, request.Time.StartTime));
             }
-            catch
+            catch (Exception error)
             {
-                if (_runner == runner) ReleaseCurrent(interrupted: false);
+                Fail(runner, error);
                 throw;
             }
 
-            return _runner == runner ? new PreparedPlayback(this, runner, context, timeline) : null;
+            return _runner == runner ? new PreparedPlayback(this, runner, context) : null;
         }
 
         public sealed class PreparedPlayback : IDisposable
         {
             private readonly ActionDirector _owner;
             private readonly ActionRunner _runner;
-            private readonly ActionTimeline _timeline;
             public ProcessContext Context { get; }
             public long PlaybackId => Context.PlaybackId;
             public bool HasStarted { get; private set; }
             public bool IsReady => _owner != null && _owner._runner == _runner && _runner.CurrentState == ActionRunner.State.Prepared;
-            internal PreparedPlayback(ActionDirector owner, ActionRunner runner, ProcessContext context, ActionTimeline timeline)
-            { _owner = owner; _runner = runner; Context = context; _timeline = timeline; }
+            internal PreparedPlayback(ActionDirector owner, ActionRunner runner, ProcessContext context)
+            { _owner = owner; _runner = runner; Context = context; }
             public bool Start()
             {
                 if (!IsReady || _owner._isDriving || _owner._isReleasing) return false;
-                HasStarted = true;
+                void MarkStarted() => HasStarted = true;
+                _runner.OnStart += MarkStarted;
                 try { _owner.Drive(_runner.BeginPrepared); }
-                catch
+                catch (Exception error)
                 {
-                    if (_owner._runner == _runner) _owner.ReleaseCurrent(false);
+                    _owner.Fail(_runner, error);
                     throw;
                 }
-                if (_owner._runner != _runner) return false;
-                _owner.Started?.Invoke(_timeline);
-                return _owner._runner == _runner;
+                finally { _runner.OnStart -= MarkStarted; }
+                // 已进入的播放即使在回调中完成或被替换，也不是“从未开始”。
+                return HasStarted;
             }
             public void Dispose() { if (IsReady) _owner.Stop(); }
         }
@@ -203,9 +230,15 @@ namespace ATEditor
                     float step = NextStep(runner, remaining);
                     if (step > 0f && remaining - step == remaining)
                         throw new ArgumentOutOfRangeException(nameof(deltaTime), "步长过大，无法在浮点精度内分段推进。");
+                    defaults?.SetLogicStep(step);
                     runner.Tick(step);
                     remaining -= step;
                 } while (remaining > 0f && _runner == runner && runner.CurrentState == ActionRunner.State.Playing && !_stopRequested);
+            }
+            catch (Exception error)
+            {
+                Fail(runner, error);
+                throw;
             }
             finally { EndDrive(); }
         }
@@ -230,11 +263,14 @@ namespace ATEditor
             var runner = _runner;
             if (_isDriving || _isReleasing) return;
             var context = _context;
+            var defaults = _defaults;
             if (context != null) context.IsSeeking = true;
+            defaults?.SetSeeking(true);
             try { Drive(() => runner?.Seek(time, 0f)); }
             finally
             {
                 if (context != null) context.IsSeeking = false;
+                defaults?.SetSeeking(false);
             }
         }
 
@@ -276,29 +312,74 @@ namespace ATEditor
         private void Finish(ActionRunner runner, ActionTimeline timeline)
         {
             if (_runner != runner) return;
+            var notification = Snapshot(_context, timeline, TimelinePlaybackPhase.Completed);
             ReleaseCurrent(interrupted: false);
-            if (_isDriving) _pendingCompletion = timeline;
-            else Completed?.Invoke(timeline);
+            Publish(notification);
         }
 
         private void Drive(Action operation)
         {
+            var runner = _runner;
             _isDriving = true;
             try { operation(); }
+            catch (Exception error)
+            {
+                Fail(runner, error);
+                throw;
+            }
             finally { EndDrive(); }
         }
 
         private void EndDrive()
         {
             _isDriving = false;
-            var completed = _pendingCompletion;
-            _pendingCompletion = null;
             if (_stopRequested)
             {
                 _stopRequested = false;
                 Stop();
             }
-            if (completed != null) Completed?.Invoke(completed);
+            FlushNotifications();
+        }
+
+        private static TimelinePlaybackEvent Snapshot(ProcessContext context, ActionTimeline timeline,
+            TimelinePlaybackPhase phase, Exception error = null)
+        {
+            return new TimelinePlaybackEvent(context.PlaybackId, timeline, context.PlaybackMetadata, phase, error);
+        }
+
+        private void Fail(ActionRunner runner, Exception error)
+        {
+            if (runner == null || _runner != runner) return;
+            var notification = Snapshot(_context, runner.Timeline, TimelinePlaybackPhase.Failed, error);
+            try { ReleaseCurrent(interrupted: false); }
+            finally { Publish(notification); }
+        }
+
+        private void Publish(TimelinePlaybackEvent notification)
+        {
+            _pendingNotifications.Enqueue(notification);
+            if (!_isDriving && !_isReleasing) FlushNotifications();
+        }
+
+        private void FlushNotifications()
+        {
+            if (_isNotifying) return;
+            _isNotifying = true;
+            try
+            {
+                while (_pendingNotifications.Count > 0)
+                {
+                    var notification = _pendingNotifications.Dequeue();
+                    PlaybackChanged?.Invoke(notification);
+                    switch (notification.Phase)
+                    {
+                        case TimelinePlaybackPhase.Started: Started?.Invoke(notification.Timeline); break;
+                        case TimelinePlaybackPhase.Completed: Completed?.Invoke(notification.Timeline); break;
+                        case TimelinePlaybackPhase.Interrupted: Interrupted?.Invoke(notification.Timeline); break;
+                    }
+                }
+            }
+            finally { _isNotifying = false; }
         }
 
         private void ReleaseCurrent(bool interrupted)
@@ -308,6 +389,7 @@ namespace ATEditor
             var context = _context;
             var defaults = _defaults;
             var timeline = runner.Timeline;
+            var notification = Snapshot(context, timeline, TimelinePlaybackPhase.Interrupted);
             _runner = null;
             _context = null;
             _defaults = null;
@@ -325,7 +407,7 @@ namespace ATEditor
                 }
                 finally { _isReleasing = false; }
             }
-            if (interrupted) Interrupted?.Invoke(timeline);
+            if (interrupted) Publish(notification);
         }
 
         public ActionRunner GetRunner() => _runner;

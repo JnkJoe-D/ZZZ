@@ -11,18 +11,19 @@ namespace Game.GamePlay
     public class MonsterAttackTask : Task
     {
         private readonly TreeActionAgent _agent;
-        private readonly ActionConfigAsset _attackAction;
+        private readonly global::ActionSystem.ActionConfigAsset _attackAction;
+        private global::ActionSystem.ActionConfigAsset _actualAction;
 
-        public MonsterAttackTask(TreeActionAgent agent, ActionConfigAsset attackAction) 
+        public MonsterAttackTask(TreeActionAgent agent, global::ActionSystem.ActionConfigAsset nativeAction) 
             : base("MonsterAttackTask")
         {
             _agent = agent;
-            _attackAction = attackAction;
+            _attackAction = nativeAction;
         }
 
-        private ActionConfigAsset _actualAction;
         private double _startTime;
         private bool _hasStartedPlaying;
+        private MonsterAttackIntent _intent;
         private const float TimeoutSeconds = 8.0f;
 
         protected override void DoStart()
@@ -30,7 +31,7 @@ namespace Game.GamePlay
             _actualAction = _attackAction;
             if (_actualAction == null && Blackboard != null && Blackboard.Isset("NextAttackAction"))
             {
-                _actualAction = Blackboard.Get<ActionConfigAsset>("NextAttackAction");
+                _actualAction = Blackboard.Get<global::ActionSystem.ActionConfigAsset>("NextAttackAction");
             }
 
             if (_actualAction == null || _agent.Context == null)
@@ -42,7 +43,7 @@ namespace Game.GamePlay
             _startTime = RootNode.Clock.ElapsedTime;
             _hasStartedPlaying = false;
             _agent.Context.Strategy = MonsterStrategy.Attack;
-            _agent.Context.PendingAttack = _actualAction;
+            _intent = _agent.Context.QueueAttack(_actualAction);
 
             RootNode.Clock.AddUpdateObserver(OnTick);
         }
@@ -57,29 +58,15 @@ namespace Game.GamePlay
             }
 
             // 1. 等待真正开始播放该动作
-            if (!_hasStartedPlaying)
+            if (_agent.ActionAccess != null)
             {
-                if (_agent.CurrentPlayingAction == _actualAction)
-                {
-                    _hasStartedPlaying = true;
-                }
-                else if (RootNode.Clock.ElapsedTime - _startTime >= 3.0f)
-                {
-                    GLog.Warning(LogTags.AI, $"MonsterAttackTask timed out waiting to start {_actualAction?.name}");
-                    Finish(false);
-                    return;
-                }
+                var request = _intent?.Request;
+                if (request != null && request.IsTerminal)
+                { Finish(request.State == MonsterActionState.Completed); return; }
+                _hasStartedPlaying = request?.State == MonsterActionState.Playing;
+                if (!_hasStartedPlaying && RootNode.Clock.ElapsedTime - _startTime >= 3f)
+                { Finish(false); return; }
             }
-            // 2. 确认开始播放后，动作播放结束
-            else
-            {
-                if (_agent.CurrentPlayingAction != _actualAction)
-                {
-                    Finish(true);
-                    return;
-                }
-            }
-
             // 3. 超时保护
             if (RootNode.Clock.ElapsedTime - _startTime >= TimeoutSeconds)
             {
@@ -91,10 +78,7 @@ namespace Game.GamePlay
         private void Finish(bool success)
         {
             RootNode.Clock.RemoveUpdateObserver(OnTick);
-            if (_agent.Context != null && _agent.Context.PendingAttack == _actualAction)
-            {
-                _agent.Context.PendingAttack = null;
-            }
+            _agent.Context?.CancelAttack(_intent);
             Stopped(success);
         }
 

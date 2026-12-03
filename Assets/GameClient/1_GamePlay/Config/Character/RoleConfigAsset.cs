@@ -1,3 +1,4 @@
+using ActionConfigAsset = global::ActionSystem.ActionConfigAsset;
 using Game.Framework;
 using UnityEngine;
 
@@ -6,6 +7,16 @@ namespace Game.GamePlay
     [CreateAssetMenu(fileName = "RoleConfigAsset", menuName = "Config/Role/Role Config")]
     public class RoleConfigAsset : CharacterConfigAsset
     {
+        public override System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetExternalActionConfigs()
+        {
+            foreach (var action in base.GetExternalActionConfigs()) yield return action;
+            if (AssistConfig == null) yield break;
+            if (AssistConfig.ParryStartAction != null) yield return AssistConfig.ParryStartAction;
+            if (AssistConfig.ParryLight?.Action != null) yield return AssistConfig.ParryLight.Action;
+            if (AssistConfig.ParryHeavy?.Action != null) yield return AssistConfig.ParryHeavy.Action;
+            if (AssistConfig.EvasionAidAction != null) yield return AssistConfig.EvasionAidAction;
+        }
+
         [Header("UI")]
         public CharacterUIConfigAsset UIConfig;
         [Header("输入")]
@@ -59,7 +70,7 @@ namespace Game.GamePlay
     public class ParryActionEntry
     {
         [Tooltip("招架反制动作 (如 ParryAid_L / ParryAid_H)")]
-        public ActionConfigAsset Action;
+        public global::ActionSystem.ActionConfigAsset Action;
 
         [HitEffectId]
         [Tooltip("招架反制命中效果 ID (配置失衡值、怪物 Parried 受击表现等，支持 Luban 查表)")]
@@ -79,7 +90,7 @@ namespace Game.GamePlay
         [Header("近战招架起手动作与位移配置 (ParryAidStart)")]
         [Tooltip("招架起手动作配置（ParryAid_Start），切入招架时优先切入此动作")]
         [ShowIf("SupportType", RoleAssistType.ParryAid)]
-        public ActionConfigAsset ParryStartAction;
+        public global::ActionSystem.ActionConfigAsset ParryStartAction;
 
         [Tooltip("招架起手完成举刀防御的准备时长（即时期 a 到时期 b 的时间点 T_ready，单位：秒，推荐 0.2s）")]
         [ShowIf("SupportType", RoleAssistType.ParryAid)]
@@ -97,7 +108,7 @@ namespace Game.GamePlay
         [ShowIf("SupportType", RoleAssistType.ParryAid)]
         public ParryActionEntry ParryHeavy = new ParryActionEntry();
 
-        // 兼容转发：用于外部（如技能点校验）只读获取轻重动作引用
+        // 供技能准入等业务只读获取轻重招架动作。
         public ActionConfigAsset ParryLAction => ParryLight?.Action;
         public ActionConfigAsset ParryHAction => ParryHeavy?.Action;
 
@@ -112,6 +123,6 @@ namespace Game.GamePlay
         [Header("远程回避动作引用 (用于查 TbSkill 消耗/条件)")]
         [Tooltip("回避支援技能动作，对应 TbSkill 配置（通常消耗 1 点支援点数）")]
         [ShowIf("SupportType", RoleAssistType.EvasionAid)]
-        public ActionConfigAsset EvasionAidAction;
+        public global::ActionSystem.ActionConfigAsset EvasionAidAction;
     }
 }

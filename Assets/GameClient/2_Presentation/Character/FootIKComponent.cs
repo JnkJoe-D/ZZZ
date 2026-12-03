@@ -367,10 +367,6 @@ namespace Game.Presentation
 
                 // 智能感知是否处于技能/发力/闪避/受击状态 (由 DomainContext 提供权威领域分类)
                 RoleEntity role = _entity as RoleEntity;
-                if (role != null && role.DomainContext != null && role.DomainContext.CurrentDomainId != ActionDomainId.Locomotion)
-                {
-                    isSkillOrAction = true;
-                }
             }
 
             // 空中状态安全释放

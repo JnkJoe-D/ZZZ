@@ -24,46 +24,22 @@ namespace Game.GamePlay
         [Tooltip("怪物的行为树资产")]
         public BehaviorTreeAsset BehaviorTree;
 
-        protected override void CollectActionConfigs(System.Collections.Generic.HashSet<ActionConfigAsset> collectedActions)
+        public override System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetExternalActionConfigs()
         {
-            base.CollectActionConfigs(collectedActions);
-
+            foreach (var action in base.GetExternalActionConfigs()) yield return action;
             if (locomotionConfig != null)
             {
-                foreach (var action in locomotionConfig.GetAllActionConfigs())
-                {
-                    CollectActionRecursive(action, collectedActions);
-                }
+                foreach (var action in locomotionConfig.GetActionDependencies()) yield return action;
             }
-
             if (stunConfig != null)
             {
-                foreach (var action in stunConfig.GetAllActionConfigs())
-                {
-                    CollectActionRecursive(action, collectedActions);
-                }
+                foreach (var action in stunConfig.GetActionDependencies()) yield return action;
             }
-
-            if (BehaviorTree != null && BehaviorTree.nodes != null)
+            if (BehaviorTree != null)
             {
-                foreach (var node in BehaviorTree.nodes)
-                {
-                    if (node == null) continue;
-
-                    // 使用反射扫描节点中所有引用了 ActionConfigAsset (及其子类) 的字段
-                    var fields = node.GetType().GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                    foreach (var field in fields)
-                    {
-                        if (typeof(ActionConfigAsset).IsAssignableFrom(field.FieldType))
-                        {
-                            if (field.GetValue(node) is ActionConfigAsset action)
-                            {
-                                CollectActionRecursive(action, collectedActions);
-                            }
-                        }
-                    }
-                }
+                foreach (var action in BehaviorTree.GetActionDependencies()) yield return action;
             }
         }
+
     }
 }

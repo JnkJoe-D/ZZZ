@@ -8,6 +8,8 @@ namespace Game.GamePlay
     /// </summary>
     public interface IMovementComponent : IEntityComponent
     {
+        void ResetAnimationSample();
+
         CharacterController CharacterController { get; }
         float TurnSpeed { get; set; }
         /// <summary> 实体的有效物理几何半径（来自 CharacterController） </summary>

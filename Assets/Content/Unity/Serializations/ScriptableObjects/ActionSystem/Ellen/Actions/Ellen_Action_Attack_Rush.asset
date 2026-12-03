@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: Ellen_Action_Attack_Rush
+  m_EditorClassIdentifier: 
+  ID: 140260
+  Name: Ellen_Attack_Rush
+  actionTimelineSO: {fileID: 11400000, guid: 66d1953f86851c14488e2641407607c6, type: 2}
+  Routes:
+  - Targets:
+    - rid: 6379258143149916671
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 4681868330708500796
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 8500000000000000000
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: 8f7d54b1c42915a4084c74c2f0d78011, type: 2}
+      BlendDuration: 0.15
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 1
+      EndTime: 0.95
+  RouteSets:
+  - {fileID: 11400000, guid: 6dd881877e25d6d4a93fb5a207dec613, type: 2}
+  - {fileID: 11400000, guid: e52eeb06fa831284e9452883a54e0603, type: 2}
+  - {fileID: 11400000, guid: 9309a593395eb984bbf6a7d221219d37, type: 2}
+  - {fileID: 11400000, guid: 2ebdbeb6fb660fc4197c2a0b6fec7f45, type: 2}
+  - {fileID: 11400000, guid: 5ae3ec9b535ae484fbb1a9814c520824, type: 2}
+  - {fileID: 11400000, guid: 59cb45cc093aeb64894d7fbb2d524c3d, type: 2}
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: 9d6aeb5d6061ce9488b0e1e3da4b15fd, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 4681868330708500796
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6379258143149916670
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6379258143149916670
+      type: {class: BufferRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Buffer1
+    - rid: 6379258143149916671
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 491e040262f918645924a8f7105b3a5f, type: 2}
+    - rid: 8500000000000000000
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 

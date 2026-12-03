@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: Ellen_Action_SwitchIn_Normal
+  m_EditorClassIdentifier: 
+  ID: 140120
+  Name: Ellen_SwitchIn_Normal
+  actionTimelineSO: {fileID: 11400000, guid: 6014d326411ffdd4e9e0af1ebaed3c84, type: 2}
+  Routes:
+  - Targets:
+    - rid: 6293807052277415971
+    Priority: 2
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807052277415959
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 6293807052277415972
+    Priority: 1
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807052277415968
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: f05988da57bde194198e0780ecb96567, type: 2}
+      BlendDuration: 0.05
+      HasStartTime: 1
+      StartTime: 0.11666667
+      HasEndTime: 1
+      EndTime: 0.11666667
+    - TargetAction: {fileID: 11400000, guid: fe22a4088350af64e8bf90c0477d70fd, type: 2}
+      BlendDuration: 0.083333336
+      HasStartTime: 1
+      StartTime: 0.05
+      HasEndTime: 1
+      EndTime: 0.11666667
+    - TargetAction: {fileID: 11400000, guid: 2a397a939ac3e55468df20b1d3931f42, type: 2}
+      BlendDuration: 0.16666667
+      HasStartTime: 1
+      StartTime: 0.083333336
+      HasEndTime: 1
+      EndTime: 0.16666667
+    - TargetAction: {fileID: 11400000, guid: ab8ef64784579ec47ba4e7039627ce5e, type: 2}
+      BlendDuration: 0.1333333
+      HasStartTime: 1
+      StartTime: 0
+      HasEndTime: 1
+      EndTime: 0
+  RouteSets:
+  - {fileID: 11400000, guid: e52eeb06fa831284e9452883a54e0603, type: 2}
+  - {fileID: 11400000, guid: 9309a593395eb984bbf6a7d221219d37, type: 2}
+  - {fileID: 11400000, guid: 6dd881877e25d6d4a93fb5a207dec613, type: 2}
+  - {fileID: 11400000, guid: f2e868b311e69fe498e7f6d5b9d2a634, type: 2}
+  - {fileID: 11400000, guid: 2ebdbeb6fb660fc4197c2a0b6fec7f45, type: 2}
+  - {fileID: 11400000, guid: 59cb45cc093aeb64894d7fbb2d524c3d, type: 2}
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: 9d6aeb5d6061ce9488b0e1e3da4b15fd, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807052277415959
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 10
+        RequiredWindow:
+          rid: 6293807052277415965
+        ConditionCombine: 0
+        InputConditions:
+        - InputCondition:
+            rid: 8500000000000000000
+          Inverse: 0
+        - InputCondition:
+            rid: 8500000000000000001
+          Inverse: 0
+    - rid: 6293807052277415965
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Auto2
+    - rid: 6293807052277415968
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 10
+        RequiredWindow:
+          rid: 6293807052277415970
+        ConditionCombine: 0
+        InputConditions:
+        - InputCondition:
+            rid: 8500000000000000002
+          Inverse: 1
+        - InputCondition:
+            rid: 8500000000000000003
+          Inverse: 0
+    - rid: 6293807052277415970
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Auto1
+    - rid: 6293807052277415971
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 2a397a939ac3e55468df20b1d3931f42, type: 2}
+    - rid: 6293807052277415972
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: f05988da57bde194198e0780ecb96567, type: 2}
+    - rid: 8500000000000000000
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: 21ffb02a148f47cf84d2f078116a345c, type: 2}
+        _expectedHeld: 1
+    - rid: 8500000000000000001
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1
+    - rid: 8500000000000000002
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: 21ffb02a148f47cf84d2f078116a345c, type: 2}
+        _expectedHeld: 1
+    - rid: 8500000000000000003
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1

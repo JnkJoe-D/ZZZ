@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Failed(Child)" total="12" passed="10" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:39Z" duration="6.9010219">
+  <test-suite type="TestSuite" id="1416" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:39Z" duration="6.901022" total="12" passed="10" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1810" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="341" result="Failed" site="Child" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:39Z" duration="6.873217" total="12" passed="10" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16132" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1817" name="ActionSystem" fullname="ActionSystem" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.225039" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1818" name="Tests" fullname="ActionSystem.Tests" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.221602" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1689" name="ActionPreparationTests" fullname="ActionSystem.Tests.ActionPreparationTests" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.216117" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1697" name="DuplicateCostsAreAggregatedAndUnsupportedCostTypesFailClosed" fullname="ActionSystem.Tests.ActionPreparationTests.DuplicateCostsAreAggregatedAndUnsupportedCostTypesFailClosed" methodname="DuplicateCostsAreAggregatedAndUnsupportedCostTypesFailClosed" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="1428246748" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.057983" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1699" name="FailedProjectRequirementDoesNotConsumeBufferedInputOrInterruptOldAction" fullname="ActionSystem.Tests.ActionPreparationTests.FailedProjectRequirementDoesNotConsumeBufferedInputOrInterruptOldAction" methodname="FailedProjectRequirementDoesNotConsumeBufferedInputOrInterruptOldAction" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="1729153302" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.033095" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1695" name="FailureAfterFirstFrameBeginsDoesNotRefundAlreadyCommittedCost" fullname="ActionSystem.Tests.ActionPreparationTests.FailureAfterFirstFrameBeginsDoesNotRefundAlreadyCommittedCost" methodname="FailureAfterFirstFrameBeginsDoesNotRefundAlreadyCommittedCost" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="989652927" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.077861" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1692" name="FirstFrameSeesCommittedActionInputCostAndPlaybackEffectBinding" fullname="ActionSystem.Tests.ActionPreparationTests.FirstFrameSeesCommittedActionInputCostAndPlaybackEffectBinding" methodname="FirstFrameSeesCommittedActionInputCostAndPlaybackEffectBinding" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="316502501" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.002515" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1696" name="OldPreparedHandleCannotStartOrCancelExternalReplacement" fullname="ActionSystem.Tests.ActionPreparationTests.OldPreparedHandleCannotStartOrCancelExternalReplacement" methodname="OldPreparedHandleCannotStartOrCancelExternalReplacement" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="2087756904" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.001122" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1690" name="PreparationCannotRunFirstFrameTickSeekOrStartEventsAndDisposeCancelsIt" fullname="ActionSystem.Tests.ActionPreparationTests.PreparationCannotRunFirstFrameTickSeekOrStartEventsAndDisposeCancelsIt" methodname="PreparationCannotRunFirstFrameTickSeekOrStartEventsAndDisposeCancelsIt" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="636892036" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.003318" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1693" name="PreparationExceptionRefundsCostAndDoesNotDispatchTargetFirstFrame" fullname="ActionSystem.Tests.ActionPreparationTests.PreparationExceptionRefundsCostAndDoesNotDispatchTargetFirstFrame" methodname="PreparationExceptionRefundsCostAndDoesNotDispatchTargetFirstFrame" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="944528268" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.006618" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1691" name="PreparedHandleStartsOnceAndDisposeDoesNotStopAcceptedPlayback" fullname="ActionSystem.Tests.ActionPreparationTests.PreparedHandleStartsOnceAndDisposeDoesNotStopAcceptedPlayback" methodname="PreparedHandleStartsOnceAndDisposeDoesNotStopAcceptedPlayback" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="1135726465" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.001086" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1694" name="StopDuringOldPlaybackCleanupCancelsPreparationAndRefundsReservation" fullname="ActionSystem.Tests.ActionPreparationTests.StopDuringOldPlaybackCleanupCancelsPreparationAndRefundsReservation" methodname="StopDuringOldPlaybackCleanupCancelsPreparationAndRefundsReservation" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="685164568" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.001713" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1698" name="UncommittedReservationRefundsOnceAndCommittedReservationKeepsCost" fullname="ActionSystem.Tests.ActionPreparationTests.UncommittedReservationRefundsOnceAndCommittedReservationKeepsCost" methodname="UncommittedReservationRefundsOnceAndCommittedReservationKeepsCost" classname="ActionSystem.Tests.ActionPreparationTests" runstate="Runnable" seed="2002924035" result="Passed" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:33Z" duration="0.001314" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestSuite" id="1811" name="GameClient" fullname="GameClient" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:39Z" duration="6.609279" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1812" name="Tests" fullname="GameClient.Tests" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:39Z" duration="6.598810" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1813" name="Editor" fullname="GameClient.Tests.Editor" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:39Z" duration="6.586609" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1464" name="ZZZActionPilotTests" fullname="GameClient.Tests.Editor.ZZZActionPilotTests" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:39Z" duration="6.578279" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1465" name="RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" fullname="GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" methodname="RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" seed="327132234" result="Failed" label="Error" start-time="2026-10-14 12:10:33Z" end-time="2026-10-14 12:10:37Z" duration="3.629487" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.]]></message>
+                  <stack-trace><![CDATA[  at (wrapper managed-to-native) UnityEditor.SceneManagement.EditorSceneManager.NewScene_Injected(UnityEditor.SceneManagement.NewSceneSetup,UnityEditor.SceneManagement.NewSceneMode,UnityEngine.SceneManagement.Scene&)
+  at UnityEditor.SceneManagement.EditorSceneManager.NewScene (UnityEditor.SceneManagement.NewSceneSetup setup, UnityEditor.SceneManagement.NewSceneMode mode) [0x00000] in <3218fcf7ab304b70a7329fa3ce6c8f2c>:0 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.BuildScene (System.String folder) [0x00007] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:135 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.CreateAssets (System.String folder) [0x003d2] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:64 
+  at GameClient.Tests.Editor.ZZZActionPilotTests.CreateAssets () [0x00027] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:26 
+  at GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenConversionKeepsSourceAssetsAndRecordsRemovedBusiness () [0x0002a] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:45 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <8ce0bd04a7a04b4b9395538239d3fdd8>:0 ]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1466" name="RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" fullname="GameClient.Tests.Editor.ZZZActionPilotTests.RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" methodname="RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds" classname="GameClient.Tests.Editor.ZZZActionPilotTests" runstate="Runnable" seed="1776328625" result="Failed" label="Error" start-time="2026-10-14 12:10:37Z" end-time="2026-10-14 12:10:39Z" duration="2.945093" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <failure>
+                  <message><![CDATA[System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.]]></message>
+                  <stack-trace><![CDATA[  at (wrapper managed-to-native) UnityEditor.SceneManagement.EditorSceneManager.NewScene_Injected(UnityEditor.SceneManagement.NewSceneSetup,UnityEditor.SceneManagement.NewSceneMode,UnityEngine.SceneManagement.Scene&)
+  at UnityEditor.SceneManagement.EditorSceneManager.NewScene (UnityEditor.SceneManagement.NewSceneSetup setup, UnityEditor.SceneManagement.NewSceneMode mode) [0x00000] in <3218fcf7ab304b70a7329fa3ce6c8f2c>:0 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.BuildScene (System.String folder) [0x00007] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:135 
+  at Game.Editor.ActionConfig.ZZZActionPilotMenu.CreateAssets (System.String folder) [0x003d2] in D:\Unity\ZZZ\Assets\Editor\ActionConfig\ZZZActionPilotMenu.cs:64 
+  at GameClient.Tests.Editor.ZZZActionPilotTests.CreateAssets () [0x00027] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:26 
+  at GameClient.Tests.Editor.ZZZActionPilotTests+<RealEllenVisualUsesNewMachineAndOriginalChargeCostAndEffectIds>d__8.MoveNext () [0x0002b] in D:\Unity\ZZZ\Assets\GameClient\Tests\Editor\ZZZActionPilotTests.cs:62 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46 ]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

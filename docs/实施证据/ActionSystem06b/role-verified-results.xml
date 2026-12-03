@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 12:36:41Z" end-time="2026-10-14 12:36:44Z" duration="3.856317">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="345" result="Passed" start-time="2026-10-14 12:36:41Z" end-time="2026-10-14 12:36:44Z" duration="3.856317" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1399" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="345" result="Passed" start-time="2026-10-14 12:36:41Z" end-time="2026-10-14 12:36:44Z" duration="3.306692" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22020" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1400" name="GameClient" fullname="GameClient" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-14 12:36:41Z" end-time="2026-10-14 12:36:44Z" duration="3.291453" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1401" name="Tests" fullname="GameClient.Tests" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-14 12:36:41Z" end-time="2026-10-14 12:36:44Z" duration="3.288820" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1402" name="Editor" fullname="GameClient.Tests.Editor" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-10-14 12:36:41Z" end-time="2026-10-14 12:36:44Z" duration="3.286244" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1051" name="ZZZRoleActionRuntimeTests" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-14 12:36:41Z" end-time="2026-10-14 12:36:44Z" duration="3.277661" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1053" name="ControlRevocationAndAttributeCallbackCancelReservationThenDeathReviveRestartsOnlyNewDriver" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.ControlRevocationAndAttributeCallbackCancelReservationThenDeathReviveRestartsOnlyNewDriver" methodname="ControlRevocationAndAttributeCallbackCancelReservationThenDeathReviveRestartsOnlyNewDriver" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="1318516359" result="Passed" start-time="2026-10-14 12:36:21Z" end-time="2026-10-14 12:36:29Z" duration="8.072871" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="PendingMultiHitsStopWithOriginatingActionPlayback" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.PendingMultiHitsStopWithOriginatingActionPlayback" methodname="PendingMultiHitsStopWithOriginatingActionPlayback" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="1823253839" result="Passed" start-time="2026-10-14 12:36:29Z" end-time="2026-10-14 12:36:36Z" duration="7.508947" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[20:36:36.531] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Actor → Defender | 造成伤害: 250 (倍率: 1) | 目标剩余HP: 11750
+[20:36:36.552] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Defender | 类型: Light | 动作: None | 转向方向: (0.00, 0.00, -1.00) (角:0.0°) | 攻击来源: Actor
+]]></output>
+              </test-case>
+              <test-case id="1052" name="RealEntitiesUseTableAttributesAndNativeAttackDamagesAndInterruptsDefender" fullname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests.RealEntitiesUseTableAttributesAndNativeAttackDamagesAndInterruptsDefender" methodname="RealEntitiesUseTableAttributesAndNativeAttackDamagesAndInterruptsDefender" classname="GameClient.Tests.Editor.ZZZRoleActionRuntimeTests" runstate="Runnable" seed="1749702501" result="Passed" start-time="2026-10-14 12:36:36Z" end-time="2026-10-14 12:36:44Z" duration="8.102250" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[20:36:44.597] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: Actor → Defender | 造成伤害: 250 (倍率: 1) | 目标剩余HP: 11750
+[20:36:44.618] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Defender | 类型: Light | 动作: None | 转向方向: (0.00, 0.00, -1.00) (角:0.0°) | 攻击来源: Actor
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

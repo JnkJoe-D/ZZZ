@@ -10,14 +10,14 @@ namespace Game.GamePlay
     /// </summary>
     public class ATHitHandler : IHitHandler
     {
-        private readonly System.Func<int, cfg.ZZZ.HitEffect> _resolveEffect;
+        private readonly System.Func<int, HitEffectAsset> _resolveEffect;
         private readonly HitPipeline _pipeline;
         private readonly System.Func<long> _playbackIdentity;
 
-        public ATHitHandler(System.Func<int, cfg.ZZZ.HitEffect> resolveEffect = null, HitPipeline pipeline = null,
+        public ATHitHandler(System.Func<int, HitEffectAsset> resolveEffect = null, HitPipeline pipeline = null,
             System.Func<long> playbackIdentity = null)
         {
-            _resolveEffect = resolveEffect ?? (id => ConfigManager.Instance?.Tables?.TbHitEffect?.GetOrDefault(id));
+            _resolveEffect = resolveEffect ?? (id => ConfigManager.Instance?.GetHitEffect(id));
             _pipeline = pipeline ?? HitPipeline.Default;
             _playbackIdentity = playbackIdentity;
         }
@@ -107,7 +107,7 @@ namespace Game.GamePlay
                 ctx.HitDirection = hitDirection;
                 ctx.ReactionAxis = -hitDirection;
 
-                ctx.InterruptLevel = ActionResilienceHelper.GetInterruptLevel(attacker);
+                ctx.InterruptLevel = ActionResilienceHelper.GetInterruptLevel(hitEffectConfig);
                 ctx.EnableHitStop = hitData.enableHitStop;
                 ctx.HitStopDuration = hitData.hitStopDuration;
                 ctx.HitStopScale = hitData.hitStopScale;

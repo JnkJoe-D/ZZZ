@@ -50,10 +50,25 @@ namespace Game.GamePlay
         /// <summary> 小队运行时共享的逻辑上下文，控制小队内的状态同步与通信。 </summary>
         private RoleTeamContext _teamContext;
         private bool _borrowedParty;
-        private IInputProvider _switchInput;
-        private RoleEntity _pendingSwitchSource;
-        private int _pendingSwitchSlot;
+        private bool _initialized;
         internal int PartyVersion { get; private set; }
+        public IPartyActionAccess ActionAccess { get; private set; }
+
+        /// <summary>只在空队伍装配或关闭时更换动作访问能力。</summary>
+        public void ConfigureActionAccess(IPartyActionAccess access, SwitchPipeline pipeline = null)
+        {
+            if (_partyMembers.Count != 0 || _teamContext != null)
+                throw new System.InvalidOperationException("请先卸载队伍，再更换动作访问能力。");
+            if (!ReferenceEquals(ActionAccess, access)) ActionAccess?.Dispose();
+            ActionAccess = access;
+            _switchExecutor.ConfigurePipeline(pipeline);
+        }
+
+        internal void SetMemberInput(RoleEntity role, bool enabled)
+        {
+            role.SetControlActive(enabled);
+            ActionAccess?.SetInputEnabled(role, enabled);
+        }
 
         /// <summary> 角色生成装配工厂服务。 </summary>
         private readonly TeamCharacterSpawner _spawner = new();
@@ -119,6 +134,9 @@ namespace Game.GamePlay
         /// </summary>
         public void Initialize()
         {
+            if (_initialized) return;
+            _initialized = true;
+            _switchExecutor.Subscribe();
             EventCenter.Subscribe<CharacterTimelineEvent>(OnCharacterTimelineEvent);
             if (TimeManager.Instance != null)
             {
@@ -132,6 +150,7 @@ namespace Game.GamePlay
         /// </summary>
         public void Shutdown()
         {
+            _initialized = false;
             if (TimeManager.Instance != null)
             {
                 TimeManager.Instance.OnGameplayLogicTick -= Update;
@@ -139,13 +158,14 @@ namespace Game.GamePlay
             EventCenter.Unsubscribe<CharacterTimelineEvent>(OnCharacterTimelineEvent);
             _switchExecutor?.Unsubscribe();
             UnpossessCurrentCharacter();
+            ConfigureActionAccess(null);
         }
 
         /// <summary>接管已装配的新动作角色；实体与上下文仍由调用方拥有，卸载只解除绑定/停止播放。</summary>
         public void AttachRuntimeParty(RoleTeamContext context, IReadOnlyList<RoleEntity> roles, int activeIndex = 0)
         {
             if (_partyMembers.Count != 0) throw new System.InvalidOperationException("请先卸载现有队伍。");
-            if (context == null || context.InputProvider == null || roles == null || roles.Count < 2 || roles.Count > 3 || activeIndex < 0 || activeIndex >= roles.Count)
+            if (context == null || ActionAccess == null || roles == null || roles.Count < 2 || roles.Count > 3 || activeIndex < 0 || activeIndex >= roles.Count)
                 throw new System.ArgumentException("需要已初始化的上下文与 2–3 名角色，初始插槽必须有效。");
             var unique = new HashSet<RoleEntity>();
             foreach (var role in roles)
@@ -154,6 +174,8 @@ namespace Game.GamePlay
             foreach (var role in roles)
             {
                 role.EnsureRuntimeInitialized();
+                if (ActionAccess != null && !ActionAccess.IsReady(role))
+                    throw new System.InvalidOperationException("新角色尚未就绪，请先等待动作装配。");
             }
             PartyVersion++; _borrowedParty = true; _teamContext = context;
             try
@@ -166,19 +188,8 @@ namespace Game.GamePlay
                 for (int i = 0; i < _partyMembers.Count; i++) if (i != activeIndex) SetMemberStandby(_partyMembers[i].Entity);
                 var first = _partyMembers[activeIndex];
                 ActivatePartyMember(first, first.Entity.transform.position, first.Entity.transform.rotation);
-                _switchInput = context.InputProvider; _switchInput.OnSwitchNext += SwitchNext; _switchInput.OnSwitchPre += SwitchPrevious;
             }
             catch { UnpossessCurrentCharacter(); throw; }
-        }
-        private void SwitchNext() => QueueSwitch(-1);
-        private void SwitchPrevious()
-        {
-            if (_partyMembers.Count > 1) QueueSwitch((_activeSlotIndex - 1 + _partyMembers.Count) % _partyMembers.Count);
-        }
-        private void QueueSwitch(int slot)
-        {
-            if (LocalCharacter == null || !LocalCharacter.IsControlActive) return;
-            _pendingSwitchSource = LocalCharacter; _pendingSwitchSlot = slot;
         }
 
         /// <summary>
@@ -186,11 +197,6 @@ namespace Game.GamePlay
         /// </summary>
         public void Update(float deltaTime)
         {
-            if (_pendingSwitchSource != null)
-            {
-                var source = _pendingSwitchSource; _pendingSwitchSource = null;
-                if (source == LocalCharacter) _switchExecutor.RequestSwitch(SwitchType.NormalSwitch, source, _pendingSwitchSlot);
-            }
             _switchExecutor?.Update(deltaTime);
             _teamContext?.LogicTick(deltaTime);
 
@@ -209,7 +215,7 @@ namespace Game.GamePlay
         /// </summary>
         private void OnCharacterTimelineEvent(CharacterTimelineEvent evt)
         {
-            HandleTimelineEvent(evt.SourceEntity, evt.EventName);
+            _switchExecutor?.HandleTimelineEvent(evt.SourceEntity, evt.EventName, evt.PlaybackId);
         }
 
         /// <summary>
@@ -262,7 +268,7 @@ namespace Game.GamePlay
             }
 
             // 预载动作数据
-            await _spawner.PreloadPartyActionsAsync(new[] { config });
+            if (ActionAccess != null) await ActionAccess.PreloadAsync(new[] { config });
 
             // 实例化运行时 Entity
             RoleEntity entity = _spawner.SpawnRoleEntity(config, prefab, spawnPos, spawnRot, _teamContext);
@@ -270,6 +276,8 @@ namespace Game.GamePlay
             {
                 return null;
             }
+
+            if (ActionAccess != null) await ActionAccess.WaitUntilReadyAsync(entity);
 
             EventCenter.Publish(new PartyMemberSpawnedEvent { Entity = entity });
 
@@ -294,8 +302,6 @@ namespace Game.GamePlay
         public void UnpossessCurrentCharacter()
         {
             PartyVersion++;
-            _pendingSwitchSource = null;
-            if (_switchInput != null) { _switchInput.OnSwitchNext -= SwitchNext; _switchInput.OnSwitchPre -= SwitchPrevious; _switchInput = null; }
             _switchExecutor?.Reset();
             if (_borrowedParty) _teamContext?.SetActiveRole(null);
             foreach (PartyMember member in _partyMembers)
@@ -306,9 +312,10 @@ namespace Game.GamePlay
                 }
 
                 // 物理销毁 GameObject 实例（动作上下文已在 Entity.OnDestroy 中自动释放）
+                ActionAccess?.ReleaseMember(member.Entity);
                 if (_borrowedParty)
                 {
-                    member.Entity.SetControlActive(false);
+                    SetMemberInput(member.Entity, false);
                     member.Entity.AssignTeamContext(null); member.Entity.DetachFromClock();
                 }
                 else Object.Destroy(member.Entity.gameObject);
@@ -336,7 +343,7 @@ namespace Game.GamePlay
         {
             if (LocalCharacter != null)
             {
-                LocalCharacter.SetControlActive(enable);
+                SetMemberInput(LocalCharacter, enable);
                 if (enable)
                 {
                     GameCameraManager.Instance?.SetTarget(LocalCharacter.transform);
@@ -357,6 +364,22 @@ namespace Game.GamePlay
             TeamConfigAsset teamConfig)
         {
             UnpossessCurrentCharacter();
+
+            int initializationVersion = PartyVersion;
+            try
+            {
+                return await BuildPartyAsync(members, initialSlotIndex, spawnPos, spawnRot, teamConfig, initializationVersion);
+            }
+            catch
+            {
+                if (PartyVersion == initializationVersion) UnpossessCurrentCharacter();
+                throw;
+            }
+        }
+
+        private async Task<RoleEntity> BuildPartyAsync(IReadOnlyList<CharacterConfigAsset> members,
+            int initialSlotIndex, Vector3 spawnPos, Quaternion spawnRot, TeamConfigAsset teamConfig, int initializationVersion)
+        {
 
             if (members == null || members.Count == 0)
             {
@@ -385,15 +408,18 @@ namespace Game.GamePlay
             EventCenter.Publish(new PartyCreatedEvent { TeamConfig = teamConfig, TeamContext = _teamContext });
 
             // 并行并发预载动作包以防在战斗中切人发生 IO 顿卡
-            await _spawner.PreloadPartyActionsAsync(runtimeMembers);
+            if (ActionAccess != null) await ActionAccess.PreloadAsync(runtimeMembers);
+            if (PartyVersion != initializationVersion) throw new System.OperationCanceledException("队伍初始化已失效。");
 
             // 串行生成所有角色的实例化 Entity 实例
             for (int i = 0; i < runtimeMembers.Count; i++)
             {
                 CharacterConfigAsset config = runtimeMembers[i];
                 GameObject prefab = await _spawner.ResolveCharacterPrefabAsync(config, null);
+                if (PartyVersion != initializationVersion) throw new System.OperationCanceledException("队伍初始化已失效。");
                 if (prefab == null)
                 {
+                    if (ActionAccess != null) throw new System.InvalidOperationException("新队伍成员缺少 Prefab：" + config.name);
                     GLog.Error(LogTags.Team, $"Missing CharacterPrefab on '{config.Name}'.");
                     continue;
                 }
@@ -412,6 +438,8 @@ namespace Game.GamePlay
                     Config = config,
                     Entity = entity
                 });
+                if (ActionAccess != null) await ActionAccess.WaitUntilReadyAsync(entity);
+                if (PartyVersion != initializationVersion) throw new System.OperationCanceledException("队伍初始化已失效。");
             }
 
             if (_partyMembers.Count == 0)
@@ -509,6 +537,8 @@ namespace Game.GamePlay
             }
 
             RoleEntity entity = member.Entity;
+            if (ActionAccess != null && !ActionAccess.IsReady(entity))
+                throw new System.InvalidOperationException("不能激活尚未就绪的新动作角色。");
             AssignSharedPartyCamera(entity);
             AssignTeamContext(entity);
 
@@ -536,7 +566,6 @@ namespace Game.GamePlay
             entity.EnsureRuntimeInitialized();
             entity.Presentation?.SetColliderActive(true);
             SynchronizePartyMemberTransform(entity, spawnPos, spawnRot);
-            entity.RouteArbitrator?.Clear();
             entity.Presentation?.SetPresentationVisible(true);
             entity.Presentation?.SetCameraActive(true);
             _teamContext?.SetActiveRole(entity);
@@ -544,8 +573,7 @@ namespace Game.GamePlay
             {
                 GameCameraManager.Instance?.SetTarget(entity.transform);
             }
-            entity.SetControlActive(true);
-            UpdatePartyDebugHudVisibility(entity);
+            SetMemberInput(entity, true);
             member.ActivationVersion++;
 
             LocalCharacter = entity;
@@ -582,17 +610,11 @@ namespace Game.GamePlay
             }
 
             entity.EnsureRuntimeInitialized();
-            entity.SetControlActive(false);
+            SetMemberInput(entity, false);
             entity.Presentation?.SetCameraActive(false);
-            entity.RouteArbitrator?.Clear();
             entity.Presentation?.SetPresentationVisible(false);
             entity.Presentation?.SetColliderActive(false);
-            SetDebugHudVisible(entity, false);
-            if (entity.Config?.ActionRoot != null &&
-                (entity.ActionPlayer?.CurrentAction != entity.Config.ActionRoot || entity.ActionPlayer?.IsPlaying != true))
-            {
-                entity.ActionController?.PlayRootAction();
-            }
+            if (ActionAccess != null) ActionAccess.ReturnToRoot(entity);
         }
 
         /// <summary>
@@ -630,39 +652,10 @@ namespace Game.GamePlay
         /// <summary>
         /// 刷新队伍中所有角色的调试 HUD 面板显示可见性（仅对当前活跃控制角色显示）。
         /// </summary>
-        internal void UpdatePartyDebugHudVisibility(RoleEntity visibleEntity)
-        {
-            for (int i = 0; i < _partyMembers.Count; i++)
-            {
-                RoleEntity memberEntity = _partyMembers[i]?.Entity;
-                if (memberEntity == null)
-                {
-                    continue;
-                }
-
-                SetDebugHudVisible(memberEntity, ReferenceEquals(memberEntity, visibleEntity));
-            }
-        }
 
         /// <summary>
         /// 开启或禁用特定角色的调试 UI HUD。
         /// </summary>
-        private static void SetDebugHudVisible(RoleEntity entity, bool visible)
-        {
-            if (entity == null)
-            {
-                return;
-            }
-
-            RoleDebugHuD[] huds = entity.GetComponentsInChildren<RoleDebugHuD>(true);
-            for (int i = 0; i < huds.Length; i++)
-            {
-                if (huds[i] != null)
-                {
-                    huds[i].enabled = visible;
-                }
-            }
-        }
         /// <summary>
         /// 响应 Timeline 切人关键帧动作过渡事件的转发分发接口（委托至 SwitchExecutor 状态机）。
         /// </summary>

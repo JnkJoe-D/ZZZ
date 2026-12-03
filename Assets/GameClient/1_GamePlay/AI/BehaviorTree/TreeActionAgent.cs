@@ -54,23 +54,9 @@ namespace Game.GamePlay
         /// <summary>
         /// 单帧尝试播放 Action。
         /// </summary>
-        public bool SendCommand(ActionConfigAsset actionConfig, out long commandId)
-        {
-            commandId = 0;
-            if (_owner == null || _owner.ActionController == null || actionConfig == null) return false;
-            var command = CharacterCommandFactory.CreateDirectAssetCommand(actionConfig);
-            commandId = command.Id;
-
-            _owner.ActionController.OnInput(command);
-            return true;
-        }
 
 
 
-        public CommandFate CheckCommandFate(long commandId)
-        {
-            return _owner.ActionController?.CheckCommandFate(commandId) ?? CommandFate.Dropped;
-        }
 
         public float GetDistanceToTarget()
         {
@@ -93,7 +79,9 @@ namespace Game.GamePlay
             return (monsterRadius > 0f ? monsterRadius : 0.8f) + targetRadius;
         }
 
-        public ActionConfigAsset CurrentPlayingAction => _owner?.ActionController?.CurrentPlayingAction;
+        public IMonsterActionAccess ActionAccess => _owner?.ActionAccess;
+        public global::ActionSystem.ActionConfigAsset CurrentPlayingAction => ActionAccess?.CurrentPlayingAction;
+        public bool IsPlayingAction(global::ActionSystem.ActionConfigAsset action) => ActionAccess?.IsReady == true && CurrentPlayingAction == action;
         public MonsterLocomotionConfig LocomotionConfig => (_owner?.Config as MonsterConfigAsset)?.locomotionConfig;
 
 
@@ -117,11 +105,6 @@ namespace Game.GamePlay
             bb[BBKeyMapper.GetString(BBKey.IsSelfControl)] = _owner?.IsSelfControl ?? false;
         }
 
-        public bool IsPlayingAction(ActionConfigAsset actionConfig)
-        {
-            if (_owner == null || _owner.ActionController == null) return false;
-            return _owner.ActionController.CurrentPlayingAction == actionConfig;
-        }
 
         public void StartAttackCooldown(float cooldown)
         {

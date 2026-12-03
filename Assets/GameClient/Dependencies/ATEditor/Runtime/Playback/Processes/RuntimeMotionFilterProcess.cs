@@ -1,42 +1,17 @@
 namespace ATEditor
 {
-    /* 位移窗口本身不直接移动角色，它只负责把当前窗口策略注册到运行时运动解算中。 */
     [ProcessBinding(typeof(MotionFilterClip), PlayMode.Runtime)]
-    public class RuntimeMotionFilterProcess : ProcessBase<MotionFilterClip>
+    public class RuntimeMotionFilterProcess : MotionWindowProcess<MotionFilterClip>
     {
-        private IMotionWindowHandler _motionWindowHandler;
-
-        public override void OnEnable()
+        protected override void EnterLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler = context.GetService<IMotionWindowHandler>();
+            handler.EnableLocalDeltaFilter(clip.localDeltaFilterMode);
+            handler.EnableCollisionMode(clip.collisionMode, clip.obstacleMask);
         }
-
-        public override void OnEnter()
+        protected override void ExitLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler?.EnableLocalDeltaFilter(clip.localDeltaFilterMode);
-            _motionWindowHandler?.EnableCollisionMode(clip.collisionMode, clip.obstacleMask);
-        }
-
-        public override void OnUpdate(float currentTime, float deltaTime)
-        {
-        }
-
-        public override void OnExit()
-        {
-            _motionWindowHandler?.DisableLocalDeltaFilter();
-            _motionWindowHandler?.DisableCollisionMode();
-        }
-
-        public override void OnStop()
-        {
-            _motionWindowHandler?.DisableLocalDeltaFilter();
-            _motionWindowHandler?.DisableCollisionMode();
-        }
-
-        public override void Reset()
-        {
-            _motionWindowHandler = null;
-            base.Reset();
+            handler.DisableLocalDeltaFilter();
+            handler.DisableCollisionMode();
         }
     }
 }

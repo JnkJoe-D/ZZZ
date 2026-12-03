@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="10" result="Passed" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 09:43:17Z" end-time="2026-10-14 09:43:18Z" duration="0.8782555">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="252" result="Passed" start-time="2026-10-14 09:43:17Z" end-time="2026-10-14 09:43:18Z" duration="0.878256" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1293" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="252" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.248012" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2768" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1298" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.233307" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1299" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.231943" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1142" name="ActionDirectorTests" fullname="ATEditor.Test.ActionDirectorTests" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.226392" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1150" name="CleanupCannotNestPlaybackAndPublicNotificationCan" fullname="ATEditor.Test.ActionDirectorTests.CleanupCannotNestPlaybackAndPublicNotificationCan" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.003745" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1148" name="CleanupCannotNestPlaybackAndPublicNotificationCan(False)" fullname="ATEditor.Test.ActionDirectorTests.CleanupCannotNestPlaybackAndPublicNotificationCan(False)" methodname="CleanupCannotNestPlaybackAndPublicNotificationCan" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="2064229434" result="Passed" start-time="2026-10-14 09:43:07Z" end-time="2026-10-14 09:43:07Z" duration="0.034359" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1149" name="CleanupCannotNestPlaybackAndPublicNotificationCan(True)" fullname="ATEditor.Test.ActionDirectorTests.CleanupCannotNestPlaybackAndPublicNotificationCan(True)" methodname="CleanupCannotNestPlaybackAndPublicNotificationCan" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="2072373253" result="Passed" start-time="2026-10-14 09:43:07Z" end-time="2026-10-14 09:43:07Z" duration="0.001249" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1146" name="CompletionCallbackCanStartNextSessionWithoutOldTickAdvancingIt" fullname="ATEditor.Test.ActionDirectorTests.CompletionCallbackCanStartNextSessionWithoutOldTickAdvancingIt" methodname="CompletionCallbackCanStartNextSessionWithoutOldTickAdvancingIt" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1895618969" result="Passed" start-time="2026-10-14 09:43:07Z" end-time="2026-10-14 09:43:07Z" duration="0.002188" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1152" name="DefaultAnimation_PlayerLoopUsesOneClockAndReleasesGraph" fullname="ATEditor.Test.ActionDirectorTests.DefaultAnimation_PlayerLoopUsesOneClockAndReleasesGraph" methodname="DefaultAnimation_PlayerLoopUsesOneClockAndReleasesGraph" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="290969662" result="Passed" start-time="2026-10-14 09:43:07Z" end-time="2026-10-14 09:43:13Z" duration="5.508785" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[17:43:12.956] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.75, dt=0, processes=1
+Can't call Animator.Update on inactive object
+]]></output>
+            </test-case>
+            <test-case id="1144" name="ExternalAnimationWinsAndRemainsOwnedByCaller" fullname="ATEditor.Test.ActionDirectorTests.ExternalAnimationWinsAndRemainsOwnedByCaller" methodname="ExternalAnimationWinsAndRemainsOwnedByCaller" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="2002205851" result="Passed" start-time="2026-10-14 09:43:13Z" end-time="2026-10-14 09:43:13Z" duration="0.004275" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1147" name="InterruptionCallbackNewRequestTakesPrecedence" fullname="ATEditor.Test.ActionDirectorTests.InterruptionCallbackNewRequestTakesPrecedence" methodname="InterruptionCallbackNewRequestTakesPrecedence" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1920955007" result="Passed" start-time="2026-10-14 09:43:13Z" end-time="2026-10-14 09:43:13Z" duration="0.001568" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1153" name="LateAnimationEntryDoesNotApplyFrameDeltaTwice" fullname="ATEditor.Test.ActionDirectorTests.LateAnimationEntryDoesNotApplyFrameDeltaTwice" methodname="LateAnimationEntryDoesNotApplyFrameDeltaTwice" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1946196659" result="Passed" start-time="2026-10-14 09:43:13Z" end-time="2026-10-14 09:43:18Z" duration="5.358775" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[Can't call Animator.Update on inactive object
+]]></output>
+            </test-case>
+            <test-case id="1145" name="MissingAnimatorFailsAndReleasesSession" fullname="ATEditor.Test.ActionDirectorTests.MissingAnimatorFailsAndReleasesSession" methodname="MissingAnimatorFailsAndReleasesSession" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1877222905" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.009040" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1143" name="ReplayCreatesFreshSessionAndClearsOldContext" fullname="ATEditor.Test.ActionDirectorTests.ReplayCreatesFreshSessionAndClearsOldContext" methodname="ReplayCreatesFreshSessionAndClearsOldContext" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="96127987" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.005888" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1151" name="StopRequestedFromProcessTickIsAppliedAfterDispatch" fullname="ATEditor.Test.ActionDirectorTests.StopRequestedFromProcessTickIsAppliedAfterDispatch" methodname="StopRequestedFromProcessTickIsAppliedAfterDispatch" classname="ATEditor.Test.ActionDirectorTests" runstate="Runnable" seed="1838622380" result="Passed" start-time="2026-10-14 09:43:18Z" end-time="2026-10-14 09:43:18Z" duration="0.003369" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

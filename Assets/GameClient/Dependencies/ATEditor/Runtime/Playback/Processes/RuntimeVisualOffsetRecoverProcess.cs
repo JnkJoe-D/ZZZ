@@ -1,33 +1,15 @@
 namespace ATEditor
 {
     [ProcessBinding(typeof(VisualOffsetRecoverClip), PlayMode.Runtime)]
-    public class RuntimeVisualOffsetRecoverProcess : ProcessBase<VisualOffsetRecoverClip>
+    public class RuntimeVisualOffsetRecoverProcess : MotionWindowProcess<VisualOffsetRecoverClip>
     {
-        private IMotionWindowHandler _motionWindowHandler;
-
-        public override void OnEnable()
+        protected override void EnterLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler = context.GetService<IMotionWindowHandler>();
+            handler.EnableVisualOffsetRecover(clip.recoverySpeed);
         }
-
-        public override void OnEnter()
+        protected override void ExitLegacy(IMotionWindowHandler handler)
         {
-            _motionWindowHandler?.EnableVisualOffsetRecover(clip.recoverySpeed);
-        }
-
-        public override void OnExit()
-        {
-            _motionWindowHandler?.DisableVisualOffsetRecover();
-        }
-
-        public override void OnUpdate(float currentTime, float deltaTime)
-        {
-            // 逻辑已在 MovementComponent 的 OnAnimatorMove 中实现，这里无需额外处理。
-        }
-
-        public override void OnStop()
-        {
-            _motionWindowHandler?.DisableVisualOffsetRecover();
+            handler.DisableVisualOffsetRecover();
         }
     }
 }

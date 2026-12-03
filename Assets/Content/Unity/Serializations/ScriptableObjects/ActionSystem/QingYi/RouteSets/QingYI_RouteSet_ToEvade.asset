@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: QingYI_RouteSet_ToEvade
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807376797270176
+    Priority: 1
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270177
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807376797270178
+  - Targets:
+    - rid: 6293807376797270179
+    Priority: 1
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270180
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807376797270181
+  - Targets:
+    - rid: 6293807376797270182
+    Priority: 1
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270183
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 6293807376797270184
+    CommitOperations:
+    - rid: 6293807376797270185
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807376797270176
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: fdeb8cfbbdd450d4ebbc6b0f26dd6c11, type: 2}
+    - rid: 6293807376797270177
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 21ffb02a148f47cf84d2f078116a345c,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6293807376797270186
+        ConditionCombine: 0
+        InputConditions:
+        - InputCondition:
+            rid: 6293807376797270187
+          Inverse: 0
+    - rid: 6293807376797270178
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270179
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 473395c96c5c83f488b7629bbfa287fa, type: 2}
+    - rid: 6293807376797270180
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 21ffb02a148f47cf84d2f078116a345c,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6293807376797270188
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270181
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270182
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: fdeb8cfbbdd450d4ebbc6b0f26dd6c11, type: 2}
+    - rid: 6293807376797270183
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 21ffb02a148f47cf84d2f078116a345c,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6293807376797270189
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270184
+      type: {class: RouteConditionGroup, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Combine: 0
+        Inverse: 0
+        Conditions:
+        - rid: 6293807376797270190
+    - rid: 6293807376797270185
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270186
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Evade
+    - rid: 6293807376797270187
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1
+    - rid: 6293807376797270188
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Evade
+    - rid: 6293807376797270189
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Evade
+    - rid: 6293807376797270190
+      type: {class: HasMovementInputCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Expected: 1

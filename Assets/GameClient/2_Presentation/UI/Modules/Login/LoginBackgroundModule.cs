@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/LOgin/LoginBackgroundPanel.prefab", Layer = UILayer.Background, IsFullScreen = true)]
+    [UIPanel(ViewAddress = "LoginBackgroundPanel", Layer = UILayer.Background, IsFullScreen = true)]
     public class LoginBackgroundModule : UIModule<LoginBackgroundView, LoginBackgroundModel>
     {
         protected override void OnCreate()

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.UI
 {
     // 假设你的注册面板预制体放在对应目录
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/Register/RegisterPanel.prefab", Layer = UILayer.Window)]
+    [UIPanel(ViewAddress = "RegisterPanel", Layer = UILayer.Window)]
     public class RegisterModule : UIModule<RegisterView, RegisterModel>
     {
         protected override void OnCreate()

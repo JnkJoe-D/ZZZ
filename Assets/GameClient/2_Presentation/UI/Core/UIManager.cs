@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Game.Framework;
 
 using UnityEngine;
+using YooAsset;
 
 namespace Game.UI
 {
@@ -26,6 +27,8 @@ namespace Game.UI
         private readonly Dictionary<Type, UIModuleBase> _openModules = new();
         private readonly HashSet<Type> _loadingModules = new();
         private readonly HashSet<Type> _canceledOpenModules = new();
+        private readonly Dictionary<Type, AssetHandle> _panelAssets = new();
+        private int _lifetime;
 
         // ── Attribute 缓存 ────────────────────────
         private readonly Dictionary<Type, UIPanelAttribute> _attrCache = new();
@@ -42,18 +45,14 @@ namespace Game.UI
         {
             get
             {
-                if (_settings == null && Game.Framework.ResourceManager.Instance != null)
+                if (_settings == null && ResourceManager.Instance.IsInitialized)
                 {
-                    _settings = Game.Framework.ResourceManager.Instance.LoadAsset<UIGlobalSettingAsset>("Assets/Resources/Settings/UIGlobalSettingSO.asset");
-                }
-                if (_settings == null)
-                {
-                    _settings = Resources.Load<UIGlobalSettingAsset>("Settings/UIGlobalSettingSO");
+                    _settings = Game.Framework.ResourceManager.Instance.LoadAsset<UIGlobalSettingAsset>("UIGlobalSettingSO");
                 }
 #if UNITY_EDITOR
                 if (_settings == null)
                 {
-                    _settings = UnityEditor.AssetDatabase.LoadAssetAtPath<UIGlobalSettingAsset>("Assets/Resources/Settings/UIGlobalSettingSO.asset");
+                    _settings = UnityEditor.AssetDatabase.LoadAssetAtPath<UIGlobalSettingAsset>("Assets/Content/Unity/Settings/UIGlobalSettingSO.asset");
                 }
 #endif
                 return _settings;
@@ -148,7 +147,7 @@ namespace Game.UI
             // 首次打开 → 异步加载
             _loadingModules.Add(moduleType);
             _canceledOpenModules.Remove(moduleType);
-            _coroutineHost.StartCoroutine(OpenRoutine(moduleType, data));
+            _coroutineHost.StartCoroutine(OpenRoutine(moduleType, data, _lifetime));
         }
 
         /// <summary>
@@ -172,6 +171,7 @@ namespace Game.UI
 
             module.Internal_Destroy();
             _openModules.Remove(moduleType);
+            ReleasePanelAsset(moduleType);
 
             // 关闭全屏面板后，恢复下层
             if (attr != null && attr.IsFullScreen)
@@ -261,9 +261,15 @@ namespace Game.UI
 
         public void Shutdown()
         {
+            ++_lifetime;
             _loadingModules.Clear();
             _canceledOpenModules.Clear();
             CloseAll();
+            foreach (var handle in _panelAssets.Values)
+                if (handle.IsValid) handle.Release();
+            _panelAssets.Clear();
+            _settings = null;
+            _coroutineHost = null;
             _stack.Clear();
             _layerManager.Clear();
             _attrCache.Clear();
@@ -281,7 +287,14 @@ namespace Game.UI
         // 内部方法
         // ────────────────────────────────────────
 
-        private IEnumerator OpenRoutine(Type moduleType, object data)
+        private void ReleasePanelAsset(Type moduleType)
+        {
+            if (!_panelAssets.TryGetValue(moduleType, out var handle)) return;
+            _panelAssets.Remove(moduleType);
+            if (handle.IsValid) handle.Release();
+        }
+
+        private IEnumerator OpenRoutine(Type moduleType, object data, int lifetime)
         {
             var attr = GetAttribute(moduleType);
             if (attr == null)
@@ -292,54 +305,40 @@ namespace Game.UI
                 yield break;
             }
 
-            if (string.IsNullOrEmpty(attr.ViewPrefab))
+            if (string.IsNullOrEmpty(attr.ViewAddress))
             {
                 _loadingModules.Remove(moduleType);
                 _canceledOpenModules.Remove(moduleType);
-                GLog.Error(LogTags.UI, $"模块 {moduleType.Name} 的 ViewPrefab 路径为空！");
+                GLog.Error(LogTags.UI, $"模块 {moduleType.Name} 的 ViewAddress 为空！");
                 yield break;
             }
 
-            GLog.Info(LogTags.UI, $"加载面板: {moduleType.Name} ({attr.ViewPrefab})");
+            GLog.Info(LogTags.UI, $"加载面板: {moduleType.Name} ({attr.ViewAddress})");
 
             // 1. 异步加载 Prefab
             GameObject prefab = null;
 
-            // 【架构容错与启动级 UI 保护】
-            // 如果 ResourceManager 尚未启动，或者明确路径位于 Resources/ 目录中，直接使用原生加载（脱离 YooAsset 流程）
-            if (ResourceManager.Instance == null || attr.ViewPrefab.Contains("Resources/"))
+            if (!ResourceManager.Instance.IsInitialized)
             {
-                // 提取 Resources 相对路径（去掉扩展名）
-                int resIndex = attr.ViewPrefab.IndexOf("Resources/") + 10;
-                string resPath = attr.ViewPrefab.Substring(resIndex);
-                if (resPath.LastIndexOf('.') != -1)
-                {
-                    resPath = resPath.Substring(0, resPath.LastIndexOf('.'));
-                }
-                
-                var req = Resources.LoadAsync<GameObject>(resPath);
-                yield return req;
-                prefab = req.asset as GameObject;
-                
-                if (prefab != null)
-                {
-                    GLog.Info(LogTags.UI, $"<color=orange>原生/降级加载面板: {attr.ViewPrefab}</color>");
-                }
+                _loadingModules.Remove(moduleType);
+                _canceledOpenModules.Remove(moduleType);
+                GLog.Error(LogTags.UI, $"资源包未就绪，无法打开面板：{moduleType.Name}");
+                yield break;
             }
-            else
-            {
-                // 正常的 YooAsset 加载流程
-                yield return ResourceManager.Instance.LoadAssetAsync<GameObject>(
-                    attr.ViewPrefab,
-                    result => prefab = result
-                );
-            }
+
+            var handle = ResourceManager.Instance.OpenAssetAsync<GameObject>(attr.ViewAddress);
+            _panelAssets.Add(moduleType, handle);
+            yield return handle;
+            if (lifetime != _lifetime) yield break;
+            if (handle.Status == EOperationStatus.Succeed)
+                prefab = handle.AssetObject as GameObject;
 
             // 检查加载期间是否已被外部取消关闭
             if (_canceledOpenModules.Contains(moduleType))
             {
                 _loadingModules.Remove(moduleType);
                 _canceledOpenModules.Remove(moduleType);
+                ReleasePanelAsset(moduleType);
                 GLog.Info(LogTags.UI, $"面板 {moduleType.Name} 在加载期间被取消，放弃实例化。");
                 yield break;
             }
@@ -348,7 +347,8 @@ namespace Game.UI
             {
                 _loadingModules.Remove(moduleType);
                 _canceledOpenModules.Remove(moduleType);
-                GLog.Error(LogTags.UI, $"面板 Prefab 加载失败: {attr.ViewPrefab}");
+                ReleasePanelAsset(moduleType);
+                GLog.Error(LogTags.UI, $"面板 Prefab 加载失败: {attr.ViewAddress}");
                 yield break;
             }
 
@@ -362,7 +362,8 @@ namespace Game.UI
             {
                 _loadingModules.Remove(moduleType);
                 _canceledOpenModules.Remove(moduleType);
-                GLog.Error(LogTags.UI, $"Prefab 上未找到 UIView 组件: {attr.ViewPrefab}");
+                ReleasePanelAsset(moduleType);
+                GLog.Error(LogTags.UI, $"Prefab 上未找到 UIView 组件: {attr.ViewAddress}");
                 UnityEngine.Object.Destroy(go);
                 yield break;
             }
@@ -373,6 +374,7 @@ namespace Game.UI
             {
                 _loadingModules.Remove(moduleType);
                 _canceledOpenModules.Remove(moduleType);
+                ReleasePanelAsset(moduleType);
                 GLog.Error(LogTags.UI, $"无法创建 Module 实例: {moduleType.Name}");
                 UnityEngine.Object.Destroy(go);
                 yield break;

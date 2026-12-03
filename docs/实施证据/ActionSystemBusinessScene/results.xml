@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-21 10:53:58Z" end-time="2026-10-21 10:54:02Z" duration="3.9579821">
+  <test-suite type="TestSuite" id="1419" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="334" result="Failed" site="Child" start-time="2026-10-21 10:53:58Z" end-time="2026-10-21 10:54:02Z" duration="3.957982" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1810" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="334" result="Failed" site="Child" start-time="2026-10-21 10:53:58Z" end-time="2026-10-21 10:54:02Z" duration="3.930219" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8116" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1820" name="Game" fullname="Game" runstate="Runnable" testcasecount="98" result="Failed" site="Child" start-time="2026-10-21 10:53:58Z" end-time="2026-10-21 10:54:02Z" duration="3.917864" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1830" name="GamePlay" fullname="Game.GamePlay" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-21 10:53:58Z" end-time="2026-10-21 10:54:02Z" duration="3.908755" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1831" name="ActionSystemIntegration" fullname="Game.GamePlay.ActionSystemIntegration" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-21 10:53:58Z" end-time="2026-10-21 10:54:02Z" duration="3.904492" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestSuite" id="1832" name="Samples" fullname="Game.GamePlay.ActionSystemIntegration.Samples" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-21 10:53:59Z" end-time="2026-10-21 10:54:02Z" duration="3.899723" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="TestSuite" id="1833" name="BusinessScene" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-21 10:53:59Z" end-time="2026-10-21 10:54:02Z" duration="3.896916" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-suite type="TestSuite" id="1834" name="Editor" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-21 10:53:59Z" end-time="2026-10-21 10:54:02Z" duration="3.894020" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <failure>
+                    <message><![CDATA[One or more child tests had errors]]></message>
+                  </failure>
+                  <test-suite type="TestFixture" id="1808" name="BusinessSceneAcceptanceTests" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-10-21 10:53:59Z" end-time="2026-10-21 10:54:02Z" duration="3.888921" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <failure>
+                      <message><![CDATA[One or more child tests had errors]]></message>
+                    </failure>
+                    <test-case id="1809" name="CopiedScene_UsesFormalServices_AndRealPlayerLoop" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests.CopiedScene_UsesFormalServices_AndRealPlayerLoop" methodname="CopiedScene_UsesFormalServices_AndRealPlayerLoop" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests" runstate="Runnable" seed="300519515" result="Failed" start-time="2026-10-21 10:53:59Z" end-time="2026-10-21 10:54:02Z" duration="3.871468" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                      <failure>
+                        <message><![CDATA[  保留完整 Ellen 动作复制集（含四个受击试点资产）。
+  Expected: 44
+  But was:  0
+]]></message>
+                        <stack-trace><![CDATA[at Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.BusinessSceneAcceptanceTests+<CopiedScene_UsesFormalServices_AndRealPlayerLoop>d__0.MoveNext () [0x000e5] in D:\Unity\ZZZ\Assets\Test\ActionSystemBusinessScene\Editor\BusinessSceneAcceptanceTests.cs:27
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46
+]]></stack-trace>
+                      </failure>
+                      <output><![CDATA[[BusinessScene] 隔离场景准备完成：Assets/Test/ActionSystemBusinessScene/BusinessScene.unity
+]]></output>
+                    </test-case>
+                  </test-suite>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

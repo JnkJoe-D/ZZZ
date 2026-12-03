@@ -1,0 +1,37 @@
+{
+    "scope": "当前正式配置与资产的静态校验；未运行测试、Play Mode 或 Player 构建。",
+    "status": "Failed",
+    "actions": 102,
+    "routeSets": 49,
+    "timelines": 98,
+    "configs": 20,
+    "reachableActions": 96,
+    "checks": [
+        "直接盘点当前正式资产与子资产；检查数量、多态类型、失效引用、Native格式、动作闭包和输入身份／阶段。",
+        "正式角色／怪物唯一Player与新受击组件；根动作、External驱动、默认输入关闭；唯一场景启动及制作工作区接线。"
+    ],
+    "errors": [
+        "输入编辑器默认集与正式系统配置不一致。",
+        "正式内容依赖旧动作／迁移表：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/HitReactions/Ellen_Hit_H_Back_MigrationDescriptor.asset",
+        "正式内容依赖旧动作／迁移表：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/HitReactions/Ellen_Hit_L_Front_MigrationDescriptor.asset",
+        "正式内容依赖旧动作／迁移表：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/HitReactions/Ellen_Hit_H_Front_MigrationDescriptor.asset",
+        "正式内容依赖旧动作／迁移表：Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/HitReactions/Ellen_Hit_L_Back_MigrationDescriptor.asset"
+    ],
+    "limitations": [
+        "静态结果不代表启动、AI、战斗、视觉、Player构建或性能验收；历史9/9结果仍按当时版本记录。",
+        "青衣空受击条目、Ellen临时受击ID缺技能表、青衣跨Ellen动作引用继续保留，未补造内容。",
+        "仍有10处已登记的旧资源缺失；新位置的缺失一律报错，不读取旧源资产判断。"
+    ],
+    "knownMissingReferences": [
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/Timelines/Ellen_Timeline_Attack_Normal_01_01.asset/Ellen_Timeline_Attack_Normal_01_01/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/Timelines/Ellen_Timeline_Attack_Normal_01_02.asset/Ellen_Timeline_Attack_Normal_01_02/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/Ellen/Timelines/Ellen_Timeline_Attack_Normal_01_02.asset/Ellen_Timeline_Attack_Normal_01_02/groups.Array.data[1].tracks.Array.data[1].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_01_595697d7.asset/QingYi_Timeline_Attack_Normal_01_595697d7/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_02_4778452f.asset/QingYi_Timeline_Attack_Normal_02_4778452f/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_04_4721061b.asset/QingYi_Timeline_Attack_Normal_04_4721061b/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_05_02_daee04d2.asset/QingYi_Timeline_Attack_Normal_05_02_daee04d2/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_05_c25cc375.asset/QingYi_Timeline_Attack_Normal_05_c25cc375/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_06_9166712e.asset/QingYi_Timeline_Attack_Normal_06_9166712e/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab",
+        "Assets/Resources/Serializations/ScriptableObjects/ActionSystem/QingYi/Timelines/QingYi_Timeline_Attack_Normal_07_e06e7fff.asset/QingYi_Timeline_Attack_Normal_07_e06e7fff/groups.Array.data[1].tracks.Array.data[0].clips.Array.data[0].effectPrefab"
+    ]
+}

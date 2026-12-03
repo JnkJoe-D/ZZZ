@@ -36,6 +36,7 @@ namespace Game.GamePlay
     [CreateAssetMenu(fileName = "MonsterLocomotionConfig", menuName = "Config/Role/Monster Locomotion Config")]
     public class MonsterLocomotionConfig : GameConfigAsset
     {
+
         [Header("步态阈值配置")]
         [Tooltip("奔跑逼近与缓步前压的距离差值阈值（米）。当目标距离与攻击射程之差大于此值时奔跑，小于等于此值时前压慢走")]
         public float runThresholdRadius = 4.0f;
@@ -58,31 +59,31 @@ namespace Game.GamePlay
 
         [Header("奔跑动作表现 (Run)")]
         [Tooltip("奔跑起步/冲刺动作")]
-        public ActionConfigAsset RunStart;
+        public global::ActionSystem.ActionConfigAsset RunStart;
 
         [Tooltip("奔跑循环动作")]
-        public ActionConfigAsset RunLoop;
+        public global::ActionSystem.ActionConfigAsset RunLoop;
 
         [Tooltip("奔跑急停/刹车动作")]
-        public ActionConfigAsset RunEnd;
+        public global::ActionSystem.ActionConfigAsset RunEnd;
 
         [Header("全向走位动作表现 (Walk)")]
         [Tooltip("慢速前压迈步动作")]
-        public ActionConfigAsset WalkF;
+        public global::ActionSystem.ActionConfigAsset WalkF;
 
         [Tooltip("战术后撤迈步动作")]
-        public ActionConfigAsset WalkB;
+        public global::ActionSystem.ActionConfigAsset WalkB;
 
         [Tooltip("左侧向环绕横移动作")]
-        public ActionConfigAsset WalkL;
+        public global::ActionSystem.ActionConfigAsset WalkL;
 
         [Tooltip("右侧向环绕横移动作")]
-        public ActionConfigAsset WalkR;
+        public global::ActionSystem.ActionConfigAsset WalkR;
 
         /// <summary>
         /// 收集所有配置的动作资产，用于统一预热与资源依赖解析。
         /// </summary>
-        public IEnumerable<ActionConfigAsset> GetAllActionConfigs()
+        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetActionDependencies()
         {
             if (RunStart != null) yield return RunStart;
             if (RunLoop != null) yield return RunLoop;
@@ -92,5 +93,6 @@ namespace Game.GamePlay
             if (WalkL != null) yield return WalkL;
             if (WalkR != null) yield return WalkR;
         }
+
     }
 }

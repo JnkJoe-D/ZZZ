@@ -608,91 +608,11 @@ namespace ATEditor.Editor
                 assetRef.assetPath = path;
             }
         }
-        private static string[] _hitEffectNames;
-        private static int[] _hitEffectIds;
+        /// <summary>业务编辑器注入命中效果选择器；ATEditor不解析项目配表。</summary>
+        public static Func<string, int, int> HitEffectSelector { get; set; }
 
-        public static int DrawHitEffectIdSelector(string label, int currentValue)
-        {
-            if (_hitEffectNames == null)
-            {
-                LoadHitEffectData();
-            }
-
-            if (_hitEffectNames == null || _hitEffectNames.Length == 0)
-            {
-                return EditorGUILayout.IntField(label, currentValue);
-            }
-
-            EditorGUILayout.BeginHorizontal();
-            int currentIndex = Array.IndexOf(_hitEffectIds, currentValue);
-            int popupIndex = currentIndex >= 0 ? currentIndex : 0;
-
-            int newIndex = EditorGUILayout.Popup(label, popupIndex, _hitEffectNames);
-            
-            if (GUILayout.Button("刷新", GUILayout.Width(40)))
-            {
-                LoadHitEffectData();
-            }
-            EditorGUILayout.EndHorizontal();
-
-            if (newIndex != popupIndex)
-            {
-                return _hitEffectIds[newIndex];
-            }
-            return currentValue;
-        }
-
-        private static void LoadHitEffectData()
-        {
-            string path = "Assets/Configs/zzz_tbhiteffect.json";
-            if (!System.IO.File.Exists(path))
-            {
-                _hitEffectNames = new string[0];
-                _hitEffectIds = new int[0];
-                return;
-            }
-            
-            try
-            {
-                var lines = System.IO.File.ReadAllLines(path);
-                var namesList = new System.Collections.Generic.List<string>();
-                var idsList = new System.Collections.Generic.List<int>();
-                
-                namesList.Add("无效果 (0)");
-                idsList.Add(0);
-
-                int currentId = 0;
-                foreach (var line in lines)
-                {
-                    if (line.Contains("\"id\":"))
-                    {
-                        string idStr = System.Text.RegularExpressions.Regex.Match(line, @"\d+").Value;
-                        if (int.TryParse(idStr, out int id))
-                        {
-                            currentId = id;
-                        }
-                    }
-                    else if (line.Contains("\"name\":"))
-                    {
-                        var match = System.Text.RegularExpressions.Regex.Match(line, "\"name\"\\s*:\\s*\"(.*?)\"");
-                        if (match.Success && currentId != 0)
-                        {
-                            string nameStr = match.Groups[1].Value;
-                            namesList.Add($"[{currentId}] {nameStr}");
-                            idsList.Add(currentId);
-                            currentId = 0; // reset
-                        }
-                    }
-                }
-                
-                _hitEffectNames = namesList.ToArray();
-                _hitEffectIds = idsList.ToArray();
-            }
-            catch (Exception ex)
-            {
-                ATLog.Error($"加载 HitEffect JSON 失败: {ex.Message}");
-            }
-        }
+        public static int DrawHitEffectIdSelector(string label, int currentValue) =>
+            HitEffectSelector != null ? HitEffectSelector(label, currentValue) : EditorGUILayout.IntField(label, currentValue);
 
         private static string[] _buffNames;
         private static int[] _buffIds;

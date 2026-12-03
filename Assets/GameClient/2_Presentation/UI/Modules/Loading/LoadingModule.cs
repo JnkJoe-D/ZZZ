@@ -6,7 +6,7 @@ namespace Game.UI
     /// 全局场景加载进度条界面
     /// 位于 Loading 层级，用于遮挡下层的界面切换过程并向玩家展示进度
     /// </summary>
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/Loading/LoadingPanel.prefab", Layer = UILayer.Loading, IsFullScreen = true)]
+    [UIPanel(ViewAddress = "LoadingPanel", Layer = UILayer.Loading, IsFullScreen = true)]
     public class LoadingModule : UIModule<LoadingView, LoadingModel>
     {
         protected override void OnCreate()

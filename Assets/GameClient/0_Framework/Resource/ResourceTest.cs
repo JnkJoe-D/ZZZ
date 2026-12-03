@@ -12,7 +12,7 @@ namespace Game.Framework
     public class ResourceTest : MonoBehaviour
     {
         [Header("准备加载的资源路径")]
-        public string assetPath = "Assets/ABAssets/Cube.prefab";
+        public string assetPath = "Assets/Test/ResourceSamples/Cube.prefab";
 
         private void Start()
         {

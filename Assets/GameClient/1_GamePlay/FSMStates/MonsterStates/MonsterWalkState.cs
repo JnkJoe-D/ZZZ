@@ -1,3 +1,4 @@
+using ActionConfigAsset = global::ActionSystem.ActionConfigAsset;
 using UnityEngine;
 
 namespace Game.GamePlay
@@ -175,18 +176,20 @@ namespace Game.GamePlay
                 _ => LocoConfig.WalkF
             };
 
-            if (targetAction != null)
+
+            if (HasConfiguredAction(targetAction))
             {
-                if (force || Entity.ActionController?.CurrentPlayingAction != targetAction)
+                if (force || !IsConfiguredPlaying(targetAction) &&
+                    !(Entity.ActionAccess != null && IsConfiguredPending(targetAction)))
                 {
-                    SendCommand(targetAction);
+                    SendConfiguredAction(targetAction);
                 }
             }
         }
 
         private void EnsureWalkActionPlaying()
         {
-            if (LocoConfig == null || Entity.ActionController == null) return;
+            if (LocoConfig == null || !HasActionPlayback) return;
 
             ActionConfigAsset targetAction = _currentDirection switch
             {
@@ -197,9 +200,11 @@ namespace Game.GamePlay
                 _ => LocoConfig.WalkF
             };
 
-            if (targetAction != null && Entity.ActionController.CurrentPlayingAction != targetAction)
+
+            if (HasConfiguredAction(targetAction) && !IsConfiguredPlaying(targetAction) &&
+                !(Entity.ActionAccess != null && IsConfiguredPending(targetAction)))
             {
-                SendCommand(targetAction);
+                SendConfiguredAction(targetAction);
             }
         }
     }

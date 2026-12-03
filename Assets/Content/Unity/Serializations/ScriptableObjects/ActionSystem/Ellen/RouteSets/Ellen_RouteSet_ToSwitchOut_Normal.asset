@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: Ellen_RouteSet_ToSwitchOut_Normal
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807099681439762
+    - rid: 6379258143149916720
+    Priority: 20
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 4681868330708500673
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 8500000000000000000
+  - Targets:
+    - rid: 6379258143149916721
+    Priority: 20
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 4681868330708500674
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 8500000000000000001
+  - Targets:
+    - rid: 6293807377023762437
+    - rid: 6293807377023762438
+    Priority: 20
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 6293807377023762439
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 6293807377023762440
+  references:
+    version: 2
+    RefIds:
+    - rid: 4681868330708500673
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: cf26fc3e4ff740f4a01486959e2997dc,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6379258143149916718
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 4681868330708500674
+      type: {class: SystemEventTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        EventType: {fileID: 11400000, guid: 0f7d4f35cd7f44d18a0567f531d01816, type: 2}
+        RequiredWindow:
+          rid: 6379258143149916719
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807099681439762
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 0}
+    - rid: 6293807377023762437
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 0}
+    - rid: 6293807377023762438
+      type: {class: EventRouteTarget, ns: Game.GamePlay.ActionSystemIntegration, asm: Assembly-CSharp}
+      data:
+        RouteExecuteEvent: 10
+        _executeCountLimit: 0
+    - rid: 6293807377023762439
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 8d08f2e0f1774cea8aa6a8c46500a63f,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6293807377023762441
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807377023762440
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807377023762441
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchCapture
+    - rid: 6379258143149916718
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchCapture
+    - rid: 6379258143149916719
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchExecute
+    - rid: 6379258143149916720
+      type: {class: EventRouteTarget, ns: Game.GamePlay.ActionSystemIntegration, asm: Assembly-CSharp}
+      data:
+        RouteExecuteEvent: 10
+        _executeCountLimit: 0
+    - rid: 6379258143149916721
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 8f7d54b1c42915a4084c74c2f0d78011, type: 2}
+    - rid: 8500000000000000000
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 8500000000000000001
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 

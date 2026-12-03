@@ -1,3 +1,4 @@
+using ActionConfigAsset = global::ActionSystem.ActionConfigAsset;
 using UnityEngine;
 
 namespace Game.GamePlay
@@ -10,13 +11,15 @@ namespace Game.GamePlay
     public class MonsterBrakeState : MonsterStateBase
     {
         private ActionConfigAsset _brakeAction;
+        private global::ActionSystem.ActionConfigAsset _nativeBrake;
 
         public override void OnEnter()
         {
             _brakeAction = LocoConfig?.RunEnd;
-            if (_brakeAction != null)
+            _nativeBrake = LocoConfig?.RunEnd;
+            if (HasConfiguredAction(_brakeAction))
             {
-                SendCommand(_brakeAction);
+                SendConfiguredAction(_brakeAction);
             }
             else
             {
@@ -30,7 +33,8 @@ namespace Game.GamePlay
             if (TryEnterAttackFromContext()) return;
 
             // 刹车动作播放完毕，平滑切入走位
-            if (Entity.ActionController != null && Entity.ActionController.CurrentPlayingAction != _brakeAction)
+            if (Entity.ActionAccess != null ? LastActionRequest == null || LastActionRequest.IsTerminal :
+                HasActionPlayback && CurrentPlayingAction != _brakeAction)
             {
                 Machine.ChangeState<MonsterWalkState>();
             }
@@ -39,6 +43,7 @@ namespace Game.GamePlay
         public override void OnExit()
         {
             _brakeAction = null;
+            _nativeBrake = null;
         }
     }
 }

@@ -10,15 +10,16 @@ namespace Game.GamePlay
     [CreateAssetMenu(fileName = "MonsterStunConfig", menuName = "Config/Role/Monster Stun Config")]
     public class MonsterStunConfig : GameConfigAsset
     {
+
         [Header("失衡动作表现 (三段式)")]
         [Tooltip("失衡开始/跪地动作")]
-        public ActionConfigAsset StunStart;
+        public global::ActionSystem.ActionConfigAsset StunStart;
 
         [Tooltip("失衡虚弱循环动作")]
-        public ActionConfigAsset StunLoop;
+        public global::ActionSystem.ActionConfigAsset StunLoop;
 
         [Tooltip("失衡结束/起身动作")]
-        public ActionConfigAsset StunEnd;
+        public global::ActionSystem.ActionConfigAsset StunEnd;
 
         [Header("基础参数")]
         [Tooltip("默认失衡虚弱持续时长 (秒)")]
@@ -27,11 +28,12 @@ namespace Game.GamePlay
         /// <summary>
         /// 收集所有配置的动作资产，用于统一预热与资源依赖解析。
         /// </summary>
-        public IEnumerable<ActionConfigAsset> GetAllActionConfigs()
+        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetActionDependencies()
         {
             if (StunStart != null) yield return StunStart;
             if (StunLoop != null) yield return StunLoop;
             if (StunEnd != null) yield return StunEnd;
         }
+
     }
 }

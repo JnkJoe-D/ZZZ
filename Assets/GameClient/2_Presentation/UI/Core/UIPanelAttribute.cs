@@ -21,17 +21,17 @@ namespace Game.UI
     }
 
     /// <summary>
-    /// 标注在 UIModule 子类上，声明该模块对应的主 View 预制体路径和层级
+    /// 标注在 UIModule 子类上，声明该模块对应的主 View 预制体的 YooAsset 地址和层级
     /// 
     /// 用法：
-    ///   [UIPanel(ViewPrefab = "Assets/UI/Panels/LoginPanel.prefab", Layer = UILayer.Window)]
+    ///   [UIPanel(ViewAddress = "LoginPanel", Layer = UILayer.Window)]
     ///   public class LoginModule : UIModule&lt;LoginView, LoginModel&gt; { }
     /// </summary>
     [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
     public class UIPanelAttribute : Attribute
     {
-        /// <summary>主 Panel View 的预制体路径（由 ResourceManager 加载）</summary>
-        public string ViewPrefab { get; set; }
+        /// <summary>主 Panel View 的 YooAsset 地址</summary>
+        public string ViewAddress { get; set; }
 
         /// <summary>面板所在的层级</summary>
         public UILayer Layer { get; set; } = UILayer.Window;

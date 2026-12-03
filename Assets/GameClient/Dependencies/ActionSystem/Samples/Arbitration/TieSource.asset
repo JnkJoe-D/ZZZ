@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: TieSource
+  m_EditorClassIdentifier: 
+  Name: Tie Source
+  actionTimelineSO: {fileID: 11400000, guid: 255470651426474fb8d55acb58d8677a, type: 2}
+  Routes:
+  - TriggerStrategy:
+      rid: 1000
+    Targets:
+    - rid: 1001
+    ExtraConditions: []
+    ExtraConditionCombine: 0
+    Priority: 0
+    ArbitrationTiming: 0
+  - TriggerStrategy:
+      rid: 1003
+    Targets:
+    - rid: 1004
+    ExtraConditions: []
+    ExtraConditionCombine: 0
+    Priority: 0
+    ArbitrationTiming: 0
+  - TriggerStrategy:
+      rid: 1006
+    Targets:
+    - rid: 1007
+    ExtraConditions: []
+    ExtraConditionCombine: 0
+    Priority: 0
+    ArbitrationTiming: 0
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: 5fc6cbff04544d689aa79b5d3ad7ede2, type: 2}
+      BlendDuration: 0.08
+      HasStartTime: 1
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 0
+    - TargetAction: {fileID: 11400000, guid: 300484a97f7f4c3494da7578fd4c49c5, type: 2}
+      BlendDuration: 0.08
+      HasStartTime: 1
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 21eebd2f206d42beac7cea670b43c32e, type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 1002
+    - rid: 1001
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 5fc6cbff04544d689aa79b5d3ad7ede2, type: 2}
+    - rid: 1002
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute
+    - rid: 1003
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 21eebd2f206d42beac7cea670b43c32e, type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 1005
+    - rid: 1004
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 300484a97f7f4c3494da7578fd4c49c5, type: 2}
+    - rid: 1005
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute
+    - rid: 1006
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: eadfb45266ed4629b0c19ac3b7ab4fe4, type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 1008
+    - rid: 1007
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 300484a97f7f4c3494da7578fd4c49c5, type: 2}
+    - rid: 1008
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute

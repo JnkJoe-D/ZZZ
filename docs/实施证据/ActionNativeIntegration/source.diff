@@ -1,0 +1,2140 @@
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/ActorActionBridge.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/ActorActionBridge.cs
+@@ -18,7 +18,7 @@
+         public AS.ActionSession Session => Execution?.Session;
+     }
+ 
+-    /// <summary>每实体的旧引用到新请求边界，不裁决伤害、不装配 Director、不拥有资源缓存。</summary>
++    /// <summary>每实体的动作提交与回执观察；原生直接提交，旧入口显式转换，不拥有播放或资源缓存。</summary>
+     public sealed class ActorActionBridge : IDisposable
+     {
+         private readonly CharacterEntity _actor;
+@@ -29,6 +29,8 @@
+         private AS.ActionSystemHost _preparedHost;
+         private readonly ILifecycleComponent _lifecycle;
+         private bool _disposed;
++        private readonly HashSet<AS.ActionConfigAsset> _preparedActions = new();
++        public bool UsesNativeActions => _map == null;
+ 
+         public AS.ActionSystemPlayer Player => _player;
+         public bool IsReady => !_disposed && _actor != null && _actor.gameObject.activeInHierarchy &&
+@@ -37,34 +39,50 @@
+             _preparedHost.IsInitialized && AS.ActionSystemHost.Current == _preparedHost;
+         public event Action<AS.ActionSession> SessionEnded;
+ 
++        public ActorActionBridge(CharacterEntity actor, AS.ActionSystemPlayer player)
++            : this(actor, player, null, true) { }
++
+         public ActorActionBridge(CharacterEntity actor, AS.ActionSystemPlayer player, ActionMigrationMapAsset map)
++            : this(actor, player, map, false) { }
++
++        private ActorActionBridge(CharacterEntity actor, AS.ActionSystemPlayer player, ActionMigrationMapAsset map, bool native)
+         {
+             if (actor == null) throw new ArgumentNullException(nameof(actor));
+             if (player == null || player.gameObject != actor.gameObject)
+                 throw new ArgumentException("动作桥与 Player 必须属于同一实体。", nameof(player));
+             _actor = actor;
+             _player = player;
+-            _map = map != null ? map : throw new ArgumentNullException(nameof(map));
++            _map = native ? null : map != null ? map : throw new ArgumentNullException(nameof(map));
+             _lifecycle = actor.LifecycleComponent;
+             if (_lifecycle != null) _lifecycle.OnDied += HandleDeath;
+         }
+ 
+         /// <summary>在初始化 Player 前，把全部外部入口交给既有总控准备。</summary>
+-        public async Task PrepareAsync(AS.ActionSystemHost host)
+-        {
+-            if (_disposed) throw new ObjectDisposedException(nameof(ActorActionBridge));
+-            if (host == null || !host.IsInitialized) throw new InvalidOperationException("动作桥需要已初始化的总控。");
++        public Task PrepareAsync(AS.ActionSystemHost host)
++        {
++            if (UsesNativeActions) throw new InvalidOperationException("原生动作装配需要显式提供业务外部入口。");
+             var errors = new List<string>();
+             _map.CollectValidationErrors(errors);
+             if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n", errors));
++            var targets = new List<AS.ActionConfigAsset>();
++            foreach (var entry in _map.Entries) targets.Add(entry.Target);
++            return PrepareAsync(host, targets);
++        }
++
++        public async Task PrepareAsync(AS.ActionSystemHost host, IEnumerable<AS.ActionConfigAsset> externalActions)
++        {
++            if (_disposed) throw new ObjectDisposedException(nameof(ActorActionBridge));
++            if (host == null || !host.IsInitialized) throw new InvalidOperationException("动作桥需要已初始化的总控。");
++            if (externalActions == null) throw new ArgumentNullException(nameof(externalActions));
+             var targets = new HashSet<AS.ActionConfigAsset>();
+-            foreach (var entry in _map.Entries) targets.Add(entry.Target);
+-            var roots = new AS.ActionConfigAsset[targets.Count];
+-            targets.CopyTo(roots);
++            foreach (var action in externalActions) if (action != null) targets.Add(action);
++            var roots = new AS.ActionConfigAsset[targets.Count]; targets.CopyTo(roots);
+             await host.PreloadAsync(roots);
+             if (_disposed || _actor == null || !_actor.gameObject.activeInHierarchy ||
+                 _lifecycle?.IsDead == true || _player == null || !host.IsInitialized)
+                 throw new OperationCanceledException("动作桥准备所属实例已退出。");
++            _preparedActions.Clear();
++            foreach (var action in AS.ActionDependencyCollector.Collect(roots)) _preparedActions.Add(action);
+             _preparedHost = host;
+         }
+ 
+@@ -84,7 +102,30 @@
+         public bool CanRequest(ActionConfigAsset source, out string reason)
+         {
+             if (!IsReady) { reason = "外部动作桥尚未就绪或 Player 会话已结束。"; return false; }
+-            return _map.TryResolve(source, out _, out reason);
++            return TryResolveSource(source, out _, out reason);
++        }
++
++        public bool TryResolveSource(ActionConfigAsset source, out AS.ActionConfigAsset target, out string reason)
++        {
++            target = null;
++            if (UsesNativeActions) { reason = "原生动作实例不接受旧动作引用。"; return false; }
++            return _map.TryResolve(source, out target, out reason);
++        }
++
++        public bool CanRequestNative(AS.ActionConfigAsset target, out string reason)
++        {
++            if (!IsReady) { reason = "外部动作桥尚未就绪或 Player 会话已结束。"; return false; }
++            if (target == null || target.Timeline == null || !_preparedActions.Contains(target))
++            { reason = "目标动作为空、时间轴缺失或未预加载。"; return false; }
++            reason = null; return true;
++        }
++
++        public ActorActionRequest RequestNativeAction(AS.ActionConfigAsset target, Action<ActorActionRequest> executed = null,
++            float startTime = 0f)
++        {
++            var request = new ActorActionRequest { Target = target };
++            if (!CanRequestNative(target, out string reason)) { request.Reason = reason; return request; }
++            return Observe(request, controller => controller.RequestAction(target, startTime > 0f ? startTime : (float?)null), executed);
+         }
+ 
+         /// <summary>回调可在本函数返回前发生；只依据请求 ID 关联，不依赖最近播放或动作 ID。</summary>
+@@ -183,6 +224,7 @@
+             _pending.Clear();
+             _controller = null;
+             _preparedHost = null;
++            _preparedActions.Clear();
+             SessionEnded = null;
+         }
+     }
+--- Assets/GameClient/1_GamePlay/Config/Character/ActionReferenceFormat.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Config/Character/ActionReferenceFormat.cs
+@@ -0,0 +1,20 @@
++using System;
++using UnityEngine;
++
++namespace Game.GamePlay
++{
++    public enum ActionReferenceFormat { Legacy = 0, Native = 1 }
++
++    /// <summary>沿用旧槽位的绘制位置，原生格式重定向到指定的强类型新字段。</summary>
++    [AttributeUsage(AttributeTargets.Field)]
++    public sealed class ActionSlotAttribute : PropertyAttribute
++    {
++        public readonly string NativeField;
++        public ActionSlotAttribute(string nativeField) => NativeField = nativeField;
++    }
++
++    public interface INativeActionDependencySource
++    {
++        System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions();
++    }
++}
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/ActionSlotDrawer.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/ActionSlotDrawer.cs
+@@ -0,0 +1,31 @@
++using UnityEditor;
++using UnityEngine;
++
++namespace Game.GamePlay.ActionSystemIntegration.Editor
++{
++    [CustomPropertyDrawer(typeof(ActionSlotAttribute))]
++    public sealed class ActionSlotDrawer : PropertyDrawer
++    {
++        private SerializedProperty Effective(SerializedProperty property)
++        {
++            var format = property.serializedObject.FindProperty("ActionFormat");
++            if (format == null || format.enumValueIndex != (int)ActionReferenceFormat.Native) return property;
++            int dot = property.propertyPath.LastIndexOf('.');
++            string parent = dot < 0 ? "" : property.propertyPath.Substring(0, dot + 1);
++            return property.serializedObject.FindProperty(parent + ((ActionSlotAttribute)attribute).NativeField) ?? property;
++        }
++        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
++        {
++            var value = Effective(property);
++            // Legacy 绘制原对象选择框，避免同一属性再次递归进入本 Drawer。
++            if (value.propertyPath == property.propertyPath)
++            {
++                EditorGUI.BeginProperty(position, label, property);
++                property.objectReferenceValue = EditorGUI.ObjectField(position, label, property.objectReferenceValue, fieldInfo.FieldType, false);
++                EditorGUI.EndProperty();
++            }
++            else EditorGUI.PropertyField(position, value, label, true);
++        }
++        public override float GetPropertyHeight(SerializedProperty property, GUIContent label) => EditorGUIUtility.singleLineHeight;
++    }
++}
+--- Assets/GameClient/1_GamePlay/Config/Character/CharacterConfigAsset.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Config/Character/CharacterConfigAsset.cs
+@@ -7,6 +7,8 @@
+     [CreateAssetMenu(fileName = "CharacterConfigAsset", menuName = "Config/Role/Character Config")]
+     public class CharacterConfigAsset : GameConfigAsset
+     {
++        public ActionReferenceFormat ActionFormat;
++
+         [Header("Base Info")]
+         public int ID;
+         public string Name;
+@@ -25,7 +27,20 @@
+         public HitReactionConfig hitReactionConfig;
+ 
+         [Header("Root Action")]
++        [ShowIf(nameof(ActionFormat), ActionReferenceFormat.Legacy)]
+         public ActionConfigAsset ActionRoot;
++
++        public bool UsesNativeActions => ActionFormat == ActionReferenceFormat.Native;
++
++        public virtual IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActionConfigs()
++        {
++            if (!UsesNativeActions) throw new System.InvalidOperationException("原生动作收集不能读取旧格式角色配置。");
++            if (hitReactionConfig != null)
++            {
++                if (hitReactionConfig.ActionFormat != ActionFormat) throw new System.InvalidOperationException("受击配置格式不一致：" + name);
++                foreach (var action in hitReactionConfig.GetNativeActions()) yield return action;
++            }
++        }
+ 
+         public virtual IEnumerable<ActionConfigAsset> GetAllActionConfigs()
+         {
+--- Assets/GameClient/1_GamePlay/Config/Character/HitReactionConfig.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Config/Character/HitReactionConfig.cs
+@@ -90,22 +90,38 @@
+ 
+         [Header("基础方向动作插槽")]
+         [Tooltip("正面受击动作 (核心必填，作为保底动作)")]
++        [ActionSlot(nameof(NativeFrontAction))]
+         public ActionConfigAsset frontAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeFrontAction;
+ 
+         [Tooltip("背面受击动作 (选填。有此动作且背后受击时，角色将不转向直接播放前倾踉跄受击)")]
++        [ActionSlot(nameof(NativeBackAction))]
+         public ActionConfigAsset backAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeBackAction;
+ 
+         [Tooltip("左侧受击动作 (选填)")]
++        [ActionSlot(nameof(NativeLeftAction))]
+         public ActionConfigAsset leftAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeLeftAction;
+ 
+         [Tooltip("右侧受击动作 (选填)")]
++        [ActionSlot(nameof(NativeRightAction))]
+         public ActionConfigAsset rightAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeRightAction;
+ 
+         [Header("高精细高低位动作插槽 (可选，用于怪物的 8 向细分受击)")]
++        [ActionSlot(nameof(NativeFrontUpAction))]
+         public ActionConfigAsset frontUpAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeFrontUpAction;
++        [ActionSlot(nameof(NativeFrontDownAction))]
+         public ActionConfigAsset frontDownAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeFrontDownAction;
++        [ActionSlot(nameof(NativeBackUpAction))]
+         public ActionConfigAsset backUpAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeBackUpAction;
++        [ActionSlot(nameof(NativeBackDownAction))]
+         public ActionConfigAsset backDownAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeBackDownAction;
+ 
+         [Header("缺省回退")]
+         [Tooltip("当该受击类型所有插槽均为空时（例如怪物无击飞 Launch），回退到的备选受击类型")]
+@@ -135,6 +151,8 @@
+     [CreateAssetMenu(fileName = "HitReactionConfig", menuName = "Config/Role/Hit Reaction Config")]
+     public class HitReactionConfig : GameConfigAsset
+     {
++        public ActionReferenceFormat ActionFormat;
++
+         [Header("多方向受击动作分组配置")]
+         [SerializeField]
+         public List<HitReactionTypeEntry> reactionEntries = new List<HitReactionTypeEntry>();
+@@ -205,100 +223,55 @@
+         /// <param name="resolvedAction">最终匹配出的动作资产</param>
+         /// <param name="needFaceAttacker">是否需要让电机面向攻击袭来矢量</param>
+         /// <returns>是否成功解析出可用动作</returns>
+-        public bool TryResolveHitAction(
+-            HitReactionType requestType,
+-            float signedHorizontalAngle,
+-            float verticalAngle,
+-            out ActionConfigAsset resolvedAction)
+-        {
+-            InitializeCache();
+-            resolvedAction = null;
+-
+-            if (requestType == HitReactionType.None)
+-            {
+-                return false;
+-            }
+-
+-            // 1. 查找配置条目，若缺失则尝试回退
+-            if (!_entryMap.TryGetValue(requestType, out var entry) || !entry.HasAnyAction)
+-            {
+-                // 声明式回退
+-                if (entry != null && entry.fallbackType != HitReactionType.None && entry.fallbackType != requestType)
+-                {
+-                    return TryResolveHitAction(entry.fallbackType, signedHorizontalAngle, verticalAngle, out resolvedAction);
+-                }
+-
+-                // 规则保底自动回退链：KnockDown -> Launch -> Heavy -> Light
+-                var autoFallback = requestType switch
+-                {
+-                    HitReactionType.KnockDown => HitReactionType.Launch,
+-                    HitReactionType.Launch => HitReactionType.Heavy,
+-                    HitReactionType.Heavy => HitReactionType.Light,
+-                    _ => HitReactionType.None
+-                };
+-
+-                if (autoFallback != HitReactionType.None && autoFallback != requestType && _entryMap.ContainsKey(autoFallback))
+-                {
+-                    return TryResolveHitAction(autoFallback, signedHorizontalAngle, verticalAngle, out resolvedAction);
+-                }
+-
+-                return false;
+-            }
+-
+-            // 2. 方位与动作细分裁决
+-            resolvedAction = ResolveDirectionalAction(entry, signedHorizontalAngle, verticalAngle, out _);
+-            return resolvedAction != null;
+-        }
+-
+-        public bool TryResolveHitAction(
+-            HitReactionType requestType,
+-            float signedHorizontalAngle,
+-            float verticalAngle,
+-            out ActionConfigAsset resolvedAction,
+-            out bool needFaceAttacker)
+-        {
+-            needFaceAttacker = false;
+-            return TryResolveHitAction(requestType, signedHorizontalAngle, verticalAngle, out resolvedAction);
+-        }
+-
+-        private ActionConfigAsset ResolveDirectionalAction(
+-            HitReactionTypeEntry entry,
+-            float signedHorizontalAngle,
+-            float verticalAngle,
+-            out bool isHitFromBack)
+-        {
+-            isHitFromBack = Mathf.Abs(signedHorizontalAngle) > 90f;
+-
+-            // 1. 高低位细分（仰角/俯角）
+-            if (verticalAngle > 25f)
+-            {
+-                if (isHitFromBack && entry.backUpAction != null) return entry.backUpAction;
+-                if (!isHitFromBack && entry.frontUpAction != null) return entry.frontUpAction;
+-            }
+-            else if (verticalAngle < -25f)
+-            {
+-                if (isHitFromBack && entry.backDownAction != null) return entry.backDownAction;
+-                if (!isHitFromBack && entry.frontDownAction != null) return entry.frontDownAction;
+-            }
+-
+-            // 2. 四向侧向判定（若配置了左右侧受击）
+-            if (entry.leftAction != null && signedHorizontalAngle < -45f && signedHorizontalAngle > -135f)
+-            {
+-                return entry.leftAction;
+-            }
+-            if (entry.rightAction != null && signedHorizontalAngle > 45f && signedHorizontalAngle < 135f)
+-            {
+-                return entry.rightAction;
+-            }
+-
+-            // 3. 前后二向判定
+-            if (isHitFromBack && entry.backAction != null)
+-            {
+-                return entry.backAction;
+-            }
+-
+-            // 4. 核心保底：优先 Front，若 Front 缺失则退到 Back
+-            return entry.frontAction ?? entry.backAction;
++        private static readonly Func<HitReactionTypeEntry, int, ActionConfigAsset> LegacySlot = (e, i) => i switch
++        {
++            0 => e.frontAction, 1 => e.backAction, 2 => e.leftAction, 3 => e.rightAction,
++            4 => e.frontUpAction, 5 => e.frontDownAction, 6 => e.backUpAction, _ => e.backDownAction
++        };
++        private static readonly Func<HitReactionTypeEntry, int, global::ActionSystem.ActionConfigAsset> NativeSlot = (e, i) => i switch
++        {
++            0 => e.NativeFrontAction, 1 => e.NativeBackAction, 2 => e.NativeLeftAction, 3 => e.NativeRightAction,
++            4 => e.NativeFrontUpAction, 5 => e.NativeFrontDownAction, 6 => e.NativeBackUpAction, _ => e.NativeBackDownAction
++        };
++        public bool TryResolveHitAction(HitReactionType type, float horizontal, float vertical, out ActionConfigAsset action)
++        {
++            InitializeCache(); action = Resolve(type, horizontal, vertical, LegacySlot); return action != null;
++        }
++        public bool TryResolveHitAction(HitReactionType type, float horizontal, float vertical, out ActionConfigAsset action, out bool face)
++        { face = false; return TryResolveHitAction(type, horizontal, vertical, out action); }
++        public bool TryResolveNativeHitAction(HitReactionType type, float horizontal, float vertical, out global::ActionSystem.ActionConfigAsset action)
++        {
++            action = null;
++            if (ActionFormat != ActionReferenceFormat.Native) return false;
++            InitializeCache(); action = Resolve(type, horizontal, vertical, NativeSlot); return action != null;
++        }
++        // 共用原选择顺序；只替换动作槽位类型，不改变阈值、缺省回退或转向规则。
++        private T Resolve<T>(HitReactionType type, float horizontal, float vertical, Func<HitReactionTypeEntry, int, T> slot) where T : UnityEngine.Object
++        {
++            if (type == HitReactionType.None) return null;
++            _entryMap.TryGetValue(type, out var entry);
++            bool any = false;
++            if (entry != null) for (int i = 0; i < 8; i++) if (slot(entry, i) != null) { any = true; break; }
++            if (!any)
++            {
++                if (entry != null && entry.fallbackType != HitReactionType.None && entry.fallbackType != type)
++                    return Resolve(entry.fallbackType, horizontal, vertical, slot);
++                var fallback = type switch { HitReactionType.KnockDown => HitReactionType.Launch,
++                    HitReactionType.Launch => HitReactionType.Heavy, HitReactionType.Heavy => HitReactionType.Light, _ => HitReactionType.None };
++                return fallback != HitReactionType.None && _entryMap.ContainsKey(fallback) ? Resolve(fallback, horizontal, vertical, slot) : null;
++            }
++            bool back = Mathf.Abs(horizontal) > 90f;
++            if (vertical > 25f && slot(entry, back ? 6 : 4) != null) return slot(entry, back ? 6 : 4);
++            if (vertical < -25f && slot(entry, back ? 7 : 5) != null) return slot(entry, back ? 7 : 5);
++            if (horizontal < -45f && horizontal > -135f && slot(entry, 2) != null) return slot(entry, 2);
++            if (horizontal > 45f && horizontal < 135f && slot(entry, 3) != null) return slot(entry, 3);
++            if (back && slot(entry, 1) != null) return slot(entry, 1);
++            return slot(entry, 0) != null ? slot(entry, 0) : slot(entry, 1);
++        }
++        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions()
++        {
++            if (reactionEntries != null) foreach (var entry in reactionEntries)
++                if (entry != null) for (int i = 0; i < 8; i++) if (NativeSlot(entry, i) != null) yield return NativeSlot(entry, i);
+         }
+ 
+         /// <summary>
+--- Assets/GameClient/1_GamePlay/Config/Character/MonsterLocomotionConfig.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Config/Character/MonsterLocomotionConfig.cs
+@@ -36,6 +36,8 @@
+     [CreateAssetMenu(fileName = "MonsterLocomotionConfig", menuName = "Config/Role/Monster Locomotion Config")]
+     public class MonsterLocomotionConfig : GameConfigAsset
+     {
++        public ActionReferenceFormat ActionFormat;
++
+         [Header("步态阈值配置")]
+         [Tooltip("奔跑逼近与缓步前压的距离差值阈值（米）。当目标距离与攻击射程之差大于此值时奔跑，小于等于此值时前压慢走")]
+         public float runThresholdRadius = 4.0f;
+@@ -58,30 +60,55 @@
+ 
+         [Header("奔跑动作表现 (Run)")]
+         [Tooltip("奔跑起步/冲刺动作")]
++        [ActionSlot(nameof(NativeRunStart))]
+         public ActionConfigAsset RunStart;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeRunStart;
+ 
+         [Tooltip("奔跑循环动作")]
++        [ActionSlot(nameof(NativeRunLoop))]
+         public ActionConfigAsset RunLoop;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeRunLoop;
+ 
+         [Tooltip("奔跑急停/刹车动作")]
++        [ActionSlot(nameof(NativeRunEnd))]
+         public ActionConfigAsset RunEnd;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeRunEnd;
+ 
+         [Header("全向走位动作表现 (Walk)")]
+         [Tooltip("慢速前压迈步动作")]
++        [ActionSlot(nameof(NativeWalkF))]
+         public ActionConfigAsset WalkF;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeWalkF;
+ 
+         [Tooltip("战术后撤迈步动作")]
++        [ActionSlot(nameof(NativeWalkB))]
+         public ActionConfigAsset WalkB;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeWalkB;
+ 
+         [Tooltip("左侧向环绕横移动作")]
++        [ActionSlot(nameof(NativeWalkL))]
+         public ActionConfigAsset WalkL;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeWalkL;
+ 
+         [Tooltip("右侧向环绕横移动作")]
++        [ActionSlot(nameof(NativeWalkR))]
+         public ActionConfigAsset WalkR;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeWalkR;
+ 
+         /// <summary>
+         /// 收集所有配置的动作资产，用于统一预热与资源依赖解析。
+         /// </summary>
++        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions()
++        {
++            if (NativeRunStart != null) yield return NativeRunStart;
++            if (NativeRunLoop != null) yield return NativeRunLoop;
++            if (NativeRunEnd != null) yield return NativeRunEnd;
++            if (NativeWalkF != null) yield return NativeWalkF;
++            if (NativeWalkB != null) yield return NativeWalkB;
++            if (NativeWalkL != null) yield return NativeWalkL;
++            if (NativeWalkR != null) yield return NativeWalkR;
++        }
++
+         public IEnumerable<ActionConfigAsset> GetAllActionConfigs()
+         {
+             if (RunStart != null) yield return RunStart;
+--- Assets/GameClient/1_GamePlay/Config/Character/MonsterStunConfig.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Config/Character/MonsterStunConfig.cs
+@@ -10,15 +10,23 @@
+     [CreateAssetMenu(fileName = "MonsterStunConfig", menuName = "Config/Role/Monster Stun Config")]
+     public class MonsterStunConfig : GameConfigAsset
+     {
++        public ActionReferenceFormat ActionFormat;
++
+         [Header("失衡动作表现 (三段式)")]
+         [Tooltip("失衡开始/跪地动作")]
++        [ActionSlot(nameof(NativeStunStart))]
+         public ActionConfigAsset StunStart;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeStunStart;
+ 
+         [Tooltip("失衡虚弱循环动作")]
++        [ActionSlot(nameof(NativeStunLoop))]
+         public ActionConfigAsset StunLoop;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeStunLoop;
+ 
+         [Tooltip("失衡结束/起身动作")]
++        [ActionSlot(nameof(NativeStunEnd))]
+         public ActionConfigAsset StunEnd;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeStunEnd;
+ 
+         [Header("基础参数")]
+         [Tooltip("默认失衡虚弱持续时长 (秒)")]
+@@ -27,6 +35,13 @@
+         /// <summary>
+         /// 收集所有配置的动作资产，用于统一预热与资源依赖解析。
+         /// </summary>
++        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions()
++        {
++            if (NativeStunStart != null) yield return NativeStunStart;
++            if (NativeStunLoop != null) yield return NativeStunLoop;
++            if (NativeStunEnd != null) yield return NativeStunEnd;
++        }
++
+         public IEnumerable<ActionConfigAsset> GetAllActionConfigs()
+         {
+             if (StunStart != null) yield return StunStart;
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/BehaviorTreeAsset.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/BehaviorTreeAsset.cs
+@@ -6,10 +6,36 @@
+     [CreateAssetMenu(menuName = "AI/BehaviorTree")]
+     public class BehaviorTreeAsset : ScriptableObject
+     {
++        public ActionReferenceFormat ActionFormat;
++
+         public NodeData rootNode;
+         
+         [HideInInspector]
+         public List<NodeData> nodes = new List<NodeData>();
++
++        private void OnValidate()
++        {
++            if (Application.isPlaying || nodes == null) return;
++            foreach (var node in nodes)
++            {
++                if (node == null || node.ActionFormat == ActionFormat) continue;
++                node.ActionFormat = ActionFormat;
++#if UNITY_EDITOR
++                UnityEditor.EditorUtility.SetDirty(node);
++#endif
++            }
++        }
++
++        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions()
++        {
++            foreach (var node in nodes)
++            {
++                if (node == null) continue;
++                if (node.ActionFormat != ActionFormat) throw new System.InvalidOperationException("行为树节点格式不一致：" + node.name);
++                if (node is INativeActionDependencySource source)
++                    foreach (var action in source.GetNativeActions()) yield return action;
++            }
++        }
+ 
+         public NodeData CreateNode(System.Type type)
+         {
+@@ -17,6 +43,7 @@
+             if (node != null)
+             {
+                 node.name = type.Name;
++                node.ActionFormat = ActionFormat;
+                 node.guid = System.Guid.NewGuid().ToString();
+                 nodes.Add(node);
+ 
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/NodeData.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/NodeData.cs
+@@ -11,6 +11,8 @@
+     /// </summary>
+     public abstract class NodeData : ScriptableObject
+     {
++        [UnityEngine.HideInInspector] public ActionReferenceFormat ActionFormat;
++
+         [HideInInspector] public string guid;
+         [HideInInspector] public Vector2 position;
+ 
+--- Assets/GameClient/1_GamePlay/Config/Character/RoleConfigAsset.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Config/Character/RoleConfigAsset.cs
+@@ -6,6 +6,16 @@
+     [CreateAssetMenu(fileName = "RoleConfigAsset", menuName = "Config/Role/Role Config")]
+     public class RoleConfigAsset : CharacterConfigAsset
+     {
++        public override System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActionConfigs()
++        {
++            foreach (var action in base.GetNativeActionConfigs()) yield return action;
++            if (AssistConfig == null) yield break;
++            if (AssistConfig.NativeParryStartAction != null) yield return AssistConfig.NativeParryStartAction;
++            if (AssistConfig.ParryLight?.NativeAction != null) yield return AssistConfig.ParryLight.NativeAction;
++            if (AssistConfig.ParryHeavy?.NativeAction != null) yield return AssistConfig.ParryHeavy.NativeAction;
++            if (AssistConfig.NativeEvasionAidAction != null) yield return AssistConfig.NativeEvasionAidAction;
++        }
++
+         [Header("UI")]
+         public CharacterUIConfigAsset UIConfig;
+         [Header("输入")]
+@@ -59,7 +69,9 @@
+     public class ParryActionEntry
+     {
+         [Tooltip("招架反制动作 (如 ParryAid_L / ParryAid_H)")]
++        [ActionSlot(nameof(NativeAction))]
+         public ActionConfigAsset Action;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeAction;
+ 
+         [HitEffectId]
+         [Tooltip("招架反制命中效果 ID (配置失衡值、怪物 Parried 受击表现等，支持 Luban 查表)")]
+@@ -79,7 +91,9 @@
+         [Header("近战招架起手动作与位移配置 (ParryAidStart)")]
+         [Tooltip("招架起手动作配置（ParryAid_Start），切入招架时优先切入此动作")]
+         [ShowIf("SupportType", RoleAssistType.ParryAid)]
++        [ActionSlot(nameof(NativeParryStartAction))]
+         public ActionConfigAsset ParryStartAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeParryStartAction;
+ 
+         [Tooltip("招架起手完成举刀防御的准备时长（即时期 a 到时期 b 的时间点 T_ready，单位：秒，推荐 0.2s）")]
+         [ShowIf("SupportType", RoleAssistType.ParryAid)]
+@@ -112,6 +126,8 @@
+         [Header("远程回避动作引用 (用于查 TbSkill 消耗/条件)")]
+         [Tooltip("回避支援技能动作，对应 TbSkill 配置（通常消耗 1 点支援点数）")]
+         [ShowIf("SupportType", RoleAssistType.EvasionAid)]
++        [ActionSlot(nameof(NativeEvasionAidAction))]
+         public ActionConfigAsset EvasionAidAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeEvasionAidAction;
+     }
+ }
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/TryPlayActionData.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/TryPlayActionData.cs
+@@ -4,9 +4,14 @@
+ namespace Game.GamePlay 
+ {
+     [NodeColor("#FF5555")]
+-    public class TryPlayActionData : ActionData
++    public class TryPlayActionData : ActionData, INativeActionDependencySource
+     {
++        public System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions()
++        { if (NativeActionConfig != null) yield return NativeActionConfig; }
++
+         [Tooltip("要尝试播放的 Action 配置文件")]
++        [ActionSlot(nameof(NativeActionConfig))]
+         public ActionConfigAsset actionConfig;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeActionConfig;
+     }
+ }
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterAttackData.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterAttackData.cs
+@@ -7,9 +7,14 @@
+     /// 纯意图节点：向 Context 写入待播放的动作资产，由状态机微观切入 MonsterAttackState 消费执行。
+     /// </summary>
+     [NodeColor("#E53935")]
+-    public class MonsterAttackData : TaskData
++    public class MonsterAttackData : TaskData, INativeActionDependencySource
+     {
++        public System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions()
++        { if (NativeAttackAction != null) yield return NativeAttackAction; }
++
+         [Tooltip("待施放的攻击动作资产（若为空则从黑板 NextAttackAction 读取）")]
++        [ActionSlot(nameof(NativeAttackAction))]
+         public ActionConfigAsset attackAction;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeAttackAction;
+     }
+ }
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterAttackSequenceData.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterAttackSequenceData.cs
+@@ -8,7 +8,9 @@
+     public class MonsterAttackEntry
+     {
+         [Tooltip("攻击招式动作配置资产")]
++        [ActionSlot(nameof(NativeAction))]
+         public ActionConfigAsset action;
++        [HideInInspector] public global::ActionSystem.ActionConfigAsset NativeAction;
+ 
+         [Tooltip("该招式的有效攻击/命中距离 (米)，例如三连击为 3.2m，冲刺突刺为 8.0m")]
+         public float effectiveRange = 3.5f;
+@@ -21,8 +23,11 @@
+     /// 怪物智能记忆连招序列器节点数据。
+     /// 直接配置连招招式序列及其独立有效射程，由行为树自主推进并更新黑板。
+     /// </summary>
+-    public class MonsterAttackSequenceData : TaskData
++    public class MonsterAttackSequenceData : TaskData, INativeActionDependencySource
+     {
++        public System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActions()
++        { if (sequence != null) foreach (var entry in sequence) if (entry?.NativeAction != null) yield return entry.NativeAction; }
++
+         [Tooltip("连招套路招式序列")]
+         public List<MonsterAttackEntry> sequence = new List<MonsterAttackEntry>();
+ 
+--- Assets/GameClient/1_GamePlay/Config/Character/MonsterConfigAsset.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Config/Character/MonsterConfigAsset.cs
+@@ -23,6 +23,26 @@
+         [Header("AI 行为")]
+         [Tooltip("怪物的行为树资产")]
+         public BehaviorTreeAsset BehaviorTree;
++
++        public override System.Collections.Generic.IEnumerable<global::ActionSystem.ActionConfigAsset> GetNativeActionConfigs()
++        {
++            foreach (var action in base.GetNativeActionConfigs()) yield return action;
++            if (locomotionConfig != null)
++            {
++                if (locomotionConfig.ActionFormat != ActionFormat) throw new System.InvalidOperationException("步态配置格式不一致。");
++                foreach (var action in locomotionConfig.GetNativeActions()) yield return action;
++            }
++            if (stunConfig != null)
++            {
++                if (stunConfig.ActionFormat != ActionFormat) throw new System.InvalidOperationException("失衡配置格式不一致。");
++                foreach (var action in stunConfig.GetNativeActions()) yield return action;
++            }
++            if (BehaviorTree != null)
++            {
++                if (BehaviorTree.ActionFormat != ActionFormat) throw new System.InvalidOperationException("行为树配置格式不一致。");
++                foreach (var action in BehaviorTree.GetNativeActions()) yield return action;
++            }
++        }
+ 
+         protected override void CollectActionConfigs(System.Collections.Generic.HashSet<ActionConfigAsset> collectedActions)
+         {
+--- Assets/GameClient/1_GamePlay/Combat/Pipeline/HitPipelineContext.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Combat/Pipeline/HitPipelineContext.cs
+@@ -28,6 +28,7 @@
+         public float FinalDamage { get; set; }
+         public HitReactionType SelectedReactionType { get; set; }
+         public ActionConfigAsset ResolvedHitAction { get; set; }
++        public global::ActionSystem.ActionConfigAsset ResolvedNativeHitAction { get; set; }
+         public AttackThreatSession ThreatSession { get; set; }
+         public int InterruptLevel { get; set; }
+         public int TargetResilience { get; set; }
+@@ -80,6 +81,7 @@
+             FinalDamage = 0f;
+             SelectedReactionType = HitReactionType.None;
+             ResolvedHitAction = null;
++            ResolvedNativeHitAction = null;
+             ThreatSession = null;
+             InterruptLevel = 0;
+             TargetResilience = 0;
+@@ -113,6 +115,7 @@
+             FinalDamage = 0f;
+             SelectedReactionType = HitReactionType.None;
+             ResolvedHitAction = null;
++            ResolvedNativeHitAction = null;
+         }
+     }
+ }
+--- Assets/GameClient/1_GamePlay/Entity/RuntimeData/HitReactionRuntimeData.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Entity/RuntimeData/HitReactionRuntimeData.cs
+@@ -8,6 +8,7 @@
+         public float CurrentHitStunDuration => Get<float>(nameof(CurrentHitStunDuration));
+         public cfg.ZZZ.HitReactionType CurrentReactionType => Get<cfg.ZZZ.HitReactionType>(nameof(CurrentReactionType));
+         public ActionConfigAsset ResolvedHitAction => Get<ActionConfigAsset>(nameof(ResolvedHitAction));
++        public global::ActionSystem.ActionConfigAsset ResolvedNativeHitAction => Get<global::ActionSystem.ActionConfigAsset>(nameof(ResolvedNativeHitAction));
+         public int HitTriggerTimestamp => Get<int>(nameof(HitTriggerTimestamp), -1);
+         public int HitSequenceId => Get<int>(nameof(HitSequenceId), 0);
+ 
+--- Assets/GameClient/1_GamePlay/Combat/ParryPreArbitrator.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Combat/ParryPreArbitrator.cs
+@@ -13,6 +13,7 @@
+         public bool IsValid;
+         public bool WillInterrupt;              // 数值比对结果：怪物是否会被打断
+         public ActionConfigAsset TargetHitAction;// 预先解析出的受击动作资产
++        public global::ActionSystem.ActionConfigAsset NativeTargetHitAction;
+         public HitReactionType ReactionType;    // 命中效果配置的受击反馈类型
+         public float HitStopDuration;           // 拼刀顿帧时长（默认 0.15s）
+         public Vector3 ClashPosition;           // 空间拼刀吸附锚点
+@@ -22,6 +23,7 @@
+             IsValid = false;
+             WillInterrupt = false;
+             TargetHitAction = null;
++            NativeTargetHitAction = null;
+             ReactionType = HitReactionType.None;
+             HitStopDuration = 0.15f;
+             ClashPosition = Vector3.zero;
+@@ -72,14 +74,10 @@
+                     ? Vector3.SignedAngle(monster.transform.forward, faceDir.normalized, Vector3.up) 
+                     : 0f;
+ 
+-                monster.Config.hitReactionConfig.TryResolveHitAction(
+-                    data.ReactionType,
+-                    signedAngle,
+-                    0f,
+-                    out var resolvedAction,
+-                    out _);
+-
+-                data.TargetHitAction = resolvedAction;
++                if (monster.Config.UsesNativeActions)
++                    monster.Config.hitReactionConfig.TryResolveNativeHitAction(data.ReactionType, signedAngle, 0f, out data.NativeTargetHitAction);
++                else
++                    monster.Config.hitReactionConfig.TryResolveHitAction(data.ReactionType, signedAngle, 0f, out data.TargetHitAction);
+             }
+ 
+             // 5. 空间拼刀锚点
+--- Assets/GameClient/1_GamePlay/Combat/Pipeline/Pipes/MotionAndActionPipe.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Combat/Pipeline/Pipes/MotionAndActionPipe.cs
+@@ -42,28 +42,30 @@
+ 
+             // 3. 受击动作多向细分
+             ActionConfigAsset resolvedAction = null;
++            global::ActionSystem.ActionConfigAsset nativeAction = null;
+ 
+             var hitReactionConfig = ctx.Victim.Config?.hitReactionConfig;
+             if (hitReactionConfig != null && ctx.SelectedReactionType != HitReactionType.None)
+             {
+-                hitReactionConfig.TryResolveHitAction(
+-                    ctx.SelectedReactionType,
+-                    signedHorizontalAngle,
+-                    verticalAngle,
+-                    out resolvedAction);
++                if (ctx.Victim.Config.UsesNativeActions)
++                    hitReactionConfig.TryResolveNativeHitAction(ctx.SelectedReactionType, signedHorizontalAngle, verticalAngle, out nativeAction);
++                else
++                    hitReactionConfig.TryResolveHitAction(ctx.SelectedReactionType, signedHorizontalAngle, verticalAngle, out resolvedAction);
+             }
+ 
+             // 兜底保障：若受击配置未能匹配到动作，但在招架反制语境下契约已预解析出受击动作，则采用预裁决动作
+-            if (resolvedAction == null && ctx.ResultFlags.HasFlag(HitResultFlags.Parried))
++            if (resolvedAction == null && nativeAction == null && ctx.ResultFlags.HasFlag(HitResultFlags.Parried))
+             {
+                 var contract = CombatWarningManager.GetActiveContract(ctx.Victim);
+-                if (contract?.PrecomputedData != null && contract.PrecomputedData.TargetHitAction != null)
++                if (contract?.PrecomputedData != null)
+                 {
+-                    resolvedAction = contract.PrecomputedData.TargetHitAction;
++                    if (ctx.Victim.Config.UsesNativeActions) nativeAction = contract.PrecomputedData.NativeTargetHitAction;
++                    else resolvedAction = contract.PrecomputedData.TargetHitAction;
+                 }
+             }
+ 
+             ctx.ResolvedHitAction = resolvedAction;
++            ctx.ResolvedNativeHitAction = nativeAction;
+ 
+             // 4. 受控物理转向：受击转向严格以 ctx.HitDirection 的反方向为受击朝向进行转向（怎么转向完全取决于 HitDirection）
+             if (faceDir.sqrMagnitude > 0.0001f)
+@@ -89,9 +91,10 @@
+                 {
+                     hitData.Set(nameof(hitData.CurrentReactionType), ctx.SelectedReactionType);
+                     hitData.Set(nameof(hitData.ResolvedHitAction), resolvedAction);
++                    hitData.Set(nameof(hitData.ResolvedNativeHitAction), nativeAction);
+                 }
+ 
+-                GLog.Info(LogTags.Combat, $"受击表现: {ctx.Victim.name} | 类型: {ctx.SelectedReactionType} | 动作: {resolvedAction?.name ?? "None"} | 转向方向: {faceDir.normalized} (角:{signedHorizontalAngle:F1}°) | 攻击来源: {ctx.Attacker?.name}");
++                GLog.Info(LogTags.Combat, $"受击表现: {ctx.Victim.name} | 类型: {ctx.SelectedReactionType} | 动作: {nativeAction?.name ?? resolvedAction?.name ?? "None"} | 转向方向: {faceDir.normalized} (角:{signedHorizontalAngle:F1}°) | 攻击来源: {ctx.Attacker?.name}");
+ 
+                 ctx.Victim.HitReactionComponent?.TriggerInterruptedHook(ctx);
+             }
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/IActionHitReactionReceiver.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/IActionHitReactionReceiver.cs
+@@ -7,5 +7,6 @@
+         ActorActionBridge Bridge { get; }
+         ActorActionRequest LastRequest { get; }
+         ActorActionRequest RequestReaction(ActionConfigAsset action);
++        ActorActionRequest RequestNativeReaction(global::ActionSystem.ActionConfigAsset action);
+     }
+ }
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/ActionRoleHitReactionComponent.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/ActionRoleHitReactionComponent.cs
+@@ -21,7 +21,17 @@
+ 
+         protected override void OnInterrupted(HitPipelineContext ctx)
+         {
+-            RequestReaction(ctx.ResolvedHitAction);
++            if (_bridge?.UsesNativeActions == true) RequestNativeReaction(ctx.ResolvedNativeHitAction);
++            else RequestReaction(ctx.ResolvedHitAction);
++        }
++
++        public ActorActionRequest RequestNativeReaction(AS.ActionConfigAsset action)
++        {
++            if (_bridge == null) return null;
++            var request = _bridge.RequestNativeAction(action, OnExecuted);
++            LastRequest = request;
++            if (!request.Accepted) GLog.Warning(LogTags.Combat, "[ActionHitReaction] 原生受击请求拒绝：" + request.Reason);
++            return request;
+         }
+ 
+         public ActorActionRequest RequestReaction(ActionConfigAsset action)
+@@ -53,6 +63,7 @@
+             _hitData?.Set(nameof(HitReactionRuntimeData.InHitReaction), true);
+             _hitData?.Set(nameof(HitReactionRuntimeData.HitTriggerTimestamp), Time.frameCount);
+             _hitData?.Set(nameof(HitReactionRuntimeData.ResolvedHitAction), request.Source);
++            _hitData?.Set(nameof(HitReactionRuntimeData.ResolvedNativeHitAction), _bridge.UsesNativeActions ? request.Target : null);
+         }
+ 
+         private void HandleEnded(AS.ActionSession session)
+@@ -66,6 +77,7 @@
+             if (_session == null) return;
+             _session = null;
+             _hitData?.Set(nameof(HitReactionRuntimeData.InHitReaction), false);
++            _hitData?.Set(nameof(HitReactionRuntimeData.ResolvedNativeHitAction), (AS.ActionConfigAsset)null);
+         }
+ 
+         public void Unbind()
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterHitReactionComponent.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterHitReactionComponent.cs
+@@ -25,13 +25,16 @@
+         protected override void OnInterrupted(HitPipelineContext ctx)
+         {
+             if (ctx.SelectedReactionType == cfg.ZZZ.HitReactionType.None) return;
+-            StartReaction(ctx.ResolvedHitAction, ctx.SelectedReactionType, ctx.HitStunDuration);
++            StartReaction(ctx.ResolvedHitAction, ctx.SelectedReactionType, ctx.HitStunDuration, ctx.ResolvedNativeHitAction);
+         }
+ 
+         public ActorActionRequest RequestReaction(ActionConfigAsset action) =>
+             StartReaction(action, cfg.ZZZ.HitReactionType.Parried, 0f);
+ 
+-        private ActorActionRequest StartReaction(ActionConfigAsset action, cfg.ZZZ.HitReactionType type, float stunDuration)
++        public ActorActionRequest RequestNativeReaction(AS.ActionConfigAsset action) =>
++            StartReaction(null, cfg.ZZZ.HitReactionType.Parried, 0f, action);
++
++        private ActorActionRequest StartReaction(ActionConfigAsset action, cfg.ZZZ.HitReactionType type, float stunDuration, AS.ActionConfigAsset native = null)
+         {
+             int sequence = ++_sequence;
+             _session = null;
+@@ -39,30 +42,32 @@
+             if (stunDuration <= 0f) stunDuration = _entity.Config?.hitReactionConfig?.GetHitStunDuration(type) ?? 0f;
+             _remainingStunTimer = stunDuration;
+             // 本批迁移只接受 SO 时间轴，不进入旧 ActionManager 的同步加载路径。
+-            _maxSafetyTimer = (action?.actionTimelineSO?.Duration ?? 0f) + stunDuration;
++            _maxSafetyTimer = (native?.Timeline?.Duration ?? action?.actionTimelineSO?.Duration ?? 0f) + stunDuration;
+             if (_hitData != null)
+             {
+                 _hitData.Set(nameof(_hitData.InHitReaction), true);
+                 _hitData.Set(nameof(_hitData.HitSequenceId), _hitData.HitSequenceId + 1);
+                 _hitData.Set(nameof(_hitData.HitTriggerTimestamp), Time.frameCount);
+                 _hitData.Set(nameof(_hitData.ResolvedHitAction), action);
++                _hitData.Set(nameof(_hitData.ResolvedNativeHitAction), native);
+                 _hitData.Set(nameof(_hitData.CurrentHitStunDuration), stunDuration);
+                 _hitData.Set(nameof(_hitData.CurrentReactionType), type);
+                 NotifyHitTimestampChanged();
+             }
+             LastRequest = null;
+-            if (action == null) return null;
++            if (action == null && native == null) return null;
+             if (Bridge == null)
+             {
+                 GLog.Warning(LogTags.Combat, "[ActionMonsterHitReaction] 受击出口尚未绑定动作桥。");
+                 return null;
+             }
+-            var request = Bridge.RequestAction(action, result =>
++            System.Action<ActorActionRequest> callback = result =>
+             {
+                 if (sequence != _sequence) return;
+                 _session = result.Session;
+                 _isActionPlaying = _session != null && (_session.State == AS.ActionSessionState.Playing || _session.State == AS.ActionSessionState.Paused);
+-            });
++            };
++            var request = Bridge.UsesNativeActions ? Bridge.RequestNativeAction(native, callback) : Bridge.RequestAction(action, callback);
+             if (sequence != _sequence) return request;
+             LastRequest = request;
+             // 待裁决期间仍属于本次受击；不能因还没有 CurrentSession 就提前清除硬直。
+@@ -104,6 +109,7 @@
+             if (_hitData == null) return;
+             _hitData.Set(nameof(_hitData.InHitReaction), false);
+             _hitData.Set(nameof(_hitData.ResolvedHitAction), (ActionConfigAsset)null);
++            _hitData.Set(nameof(_hitData.ResolvedNativeHitAction), (AS.ActionConfigAsset)null);
+             _hitData.Set(nameof(_hitData.CurrentHitStunDuration), 0f);
+         }
+ 
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineAttackWarningHandler.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineAttackWarningHandler.cs
+@@ -90,10 +90,17 @@
+                 targetAction = assistCfg.EvasionAidAction;
+             }
+ 
+-            if (targetAction == null || targetAction.ID <= 0) return false;
++            int actionId = targetAction != null ? targetAction.ID : 0;
++            if (roleConfig.UsesNativeActions)
++            {
++                var native = assistCfg.SupportType == RoleAssistType.ParryAid
++                    ? assistCfg.GetParryEntry(weight)?.NativeAction : assistCfg.NativeEvasionAidAction;
++                actionId = native != null ? native.ID : 0;
++            }
++            if (actionId <= 0) return false;
+ 
+             // 旧支援配置只提供明确的技能 ID，不把旧动作当作可播放的新动作，也不借用旧控制器。
+-            var skill = ConfigManager.Instance?.Tables?.TbSkill?.GetOrDefault(targetAction.ID);
++            var skill = ConfigManager.Instance?.Tables?.TbSkill?.GetOrDefault(actionId);
+             return SkillRequirements.Check(incomingRole.AttributeResolver, skill);
+         }
+ 
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineParryWindowHandler.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineParryWindowHandler.cs
+@@ -191,13 +191,14 @@
+                 }
+             }
+ 
+-            if (preData != null && preData.IsValid && preData.WillInterrupt && preData.TargetHitAction != null)
++            if (preData != null && preData.IsValid && preData.WillInterrupt && (preData.TargetHitAction != null || preData.NativeTargetHitAction != null))
+             {
+                 if (clashCtx.Attacker.GetComponent<AS.ActionSystemPlayer>() != null)
+                 {
+                     // 普通管线与兜底共用同一新接收者；不得再向旧 Controller 下发动作。
+-                    ((IActionHitReactionReceiver)clashCtx.Attacker.HitReactionComponent)
+-                        .RequestReaction(preData.TargetHitAction);
++                    var receiver = (IActionHitReactionReceiver)clashCtx.Attacker.HitReactionComponent;
++                    if (receiver.Bridge.UsesNativeActions) receiver.RequestNativeReaction(preData.NativeTargetHitAction);
++                    else receiver.RequestReaction(preData.TargetHitAction);
+                     return;
+                 }
+                 var hitCmd = CharacterCommandFactory.CreateDirectAssetCommand(preData.TargetHitAction);
+@@ -283,6 +284,19 @@
+             if (attacker.HitReactionComponent is IActionHitReactionReceiver receiver &&
+                 receiver.OwnerEntity == attacker && receiver.Bridge != null && receiver.Bridge.Player == player)
+             {
++                if (receiver.Bridge.UsesNativeActions)
++                {
++                    var native = precomputed?.NativeTargetHitAction;
++                    if (native == null && attacker.Config?.hitReactionConfig != null)
++                    {
++                        var delta = _entity.transform.position - attacker.transform.position; delta.y = 0f;
++                        float nativeAngle = delta.sqrMagnitude > 0.0001f ? Vector3.SignedAngle(attacker.transform.forward, delta, Vector3.up) : 0f;
++                        attacker.Config.hitReactionConfig.TryResolveNativeHitAction(HitReactionType.Parried, nativeAngle, 0f, out native);
++                    }
++                    if (receiver.Bridge.CanRequestNative(native, out reason)) return true;
++                    GLog.Warning(LogTags.Combat, "[TimelineParryWindowHandler] 新攻击者原生反震出口未就绪：" + reason);
++                    return false;
++                }
+                 var source = precomputed?.TargetHitAction;
+                 if (source == null && attacker.Config?.hitReactionConfig != null)
+                 {
+--- Assets/GameClient/1_GamePlay/Entity/Monster/IMonsterActionAccess.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/Entity/Monster/IMonsterActionAccess.cs
+@@ -10,6 +10,7 @@
+     {
+         public long RequestId { get; internal set; }
+         public ActionConfigAsset Source { get; internal set; }
++        public global::ActionSystem.ActionConfigAsset NativeAction { get; internal set; }
+         public MonsterActionState State { get; internal set; }
+         public long PlaybackId { get; internal set; }
+         public string Reason { get; internal set; }
+@@ -21,6 +22,9 @@
+     {
+         bool IsReady { get; }
+         ActionConfigAsset CurrentPlayingAction { get; }
++        global::ActionSystem.ActionConfigAsset CurrentNativeAction { get; }
++        MonsterActionRequest RequestNative(global::ActionSystem.ActionConfigAsset action, ActionEventInfo callbacks = null, float startTime = 0f);
++        MonsterActionRequest LastNativeRequestFor(global::ActionSystem.ActionConfigAsset action);
+         MonsterActionRequest Request(ActionConfigAsset action, ActionEventInfo callbacks = null, float startTime = 0f);
+         MonsterActionRequest FindRequest(long requestId);
+         MonsterActionRequest LastRequestFor(ActionConfigAsset action);
+@@ -30,7 +34,7 @@
+     /// <summary>明确安装新动作路径的池化怪物；生成器不能仅凭有 Player 就猜测已接入。</summary>
+     public interface IMonsterActionLifecycle
+     {
+-        Task PreloadActionsAsync();
++        Task PreloadActionsAsync(MonsterConfigAsset config = null);
+         Task Initialization { get; }
+         int ActionGeneration { get; }
+         void StopActionRuntime();
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/MonsterActionAccess.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/MonsterActionAccess.cs
+@@ -18,25 +18,59 @@
+         private readonly Dictionary<AS.ActionConfigAsset, ActionConfigAsset> _sources = new();
+         private readonly Dictionary<long, Ticket> _requests = new();
+         private readonly Dictionary<ActionConfigAsset, MonsterActionRequest> _latest = new();
++        private readonly Dictionary<AS.ActionConfigAsset, MonsterActionRequest> _nativeLatest = new();
+         private bool _disposed;
+         public bool IsReady => !_disposed && _bridge.IsReady;
+ 
+-        public MonsterActionAccess(ActorActionBridge bridge, ActionMigrationMapAsset map)
++        public MonsterActionAccess(ActorActionBridge bridge)
+         {
+             _bridge = bridge;
++            _bridge.SessionEnded += Ended;
++        }
++        public MonsterActionAccess(ActorActionBridge bridge, ActionMigrationMapAsset map) : this(bridge)
++        {
+             foreach (var entry in map.Entries)
+             {
+                 if (_sources.ContainsKey(entry.Target)) throw new InvalidOperationException("怪物 AI 的反向来源映射不唯一：" + entry.Target.name);
+                 _sources.Add(entry.Target, entry.Source);
+             }
+-            _bridge.SessionEnded += Ended;
+         }
++
++        public AS.ActionConfigAsset CurrentNativeAction
++        {
++            get
++            {
++                if (!IsReady) return null;
++                var session = _bridge.Player.Controller.CurrentSession;
++                return session != null && (session.State == AS.ActionSessionState.Playing || session.State == AS.ActionSessionState.Paused) ? session.Action : null;
++            }
++        }
++
++        public MonsterActionRequest RequestNative(AS.ActionConfigAsset action, ActionEventInfo callbacks = null, float startTime = 0f)
++        {
++            var ticket = new Ticket { Value = new MonsterActionRequest { NativeAction = action, State = MonsterActionState.Pending }, Callbacks = callbacks };
++            if (!IsReady) { ticket.Value.State = MonsterActionState.Rejected; ticket.Value.Reason = "怪物动作端口未就绪。"; return ticket.Value; }
++            if (action != null)
++            {
++                if (_nativeLatest.TryGetValue(action, out var previous) && previous.IsTerminal) _requests.Remove(previous.RequestId);
++                _nativeLatest[action] = ticket.Value;
++            }
++            var submitted = _bridge.RequestNativeAction(action, request => Executed(ticket, request), startTime);
++            ticket.Value.RequestId = submitted.RequestId;
++            ticket.Value.Accepted = submitted.Accepted;
++            ticket.Value.Reason = submitted.Reason;
++            if (!submitted.Accepted) ticket.Value.State = MonsterActionState.Rejected;
++            else if (!ticket.Value.IsTerminal || ReferenceEquals(Latest(ticket), ticket.Value)) _requests[submitted.RequestId] = ticket;
++            return ticket.Value;
++        }
++        public MonsterActionRequest LastNativeRequestFor(AS.ActionConfigAsset action) => action != null && _nativeLatest.TryGetValue(action, out var request) ? request : null;
++        private MonsterActionRequest Latest(Ticket ticket) => ticket.Value.NativeAction != null ? LastNativeRequestFor(ticket.Value.NativeAction) : LastRequestFor(ticket.Value.Source);
+ 
+         public ActionConfigAsset CurrentPlayingAction
+         {
+             get
+             {
+-                if (!IsReady) return null;
++                if (!IsReady || _bridge.UsesNativeActions) return null;
+                 var session = _bridge.Player.Controller.CurrentSession;
+                 return session != null && (session.State == AS.ActionSessionState.Playing || session.State == AS.ActionSessionState.Paused) &&
+                     _sources.TryGetValue(session.Action, out var source) ? source : null;
+@@ -71,7 +105,7 @@
+             {
+                 ticket.Value.State = request.Execution?.Status == AS.ActionExecutionStatus.Failed
+                     ? MonsterActionState.Failed : MonsterActionState.Rejected;
+-                if (!ReferenceEquals(LastRequestFor(ticket.Value.Source), ticket.Value)) _requests.Remove(ticket.Value.RequestId);
++                if (!ReferenceEquals(Latest(ticket), ticket.Value)) _requests.Remove(ticket.Value.RequestId);
+                 return;
+             }
+             ticket.Session = request.Session;
+@@ -102,7 +136,7 @@
+                     ticket.Callbacks?.OnActionInterrupt?.Invoke();
+                     break;
+             }
+-            if (ticket.Value.IsTerminal && !ReferenceEquals(LastRequestFor(ticket.Value.Source), ticket.Value))
++            if (ticket.Value.IsTerminal && !ReferenceEquals(Latest(ticket), ticket.Value))
+                 _requests.Remove(ticket.Value.RequestId);
+         }
+ 
+@@ -119,7 +153,7 @@
+             _bridge.SessionEnded -= Ended;
+             foreach (var ticket in _requests.Values)
+                 if (!ticket.Value.IsTerminal) ticket.Value.State = MonsterActionState.Interrupted;
+-            _requests.Clear(); _latest.Clear(); _sources.Clear();
++            _requests.Clear(); _latest.Clear(); _nativeLatest.Clear(); _sources.Clear();
+         }
+     }
+ }
+--- Assets/GameClient/1_GamePlay/AI/MonsterTacticalContext.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/MonsterTacticalContext.cs
+@@ -17,6 +17,7 @@
+     public sealed class MonsterAttackIntent
+     {
+         public ActionConfigAsset Action { get; internal set; }
++        public global::ActionSystem.ActionConfigAsset NativeAction { get; internal set; }
+         public MonsterActionRequest Request { get; internal set; }
+     }
+ 
+@@ -34,18 +35,33 @@
+         public MonsterStrategy Strategy { get; set; } = MonsterStrategy.Idle;
+         public float TargetRadius { get; set; } = 3.5f;
+         public ActionConfigAsset PendingAttack { get; set; }
++        public global::ActionSystem.ActionConfigAsset PendingNativeAttack { get; private set; }
+         public MonsterAttackIntent PendingAttackIntent { get; private set; }
+ 
+         public MonsterAttackIntent QueueAttack(ActionConfigAsset action)
+         {
+             PendingAttack = action;
++            PendingNativeAttack = null;
+             return PendingAttackIntent = new MonsterAttackIntent { Action = action };
++        }
++
++        public MonsterAttackIntent QueueNativeAttack(global::ActionSystem.ActionConfigAsset action)
++        {
++            PendingAttack = null;
++            PendingNativeAttack = action;
++            return PendingAttackIntent = new MonsterAttackIntent { NativeAction = action };
++        }
++        public global::ActionSystem.ActionConfigAsset ConsumePendingNativeAttack()
++        {
++            var action = PendingNativeAttack; PendingNativeAttack = null; PendingAttack = null; PendingAttackIntent = null;
++            return action;
+         }
+ 
+         public void CancelAttack(MonsterAttackIntent intent)
+         {
+             if (!ReferenceEquals(PendingAttackIntent, intent)) return;
+             PendingAttack = null;
++            PendingNativeAttack = null;
+             PendingAttackIntent = null;
+         }
+ 
+@@ -62,6 +78,7 @@
+         {
+             var attack = PendingAttack;
+             PendingAttack = null;
++            PendingNativeAttack = null;
+             PendingAttackIntent = null;
+             return attack;
+         }
+@@ -74,6 +91,7 @@
+             Strategy = MonsterStrategy.Idle;
+             TargetRadius = 3.5f;
+             PendingAttack = null;
++            PendingNativeAttack = null;
+             PendingAttackIntent = null;
+             IsInRange = false;
+         }
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/TreeActionAgent.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/TreeActionAgent.cs
+@@ -106,7 +106,10 @@
+             return (monsterRadius > 0f ? monsterRadius : 0.8f) + targetRadius;
+         }
+ 
++        public bool UsesNativeActions => _owner?.Config?.UsesNativeActions == true;
+         public IMonsterActionAccess ActionAccess => _owner?.ActionAccess;
++        public global::ActionSystem.ActionConfigAsset CurrentNativeAction => ActionAccess?.CurrentNativeAction;
++        public bool IsPlayingNativeAction(global::ActionSystem.ActionConfigAsset action) => ActionAccess?.IsReady == true && CurrentNativeAction == action;
+         public ActionConfigAsset CurrentPlayingAction => ActionAccess != null
+             ? ActionAccess.CurrentPlayingAction : _owner?.ActionController?.CurrentPlayingAction;
+         public MonsterLocomotionConfig LocomotionConfig => (_owner?.Config as MonsterConfigAsset)?.locomotionConfig;
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/NPBehave/Extensions/MonsterAttackTask.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/NPBehave/Extensions/MonsterAttackTask.cs
+@@ -12,12 +12,15 @@
+     {
+         private readonly TreeActionAgent _agent;
+         private readonly ActionConfigAsset _attackAction;
++        private readonly global::ActionSystem.ActionConfigAsset _nativeAttack;
++        private global::ActionSystem.ActionConfigAsset _actualNative;
+ 
+-        public MonsterAttackTask(TreeActionAgent agent, ActionConfigAsset attackAction) 
++        public MonsterAttackTask(TreeActionAgent agent, ActionConfigAsset attackAction, global::ActionSystem.ActionConfigAsset nativeAction = null) 
+             : base("MonsterAttackTask")
+         {
+             _agent = agent;
+             _attackAction = attackAction;
++            _nativeAttack = nativeAction;
+         }
+ 
+         private ActionConfigAsset _actualAction;
+@@ -28,13 +31,15 @@
+ 
+         protected override void DoStart()
+         {
+-            _actualAction = _attackAction;
+-            if (_actualAction == null && Blackboard != null && Blackboard.Isset("NextAttackAction"))
++            _actualAction = _agent.UsesNativeActions ? null : _attackAction;
++            _actualNative = _agent.UsesNativeActions ? _nativeAttack : null;
++            if ((_agent.UsesNativeActions ? _actualNative == null : _actualAction == null) && Blackboard != null && Blackboard.Isset("NextAttackAction"))
+             {
+-                _actualAction = Blackboard.Get<ActionConfigAsset>("NextAttackAction");
++                if (_agent.UsesNativeActions) _actualNative = Blackboard.Get<global::ActionSystem.ActionConfigAsset>("NextAttackAction");
++                else _actualAction = Blackboard.Get<ActionConfigAsset>("NextAttackAction");
+             }
+ 
+-            if (_actualAction == null || _agent.Context == null)
++            if ((_agent.UsesNativeActions ? _actualNative == null : _actualAction == null) || _agent.Context == null)
+             {
+                 Stopped(false);
+                 return;
+@@ -43,7 +48,8 @@
+             _startTime = RootNode.Clock.ElapsedTime;
+             _hasStartedPlaying = false;
+             _agent.Context.Strategy = MonsterStrategy.Attack;
+-            if (_agent.ActionAccess != null) _intent = _agent.Context.QueueAttack(_actualAction);
++            if (_agent.UsesNativeActions) _intent = _agent.Context.QueueNativeAttack(_actualNative);
++            else if (_agent.ActionAccess != null) _intent = _agent.Context.QueueAttack(_actualAction);
+             else _agent.Context.PendingAttack = _actualAction;
+ 
+             RootNode.Clock.AddUpdateObserver(OnTick);
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/BehaviorTreeTranslator.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/BehaviorTreeTranslator.cs
+@@ -142,7 +142,7 @@
+ 
+                 case MonsterAttackData attackData:
+                     if (agent != null) {
+-                        return new MonsterAttackTask(agent, attackData.attackAction);
++                        return new MonsterAttackTask(agent, attackData.attackAction, attackData.NativeAttackAction);
+                     }
+                     return new NPBehave.Action(() => { });
+ 
+--- Assets/GameClient/1_GamePlay/AI/BehaviorTree/NPBehave/Extensions/MonsterAttackSequenceTask.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/AI/BehaviorTree/NPBehave/Extensions/MonsterAttackSequenceTask.cs
+@@ -26,6 +26,7 @@
+         private bool _hasStartedPlaying = false;
+         private double _startTime;
+         private ActionConfigAsset _currentExecutingAction;
++        private global::ActionSystem.ActionConfigAsset _currentNativeAction;
+         private MonsterAttackIntent _intent;
+ 
+         public MonsterAttackSequenceTask(
+@@ -69,7 +70,7 @@
+             }
+ 
+             var currentEntry = _data.sequence[_currentIndex];
+-            if (currentEntry == null || currentEntry.action == null)
++            if (currentEntry == null || (_agent.UsesNativeActions ? currentEntry.NativeAction == null : currentEntry.action == null))
+             {
+                 AdvanceIndex();
+                 Stopped(true);
+@@ -79,13 +80,15 @@
+             // 启动时同步当前动作的有效射程到黑板
+             SyncNextRangeToBlackboard();
+ 
+-            _currentExecutingAction = currentEntry.action;
++            _currentExecutingAction = _agent.UsesNativeActions ? null : currentEntry.action;
++            _currentNativeAction = _agent.UsesNativeActions ? currentEntry.NativeAction : null;
+             _hasStartedPlaying = false;
+             _startTime = RootNode.Clock.ElapsedTime;
+ 
+             // 宏观意图下发：声明出刀策略与待执行攻击资产
+             _agent.Context.Strategy = MonsterStrategy.Attack;
+-            if (_agent.ActionAccess != null) _intent = _agent.Context.QueueAttack(_currentExecutingAction);
++            if (_agent.UsesNativeActions) _intent = _agent.Context.QueueNativeAttack(_currentNativeAction);
++            else if (_agent.ActionAccess != null) _intent = _agent.Context.QueueAttack(_currentExecutingAction);
+             else _agent.Context.PendingAttack = _currentExecutingAction;
+ 
+             RootNode.Clock.AddUpdateObserver(Tick);
+@@ -124,7 +127,7 @@
+             }
+             else if (!_hasStartedPlaying)
+             {
+-                if (_agent.IsPlayingAction(_currentExecutingAction))
++                if ((_agent.UsesNativeActions ? _agent.IsPlayingNativeAction(_currentNativeAction) : _agent.IsPlayingAction(_currentExecutingAction)))
+                 {
+                     _hasStartedPlaying = true;
+                 }
+@@ -139,7 +142,7 @@
+             // 3. 阶段 2：已确认开始播放后，动作播放结束退出
+             else
+             {
+-                if (!_agent.IsPlayingAction(_currentExecutingAction))
++                if (!(_agent.UsesNativeActions ? _agent.IsPlayingNativeAction(_currentNativeAction) : _agent.IsPlayingAction(_currentExecutingAction)))
+                 {
+                     // 当前动作顺利完成，推进索引并开启冷却
+                     AdvanceIndex();
+--- Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStateBase.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStateBase.cs
+@@ -19,6 +19,18 @@
+         protected ActionConfigAsset CurrentPlayingAction => Entity.ActionAccess != null
+             ? Entity.ActionAccess.CurrentPlayingAction : Entity.ActionController?.CurrentPlayingAction;
+         protected MonsterActionRequest LastActionRequest { get; private set; }
++        protected bool UsesNativeActions => Entity?.Config?.UsesNativeActions == true;
++        protected bool HasConfiguredAction(ActionConfigAsset legacy, global::ActionSystem.ActionConfigAsset native) => UsesNativeActions ? native != null : legacy != null;
++        protected bool IsConfiguredPlaying(ActionConfigAsset legacy, global::ActionSystem.ActionConfigAsset native) => UsesNativeActions ? Entity.ActionAccess?.CurrentNativeAction == native : CurrentPlayingAction == legacy;
++        protected bool IsConfiguredPending(ActionConfigAsset legacy, global::ActionSystem.ActionConfigAsset native) => LastActionRequest?.State == MonsterActionState.Pending &&
++            (UsesNativeActions ? LastActionRequest.NativeAction == native : LastActionRequest.Source == legacy);
++        protected bool SendConfiguredAction(ActionConfigAsset legacy, global::ActionSystem.ActionConfigAsset native, Action onComplete = null, Action onInterrupt = null, Action onStart = null)
++        {
++            if (!UsesNativeActions) return SendCommand(legacy, onComplete, onInterrupt, onStart);
++            LastActionRequest = Entity.ActionAccess.RequestNative(native, new ActionEventInfo
++                { OnActionComplete = onComplete, OnActionInterrupt = onInterrupt, OnActionStart = onStart });
++            return LastActionRequest.Accepted;
++        }
+ 
+         public virtual void OnInit(FSMSystem<MonsterEntity> fsm)
+         {
+@@ -85,7 +97,7 @@
+         /// </summary>
+         protected bool TryEnterAttackFromContext()
+         {
+-            if (Context != null && Context.PendingAttack != null)
++            if (Context != null && (UsesNativeActions ? Context.PendingNativeAttack != null : Context.PendingAttack != null))
+             {
+                 Machine.ChangeState<MonsterAttackState>();
+                 return true;
+--- Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterAttackState.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterAttackState.cs
+@@ -10,14 +10,16 @@
+     public class MonsterAttackState : MonsterStateBase
+     {
+         private ActionConfigAsset _executingAttack;
++        private global::ActionSystem.ActionConfigAsset _nativeAttack;
+         private bool _hasStarted = false;
+ 
+         public override void OnEnter()
+         {
+             _hasStarted = false;
+             var intent = Context?.PendingAttackIntent;
+-            _executingAttack = Context?.ConsumePendingAttack();
+-            if (_executingAttack == null)
++            _executingAttack = UsesNativeActions ? null : Context?.ConsumePendingAttack();
++            _nativeAttack = UsesNativeActions ? Context?.ConsumePendingNativeAttack() : null;
++            if (!HasConfiguredAction(_executingAttack, _nativeAttack))
+             {
+                 Machine.ChangeState<MonsterIdleState>();
+                 return;
+@@ -27,8 +29,8 @@
+             RotateTowardsTarget(0f);
+ 
+             // 统一通过 OnInput 压指令驱动出刀动作
+-            bool accepted = SendCommand(_executingAttack);
+-            if (intent != null && intent.Action == _executingAttack) intent.Request = LastActionRequest;
++            bool accepted = SendConfiguredAction(_executingAttack, _nativeAttack);
++            if (intent != null && (UsesNativeActions ? intent.NativeAction == _nativeAttack : intent.Action == _executingAttack)) intent.Request = LastActionRequest;
+             if (!accepted)
+             {
+                 Machine.ChangeState<MonsterIdleState>();
+@@ -41,7 +43,7 @@
+             if (TryEnterStun()) return;
+             if (TryEnterHitStun()) return;
+ 
+-            if (_executingAttack == null || !HasActionPlayback)
++            if (!HasConfiguredAction(_executingAttack, _nativeAttack) || !HasActionPlayback)
+             {
+                 Machine.ChangeState<MonsterIdleState>();
+                 return;
+@@ -81,6 +83,7 @@
+         public override void OnExit()
+         {
+             _executingAttack = null;
++            _nativeAttack = null;
+             _hasStarted = false;
+         }
+     }
+--- Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterRunState.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterRunState.cs
+@@ -14,11 +14,11 @@
+     {
+         public override void OnEnter()
+         {
+-            var runAction = LocoConfig?.RunStart != null ? LocoConfig.RunStart : LocoConfig?.RunLoop;
+-            if (runAction != null)
+-            {
+-                SendCommand(runAction);
+-            }
++            if (LocoConfig == null) return;
++            if (HasConfiguredAction(LocoConfig.RunStart, LocoConfig.NativeRunStart))
++                SendConfiguredAction(LocoConfig.RunStart, LocoConfig.NativeRunStart);
++            else if (HasConfiguredAction(LocoConfig.RunLoop, LocoConfig.NativeRunLoop))
++                SendConfiguredAction(LocoConfig.RunLoop, LocoConfig.NativeRunLoop);
+         }
+ 
+         public override void OnUpdate(float deltaTime)
+@@ -83,13 +83,13 @@
+ 
+         private void EnsureRunLoopPlaying()
+         {
+-            if (LocoConfig?.RunLoop == null || !HasActionPlayback) return;
++            if ((LocoConfig == null || !HasConfiguredAction(LocoConfig.RunLoop, LocoConfig.NativeRunLoop)) || !HasActionPlayback) return;
+ 
+             if (Entity.ActionAccess != null && LastActionRequest?.State == MonsterActionState.Pending) return;
+             var current = CurrentPlayingAction;
+-            if (current != LocoConfig.RunStart && current != LocoConfig.RunLoop)
++            if (!IsConfiguredPlaying(LocoConfig.RunStart, LocoConfig.NativeRunStart) && !IsConfiguredPlaying(LocoConfig.RunLoop, LocoConfig.NativeRunLoop))
+             {
+-                SendCommand(LocoConfig.RunLoop);
++                SendConfiguredAction(LocoConfig.RunLoop, LocoConfig.NativeRunLoop);
+             }
+         }
+     }
+--- Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterBrakeState.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterBrakeState.cs
+@@ -10,13 +10,15 @@
+     public class MonsterBrakeState : MonsterStateBase
+     {
+         private ActionConfigAsset _brakeAction;
++        private global::ActionSystem.ActionConfigAsset _nativeBrake;
+ 
+         public override void OnEnter()
+         {
+             _brakeAction = LocoConfig?.RunEnd;
+-            if (_brakeAction != null)
++            _nativeBrake = LocoConfig?.NativeRunEnd;
++            if (HasConfiguredAction(_brakeAction, _nativeBrake))
+             {
+-                SendCommand(_brakeAction);
++                SendConfiguredAction(_brakeAction, _nativeBrake);
+             }
+             else
+             {
+@@ -40,6 +42,7 @@
+         public override void OnExit()
+         {
+             _brakeAction = null;
++            _nativeBrake = null;
+         }
+     }
+ }
+--- Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStunState.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterStunState.cs
+@@ -17,6 +17,7 @@
+         private float _elapsedTime = 0f;
+         private bool _isRecovering = false;
+         private ActionConfigAsset _stunEndAction;
++        private global::ActionSystem.ActionConfigAsset _nativeEnd;
+ 
+         public override void OnEnter()
+         {
+@@ -29,6 +30,7 @@
+             _elapsedTime = 0f;
+             _isRecovering = false;
+             _stunEndAction = stunCfg?.StunEnd;
++            _nativeEnd = stunCfg?.NativeStunEnd;
+ 
+             GLog.Info(LogTags.Combat, $"[MonsterStunState] 怪物 {Entity.name} 进入失衡瘫痪状态，时长: {_stunDuration:F2}s");
+ 
+@@ -38,9 +40,9 @@
+             attrs?.SetValue(AttributeId.Daze, maxDaze);
+ 
+             // 2. 播放失衡起手 StunStart (通过 OnInput 压指令)
+-            if (stunCfg?.StunStart != null)
++            if (stunCfg != null && HasConfiguredAction(stunCfg.StunStart, stunCfg.NativeStunStart))
+             {
+-                SendCommand(stunCfg.StunStart);
++                SendConfiguredAction(stunCfg.StunStart, stunCfg.NativeStunStart);
+             }
+         }
+ 
+@@ -72,9 +74,9 @@
+                 attrs?.SetValue(AttributeId.Daze, 0f);
+                 GLog.Info(LogTags.Combat, $"[MonsterStunState] 怪物 {Entity.name} 失衡槽归零，倒计时结束，播放 StunEnd");
+ 
+-                if (_stunEndAction != null)
++                if (HasConfiguredAction(_stunEndAction, _nativeEnd))
+                 {
+-                    bool commandSent = SendCommand(_stunEndAction, onComplete: () =>
++                    bool commandSent = SendConfiguredAction(_stunEndAction, _nativeEnd, onComplete: () =>
+                     {
+                         RecoverFromStun();
+                     }, onInterrupt: () =>
+@@ -110,6 +112,7 @@
+         public override void OnExit()
+         {
+             _stunEndAction = null;
++            _nativeEnd = null;
+             _isRecovering = false;
+             _elapsedTime = 0f;
+             Entity?.StatusModule?.Attributes?.SetValue(AttributeId.Daze, 0f);
+@@ -118,6 +121,7 @@
+         public override void OnDestroy()
+         {
+             _stunEndAction = null;
++            _nativeEnd = null;
+             _isRecovering = false;
+             _elapsedTime = 0f;
+         }
+--- Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterWalkState.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/FSMStates/MonsterStates/MonsterWalkState.cs
+@@ -175,12 +175,18 @@
+                 _ => LocoConfig.WalkF
+             };
+ 
+-            if (targetAction != null)
+-            {
+-                if (force || CurrentPlayingAction != targetAction &&
+-                    !(Entity.ActionAccess != null && LastActionRequest?.State == MonsterActionState.Pending && LastActionRequest.Source == targetAction))
++            var nativeAction = _currentDirection switch
++            {
++                StrafeDirection.Forward => LocoConfig.NativeWalkF, StrafeDirection.Backward => LocoConfig.NativeWalkB,
++                StrafeDirection.Left => LocoConfig.NativeWalkL, StrafeDirection.Right => LocoConfig.NativeWalkR, _ => LocoConfig.NativeWalkF
++            };
++
++            if (HasConfiguredAction(targetAction, nativeAction))
++            {
++                if (force || !IsConfiguredPlaying(targetAction, nativeAction) &&
++                    !(Entity.ActionAccess != null && IsConfiguredPending(targetAction, nativeAction)))
+                 {
+-                    SendCommand(targetAction);
++                    SendConfiguredAction(targetAction, nativeAction);
+                 }
+             }
+         }
+@@ -198,10 +204,16 @@
+                 _ => LocoConfig.WalkF
+             };
+ 
+-            if (targetAction != null && CurrentPlayingAction != targetAction &&
+-                !(Entity.ActionAccess != null && LastActionRequest?.State == MonsterActionState.Pending && LastActionRequest.Source == targetAction))
+-            {
+-                SendCommand(targetAction);
++            var nativeAction = _currentDirection switch
++            {
++                StrafeDirection.Forward => LocoConfig.NativeWalkF, StrafeDirection.Backward => LocoConfig.NativeWalkB,
++                StrafeDirection.Left => LocoConfig.NativeWalkL, StrafeDirection.Right => LocoConfig.NativeWalkR, _ => LocoConfig.NativeWalkF
++            };
++
++            if (HasConfiguredAction(targetAction, nativeAction) && !IsConfiguredPlaying(targetAction, nativeAction) &&
++                !(Entity.ActionAccess != null && IsConfiguredPending(targetAction, nativeAction)))
++            {
++                SendConfiguredAction(targetAction, nativeAction);
+             }
+         }
+     }
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/NativeActionCatalog.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/NativeActionCatalog.cs
+@@ -0,0 +1,19 @@
++using System;
++using System.Collections.Generic;
++using AS = global::ActionSystem;
++
++namespace Game.GamePlay.ActionSystemIntegration
++{
++    /// <summary>只收集业务配置的外部入口；动作图递归及资源准备继续交给 Host。</summary>
++    public static class NativeActionCatalog
++    {
++        public static AS.ActionConfigAsset[] Collect(CharacterConfigAsset config, AS.ActionConfigAsset root)
++        {
++            if (config == null || !config.UsesNativeActions || root == null)
++                throw new InvalidOperationException("原生动作装配需要原生角色配置及根动作。");
++            var actions = new HashSet<AS.ActionConfigAsset> { root };
++            foreach (var action in config.GetNativeActionConfigs()) if (action != null) actions.Add(action);
++            var result = new AS.ActionConfigAsset[actions.Count]; actions.CopyTo(result); return result;
++        }
++    }
++}
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/PartyActionAccess.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/PartyActionAccess.cs
+@@ -44,9 +44,15 @@
+             foreach (var config in configurations)
+             {
+                 var member = config?.Prefab != null ? config.Prefab.GetComponent<IActionPartyMember>() : null;
+-                if (member == null || member.RootAction == null || member.MigrationMap == null)
++                if (member == null || member.RootAction == null || !config.UsesNativeActions && member.MigrationMap == null)
+                     throw new InvalidOperationException("新队伍成员缺少明确的动作装配／根动作／映射：" + config?.name);
+                 roots.Add(member.RootAction);
++                if (config.UsesNativeActions)
++                {
++                    if (member.MigrationMap != null) throw new InvalidOperationException("原生队伍成员不应挂迁移表。");
++                    foreach (var action in NativeActionCatalog.Collect(config, member.RootAction)) roots.Add(action);
++                    continue;
++                }
+                 var errors = new List<string>(); member.MigrationMap.CollectValidationErrors(errors);
+                 if (errors.Count != 0) throw new InvalidOperationException(string.Join("\n", errors));
+                 foreach (var entry in member.MigrationMap.Entries) roots.Add(entry.Target);
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/ActionRoleEntity.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/ActionRoleEntity.cs
+@@ -46,7 +46,8 @@
+             _inputView = new ActionInputView(_movement, () => Player.InputRuntime);
+             var services = new ActionServices(this, RouteEventBindings.ForPlayer(this, Player), _movement);
+             _timeline = new TimelineServices(services, Player, useBuiltinMotion: true);
+-            var bridge = ActionBridge = new ActorActionBridge(this, Player, _migrationMap);
++            if (Config.UsesNativeActions && _migrationMap != null) throw new InvalidOperationException("原生角色不应挂迁移表。");
++            var bridge = ActionBridge = Config.UsesNativeActions ? new ActorActionBridge(this, Player) : new ActorActionBridge(this, Player, _migrationMap);
+             Initialization = InitializeActionsAsync(_generation, bridge, services, _timeline);
+             _ = ObserveInitializationAsync(Initialization);
+         }
+@@ -56,7 +57,8 @@
+         {
+             try
+             {
+-                await bridge.PrepareAsync(AS.ActionSystemHost.Current);
++                if (Config.UsesNativeActions) await bridge.PrepareAsync(AS.ActionSystemHost.Current, NativeActionCatalog.Collect(Config, _rootAction));
++                else await bridge.PrepareAsync(AS.ActionSystemHost.Current);
+                 EnsureCurrent(generation);
+                 Player.enabled = true;
+                 await Player.InitializeAsync(_rootAction, new AS.ActionPlayerInitializationOptions
+--- Assets/GameClient/1_GamePlay/MonsterMgr/MonsterManager.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/MonsterMgr/MonsterManager.cs
+@@ -184,7 +184,7 @@
+                 
+                 // 1. 动作与特效资源预加载
+                 if (config.Prefab != null && config.Prefab.GetComponent<MonsterEntity>() is IMonsterActionLifecycle actions)
+-                    loadTasks.Add(actions.PreloadActionsAsync());
++                    loadTasks.Add(actions.PreloadActionsAsync(config));
+                 else
+                     loadTasks.Add(ActionManager.Instance.PreloadCharacterActionsAsync(config));
+                 
+@@ -213,7 +213,7 @@
+             if (usesNewActions)
+             {
+                 if (!_initialized) throw new InvalidOperationException("生成新动作怪物前请初始化 MonsterManager。");
+-                await ((IMonsterActionLifecycle)config.Prefab.GetComponent<MonsterEntity>()).PreloadActionsAsync();
++                await ((IMonsterActionLifecycle)config.Prefab.GetComponent<MonsterEntity>()).PreloadActionsAsync(config);
+                 if (!_initialized || generation != _generation) throw new OperationCanceledException("怪物管理器已退出。");
+             }
+ 
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterEntity.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterEntity.cs
+@@ -23,10 +23,15 @@
+         private MonsterActionAccess _actions;
+         private TimelineServices _timeline;
+ 
+-        public Task PreloadActionsAsync()
++        public Task PreloadActionsAsync(MonsterConfigAsset config = null)
+         {
+             var host = AS.ActionSystemHost.Current;
+             if (host == null || !host.IsInitialized) throw new InvalidOperationException("新怪物需要已就绪的 ActionSystemHost。");
++            if (config?.UsesNativeActions == true)
++            {
++                if (_migrationMap != null) throw new InvalidOperationException("原生怪物不应挂迁移表。");
++                return host.PreloadAsync(NativeActionCatalog.Collect(config, _rootAction));
++            }
+             if (_rootAction == null || _migrationMap == null) throw new InvalidOperationException("怪物根动作或映射缺失。");
+             var errors = new List<string>(); _migrationMap.CollectValidationErrors(errors);
+             if (errors.Count != 0) throw new InvalidOperationException(string.Join("\n", errors));
+@@ -51,8 +56,9 @@
+             Player.enabled = false;
+             var services = new ActionServices(this, RouteEventBindings.ForPlayer(this, Player));
+             _timeline = new TimelineServices(services, Player, useBuiltinMotion: true);
+-            ActionBridge = new ActorActionBridge(this, Player, _migrationMap);
+-            _actions = new MonsterActionAccess(ActionBridge, _migrationMap);
++            if (Config.UsesNativeActions && _migrationMap != null) throw new InvalidOperationException("原生怪物不应挂迁移表。");
++            ActionBridge = Config.UsesNativeActions ? new ActorActionBridge(this, Player) : new ActorActionBridge(this, Player, _migrationMap);
++            _actions = Config.UsesNativeActions ? new MonsterActionAccess(ActionBridge) : new MonsterActionAccess(ActionBridge, _migrationMap);
+             Initialization = InitializeActionsAsync(ActionGeneration, services);
+             _ = ObserveInitializationAsync(Initialization);
+         }
+@@ -61,7 +67,8 @@
+ 
+         private async Task InitializeActionsAsync(int generation, ActionServices services)
+         {
+-            await ActionBridge.PrepareAsync(AS.ActionSystemHost.Current);
++            if (Config.UsesNativeActions) await ActionBridge.PrepareAsync(AS.ActionSystemHost.Current, NativeActionCatalog.Collect(Config, _rootAction));
++            else await ActionBridge.PrepareAsync(AS.ActionSystemHost.Current);
+             if (this == null || !isActiveAndEnabled || generation != ActionGeneration) throw new OperationCanceledException("怪物已回池／退出。");
+             Player.enabled = true;
+             await Player.InitializeAsync(_rootAction, new AS.ActionPlayerInitializationOptions
+--- Assets/Editor/ActionConfig/RoleConfigAssetEditor.cs (batch baseline)
++++ Assets/Editor/ActionConfig/RoleConfigAssetEditor.cs
+@@ -121,6 +121,9 @@
+ 
+             RoleConfigAsset roleAsset = (RoleConfigAsset)target;
+             if (roleAsset == null) return;
++            EditorGUI.BeginChangeCheck();
++            EditorGUILayout.PropertyField(serializedObject.FindProperty("ActionFormat"), new GUIContent("动作引用格式"));
++            if (EditorGUI.EndChangeCheck()) _topologyDirty = true;
+ 
+             if (_topologyDirty)
+             {
+@@ -273,7 +276,9 @@
+                     using (new EditorGUI.DisabledScope(true))
+                     {
+                         EditorGUILayout.ObjectField("新动作根节点", member.RootAction, typeof(AS.ActionConfigAsset), false);
+-                        EditorGUILayout.ObjectField("迁移映射", member.MigrationMap, typeof(ActionMigrationMapAsset), false);
++                        if (!roleAsset.UsesNativeActions)
++                            EditorGUILayout.ObjectField("迁移映射", member.MigrationMap, typeof(ActionMigrationMapAsset), false);
++                        else EditorGUILayout.LabelField("动作来源", "原生配置（无需迁移映射）");
+                     }
+                     if (GUILayout.Button("编辑动作装配预制体")) Selection.activeObject = roleAsset.Prefab;
+                 }
+@@ -705,7 +710,7 @@
+             var member = roleAsset != null ? NewMember(roleAsset) : null;
+             if (member != null)
+             {
+-                if (member.RootAction != null) _newActions.AddRange(AS.ActionDependencyCollector.Collect(member.RootAction));
++                if (member.RootAction != null) _newActions.AddRange(AS.ActionDependencyCollector.Collect(roleAsset.UsesNativeActions ? NativeActionCatalog.Collect(roleAsset, member.RootAction) : new[] { member.RootAction }));
+                 _cachedActionList.Clear();
+                 _domainBuckets.Clear();
+                 _topologyDirty = false;
+@@ -811,8 +816,14 @@
+             {
+                 foreach (var action in _newActions) if (action.Timeline == null) missingTimelineCount++;
+                 var errors = new List<string>();
+-                if (member.MigrationMap == null) issues.Add("新角色未配置迁移映射");
+-                else { member.MigrationMap.CollectValidationErrors(errors); issues.AddRange(errors); }
++                if (roleAsset.UsesNativeActions)
++                {
++                    if (member.MigrationMap != null) issues.Add("原生角色仍挂迁移映射");
++                    try { NativeActionCatalog.Collect(roleAsset, member.RootAction); }
++                    catch (System.Exception error) { issues.Add(error.Message); }
++                }
++                else if (member.MigrationMap == null) issues.Add("新角色未配置迁移映射");
++                else if (!roleAsset.UsesNativeActions) { member.MigrationMap.CollectValidationErrors(errors); issues.AddRange(errors); }
+             }
+             foreach (var act in _cachedActionList)
+             {
+@@ -830,24 +841,25 @@
+                 passes.Add("全部拓扑动作均已绑定有效时间轴资源");
+             }
+ 
++            bool hasParryStart = roleAsset.UsesNativeActions ? roleAsset.AssistConfig?.NativeParryStartAction != null : roleAsset.AssistConfig?.ParryStartAction != null;
++            bool hasParryLight = roleAsset.UsesNativeActions ? roleAsset.AssistConfig?.ParryLight?.NativeAction != null : roleAsset.AssistConfig?.ParryLight?.Action != null;
++            bool hasParryHeavy = roleAsset.UsesNativeActions ? roleAsset.AssistConfig?.ParryHeavy?.NativeAction != null : roleAsset.AssistConfig?.ParryHeavy?.Action != null;
+             // 4. 检查招架配置
+             if (roleAsset.AssistConfig != null && roleAsset.AssistConfig.SupportType == RoleAssistType.ParryAid)
+             {
+-                if (roleAsset.AssistConfig.ParryStartAction == null)
++                if (!hasParryStart)
+                 {
+                     issues.Add("招架支援形态未配置招架起手动作");
+                 }
+-                if (roleAsset.AssistConfig.ParryLight == null || roleAsset.AssistConfig.ParryLight.Action == null)
++                if (!hasParryLight)
+                 {
+                     issues.Add("未配置轻招架反制动作资产");
+                 }
+-                if (roleAsset.AssistConfig.ParryHeavy == null || roleAsset.AssistConfig.ParryHeavy.Action == null)
++                if (!hasParryHeavy)
+                 {
+                     issues.Add("未配置重招架反制动作资产");
+                 }
+-                if (roleAsset.AssistConfig.ParryStartAction != null &&
+-                    roleAsset.AssistConfig.ParryLight?.Action != null &&
+-                    roleAsset.AssistConfig.ParryHeavy?.Action != null)
++                if (hasParryStart && hasParryLight && hasParryHeavy)
+                 {
+                     passes.Add("近战招架矩阵起手与轻重反制动作配置完整");
+                 }
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/FormalActionValidation.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/FormalActionValidation.cs
+@@ -113,7 +113,7 @@
+             {
+                 var prefab = config.Prefab;
+                 var actor = prefab != null ? prefab.GetComponent<ActionRoleEntity>() : null;
+-                if (actor == null || prefab.GetComponents<RoleEntity>().Length != 1 || actor.RootAction == null || actor.MigrationMap == null || config.ActionRoot != null)
++                if (actor == null || prefab.GetComponents<RoleEntity>().Length != 1 || actor.RootAction == null || (!config.UsesNativeActions && actor.MigrationMap == null || config.UsesNativeActions && actor.MigrationMap != null) || config.ActionRoot != null)
+                 { result.errors.Add("正式角色根动作／实体／映射装配错误：" + config.name); continue; }
+                 if (prefab.GetComponents<RoleHitReactionComponent>().Length != 1 || prefab.GetComponent<ActionRoleHitReactionComponent>() == null ||
+                     prefab.GetComponentInChildren<LocalPlayerInputProvider>(true) != null) result.errors.Add("受击重复或残留原输入组件：" + config.name);
+@@ -121,7 +121,7 @@
+             }
+             var monsterConfig = AssetDatabase.LoadAssetAtPath<MonsterConfigAsset>(FormalActionAssets.MonsterConfigPath);
+             var monster = monsterConfig.Prefab.GetComponent<ActionMonsterEntity>();
+-            if (monster == null || monsterConfig.Prefab.GetComponents<MonsterEntity>().Length != 1 || monster.RootAction == null || monster.MigrationMap == null ||
++            if (monster == null || monsterConfig.Prefab.GetComponents<MonsterEntity>().Length != 1 || monster.RootAction == null || (!monsterConfig.UsesNativeActions && monster.MigrationMap == null || monsterConfig.UsesNativeActions && monster.MigrationMap != null) ||
+                 monsterConfig.Prefab.GetComponents<MonsterHitReactionComponent>().Length != 1 || monsterConfig.Prefab.GetComponent<ActionMonsterHitReactionComponent>() == null)
+                 result.errors.Add("正式怪物装配错误。");
+             CheckPlayer(monsterConfig.Prefab, result.errors);
+--- Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/FormalMotionAcceptanceTests.cs (batch baseline)
++++ Assets/GameClient/Dependencies/ATEditor/Test/Editor/Hosting/FormalMotionAcceptanceTests.cs
+@@ -128,7 +128,7 @@
+                         hit.InterruptLevel = 100; hit.HitDirection = switched.transform.forward;
+                         HitPipeline.Default.Execute(hit);
+                         Assert.IsTrue(hit.ResultFlags.HasFlag(HitResultFlags.Interrupted));
+-                        Assert.IsNotNull(hit.ResolvedHitAction);
++                        Assert.IsTrue(monster.Config.UsesNativeActions ? hit.ResolvedNativeHitAction != null : hit.ResolvedHitAction != null);
+                     }
+                     finally { HitPipeline.Default.ReleaseContext(hit); }
+                     yield return Seconds(0.1f);
+--- Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/NativeActionAssets.cs (batch baseline)
++++ Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/NativeActionAssets.cs
+@@ -0,0 +1,177 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using Game.GamePlay.ActionSystemIntegration.Monster;
++using Game.GamePlay.ActionSystemIntegration.Role;
++using UnityEditor;
++using UnityEngine;
++using AS = global::ActionSystem;
++using Object = UnityEngine.Object;
++
++namespace Game.GamePlay.ActionSystemIntegration.Editor
++{
++    /// <summary>第七批：仅转换正式业务副本的强类型槽位，迁移表只作为离线转换依据。</summary>
++    public static class NativeActionAssets
++    {
++        private const string Root = FormalActionAssets.Root;
++        private const string Evidence = "docs/实施证据/ActionNativeIntegration";
++        [Serializable] private sealed class Change { public string asset, property, source, target; }
++        [Serializable] private sealed class Report
++        {
++            public string status;
++            public int convertedReferences, configs, reachableActions;
++            public List<Change> changes = new();
++            public List<string> errors = new();
++        }
++        private sealed class Pending { public Object Owner; public string Source, Destination; public AS.ActionConfigAsset Target; }
++        private static bool IsConfig(Object item) => item is CharacterConfigAsset || item is HitReactionConfig ||
++            item is MonsterLocomotionConfig || item is MonsterStunConfig || item is BehaviorTreeAsset || item is NodeData;
++        private static List<Object> Configs() => AssetDatabase.FindAssets("t:ScriptableObject", new[] { Root })
++            .Select(AssetDatabase.GUIDToAssetPath).Distinct().SelectMany(AssetDatabase.LoadAllAssetsAtPath).Where(IsConfig).Distinct().ToList();
++        private static string Identity(Object item) => item == null ? "null" : GlobalObjectId.GetGlobalObjectIdSlow(item).ToString();
++        private static void Save(Report report, string file)
++        {
++            Directory.CreateDirectory(Evidence);
++            File.WriteAllText(Evidence + "/" + file, JsonUtility.ToJson(report, true), new System.Text.UTF8Encoding(false));
++        }
++        public static void Compile() => Debug.Log("[NR] 原生配置与执行接点编译完成。");
++        public static void Convert()
++        {
++            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("仅允许编辑落盘资产。");
++            var report = new Report();
++            // 空受击配置原先共用旧目录；复制后再转换，不能修改旧入口的数据。
++            var qing = AssetDatabase.LoadAssetAtPath<RoleConfigAsset>(Root + "/QingYi/Config.asset");
++            if (qing.hitReactionConfig != null && !AssetDatabase.GetAssetPath(qing.hitReactionConfig).StartsWith(Root + "/", StringComparison.Ordinal))
++            {
++                if (!AssetDatabase.IsValidFolder(Root + "/QingYi/HitReactions")) AssetDatabase.CreateFolder(Root + "/QingYi", "HitReactions");
++                string copy = Root + "/QingYi/HitReactions/QingYi_Config_HitReaction.asset";
++                if (AssetDatabase.LoadMainAssetAtPath(copy) == null && !AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(qing.hitReactionConfig), copy))
++                    throw new InvalidOperationException("复制青衣受击配置失败。");
++                qing.hitReactionConfig = AssetDatabase.LoadAssetAtPath<HitReactionConfig>(copy);
++                EditorUtility.SetDirty(qing); AssetDatabase.SaveAssetIfDirty(qing);
++            }
++            var map = new Dictionary<ActionConfigAsset, AS.ActionConfigAsset>();
++            foreach (string actor in new[] { "Ellen", "QingYi", "TyrfingInfested" })
++            {
++                var table = AssetDatabase.LoadAssetAtPath<ActionMigrationMapAsset>(Root + "/" + actor + "/MigrationMap.asset");
++                var errors = new List<string>(); table.CollectValidationErrors(errors);
++                report.errors.AddRange(errors);
++                foreach (var entry in table.Entries)
++                {
++                    if (map.TryGetValue(entry.Source, out var old) && old != entry.Target) report.errors.Add("来源有多个不同目标：" + Identity(entry.Source));
++                    else map[entry.Source] = entry.Target;
++                }
++            }
++            var configs = Configs();
++            var pending = new List<Pending>();
++            foreach (var item in configs)
++            {
++                using var serialized = new SerializedObject(item);
++                var iterator = serialized.GetIterator();
++                while (iterator.Next(true))
++                {
++                    if (iterator.propertyType != SerializedPropertyType.ObjectReference || iterator.objectReferenceValue is not ActionConfigAsset source) continue;
++                    if (!map.TryGetValue(source, out var target)) { report.errors.Add("未映射：" + Identity(item) + "/" + iterator.propertyPath); continue; }
++                    if (item is CharacterConfigAsset character && iterator.propertyPath == "ActionRoot")
++                    {
++                        var rootAction = character.Prefab.GetComponent<ActionMonsterEntity>()?.RootAction;
++                        if (rootAction != target) report.errors.Add("旧根动作与Prefab新根动作不一致：" + character.name);
++                        pending.Add(new Pending { Owner = item, Source = iterator.propertyPath });
++                        continue;
++                    }
++                    var field = PropertyField(item.GetType(), iterator.propertyPath);
++                    var slot = field?.GetCustomAttribute<ActionSlotAttribute>();
++                    if (slot == null) { report.errors.Add("未声明新槽位：" + Identity(item) + "/" + iterator.propertyPath); continue; }
++                    int dot = iterator.propertyPath.LastIndexOf('.');
++                    string destination = (dot < 0 ? "" : iterator.propertyPath.Substring(0, dot + 1)) + slot.NativeField;
++                    if (serialized.FindProperty(destination) == null) { report.errors.Add("目标槽位不存在：" + destination); continue; }
++                    pending.Add(new Pending { Owner = item, Source = iterator.propertyPath, Destination = destination, Target = target });
++                }
++            }
++            if (report.errors.Count != 0) { report.status = "PreflightFailed"; Save(report, "conversion.json"); throw new InvalidOperationException(string.Join("\n", report.errors)); }
++            foreach (var item in configs)
++            {
++                using var serialized = new SerializedObject(item);
++                foreach (var change in pending.Where(change => change.Owner == item))
++                {
++                    var source = serialized.FindProperty(change.Source);
++                    report.changes.Add(new Change { asset = Identity(item), property = change.Source,
++                        source = Identity(source.objectReferenceValue), target = Identity(change.Target) });
++                    if (change.Destination != null) serialized.FindProperty(change.Destination).objectReferenceValue = change.Target;
++                    source.objectReferenceValue = null;
++                }
++                serialized.FindProperty("ActionFormat").enumValueIndex = (int)ActionReferenceFormat.Native;
++                serialized.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(item);
++            }
++            AssetDatabase.SaveAssets();
++            foreach (string path in FormalMotionAssets.Paths)
++            {
++                var prefab = PrefabUtility.LoadPrefabContents(path);
++                try
++                {
++                    Component actor = prefab.GetComponent<ActionRoleEntity>();
++                    if (actor == null) actor = prefab.GetComponent<ActionMonsterEntity>();
++                    using var serialized = new SerializedObject(actor);
++                    serialized.FindProperty("_migrationMap").objectReferenceValue = null;
++                    serialized.ApplyModifiedPropertiesWithoutUndo();
++                    PrefabUtility.SaveAsPrefabAsset(prefab, path, out bool saved);
++                    if (!saved) throw new InvalidOperationException("Prefab保存失败：" + path);
++                }
++                finally { PrefabUtility.UnloadPrefabContents(prefab); }
++            }
++            report.status = "Converted"; report.configs = configs.Count; report.convertedReferences = pending.Count;
++            Save(report, "conversion.json"); Validate();
++        }
++        private static FieldInfo PropertyField(Type type, string path)
++        {
++            FieldInfo field = null;
++            foreach (string part in path.Replace(".Array.data[", "[").Split('.'))
++            {
++                string name = part.Split('[')[0]; field = null;
++                for (var current = type; current != null && field == null; current = current.BaseType)
++                    field = current.GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
++                if (field == null) return null;
++                type = field.FieldType;
++                if (part.Contains("[")) type = type.IsArray ? type.GetElementType() : type.GetGenericArguments()[0];
++            }
++            return field;
++        }
++        public static void Validate()
++        {
++            var report = new Report();
++            foreach (var item in Configs())
++            {
++                report.configs++;
++                using var serialized = new SerializedObject(item);
++                if (serialized.FindProperty("ActionFormat").enumValueIndex != (int)ActionReferenceFormat.Native) report.errors.Add("不是原生格式：" + Identity(item));
++                var iterator = serialized.GetIterator();
++                while (iterator.Next(true))
++                    if (iterator.propertyType == SerializedPropertyType.ObjectReference && iterator.objectReferenceValue is ActionConfigAsset)
++                        report.errors.Add("残留旧动作槽位：" + Identity(item) + "/" + iterator.propertyPath);
++            }
++            var team = AssetDatabase.LoadAssetAtPath<TeamConfigAsset>(FormalActionAssets.TeamPath);
++            var roots = new List<AS.ActionConfigAsset>();
++            foreach (var config in team.BuildRuntimeMembers())
++            {
++                var member = config.Prefab.GetComponent<ActionRoleEntity>();
++                if (member.MigrationMap != null) report.errors.Add("仍挂映射：" + member.name);
++                roots.AddRange(NativeActionCatalog.Collect(config, member.RootAction));
++            }
++            var monster = AssetDatabase.LoadAssetAtPath<MonsterConfigAsset>(FormalActionAssets.MonsterConfigPath);
++            var entity = monster.Prefab.GetComponent<ActionMonsterEntity>();
++            if (entity.MigrationMap != null) report.errors.Add("怪物仍挂映射。");
++            roots.AddRange(NativeActionCatalog.Collect(monster, entity.RootAction));
++            report.reachableActions = AS.ActionDependencyCollector.Collect(roots.ToArray()).Count;
++            foreach (string path in AssetDatabase.GetDependencies(FormalSceneBuilder.ScenePath, true))
++            {
++                var asset = AssetDatabase.LoadMainAssetAtPath(path);
++                if (asset is ActionMigrationMapAsset || asset is ActionConfigAsset) report.errors.Add("正式场景仍依赖旧动作／迁移表：" + path);
++            }
++            report.status = report.errors.Count == 0 ? "Passed" : "Failed"; Save(report, "static-validation.json");
++            if (report.errors.Count != 0) throw new InvalidOperationException(string.Join("\n", report.errors));
++            Debug.Log($"[NR06] 原生配置{report.configs}个对象，动作闭包{report.reachableActions}，旧槽位和运行映射依赖检查通过。");
++        }
++    }
++}
+--- Assets/Test/ActionSystemBusinessScene/Editor/NativeActionAcceptanceTests.cs (batch baseline)
++++ Assets/Test/ActionSystemBusinessScene/Editor/NativeActionAcceptanceTests.cs
+@@ -0,0 +1,153 @@
++using System;
++using System.Collections;
++using System.Linq;
++using ATEditor;
++using Game.App;
++using Game.GamePlay;
++using Game.GamePlay.ActionSystemIntegration;
++using Game.GamePlay.ActionSystemIntegration.Editor;
++using Game.GamePlay.ActionSystemIntegration.Role;
++using Game.GamePlay.ActionSystemIntegration.Monster;
++using Game.GamePlay.ActionSystemIntegration.Timeline;
++using NUnit.Framework;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.TestTools;
++using Object = UnityEngine.Object;
++using AS = global::ActionSystem;
++
++namespace ATEditor.Test
++{
++    public sealed class NativeActionAcceptanceTests
++    {
++        [UnityTest]
++        public IEnumerator NativeConfigurationDrivesAICombatAndAssistWithoutMapping()
++        {
++            EditorSceneManager.OpenScene(FormalSceneBuilder.ScenePath, OpenSceneMode.Single);
++            yield return new EnterPlayMode();
++            yield return Exercise();
++            yield return new ExitPlayMode();
++        }
++        private static IEnumerator Exercise()
++        {
++            Application.runInBackground = true;
++            yield return WaitFor(() => Object.FindObjectOfType<ActionDemoBootstrap>()?.IsReady == true, "正式场景就绪", 75);
++            var team = TeamManager.Instance;
++            foreach (var member in team.PartyMembers)
++            {
++                var actor = (ActionRoleEntity)member.Entity;
++                Assert.IsTrue(actor.Config.UsesNativeActions);
++                Assert.IsNull(actor.MigrationMap);
++                Assert.IsTrue(actor.ActionBridge.UsesNativeActions);
++                Assert.IsNotEmpty(NativeActionCatalog.Collect(actor.Config, actor.RootAction));
++            }
++            var role = (ActionRoleEntity)team.LocalCharacter;
++            var config = AssetDatabase.LoadAssetAtPath<MonsterConfigAsset>(FormalActionAssets.MonsterConfigPath);
++            var spawn = MonsterManager.Instance.SpawnMonsterAsync(config, role.transform.position + role.transform.forward * 6f, Quaternion.LookRotation(-role.transform.forward));
++            while (!spawn.IsCompleted) yield return null;
++            Assert.IsFalse(spawn.IsFaulted, spawn.Exception?.ToString());
++            var monster = (ActionMonsterEntity)spawn.Result;
++            Assert.IsNull(monster.MigrationMap); Assert.IsTrue(monster.ActionBridge.UsesNativeActions);
++            AS.ActionConfigAsset aiAttack = null;
++            monster.Player.Controller.Started += session => {
++                if (session.Action.name.Contains("Attack")) aiAttack = session.Action;
++            };
++            // 保持真实感知、行为树和FSM运行，不能用手动请求冒充AI出刀。
++            yield return WaitFor(() => aiAttack != null, "行为树→原生攻击意图→FSM出刀", 25);
++            yield return null;
++            var aiRequest = monster.ActionAccess.LastNativeRequestFor(aiAttack);
++            Assert.IsNotNull(aiRequest); Assert.Greater(aiRequest.PlaybackId, 0);
++            Assert.AreSame(aiAttack, aiRequest.NativeAction); Assert.IsNull(aiRequest.Source);
++            Debug.Log("[NR07] 正式原生配置预加载、真实AI出刀及请求身份通过。");
++
++            monster.BTRunner.StopTree(); monster.TacticalContext.Reset();
++            monster.ActionBridge.ReturnToRoot();
++            var first = monster.ActionAccess.RequestNative(aiAttack);
++            yield return WaitFor(() => first.State != MonsterActionState.Pending, "第一次原生请求");
++            Assert.Greater(first.PlaybackId, 0);
++            monster.ActionBridge.ReturnToRoot();
++            Assert.IsTrue(first.IsTerminal);
++            var second = monster.ActionAccess.RequestNative(aiAttack);
++            yield return WaitFor(() => second.State != MonsterActionState.Pending, "同动作第二次请求");
++            Assert.Greater(second.PlaybackId, 0);
++            Assert.AreNotEqual(first.RequestId, second.RequestId);
++            Assert.AreNotEqual(first.PlaybackId, second.PlaybackId);
++            Assert.AreSame(second, monster.ActionAccess.LastNativeRequestFor(aiAttack));
++            Assert.IsTrue(first.IsTerminal);
++            monster.ActionBridge.ReturnToRoot();
++
++            // 真实命中管线，限定验证动作身份与接收出口，不冒充几何命中。
++            var effect = ConfigManager.Instance.Tables.TbHitEffect.DataList.First(item => item.Effects.Any(
++                value => value.EffectTarget == cfg.ZZZ.EffectTarget.Victim && value.HitReaction == cfg.ZZZ.HitReactionType.Light));
++            var hit = HitPipeline.Default.AllocateContext();
++            try
++            {
++                hit.Attacker = monster; hit.Victim = role; hit.HitEffectConfig = effect;
++                hit.InterruptLevel = 100; hit.HitDirection = -role.transform.forward;
++                HitPipeline.Default.Execute(hit);
++                Assert.IsTrue(hit.ResultFlags.HasFlag(HitResultFlags.Interrupted));
++                Assert.IsNotNull(hit.ResolvedNativeHitAction); Assert.IsNull(hit.ResolvedHitAction);
++            }
++            finally { HitPipeline.Default.ReleaseContext(hit); }
++            var receiver = (IActionHitReactionReceiver)role.HitReactionComponent;
++            Assert.IsNotNull(receiver.LastRequest);
++            yield return WaitFor(() => receiver.LastRequest.Execution.HasValue, "原生普通受击启动");
++            Assert.AreEqual(AS.ActionExecutionStatus.Started, receiver.LastRequest.Execution.Value.Status);
++            Assert.IsNull(receiver.LastRequest.Source); Assert.IsNotNull(receiver.LastRequest.Target);
++            role.ActionBridge.ReturnToRoot();
++
++            var marker = new AttackWarningMarker { Attacker = monster, SignalType = WarningSignalType.Yellow_Parryable,
++                ParryWeight = ParryWeight.Light, DetectionRadius = 100f, DetectionAngle = 360f,
++                AllowInPlaceParry = true, Duration = 5f, ExpectedHitTime = Time.time + 0.08f };
++            var contract = new ParryClashContract { Attacker = monster, ParryRole = role, Marker = marker };
++            ParryPreArbitrator.Precompute(contract);
++            Assert.IsTrue(contract.PrecomputedData.WillInterrupt);
++            Assert.IsNotNull(contract.PrecomputedData.NativeTargetHitAction);
++            Assert.IsNull(contract.PrecomputedData.TargetHitAction);
++            var handler = (TimelineParryWindowHandler)role.GetComponent<ActionDirector>().GetRunner().Context.GetService<IParryWindowHandler>();
++            var clash = new ParryClashContext { Attacker = monster, Victim = role, Marker = marker, PrecomputedData = contract.PrecomputedData };
++            handler.ExecuteClash(clash, role.Config.AssistConfig.ParryLight.HitEffectId, 0f);
++            Assert.IsTrue(clash.IsConsumed);
++            var monsterReceiver = (IActionHitReactionReceiver)monster.HitReactionComponent;
++            Assert.IsNotNull(monsterReceiver.LastRequest); Assert.IsNull(monsterReceiver.LastRequest.Source);
++            yield return WaitFor(() => monsterReceiver.LastRequest.Execution.HasValue, "原生招架反震");
++            Assert.AreEqual(AS.ActionExecutionStatus.Started, monsterReceiver.LastRequest.Execution.Value.Status);
++            Assert.AreSame(contract.PrecomputedData.NativeTargetHitAction, monsterReceiver.LastRequest.Target);
++            Debug.Log("[NR07] 重复动作请求、普通受击、招架预裁决及反震原生引用通过。");
++
++            // 经原队伍管线实际切入招架；读取启动时刻以验证正数起播偏移仍被传递。
++            var incoming = (ActionRoleEntity)team.GetNextPartyMember(role).Entity;
++            bool assistStarted = false; float assistStartTime = 0f;
++            incoming.Player.Controller.Started += session => {
++                if (session.Action != incoming.Config.AssistConfig.NativeParryStartAction) return;
++                assistStarted = true; assistStartTime = incoming.GetComponent<ActionDirector>().CurrentTime;
++            };
++            marker.ExpectedHitTime = Time.time + 0.08f;
++            Assert.IsTrue(CombatWarningManager.Register(marker));
++            try
++            {
++                Assert.IsTrue(team.SwitchExecutor.RequestSwitch(SwitchType.ParryAid, role, targetAttacker: monster, warningMarker: marker));
++                yield return WaitFor(() => assistStarted, "原生招架支援起手");
++                Assert.AreSame(incoming, team.LocalCharacter);
++                Assert.Greater(assistStartTime, 0f, "原支援起播偏移不得丢失");
++            }
++            finally { CombatWarningManager.Unregister(marker); }
++            incoming.LifecycleComponent.Die();
++            Assert.IsFalse(incoming.Player.Controller.IsPlaying); Assert.IsFalse(incoming.Player.InputEnabled);
++            incoming.LifecycleComponent.Revive();
++            Assert.IsFalse(incoming.Player.Controller.IsPlaying);
++            incoming.ActionBridge.ReturnToRoot();
++            Assert.IsTrue(incoming.Player.Controller.IsPlaying);
++            MonsterManager.Instance.RecycleMonster(monster);
++            Debug.Log("[NR07] 原生支援起手／起播偏移、死亡停止与显式复活回根通过。");
++        }
++        private static IEnumerator WaitFor(Func<bool> condition, string label, double seconds = 8)
++        {
++            double end = EditorApplication.timeSinceStartup + seconds;
++            while (!condition() && EditorApplication.timeSinceStartup < end) yield return null;
++            Assert.IsTrue(condition(), "等待超时：" + label);
++        }
++        [UnityTearDown] public IEnumerator ExitIfNeeded() { if (Application.isPlaying) yield return new ExitPlayMode(); }
++    }
++}

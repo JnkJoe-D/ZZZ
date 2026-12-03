@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.734561">
+  <test-suite type="TestSuite" id="1412" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="333" result="Failed" site="Child" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.734561" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1801" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="333" result="Failed" site="Child" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.716716" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20400" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1808" name="ActionSystem" fullname="ActionSystem" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.697348" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1809" name="Tests" fullname="ActionSystem.Tests" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.692501" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1810" name="Editor" fullname="ActionSystem.Tests.Editor" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.688403" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1679" name="ActionSystemClosureGenerationTests" fullname="ActionSystem.Tests.Editor.ActionSystemClosureGenerationTests" classname="ActionSystem.Tests.Editor.ActionSystemClosureGenerationTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.682709" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1681" name="Generated_RenameDeleteRestore_KeepOldConsumerCompilable" fullname="ActionSystem.Tests.Editor.ActionSystemClosureGenerationTests.Generated_RenameDeleteRestore_KeepOldConsumerCompilable" methodname="Generated_RenameDeleteRestore_KeepOldConsumerCompilable" classname="ActionSystem.Tests.Editor.ActionSystemClosureGenerationTests" runstate="Runnable" seed="169209390" result="Failed" start-time="2026-10-20 09:50:23Z" end-time="2026-10-20 09:51:12Z" duration="48.666488" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  生成代码编译未完成。
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at ActionSystem.Tests.Editor.ActionSystemClosureGenerationTests+<Generated_RenameDeleteRestore_KeepOldConsumerCompilable>d__6.MoveNext () [0x0039c] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ActionSystem\Tests\Editor\ActionSystemClosureAcceptanceTests.cs:389
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

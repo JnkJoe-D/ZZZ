@@ -1,0 +1,525 @@
+{
+    "topics": [
+        {
+            "title": "项目入口与模块分布",
+            "intent": "先看 ActionDemoBootstrap 如何装配正式场景。接着分别进入玩法实体和动作总控，由不同入口追踪业务状态、玩家输入和时间轴资源。",
+            "match": [
+                "Assets/GameClient/"
+            ],
+            "read": [
+                {
+                    "label": "启动入口 · ActionDemoBootstrap",
+                    "path": "Assets/GameClient/App/ActionDemoBootstrap.cs",
+                    "anchor": "private IEnumerator InitializeSequence("
+                },
+                {
+                    "label": "实体逻辑帧 · CharacterEntity",
+                    "path": "Assets/GameClient/1_GamePlay/Entity/CharacterEntity.cs",
+                    "anchor": "public virtual void OnLogicTick("
+                },
+                {
+                    "label": "共享输入与预加载 · ActionSystemHost",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionSystemHost.cs",
+                    "anchor": "public Task InitializeAsync("
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 分层与依赖",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "2. 全局分层架构与依赖边界"
+                },
+                {
+                    "label": "全景概览 · 当前数据流",
+                    "path": "docs/项目概览与规划上下文_2026-11-18.md",
+                    "anchor": "3. 当前系统架构与核心数据流 (System Architecture)"
+                },
+                {
+                    "label": "现状导读 · 九个代码入口",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "2. 先读九个入口，建立全貌"
+                },
+                {
+                    "label": "最新交接与验证状态",
+                    "path": "docs/实施状态.md"
+                },
+                {
+                    "label": "工程规范 · 模块边界",
+                    "path": ".agents/rules/zzz-code-guide.md",
+                    "anchor": "2. 目录与依赖边界"
+                }
+            ]
+        },
+        {
+            "title": "角色装配与生命周期",
+            "intent": "正式角色和怪物提供根动作与项目服务。Host 共享输入和预加载，Player 持有自己的动作会话与播放装配。检查 External 驱动和退出释放顺序。",
+            "match": [
+                "Assets/GameClient/App/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/",
+                "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionSystemHost.cs",
+                "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionSystemPlayer.cs"
+            ],
+            "read": [
+                {
+                    "label": "先看角色提供了什么 · ActionRoleEntity",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/ActionRoleEntity.cs",
+                    "anchor": "private async Task InitializeActionsAsync("
+                },
+                {
+                    "label": "再看 Player 如何接管 · ActionSystemPlayer",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionSystemPlayer.cs",
+                    "anchor": "private async Task InitializeCoreAsync("
+                },
+                {
+                    "label": "回到调用方看推进 · OnSubLogicTick",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/ActionRoleEntity.cs",
+                    "anchor": "protected override void OnSubLogicTick("
+                },
+                {
+                    "label": "检查关闭顺序 · StopActionRuntime",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Role/ActionRoleEntity.cs",
+                    "anchor": "private void StopActionRuntime("
+                }
+            ],
+            "docs": [
+                {
+                    "label": "现状导读 · 装配、时间与资源准备",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R01：装配、生命周期、时间与资源准备"
+                },
+                {
+                    "label": "架构规范 · 生命周期与所有权",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "10.1 生命周期五问 (The Five Questions)"
+                }
+            ]
+        },
+        {
+            "title": "动作配置与路由裁决",
+            "intent": "ActionConfigAsset 说明动作身份和切换规则，ActionTimeline 保存片段。请求进入 Controller 后，先评估窗口和条件，再裁决并执行有序目标。业务条件和消耗通过扩展接入。",
+            "match": [
+                "Assets/GameClient/Dependencies/ActionSystem/Runtime/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/"
+            ],
+            "read": [
+                {
+                    "label": "动作资产 · ActionConfigAsset",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/Config/ActionConfigAsset.cs"
+                },
+                {
+                    "label": "请求入口 · ActionController",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionController.cs",
+                    "anchor": "public ActionSubmission SubmitInput("
+                },
+                {
+                    "label": "候选条件 · RouteResolver",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/Routing/RouteResolver.cs"
+                },
+                {
+                    "label": "裁决及执行 · ActionController.Tick",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionController.cs",
+                    "anchor": "public void Tick("
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 双核职责",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "3. 动作系统双核引擎架构 (ActionSystem & ATEditor)"
+                },
+                {
+                    "label": "现状导读 · 配置与实例状态",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R02：配置模型与运行状态"
+                },
+                {
+                    "label": "现状导读 · 路由执行",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R04：窗口、路由裁决与真正执行"
+                }
+            ]
+        },
+        {
+            "title": "输入绑定与业务向量",
+            "intent": "InputActionAdapter 负责采集原生输入。动作系统使用语义、阶段和状态做匹配，业务 Move 扩展再派生平滑向量。读时分清物理按住、原生 Hold 交互和业务向量。",
+            "match": [
+                "Assets/GameClient/Dependencies/ActionSystem/Runtime/Input/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Input/",
+                "Assets/GameClient/Generate/InputAction/"
+            ],
+            "read": [
+                {
+                    "label": "设备采集 · InputActionAdapter",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/Input/InputSystem/InputActionAdapter.cs"
+                },
+                {
+                    "label": "连接共享输入 · ActionSystemPlayer",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionSystemPlayer.cs",
+                    "anchor": "internal void ConnectInput("
+                },
+                {
+                    "label": "派生移动向量 · MovementInput",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Input/MovementInput.cs"
+                },
+                {
+                    "label": "输入条件读视图 · ActionInputView",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Input/ActionInputView.cs"
+                }
+            ],
+            "docs": [
+                {
+                    "label": "现状导读 · 输入运行时",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R03：真实输入到业务输入视图"
+                },
+                {
+                    "label": "现状导读 · 输入资产与代码生成",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "E01：输入制作与代码生成"
+                }
+            ]
+        },
+        {
+            "title": "时间轴调度与服务装配",
+            "intent": "动作系统的播放适配器传入过渡与播放参数。Director 组装服务并驱动 Runner，Runner 在片段边界调度 Process。核查默认服务和项目 Handler 谁拥有释放责任。",
+            "match": [
+                "Assets/GameClient/Dependencies/ATEditor/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/",
+                "Assets/GameClient/Dependencies/ActionSystem/Runtime/Playback/"
+            ],
+            "read": [
+                {
+                    "label": "动作到时间轴 · ATEditorPlaybackAdapter",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/Playback/ATEditorPlaybackAdapter.cs"
+                },
+                {
+                    "label": "播放驱动 · ActionDirector",
+                    "path": "Assets/GameClient/Dependencies/ATEditor/Extensions/Unity/Runtime/ActionDirector.cs",
+                    "anchor": "public void Tick("
+                },
+                {
+                    "label": "片段推进 · ActionRunner",
+                    "path": "Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Core/ActionRunner.cs",
+                    "anchor": "public void Tick("
+                },
+                {
+                    "label": "业务 Handler 注入 · TimelineServices",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Timeline/TimelineServices.cs",
+                    "anchor": "public object Provide("
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 时间轴调度设计",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "3.2 第二核：ATEditor 时间轴调度微内核"
+                },
+                {
+                    "label": "现状导读 · 播放、Process 与清理",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R05：播放会话、时间轴和Process"
+                },
+                {
+                    "label": "现状导读 · 默认能力与覆盖",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R06：默认动画、运动、视听与业务覆盖"
+                }
+            ]
+        },
+        {
+            "title": "时间域与逻辑驱动",
+            "intent": "框架先产生 Gameplay 逻辑步长，队伍和怪物再推进实体。沿实体和 Player 检查每个 dt 所属时间域及倍率应用位置，对照 ASR-02。",
+            "match": [
+                "Assets/GameClient/0_Framework/Time/",
+                "Assets/GameClient/1_GamePlay/Time/",
+                "Assets/GameClient/1_GamePlay/Entity/CharacterEntity.cs"
+            ],
+            "read": [
+                {
+                    "label": "框架 Tick 来源 · FrameworkTimeManager",
+                    "path": "Assets/GameClient/0_Framework/Time/FrameworkTimeManager.cs"
+                },
+                {
+                    "label": "实体时间换算 · CharacterEntity",
+                    "path": "Assets/GameClient/1_GamePlay/Entity/CharacterEntity.cs",
+                    "anchor": "public virtual void OnLogicTick("
+                },
+                {
+                    "label": "外部推进契约 · ActionSystemPlayer",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Runtime/ActionSystemPlayer.cs",
+                    "anchor": "public void Tick("
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 多时间域设计",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "9. 确定性时钟与多时间域架构 (Deterministic Clocks)"
+                },
+                {
+                    "label": "审查发现 · 时间与回收",
+                    "path": "docs/审查/2026-11-12/正式主线工程审查.md",
+                    "anchor": "B · 时间、播放和回收"
+                }
+            ]
+        },
+        {
+            "title": "命中、属性、Buff 与反应",
+            "intent": "检测 Process 产生命中样本，业务 Handler 将它交给 HitPipeline。检查伤害、Buff、韧性、受击反应和表现反馈各自消费什么数据。",
+            "match": [
+                "Assets/GameClient/1_GamePlay/Combat/",
+                "Assets/GameClient/1_GamePlay/Entity/Status/",
+                "Assets/GameClient/1_GamePlay/ATAdapters/Service/ATHitHandler.cs",
+                "Assets/GameClient/1_GamePlay/Config/Combat/",
+                "Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Processes/RuntimeHitProcess.cs"
+            ],
+            "read": [
+                {
+                    "label": "片段采样 · RuntimeHitProcess",
+                    "path": "Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Processes/RuntimeHitProcess.cs"
+                },
+                {
+                    "label": "业务命中入口 · ATHitHandler",
+                    "path": "Assets/GameClient/1_GamePlay/ATAdapters/Service/ATHitHandler.cs",
+                    "anchor": "public void OnHitDetect("
+                },
+                {
+                    "label": "命中结算顺序 · HitPipeline",
+                    "path": "Assets/GameClient/1_GamePlay/Combat/Pipeline/HitPipeline.cs"
+                },
+                {
+                    "label": "HitEffect 数据来源 · HitEffectCatalog",
+                    "path": "Assets/GameClient/1_GamePlay/Config/Combat/HitEffectCatalog.cs"
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 命中结算职责",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "4. 战斗裁决与命中流水线 (Combat Pipeline)"
+                },
+                {
+                    "label": "现状导读 · 正式业务命中链",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R07：命中、受击、招架与其他业务Handler"
+                },
+                {
+                    "label": "现状导读 · HitEffect 制作与消费",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "7. HitEffect新增制作与消费链"
+                }
+            ]
+        },
+        {
+            "title": "队伍切换与支援",
+            "intent": "TeamManager 与支援管线决定切出、切入及落点。PartyActionAccess 把项目请求交给角色动作系统，检查何时转移玩家输入响应。",
+            "match": [
+                "Assets/GameClient/1_GamePlay/Team/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Party/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/PartyActionAccess.cs"
+            ],
+            "read": [
+                {
+                    "label": "队伍入口 · TeamManager",
+                    "path": "Assets/GameClient/1_GamePlay/Team/TeamManager.cs"
+                },
+                {
+                    "label": "切入身位规则 · IncomingPlacementPipe",
+                    "path": "Assets/GameClient/1_GamePlay/Team/Pipeline/Pipes/IncomingPlacementPipe.cs"
+                },
+                {
+                    "label": "队伍调用动作 · PartyActionAccess",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/PartyActionAccess.cs"
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 队伍切换与支援",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "5. 小队轮换与支援管线 (Team & Switching Pipeline)"
+                },
+                {
+                    "label": "现状导读 · 正式队伍与 AI",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R08：队伍、AI及剩余正式业务消费者"
+                }
+            ]
+        },
+        {
+            "title": "怪物生成、AI 与出招",
+            "intent": "怪物管理器推进实体，行为树判断何时发出攻击请求。ActionMonsterEntity 接入 Player，攻击任务通过怪物动作端口调用它。",
+            "match": [
+                "Assets/GameClient/1_GamePlay/AI/",
+                "Assets/GameClient/1_GamePlay/Entity/Monster/",
+                "Assets/GameClient/1_GamePlay/MonsterMgr/",
+                "Assets/GameClient/1_GamePlay/WaveMgr/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/"
+            ],
+            "read": [
+                {
+                    "label": "怪物生命周期 · MonsterManager",
+                    "path": "Assets/GameClient/1_GamePlay/MonsterMgr/MonsterManager.cs",
+                    "anchor": "private void OnGameplayLogicTick("
+                },
+                {
+                    "label": "攻击任务 · MonsterAttackTask",
+                    "path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NPBehave/Extensions/MonsterAttackTask.cs"
+                },
+                {
+                    "label": "正式怪物动作接入 · ActionMonsterEntity",
+                    "path": "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Monster/ActionMonsterEntity.cs"
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 怪物 AI 与业务接入",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "7. 怪物 AI 架构 (Monster AI & Native Integration)"
+                },
+                {
+                    "label": "现状导读 · 正式队伍与 AI",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "R08：队伍、AI及剩余正式业务消费者"
+                },
+                {
+                    "label": "专项资料 · 行为树运行时",
+                    "path": "docs/BehaviorTree_Runtime_Architecture.md"
+                }
+            ]
+        },
+        {
+            "title": "位移、根运动与角色表现",
+            "intent": "角色 MovementComponent 持有碰撞与移动。ATEditor 默认 Handler 提供根运动过滤与视觉补偿。表现层消费项目对象和状态，查看动画进度怎样转成实体位移。",
+            "match": [
+                "Assets/GameClient/1_GamePlay/Movement/",
+                "Assets/GameClient/1_GamePlay/Camera/",
+                "Assets/GameClient/2_Presentation/",
+                "Assets/GameClient/Dependencies/ATEditor/Extensions/Unity/Runtime/DefaultHandlers/",
+                "Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Processes/RuntimeMovementProcess.cs"
+            ],
+            "read": [
+                {
+                    "label": "时间轴位移请求 · RuntimeMovementProcess",
+                    "path": "Assets/GameClient/Dependencies/ATEditor/Runtime/Playback/Processes/RuntimeMovementProcess.cs"
+                },
+                {
+                    "label": "根运动处理 · DefaultRootMotionHandler",
+                    "path": "Assets/GameClient/Dependencies/ATEditor/Extensions/Unity/Runtime/DefaultHandlers/DefaultRootMotionHandler.cs"
+                },
+                {
+                    "label": "业务移动组件 · MovementComponent",
+                    "path": "Assets/GameClient/1_GamePlay/Movement/MovementComponent.cs"
+                },
+                {
+                    "label": "角色表现接入 · RolePresentationComponent",
+                    "path": "Assets/GameClient/2_Presentation/Character/RolePresentationComponent.cs"
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 运动与视觉补偿",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "6. 运动系统与根运动视觉补偿 (Movement & RootMotion)"
+                },
+                {
+                    "label": "使用说明 · 窗口、时间和释放",
+                    "path": "docs/实施计划/ATEditor_内置运动能力使用说明_2026-10-23.md",
+                    "anchor": "时间、窗口与释放"
+                }
+            ]
+        },
+        {
+            "title": "资源、配置与框架服务",
+            "intent": "从启动装配看项目何时初始化配置和资源。业务适配器把时间轴地址加载交给 ResourceManager，Luban 表和 HitEffect SO 有各自的数据入口。",
+            "match": [
+                "Assets/GameClient/0_Framework/",
+                "Assets/GameClient/1_GamePlay/Config/",
+                "Assets/GameClient/Generate/",
+                "Assets/GameClient/1_GamePlay/ATAdapters/ATAssetLoader.cs"
+            ],
+            "read": [
+                {
+                    "label": "框架资源入口 · ResourceManager",
+                    "path": "Assets/GameClient/0_Framework/Resource/ResourceManager.cs"
+                },
+                {
+                    "label": "时间轴地址解析 · ATAssetLoader",
+                    "path": "Assets/GameClient/1_GamePlay/ATAdapters/ATAssetLoader.cs"
+                },
+                {
+                    "label": "项目配置入口 · ConfigManager",
+                    "path": "Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs"
+                }
+            ],
+            "docs": [
+                {
+                    "label": "架构规范 · 项目数据与状态",
+                    "path": "docs/ZZZ_全新系统架构设计全景规范.md",
+                    "anchor": "8. 配置、数据与运行时状态架构 (Data Architecture)"
+                },
+                {
+                    "label": "专项资料 · Luban 数据生成",
+                    "path": "docs/Luban_Integration_Guide.md"
+                },
+                {
+                    "label": "专项资料 · 场景加载",
+                    "path": "docs/SceneLoadingArchitecture.md"
+                }
+            ]
+        },
+        {
+            "title": "配置工具、工作台与资产保存",
+            "intent": "先从菜单窗口找到配置生产者，再看工作区和保存入口。保存、导出、预览分别对照正式资产，遇到编辑失败时确认是否仍会写入或切换上下文。",
+            "match": [
+                "Assets/Editor/",
+                "Assets/GameClient/Dependencies/ActionSystem/Editor/",
+                "Assets/GameClient/Dependencies/ATEditor/Editor/",
+                "Assets/GameClient/1_GamePlay/ActionSystemIntegration/Editor/"
+            ],
+            "read": [
+                {
+                    "label": "输入配置工具 · ActionInputEditorWindow",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Editor/Input/ActionInputEditorWindow.cs"
+                },
+                {
+                    "label": "动作工作台 · WorkbenchWindow",
+                    "path": "Assets/GameClient/Dependencies/ActionSystem/Editor/Workbench/Core/WorkbenchWindow.cs"
+                },
+                {
+                    "label": "时间轴编辑入口 · ATEditorWindow",
+                    "path": "Assets/GameClient/Dependencies/ATEditor/Editor/ATEditorWindow.cs"
+                },
+                {
+                    "label": "命中效果编辑器 · HitEffectWindow",
+                    "path": "Assets/Editor/Combat/HitEffectWindow.cs"
+                }
+            ],
+            "docs": [
+                {
+                    "label": "现状导读 · 动作与过渡配置",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "E02：动作、路由、过渡配置"
+                },
+                {
+                    "label": "现状导读 · 工作区与资产工作台",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "E03：工作区、数据源与资产工作台"
+                },
+                {
+                    "label": "现状导读 · 时间轴编辑与预览",
+                    "path": "docs/代码导读/ActionSystem_正式主线审查路线_2026-10-31.md",
+                    "anchor": "E04：ATEditor时间轴编辑与预览"
+                },
+                {
+                    "label": "审查发现 · 资产保存风险",
+                    "path": "docs/审查/2026-11-12/正式主线工程审查.md",
+                    "anchor": "A · 资产保存和编辑安全"
+                },
+                {
+                    "label": "专题报告 · 全项目工程审查",
+                    "path": "docs/审查/2026-11-20_项目全量审查直观重构报告.md"
+                }
+            ]
+        }
+    ]
+}

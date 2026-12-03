@@ -77,16 +77,7 @@ namespace Game.GamePlay
         /// <summary>
         /// 装配默认标准切人管线
         /// </summary>
-        public static SwitchPipeline CreateDefaultPipeline()
-        {
-            var pipeline = new SwitchPipeline();
-            pipeline.RegisterPipe(new SwitchValidationPipe());
-            pipeline.RegisterPipe(new TimeAndCameraPresentationPipe());
-            pipeline.RegisterPipe(new OutgoingHandlingPipe());
-            pipeline.RegisterPipe(new IncomingPlacementPipe());
-            pipeline.RegisterPipe(new ControlAndAuthorityHandoffPipe());
-            pipeline.RegisterPipe(new ActionAndInvincibleTriggerPipe());
-            return pipeline;
-        }
+        public static SwitchPipeline CreateDefaultPipeline() =>
+            Game.GamePlay.ActionSystemIntegration.Party.ActionPartyPipeline.Create();
     }
 }

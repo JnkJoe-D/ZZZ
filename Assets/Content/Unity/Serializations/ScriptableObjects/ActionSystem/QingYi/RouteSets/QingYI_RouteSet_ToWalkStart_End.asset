@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: QingYI_RouteSet_ToWalkStart_End
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807376797270290
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270291
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 6293807376797270292
+    CommitOperations: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807376797270290
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: ba3d3753098b5784cb9ab3ab83831f77, type: 2}
+    - rid: 6293807376797270291
+      type: {class: SystemEventTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        EventType: {fileID: 11400000, guid: ff450ba2fb724f529668e5e32e073efb, type: 2}
+        RequiredWindow:
+          rid: 6293807376797270293
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270292
+      type: {class: RouteConditionGroup, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Combine: 0
+        Inverse: 0
+        Conditions:
+        - rid: 6293807376797270294
+    - rid: 6293807376797270293
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6293807376797270294
+      type: {class: ShortMoveInputCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data: 

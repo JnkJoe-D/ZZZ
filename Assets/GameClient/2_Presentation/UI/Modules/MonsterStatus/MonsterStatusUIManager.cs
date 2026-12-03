@@ -16,8 +16,8 @@ namespace Game.UI
     /// </summary>
     public class MonsterStatusUIManager : Singleton<MonsterStatusUIManager>
     {
-        private const string PrefabAssetPath = "Assets/Resources/Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel.prefab";
-        private const string PrefabResourcePath = "Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel";
+        private const string PrefabAddress = "MonsterStatusPanel";
+        private const string PrefabAssetPath = "Assets/Content/Unity/Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel.prefab";
 
         // 当前正在场上展示的怪物血条映射
         private readonly Dictionary<MonsterEntity, MonsterStatusPanelModule> _activeModules = new();
@@ -112,14 +112,9 @@ namespace Game.UI
         {
             GameObject prefab = null;
 
-            if (ResourceManager.Instance != null)
+            if (ResourceManager.Instance.IsInitialized)
             {
-                prefab = ResourceManager.Instance.LoadAsset<GameObject>(PrefabAssetPath);
-            }
-
-            if (prefab == null)
-            {
-                prefab = Resources.Load<GameObject>(PrefabResourcePath);
+                prefab = ResourceManager.Instance.LoadAsset<GameObject>(PrefabAddress);
             }
 
 #if UNITY_EDITOR

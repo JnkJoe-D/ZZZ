@@ -7,7 +7,7 @@ namespace Game.UI
     /// 全局网络请求等待遮罩层
     /// 位于 System 层级，阻断用户一切输入（预制体根节点背景需带 RaycastTarget）
     /// </summary>
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/Common/NetWaitPanel.prefab", Layer = UILayer.System)]
+    [UIPanel(ViewAddress = "NetWaitPanel", Layer = UILayer.System)]
     public class NetWaitModule : UIModule<NetWaitView, NetWaitModel>
     {
         private const float RotateSpeed = 360f; // 旋转速度（度/秒）

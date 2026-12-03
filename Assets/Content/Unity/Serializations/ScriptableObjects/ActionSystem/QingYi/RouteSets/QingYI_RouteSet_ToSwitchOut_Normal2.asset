@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: QingYI_RouteSet_ToSwitchOut_Normal2
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 6293807376797270280
+    Priority: 99
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270281
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 6293807376797270282
+    CommitOperations:
+    - rid: 6293807376797270283
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807376797270280
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 7825f533220594145b4fc573f8da3bc6, type: 2}
+    - rid: 6293807376797270281
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 10
+        RequiredWindow:
+          rid: 6293807376797270284
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270282
+      type: {class: SwitchOutPendingCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270283
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270284
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchAuto

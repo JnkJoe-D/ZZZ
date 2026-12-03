@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-29 11:46:03Z" end-time="2026-10-29 11:46:06Z" duration="3.0975777">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="354" result="Passed" start-time="2026-10-29 11:46:03Z" end-time="2026-10-29 11:46:06Z" duration="3.097578" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1417" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="354" result="Passed" start-time="2026-10-29 11:46:04Z" end-time="2026-10-29 11:46:06Z" duration="2.317116" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10596" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <output><![CDATA[[19:46:04.406] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+YooAssets initialize !
+Create resource package : Test1
+YooAsset use default settings.
+]]></output>
+      <test-suite type="TestSuite" id="1422" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-10-29 11:46:04Z" end-time="2026-10-29 11:46:06Z" duration="1.722514" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+]]></output>
+        <test-suite type="TestSuite" id="1423" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-10-29 11:46:04Z" end-time="2026-10-29 11:46:06Z" duration="1.712948" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1245" name="FormalMotionAcceptanceTests" fullname="ATEditor.Test.FormalMotionAcceptanceTests" classname="ATEditor.Test.FormalMotionAcceptanceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-29 11:46:04Z" end-time="2026-10-29 11:46:04Z" duration="0.010643" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <output><![CDATA[[19:45:31.999] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[19:45:31.999] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+]]></output>
+            <test-case id="1246" name="FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" fullname="ATEditor.Test.FormalMotionAcceptanceTests.FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" methodname="FormalSceneUsesBuiltinMotionAcrossInputPoolingAndReentry" classname="ATEditor.Test.FormalMotionAcceptanceTests" runstate="Runnable" seed="1960442261" result="Passed" start-time="2026-10-29 11:45:25Z" end-time="2026-10-29 11:45:59Z" duration="34.063458" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[19:45:32.024] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[19:45:32.025] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[19:45:32.026] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+[19:45:32.185] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[19:45:32.187] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+[19:45:32.226] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+[19:45:32.231] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+[19:45:32.231] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[19:45:32.232] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+[19:45:32.232] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[19:45:32.232] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+[19:45:32.233] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[19:45:32.236] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[19:45:32.241] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[19:45:33.068] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[19:45:33.331] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[19:45:33.335] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+[19:45:33.336] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+[19:45:33.336] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+[19:45:33.381] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+[19:45:33.424] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+[19:45:33.489] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+[19:45:33.602] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+[MR06 fall begin] actor=Ellen(Clone) scale=1 gravity=1 vertical=0 grounded=False enabled=True animator=True/AlwaysAnimate root=True playing=True
+[MR06 fall end] y=1.538038 scale=1 gravity=1 vertical=-2.942966 grounded=False root=True
+[19:45:44.793] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:45:44.796] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[19:45:44.799] [INFO] <color=#FD7E14>[Team]</color> Outgoing 动作托管退场入队: 
+[19:45:44.802] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (9.35, 0.00, 7.95)
+[19:45:44.803] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:45:44.805] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[19:45:44.808] [INFO] <color=#FD7E14>[Team]</color> 提交切入事件（启动结果独立观察）: NormalSwitch
+[19:45:44.812] [INFO] <color=#FD7E14>[Team]</color> SwitchOutDisableLogic:  → PlayingExit
+[19:45:44.815] [INFO] <color=#FD7E14>[Team]</color> 切入动作实际启动：QingYi(Clone)，PlaybackId=14
+[19:45:45.826] [INFO] <color=#FD7E14>[Team]</color> Completed switch-out: 
+[19:45:45.896] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: QingYi(Clone) → TyrfingInfested(Clone) | 造成伤害: 850 (倍率: 1) | 目标剩余HP: 99149
+[19:45:45.903] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: TyrfingInfested(Clone) | 类型: Light | 动作: TyrfingInfested_Action_Hit_Front_Up | 转向方向: (-1.00, 0.00, 0.00) (角:-90.1°) | 攻击来源: QingYi(Clone)
+[MR06] Round 0：正式双角色、移动／停步／转向／攻击／切人、落地、定向受击、怪物回池复用通过。
+[19:45:46.073] [INFO] <color=#FFD43B>[UI]</color> 关闭面板: StatusPanelModule
+[19:45:46.074] [INFO] <color=#FFD43B>[UI]</color> 关闭面板: SkillBtnModule
+[19:45:46.075] [INFO] <color=#FFD43B>[UI]</color> 已关闭
+[19:45:46.081] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Shutdown completed.
+[19:45:46.081] [INFO] <color=#FCC419>[Input]</color> 已关闭
+[19:45:46.081] [INFO] <color=#DA77F2>[Camera]</color> Shutdown.
+[19:45:46.082] [INFO] <color=#339AF0>[FSM]</color> 已关闭
+[19:45:46.085] [INFO] <color=#20C997>[Resource]</color> 已关闭
+[19:45:46.110] [INFO] <color=#4DABF7>[GameRoot]</color> ===== Game Start =====
+[19:45:46.110] [INFO] <color=#4DABF7>[GameRoot]</color> [1/9] Pool ... OK
+[19:45:46.132] [INFO] <color=#339AF0>[FSM]</color> 初始化完成
+[19:45:46.132] [INFO] <color=#4DABF7>[GameRoot]</color> [2/11] FSM ... OK
+[19:45:46.133] [INFO] <color=#FFD43B>[UI]</color> 初始化完成
+[19:45:46.133] [INFO] <color=#4DABF7>[GameRoot]</color> [4/11] UI ... OK
+[19:45:46.135] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+YooAssets initialize !
+Create resource package : Test1
+The package Test1 create file system : YooAsset.DefaultEditorFileSystem
+[19:45:46.428] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[19:45:46.428] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+[19:45:46.466] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[19:45:46.466] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[19:45:46.466] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+[19:45:46.511] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[19:45:46.527] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+[19:45:46.547] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+[19:45:46.548] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+[19:45:46.548] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[19:45:46.549] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+[19:45:46.549] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[19:45:46.549] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+[19:45:46.549] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[19:45:46.549] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[19:45:46.549] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[19:45:47.061] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[19:45:47.105] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[19:45:47.106] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+[19:45:47.106] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+[19:45:47.107] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+[19:45:47.112] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+[19:45:47.115] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+[19:45:47.126] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+[19:45:47.129] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+[MR06 fall begin] actor=Ellen(Clone) scale=1 gravity=1 vertical=0 grounded=False enabled=True animator=True/AlwaysAnimate root=True playing=True
+[MR06 fall end] y=1.537935 scale=1 gravity=1 vertical=-2.94329 grounded=False root=True
+[19:45:58.261] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:45:58.261] [INFO] <color=#FD7E14>[Team]</color> Enqueued switch-out: , Policy=AutoByRoute, Version=1
+[19:45:58.262] [INFO] <color=#FD7E14>[Team]</color> Outgoing 动作托管退场入队: 
+[19:45:58.263] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (9.35, 0.00, 6.80)
+[19:45:58.264] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:45:58.265] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[19:45:58.266] [INFO] <color=#FD7E14>[Team]</color> 提交切入事件（启动结果独立观察）: NormalSwitch
+[19:45:58.276] [INFO] <color=#FD7E14>[Team]</color> SwitchOutDisableLogic:  → PlayingExit
+[19:45:58.277] [INFO] <color=#FD7E14>[Team]</color> 切入动作实际启动：QingYi(Clone)，PlaybackId=32
+[19:45:59.293] [INFO] <color=#FD7E14>[Team]</color> Completed switch-out: 
+[19:45:59.318] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: QingYi(Clone) → TyrfingInfested(Clone) | 造成伤害: 850 (倍率: 1) | 目标剩余HP: 99149
+[19:45:59.318] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: TyrfingInfested(Clone) | 类型: Light | 动作: TyrfingInfested_Action_Hit_Front_Up | 转向方向: (-1.00, 0.00, 0.00) (角:-90.1°) | 攻击来源: QingYi(Clone)
+[MR06] Round 1：正式双角色、移动／停步／转向／攻击／切人、落地、定向受击、怪物回池复用通过。
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1247" name="NativeActionAcceptanceTests" fullname="ATEditor.Test.NativeActionAcceptanceTests" classname="ATEditor.Test.NativeActionAcceptanceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-29 11:46:04Z" end-time="2026-10-29 11:46:06Z" duration="1.668456" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <output><![CDATA[[19:46:04.833] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+[19:46:04.834] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+]]></output>
+            <test-case id="1248" name="NativeConfigurationDrivesAICombatAndAssistWithoutMapping" fullname="ATEditor.Test.NativeActionAcceptanceTests.NativeConfigurationDrivesAICombatAndAssistWithoutMapping" methodname="NativeConfigurationDrivesAICombatAndAssistWithoutMapping" classname="ATEditor.Test.NativeActionAcceptanceTests" runstate="Runnable" seed="287585537" result="Passed" start-time="2026-10-29 11:45:59Z" end-time="2026-10-29 11:46:06Z" duration="6.950636" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[19:46:04.854] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: Simulate
+[19:46:04.855] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+[19:46:04.855] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+[19:46:04.939] [INFO] <color=#38D9A9>[Config]</color> 初始化完成 (Luban JSON & Global SOs)
+[19:46:04.954] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+[19:46:04.990] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+[19:46:04.994] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+[19:46:04.995] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+[19:46:04.995] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+[19:46:04.995] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+[19:46:04.995] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+[19:46:04.995] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+[19:46:04.999] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+[19:46:05.003] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+[19:46:05.482] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+[19:46:05.690] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Ellen(Clone)
+[19:46:05.695] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+[19:46:05.696] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+[19:46:05.697] [INFO] <color=#51CF66>[Player]</color> [ActionDemo] 队伍和动作已就绪，UI 与刷怪入口已开放。
+[19:46:05.809] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+[19:46:05.834] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+[19:46:05.938] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+[19:46:05.985] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+[NR07] 正式原生配置预加载、真实AI出刀及请求身份通过。
+[19:46:06.291] [INFO] <color=#FF6B6B>[Combat]</color> 命中成功: TyrfingInfested(Clone) → Ellen(Clone) | 造成伤害: 1 (倍率: 1) | 目标剩余HP: 11999
+[19:46:06.298] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: Ellen(Clone) | 类型: Light | 动作: EllenPilot_Hit_L_Front | 转向方向: (0.00, 0.00, 1.00) (角:0.0°) | 攻击来源: TyrfingInfested(Clone)
+[19:46:06.307] [INFO] <color=#FF6B6B>[Combat]</color> 受击表现: TyrfingInfested(Clone) | 类型: Parried | 动作: TyrfingInfested_Action_Hit_Front_Up | 转向方向: (0.00, 0.00, -1.00) (角:0.0°) | 攻击来源: Ellen(Clone)
+[NR07] 重复动作请求、普通受击、招架预裁决及反震原生引用通过。
+[19:46:06.319] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:46:06.320] [INFO] <color=#FD7E14>[Team]</color> Outgoing 即时隐藏退场: 
+[19:46:06.324] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 远距切入: Base=(6.00, -0.01, 8.87), ActualSpawn=(6.00, -0.01, 8.66), RootMotionOffset=0.22m (Ratio=22%), CalculatedStartTime=0.287s
+[19:46:06.325] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (6.00, -0.01, 8.66)
+[19:46:06.327] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: QingYi(Clone)
+[19:46:06.332] [INFO] <color=#FD7E14>[Team]</color> 主控权限交接完成:  (Slot 1)
+[19:46:06.334] [INFO] <color=#FD7E14>[Team]</color> [Parry] 派发招架起手路由事件: ParryAidStart, StartTime=0.287s
+[19:46:06.334] [INFO] <color=#FD7E14>[Team]</color> 提交切入事件（启动结果独立观察）: ParryAid
+[19:46:06.339] [INFO] <color=#FD7E14>[Team]</color> 切入动作实际启动：QingYi(Clone)，PlaybackId=14
+[NR07] 原生支援起手／起播偏移、死亡停止与显式复活回根通过。
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestSuite" id="1427" name="Game" fullname="Game" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.181418" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1437" name="GamePlay" fullname="Game.GamePlay" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.167807" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1438" name="ActionSystemIntegration" fullname="Game.GamePlay.ActionSystemIntegration" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.166262" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1439" name="Samples" fullname="Game.GamePlay.ActionSystemIntegration.Samples" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.162962" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1440" name="BusinessScene" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.159764" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestSuite" id="1441" name="Editor" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.155476" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-suite type="TestFixture" id="1407" name="ActionReactionAcceptanceTests" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.152405" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1413" name="Death_CancelsPendingRequests_AndRootRecoveryIsExplicit" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Death_CancelsPendingRequests_AndRootRecoveryIsExplicit" methodname="Death_CancelsPendingRequests_AndRootRecoveryIsExplicit" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="404525544" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.028583" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1414" name="DeathWhilePreparing_CannotStartLatePlayback" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.DeathWhilePreparing_CannotStartLatePlayback" methodname="DeathWhilePreparing_CannotStartLatePlayback" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="692871860" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.021043" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1410" name="Deferred_RechecksWindowsAndDoesNotMarkHitUntilStarted" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Deferred_RechecksWindowsAndDoesNotMarkHitUntilStarted" methodname="Deferred_RechecksWindowsAndDoesNotMarkHitUntilStarted" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="1314046931" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.017701" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1409" name="Immediate_RepeatedPlayback_AndTwoActorsUseIndependentSessions" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Immediate_RepeatedPlayback_AndTwoActorsUseIndependentSessions" methodname="Immediate_RepeatedPlayback_AndTwoActorsUseIndependentSessions" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="259377022" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.028031" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1408" name="Map_UsesReferences_RejectsDuplicatesMissingTargetsAndTimelines" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.Map_UsesReferences_RejectsDuplicatesMissingTargetsAndTimelines" methodname="Map_UsesReferences_RejectsDuplicatesMissingTargetsAndTimelines" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="627666496" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.005455" asserts="0">
+                      <properties />
+                    </test-case>
+                    <test-case id="1412" name="RequestStartTime_OverridesOnlyTheCurrentRequest_AndPureEventsStillExecute" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.RequestStartTime_OverridesOnlyTheCurrentRequest_AndPureEventsStillExecute" methodname="RequestStartTime_OverridesOnlyTheCurrentRequest_AndPureEventsStillExecute" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="59022436" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.018065" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1411" name="UnpreparedTarget_IsRejectedWithoutFallback_AndOldBridgeCannotUseNewController" fullname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests.UnpreparedTarget_IsRejectedWithoutFallback_AndOldBridgeCannotUseNewController" methodname="UnpreparedTarget_IsRejectedWithoutFallback_AndOldBridgeCannotUseNewController" classname="Game.GamePlay.ActionSystemIntegration.Samples.BusinessScene.Editor.ActionReactionAcceptanceTests" runstate="Runnable" seed="678190680" result="Passed" start-time="2026-10-29 11:46:06Z" end-time="2026-10-29 11:46:06Z" duration="0.021765" asserts="0">
+                      <properties>
+                        <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

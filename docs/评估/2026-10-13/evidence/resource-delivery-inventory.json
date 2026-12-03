@@ -1,0 +1,2412 @@
+{
+  "Scope": "Static collector roots and current StreamingAssets artifact names. DirectlyUnderCollector does not include dependency collection and does not prove manifest inclusion.",
+  "PackageName": "Test1",
+  "CollectorPaths": [
+    {
+      "Path": "Assets/ABAssets",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/Configs",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/Resources/Prefab",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/Scenes/MainLobby.unity",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/Resources/Settings",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/Resources/Animations/Clips/安比",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/Resources/Audio",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/RawArtAssets/Animation",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/Resources/Timelines",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/RawArtAssets/UI/Sprite",
+      "Exists": true
+    },
+    {
+      "Path": "Assets/RawArtAssets/SFX",
+      "Exists": true
+    }
+  ],
+  "TestPlayerIsCollector": false,
+  "MainLobbyIsCollector": true,
+  "TestPlayerReachableCount": 442,
+  "DirectlyUnderCollectorCount": 14,
+  "NotDirectlyUnderCollectorCount": 428,
+  "ReachableClassifications": [
+    {
+      "Path": "Assets/GameClient/0_Framework/Resource/ResourceConfig.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/BehaviorTreeAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Composite/SelectorData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Composite/SequenceData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/BBCheckBoolData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/BBCheckFloatData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/RootData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Decorator/ServiceData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterApproachData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterAttackSequenceData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/MonsterCoolingStrafeData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/AI/BehaviorTree/NodeData/Task/WaitUntilStoppedData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Action/ActionRouteSetAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Action/MonsterActionConfigAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Action/RoleActionConfigAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Character/CharacterUIConfigAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Character/HitReactionConfig.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Character/MonsterConfigAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Character/MonsterLocomotionConfig.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Character/MonsterStunConfig.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Character/RoleConfigAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Config/Character/TeamConfigAsset.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/1_GamePlay/Entity/CameraPointBinder.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/App/Test_Character.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/GameClient/Dependencies/ATEditor/Runtime/Data/ActionTimeline.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/Animation"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/Animation/Role/QingYi/Avatar_Female_Size01_QingYi_Ani.fbx",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/Animation"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/Event_Ground_FloorTile_01_01.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/Event_Wall_Pillar_01_01.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/Event_Wall_Pillar_01_02.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/textures/Event_Ground_FloorTile_01_01_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/textures/Event_Ground_FloorTile_01_01_N.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/textures/Event_Wall_Pillar_01_01_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/textures/Event_Wall_Pillar_01_01_N.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/textures/Event_Wall_Pillar_01_02_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/textures/Event_Wall_Pillar_01_02_N.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/Model/Map/VR_Training_Room_1_1.fbx",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/RawArtAssets/SFX/Attack/Attack_Parry_SFX2.wav",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/SFX"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/UI/Sprite/Icon/RoleGeneral/IconRoleGeneral21.png",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/UI/Sprite"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/UI/Sprite/Icon/RoleGeneral/IconRoleGeneral29.png",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/UI/Sprite"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/UI/Sprite/Icon/SkillBtn/SkillBtnBranch.png",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/UI/Sprite"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/UI/Sprite/Icon/SkillBtn/SkillBtnBranch2.png",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/UI/Sprite"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/UI/Sprite/Icon/SkillBtn/SkillBtnUlt.png",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/UI/Sprite"
+      ]
+    },
+    {
+      "Path": "Assets/RawArtAssets/UI/Sprite/Icon/SkillBtn/SkillBtnUlt2.png",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/RawArtAssets/UI/Sprite"
+      ]
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/Avatar_Female_Size02_Ellen.fbx",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/MAT_Ellen_Body_1.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/MAT_Ellen_Body_2.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/MAT_Ellen_Eye.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/MAT_Ellen_Face.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/MAT_Ellen_Weapon.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/MAT_HairShadow.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/Tex/Ellen_Body_Map1_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/Tex/Ellen_Body_Map2_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/Tex/Ellen_Face_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/艾莲/Tex/Ellen_Weapon_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/Maps/VR_Training_Room_1_1.prefab",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Avatar_Female_Size01_QingYi.fbx",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/MAT_QingYi_Body_1.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/MAT_QingYi_Body_2.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/MAT_QingYi_Eye.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/MAT_QingYi_Eyebrows.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/MAT_QingYi_Face.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/MAT_QingYi_Hair_T.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/MAT_QingYi_Weapon.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/QingYi_Body_Map1_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/QingYi_Body_Map2_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/QingYi_Face_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/QingYi/Tex/QingYi_Weapon_D.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Models/TyrfingInfested/Monster_TyrfingInfested.fbx",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Prefab/Camera/第三人称相机.prefab",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/Resources/Prefab"
+      ]
+    },
+    {
+      "Path": "Assets/Resources/Prefab/Monster/Monster_TyrfingInfested.prefab",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/Resources/Prefab"
+      ]
+    },
+    {
+      "Path": "Assets/Resources/Prefab/Role/Ellen/Avatar_Female_Size02_Ellen.prefab",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/Resources/Prefab"
+      ]
+    },
+    {
+      "Path": "Assets/Resources/Prefab/Role/QingYi/Avatar_Female_Size01_QingYi.prefab",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/Resources/Prefab"
+      ]
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_01.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_02.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Front_Up.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Shake.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Idle.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Run_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Run_Loop.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Run_Start.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Timeline_Debuff_Stun_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Timeline_Debuff_Stun_Loop.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Timeline_Debuff_Stun_Start.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_B.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_F_L.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_F_R.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_F.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_L.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_R.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_AssultAid_Near.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex_Enhanced.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Cut_01_Fast.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Cut_01.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Loop_01.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Slash_01.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Start_Back.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Start_Front.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_01_Ex.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_01.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_02_Ex.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_02.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03_Ex.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03_Near.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_02_345.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_Enhanced_Card.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Rush.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Evade_Back.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Evade_Front.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Idle.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_H_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_H.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_L_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_L.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_Start.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Run_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Run_Loop.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_SwitchIn_Normal.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_SwitchOut_Normal.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_TurnBack.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_Loop.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_Start_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_Start.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_AssultAid.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_ExSpecial.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_01.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_02.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_04.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05_02.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_06.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_07.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Rush.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Special.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_Left.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_LeftFoot.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_Right.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_RightFoot.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_Left.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_LeftFoot.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_Right.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_RightFoot.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Left.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Right.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Idle.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_H_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_H.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_L_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_L.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_Start.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Run_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_SwitchIn_Normal.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_SwitchOut_Normal.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_TurnBack.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_Loop.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_Start_End.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/JSON/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_Start.json",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Attack_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Front_Up.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Hit_Shake.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Idle.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Run_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Run_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Run_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Timeline_Debuff_Stun_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Timeline_Debuff_Stun_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Timeline_Debuff_Stun_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_B.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_F_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_F_R.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_F.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Monster/TyrfingInfested/TyrfingInfested_Walk_R.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_AssultAid_Near.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex_Enhanced.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Branch.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Cut_01_Fast.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Cut_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Loop_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Slash_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Start_Back.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Dash_Start_Front.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_01_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_02_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03_Near.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_01_03.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_02_345.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Normal_Enhanced_Card.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Attack_Rush.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Evade_Back.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Evade_Front.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Idle.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_H_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_H.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_L_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_ParryAid_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Run_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Run_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_SwitchIn_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_SwitchOut_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_TurnBack.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_Start_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen/Ellen_Timeline_Walk_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_AssultAid.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_ExSpecial.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_04.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_05.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_06.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Normal_07.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Rush.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Attack_Special.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_Left.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_LeftFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_Right.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back_RightFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Back.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_Left.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_LeftFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_Right.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front_RightFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Front.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Left.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Evade_Right.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Idle.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_H_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_H.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_L_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_ParryAid_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Run_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_SwitchIn_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_SwitchOut_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_TurnBack.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_Start_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines/Role/QingYi/QingYi_Timeline_Walk_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CameraConfig/Main Camera Blends.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Attack_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Attack_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Debuff_Stun_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Debuff_Stun_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Debuff_Stun_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Hit_Front_Up.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Hit_Shake.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Idle.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Run_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Run_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Run_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Walk_B.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Walk_F_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Walk_F_R.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Walk_F.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Walk_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_Action_Walk_R.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToAttack.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToHit.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToMove_Run.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToMove_Walk.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/Action/TyrfingInfested_RoutesSet_ToStun_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_BT.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_Config_Hit.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_Config_Locomotion.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_Config_Stun.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Monster/TyrfingInfested/TyrfingInfested_Config.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_AssultAid_Near.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Branch_Ex_Enhanced.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Branch_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Branch.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Dash_Cut_01_Fast.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Dash_Cut_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Dash_Loop_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Dash_Slash_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Dash_Start_Back.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Dash_Start_Front.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_01_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_02_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_03_Ex.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_03_Near.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_01_03.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_02_345.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Normal_Enhanced_Card.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_ParryAid_H_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_ParryAid_H.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_ParryAid_L_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_ParryAid_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_ParryAid_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Attack_Rush.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Evade_Back.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Evade_Front.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Idle.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Run_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Run_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_SwitchIn_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_SwitchOut_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_TurnBack.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Walk_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Walk_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Walk_Start_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_Action_Walk_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_03_TimeSkip.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Dash_Slash.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Dash_Start_Back.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Dash_Start_Front.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Entry_BackSwing.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Entry_Run.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Entry.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Normal_Enhanced_Card.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToAttack_Rush.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToEvade.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToParryAid_Succeed.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToParryAid_Succeed2.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToRun_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToRun.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToSwitchIn_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToSwitchOut_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToSwitchOut_Normal2.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToTurnBack.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToWalk_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToWalk_Start_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToWalk_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToWalkStart_BackSwing.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Action/Ellen_RouteSet_ToWalkStart_BackSwing2.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Ellen_Config_HitReaction.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/Ellen/Ellen_Config.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_01.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_04.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_05_02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_05.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_06.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_07.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_AssultAid.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_ParryAid_H_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_ParryAid_H.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_ParryAid_L_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_ParryAid_L.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_ParryAid_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Attack_Rush.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Back_Left.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Back_LeftFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Back_Right.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Back_RightFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Back.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Front_Left.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Front_LeftFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Front_Right.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Front_RightFoot.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Front.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Left.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Evade_Right.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_ExSpecial.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Idle.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Run_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Run_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Special.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_SwitchIn_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_SwitchOut_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_TurnBack.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Walk_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Walk_Loop.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Walk_Start_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_Action_Walk_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToAttack_05_Repeat.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToAttack_Entry_BackSwing.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToAttack_Entry_Run.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToAttack_Entry.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToAttack_Rush.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToAttack_Skill_Buffer.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToEvade.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToEvade02.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_RouteSet_ToParryAid_Succeed.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYi_RouteSet_ToParryAid_Succeed2.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToRun_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToRun.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToSwitchIn_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToSwitchOut_Normal.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToSwitchOut_Normal2.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToTurnBack.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToWalk_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToWalk_Start_BackSwing.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToWalk_Start.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/Action/QingYI_RouteSet_ToWalkStart_End.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/QingYi_Config_HitReaction.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/CharacterConfig/Role/QingYi/QingYi_Config.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/TeamConfig/TeamConfig.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/UIConfig/Ellen.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Serializations/ScriptableObjects/UIConfig/QingYi.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Settings/ResourceConfig.asset",
+      "DirectlyUnderCollector": true,
+      "MatchingCollector": [
+        "Assets/Resources/Settings"
+      ]
+    },
+    {
+      "Path": "Assets/Resources/Shaders/lilToon/Shader/lts_o.shader",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Shaders/lilToon/Shader/lts.shader",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Shaders/lilToon/Texture/matcap_metal_realistic.png",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Resources/Terrains/Terrain_0_0_272626f6-d972-4dc6-b589-ef74dcb5a4d1.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Scenes/Test_Player.unity",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Assets/Scenes/Test_Player/Global Volume Profile.asset",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.animation.rigging@1.2.1/Runtime/AnimationRig/Constraints/TwoBoneIKConstraint.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.animation.rigging@1.2.1/Runtime/AnimationRig/Rig.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.animation.rigging@1.2.1/Runtime/AnimationRig/RigTransform.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Behaviours/CinemachineBrain.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Behaviours/CinemachineCollider.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Behaviours/CinemachinePipeline.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Behaviours/CinemachineVirtualCamera.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Components/CinemachineFramingTransposer.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Components/CinemachinePOV.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Core/CinemachineBlenderSettings.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Impulse/CinemachineImpulseListener.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/Impulse/CinemachineImpulseSource.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.cinemachine@2.10.6/Runtime/PostProcessing/CinemachinePostProcessing.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.core@14.0.11/Runtime/Volume/Volume.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.core@14.0.11/Runtime/Volume/VolumeProfile.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Editor/AssetVersion.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/Materials/TerrainLit.mat",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/Overrides/Bloom.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/Overrides/ChromaticAberration.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/Overrides/ColorAdjustments.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/Overrides/DepthOfField.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/Overrides/Tonemapping.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/UniversalAdditionalCameraData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.render-pipelines.universal@14.0.11/Runtime/UniversalAdditionalLightData.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.terrain-tools@5.0.6/Runtime/TerrainToolbox/TerrainGroup.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.ugui@1.0.0/Runtime/EventSystem/EventSystem.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.ugui@1.0.0/Runtime/EventSystem/InputModules/StandaloneInputModule.cs",
+      "DirectlyUnderCollector": false,
+      "MatchingCollector": []
+    }
+  ],
+  "BuildinPackageVersion": "2026-03-07-138",
+  "BundleCount": 30,
+  "BundleBytes": 52663309.0,
+  "BundleNames": [
+    "test1_assets_abassets_0e6095760d563c92df87ddde908b639f.bundle",
+    "test1_assets_configs_589b1d8c3570c3f85b51d62923b59cdd.bundle",
+    "test1_assets_resources_prefab_camera_8bf18a3f270bf1d9bf1e91d1491311e7.bundle",
+    "test1_assets_resources_prefab_character_8f016b75276a9afce484737d0b6dcdbd.bundle",
+    "test1_assets_resources_prefab_effect_特效_安比的特效父级点_4c14c571ee82ec60d70f5e7c8f3a059a.bundle",
+    "test1_assets_resources_prefab_effect_特效_b2006f589a25a159fdf5478f9b5d0438.bundle",
+    "test1_assets_resources_prefab_ui_panelview_common_33dd0d3fbb44bd8948cf6d8b60773e30.bundle",
+    "test1_assets_resources_prefab_ui_panelview_hotupdate_cedc48359679d598226ba4dd23e47eb9.bundle",
+    "test1_assets_resources_prefab_ui_panelview_loading_1b75aade50585cac9e7c81923ae2a2cc.bundle",
+    "test1_assets_resources_prefab_ui_panelview_login_e3a77208b636f74bfc541d5640eec3ad.bundle",
+    "test1_assets_resources_prefab_ui_panelview_register_d0942d84618af64ba26be6647551d14b.bundle",
+    "test1_assets_resources_settings_4f7f828e88f18d4d69ed126234b8d89f.bundle",
+    "test1_assets_scenes_7d0bb8a3e6b3f9efd04d5d0df5157bde.bundle",
+    "test1_share_assets_resources_models_安比_e3d286788a100732ed19b83417383880.bundle",
+    "test1_share_assets_resources_models_安比_tex_77dd3114f532d2bdbe8d8bd5916a6ff1.bundle",
+    "test1_share_assets_resources_models_安比_tex_materials_59ca57425e9184d490994b2243c0a73e.bundle",
+    "test1_share_assets_resources_models_nuoaier_91f93ae0d9eea393b9650298c103aec5.bundle",
+    "test1_share_assets_resources_models_nuoaier_texture_9d0fc07ccaf7c0e5135bfc9406230221.bundle",
+    "test1_share_assets_resources_particles_slash_effects_materials_slash_fx_03_5b193952c914d207823cc956e048c321.bundle",
+    "test1_share_assets_resources_particles_slash_effects_meshes_f1122b2cf802b52589caaba217e13166.bundle",
+    "test1_share_assets_resources_particles_slash_effects_shaders_ce9507f061e8a71a1e9bde68bd480151.bundle",
+    "test1_share_assets_resources_particles_slash_effects_sprites_7ca02a155a4f8c0af5936e2897444c5c.bundle",
+    "test1_share_assets_resources_shaders_unitygenshintoonshader-main_shaders_23a72f3f3b2ee6c7751757f1615d4678.bundle",
+    "test1_share_assets_resources_sprites_ui_dd3c336d97d0c8a3f8d727d357d3994c.bundle",
+    "test1_share_assets_resources_textures_rendertexture_d11e67d872cbdddbdc7ecebf0d94185c.bundle",
+    "test1_share_assets_resources_videos_f369e33cabda093d00781b55fdfc3970.bundle",
+    "test1_share_assets_textmesh_pro_fonts_d2a2b2bee9f1fac07cbfe63873c8e908.bundle",
+    "test1_share_assets_textmesh_pro_shaders_d855536341df4d6e58cf9a00c642d6db.bundle",
+    "test1_share_packages_com_unity_render-pipelines_universal_runtime_materials_beec2822d574a3739277395e636540c4.bundle",
+    "test1_share_packages_com_unity_render-pipelines_universal_shaders_feefb41e8246508ef6aafd4a34ee9236.bundle"
+  ],
+  "ResourcesScope": "Source footprint excluding .meta; this is not compressed Player size. Unity includes Resources assets and their dependencies in a Player, while listed collector roots also feed YooAsset bundles.",
+  "ResourcesFileCount": 1507,
+  "ResourcesBytes": 719041301.0,
+  "ResourcesGroups": [
+    {
+      "Group": "Models",
+      "FileCount": 139,
+      "Bytes": 319041459.0
+    },
+    {
+      "Group": "Animations",
+      "FileCount": 242,
+      "Bytes": 312278356.0
+    },
+    {
+      "Group": "Particles",
+      "FileCount": 138,
+      "Bytes": 38560859.0
+    },
+    {
+      "Group": "Shaders",
+      "FileCount": 381,
+      "Bytes": 16450231.0
+    },
+    {
+      "Group": "Sprites",
+      "FileCount": 5,
+      "Bytes": 9246683.0
+    },
+    {
+      "Group": "Prefab",
+      "FileCount": 28,
+      "Bytes": 8393162.0
+    },
+    {
+      "Group": "Audio",
+      "FileCount": 48,
+      "Bytes": 5352968.0
+    },
+    {
+      "Group": "Serializations",
+      "FileCount": 504,
+      "Bytes": 5171777.0
+    },
+    {
+      "Group": "Videos",
+      "FileCount": 1,
+      "Bytes": 3057362.0
+    },
+    {
+      "Group": "Terrains",
+      "FileCount": 2,
+      "Bytes": 1378304.0
+    },
+    {
+      "Group": "Timelines",
+      "FileCount": 8,
+      "Bytes": 64448.0
+    },
+    {
+      "Group": "Settings",
+      "FileCount": 9,
+      "Bytes": 23330.0
+    },
+    {
+      "Group": "InputActions",
+      "FileCount": 1,
+      "Bytes": 21478.0
+    },
+    {
+      "Group": "Textures",
+      "FileCount": 1,
+      "Bytes": 884.0
+    }
+  ],
+  "ResourceCollectorRoots": [
+    "Assets/Resources/Prefab",
+    "Assets/Resources/Settings",
+    "Assets/Resources/Animations/Clips/安比",
+    "Assets/Resources/Audio",
+    "Assets/Resources/Timelines"
+  ]
+}

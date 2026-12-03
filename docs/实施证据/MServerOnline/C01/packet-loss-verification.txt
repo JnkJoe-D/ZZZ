@@ -1,0 +1,16 @@
+C01_LOSS_READY relay=33945 delay_one_way_ms=40
+C01_DROPS direction=15 snapshot=180
+C01_RELEASE_ACK tick=169 generation=2 late_generation=1 late_sample=1 newer_sent=11
+C01_RELEASE_ACK tick=331 generation=4 late_generation=3 late_sample=1 newer_sent=11
+C01_RELEASE_ACK tick=493 generation=6 late_generation=5 late_sample=1 newer_sent=11
+C01_RELEASE_ACK tick=656 generation=8 late_generation=7 late_sample=1 newer_sent=11
+C01_RELEASE_ACK tick=818 generation=10 late_generation=9 late_sample=1 newer_sent=10
+C01_RELEASE_ACK tick=988 generation=12 late_generation=11 late_sample=1 newer_sent=29
+
+C01_SAMPLE trial=1 move_ms=88.7 stop_ms=17.5 attack_ms=170.9 stop_distance=1.4947 max_frame_ms=125.8
+C01_SAMPLE trial=2 move_ms=33.2 stop_ms=17.5 attack_ms=151.4 stop_distance=0.5345 max_frame_ms=17.3
+C01_SAMPLE trial=3 move_ms=83.6 stop_ms=17.1 attack_ms=185.1 stop_distance=0.4608 max_frame_ms=17.2
+C01_SAMPLE trial=4 move_ms=50.5 stop_ms=16.5 attack_ms=151.1 stop_distance=0.4215 max_frame_ms=17.3
+C01_SAMPLE trial=5 move_ms=66.7 stop_ms=17.2 attack_ms=151.9 stop_distance=0.5019 max_frame_ms=17.3
+C01_REVERSAL reverse_ms=33.6 final_gap=0.00000
+C01_PASS trials=5

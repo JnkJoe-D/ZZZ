@@ -96,6 +96,14 @@ namespace Game.UI
         /// <summary>
         /// 根据 InputAction 提取对应的展示配置项 (带多层兜底)
         /// </summary>
+        public KeyDisplayItem GetDisplayItem(global::ActionSystem.InputBindingDisplayInfo display)
+        {
+            if (display.ControlPaths != null)
+                foreach (string path in display.ControlPaths)
+                    if (TryGetDisplayItem(path, out var item)) return item;
+            return new KeyDisplayItem { DisplayText = ConvertNativeDisplayString(display.Text) };
+        }
+
         public KeyDisplayItem GetDisplayItem(InputAction action)
         {
             if (action == null || action.bindings.Count == 0)

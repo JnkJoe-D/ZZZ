@@ -28,6 +28,7 @@ public sealed partial class HitEffectData : Luban.BeanBase
         { if(!_buf["buff_id"].IsNumber) { throw new SerializationException(); }  BuffId = _buf["buff_id"]; }
         { if(!_buf["chance"].IsNumber) { throw new SerializationException(); }  Chance = _buf["chance"]; }
         { if(!_buf["hit_reaction"].IsNumber) { throw new SerializationException(); }  HitReaction = (ZZZ.HitReactionType)_buf["hit_reaction"].AsInt; }
+        { if(!_buf["interrupt_level"].IsNumber) { throw new SerializationException(); }  InterruptLevel = _buf["interrupt_level"]; }
     }
 
     public static HitEffectData DeserializeHitEffectData(JSONNode _buf)
@@ -67,6 +68,10 @@ public sealed partial class HitEffectData : Luban.BeanBase
     /// 受击反馈类型
     /// </summary>
     public readonly ZZZ.HitReactionType HitReaction;
+    /// <summary>
+    /// 动作附带打断等级（0=不可打断，1=常规轻击，5=招架弹刀，10=强力爆发，999=绝对打断）
+    /// </summary>
+    public readonly int InterruptLevel;
    
     public const int __ID__ = 1734677210;
     public override int GetTypeId() => __ID__;
@@ -86,6 +91,7 @@ public sealed partial class HitEffectData : Luban.BeanBase
         + "buffId:" + BuffId + ","
         + "chance:" + Chance + ","
         + "hitReaction:" + HitReaction + ","
+        + "interruptLevel:" + InterruptLevel + ","
         + "}";
     }
 }

@@ -87,7 +87,6 @@ namespace Game.GamePlay
         protected virtual void HandleDeath(CharacterEntity attacker)
         {
             // 通用操作：停止当前动作播放
-            _entity?.ActionPlayer?.StopAction();
         }
     }
 

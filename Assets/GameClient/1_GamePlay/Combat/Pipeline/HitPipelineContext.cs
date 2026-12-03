@@ -16,7 +16,7 @@ namespace Game.GamePlay
         public CharacterEntity Victim { get; set; }
         public Collider HitCollider { get; set; }
         public HitData RawHitData { get; set; }
-        public HitEffect HitEffectConfig { get; set; }
+        public HitEffectAsset HitEffectConfig { get; set; }
         public int HitEffectId => RawHitData.hitEffectId;
 
         // ── 空间几何特征 ──────────────────
@@ -27,7 +27,7 @@ namespace Game.GamePlay
         // ── 规则仲裁与数值输出 ────────────
         public float FinalDamage { get; set; }
         public HitReactionType SelectedReactionType { get; set; }
-        public ActionConfigAsset ResolvedHitAction { get; set; }
+        public global::ActionSystem.ActionConfigAsset ResolvedHitAction { get; set; }
         public AttackThreatSession ThreatSession { get; set; }
         public int InterruptLevel { get; set; }
         public int TargetResilience { get; set; }

@@ -22,6 +22,8 @@ namespace Game.GamePlay
         /// 为未来定向切人（如支援技指定角色）预留扩展。
         /// </summary>
         public int TargetSlotHint;
+        /// <summary>新动作系统的来源请求标识；旧事件默认为 0。</summary>
+        public long RequestId;
 
         /// <summary> 触发此事件的危险警示标记（如招架黄光标记）。 </summary>
         public AttackWarningMarker WarningMarker;
@@ -39,6 +41,8 @@ namespace Game.GamePlay
         public RoleEntity SourceEntity;
         public string EventName;
         public List<ATEventParam> Parameters;
+        /// <summary>新播放的身份；旧时间轴事件保持 0，不冒充新会话。</summary>
+        public long PlaybackId;
     }
 
     /// <summary>

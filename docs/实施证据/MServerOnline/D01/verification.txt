@@ -1,0 +1,28 @@
+C01_BUILD_PASS bytes=276723989
+
+A local prediction
+D01_PLAY from=140010 to=140020 blend=0.0500 entry=0.0000 age=0.0500 continuous=True
+D01_WEIGHT begin=0.268
+D01_WEIGHT middle=0.268
+D01_WEIGHT end=1.000
+D01_CORRECTION previous=0.0842 target=0.2500 error=0.1489
+D01_DRIFT_INJECTED phase=0.5468
+D01_CORRECTION previous=0.5468 target=0.3500 error=0.2134
+D01_PLAY from=140010 to=140020 blend=0.0500 entry=0.0000 age=0.0500 continuous=True
+D01_WEIGHT begin=0.259
+D01_WEIGHT middle=0.259
+D01_WEIGHT end=1.000
+D01_PASS local_blends=2
+
+B observer
+D01_PLAY from=0 to=140020 blend=0.0000 entry=0.0534 age=1.1534 continuous=False
+D01_LATE_JOIN authority_phase=0.0500 director=0.0534
+D01_PLAY from=140010 to=140020 blend=0.0500 entry=0.0000 age=0.0501 continuous=True
+D01_WEIGHT begin=0.264
+D01_WEIGHT middle=0.264
+D01_WEIGHT end=1.000
+D01_PASS remote_blends=1
+
+Manual windows
+C01_MANUAL_READY entity=4
+C01_MANUAL_READY entity=5

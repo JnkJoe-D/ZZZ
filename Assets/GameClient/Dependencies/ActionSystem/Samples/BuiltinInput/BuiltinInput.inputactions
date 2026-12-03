@@ -1,0 +1,74 @@
+{
+    "name": "BuiltinInput",
+    "maps": [
+        {
+            "name": "Sample",
+            "id": "2e6b935d-e1e9-4e20-aa33-90f3eed78b03",
+            "actions": [
+                {
+                    "name": "Next",
+                    "type": "Button",
+                    "id": "63977be1-21b1-4f26-881b-032b14f5af64",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "NextHeld",
+                    "type": "Button",
+                    "id": "6845ecfe-a4d2-414c-9a8c-db104c05dba6",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ChargeHeld",
+                    "type": "Button",
+                    "id": "64331b9b-fe4d-4e6a-81cb-b9fa9d8192f7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "5b0d27b2-c7fd-414e-906a-0470bf912d1c",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Next",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4a7a9439-3f42-4554-b5a1-2b25b928ffde",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "NextHeld",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "26997507-c8ae-49c4-9b01-0e7a5b1c79ec",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ChargeHeld",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

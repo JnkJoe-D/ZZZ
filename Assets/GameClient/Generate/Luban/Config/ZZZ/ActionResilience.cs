@@ -14,13 +14,12 @@ using SimpleJSON;
 namespace cfg.ZZZ
 {
 /// <summary>
-/// 动作打断力与抗打断韧性
+/// 动作抗打断韧性
 /// </summary>
 public sealed partial class ActionResilience : Luban.BeanBase
 {
     public ActionResilience(JSONNode _buf) 
     {
-        { if(!_buf["interrupt_level"].IsNumber) { throw new SerializationException(); }  InterruptLevel = _buf["interrupt_level"]; }
         { if(!_buf["resilience_bonus"].IsNumber) { throw new SerializationException(); }  ResilienceBonus = _buf["resilience_bonus"]; }
     }
 
@@ -29,10 +28,6 @@ public sealed partial class ActionResilience : Luban.BeanBase
         return new ZZZ.ActionResilience(_buf);
     }
 
-    /// <summary>
-    /// 动作附带打断等级（0=不可打断，1=常规轻击，5=招架弹刀，10=强力爆发，999=绝对打断）
-    /// </summary>
-    public readonly int InterruptLevel;
     /// <summary>
     /// 动作持续期间获得的额外抗打断韧性加成（0=常规轻攻击，50=霸体/重攻击）
     /// </summary>
@@ -48,7 +43,6 @@ public sealed partial class ActionResilience : Luban.BeanBase
     public override string ToString()
     {
         return "{ "
-        + "interruptLevel:" + InterruptLevel + ","
         + "resilienceBonus:" + ResilienceBonus + ","
         + "}";
     }

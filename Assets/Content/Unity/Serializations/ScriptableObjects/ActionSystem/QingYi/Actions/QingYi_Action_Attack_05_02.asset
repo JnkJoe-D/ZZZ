@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: QingYi_Action_Attack_05_02
+  m_EditorClassIdentifier: 
+  ID: 141131
+  Name: 
+  actionTimelineSO: {fileID: 11400000, guid: 275e428253f98804e82f2a9769c23064, type: 2}
+  Routes:
+  - Targets:
+    - rid: 6293807376797270050
+    Priority: 10
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270051
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 6293807376797270052
+    CommitOperations: []
+  - Targets:
+    - rid: 6293807376797270053
+    Priority: 9
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270054
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 6293807376797270055
+    CommitOperations: []
+  - Targets:
+    - rid: 6293807376797270053
+    Priority: 9
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807376797270056
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 6293807376797270057
+    CommitOperations: []
+  _transitionTable:
+    _items: []
+  RouteSets:
+  - {fileID: 11400000, guid: 80db079278315e54bbede8916e810165, type: 2}
+  - {fileID: 11400000, guid: aeb35e894d6337d42ae933c576a6ce0f, type: 2}
+  - {fileID: 11400000, guid: 45829af458e4aa64bb90f9a7a73185a3, type: 2}
+  - {fileID: 11400000, guid: 98a81e982e35dc34daf90cf938b81784, type: 2}
+  InheritMode: 0
+  CompleteMode: 0
+  CompleteAction: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 6293807376797270050
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000}
+    - rid: 6293807376797270051
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 20
+        RequiredWindow:
+          rid: 6293807376797270058
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270052
+      type: {class: RouteConditionGroup, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Combine: 10
+        Inverse: 0
+        Conditions:
+        - rid: 6293807376797270059
+        - rid: 6293807376797270060
+    - rid: 6293807376797270053
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: dd87d3f70ead2eb4ca55ac14fbfd08bd, type: 2}
+    - rid: 6293807376797270054
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 0
+        RequiredWindow:
+          rid: 6293807376797270061
+        ConditionCombine: 0
+        InputConditions:
+        - InputCondition:
+            rid: 6293807376797270062
+          Inverse: 1
+    - rid: 6293807376797270055
+      type: {class: RouteConditionGroup, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Combine: 0
+        Inverse: 0
+        Conditions:
+        - rid: 6293807376797270063
+    - rid: 6293807376797270056
+      type: {class: AutoTransitionTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Timing: 10
+        RequiredWindow:
+          rid: 6293807376797270064
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807376797270057
+      type: {class: SwitchOutPendingCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data: 
+    - rid: 6293807376797270058
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Auto1
+    - rid: 6293807376797270059
+      type: {class: InputConditionRequirement, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Condition:
+          rid: 6293807376797270065
+        Inverse: 0
+    - rid: 6293807376797270060
+      type: {class: KeyTapCountCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Input: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28, type: 2}
+        WindowMode: 0
+        WindowDuration: 0.3
+        Operator: 4
+        ThresholdCount: 0
+    - rid: 6293807376797270061
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Auto1
+    - rid: 6293807376797270062
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28, type: 2}
+        _expectedHeld: 1
+    - rid: 6293807376797270063
+      type: {class: KeyTapCountCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Input: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28, type: 2}
+        WindowMode: 0
+        WindowDuration: 0.3
+        Operator: 3
+        ThresholdCount: 0
+    - rid: 6293807376797270064
+      type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Auto2
+    - rid: 6293807376797270065
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28, type: 2}
+        _expectedHeld: 1

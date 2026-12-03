@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: Ellen_Action_Walk_End
+  m_EditorClassIdentifier: 
+  ID: 140050
+  Name: Ellen_Walk_End
+  actionTimelineSO: {fileID: 11400000, guid: 5fda94188f3b1d642841c66773a8953f, type: 2}
+  Routes: []
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: 5ba0c19f8bdb00b499ee4d5bdbf13858, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 0
+    - TargetAction: {fileID: 11400000, guid: c93b9d59e3328fd44a091f5a3b10e2b6, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 0
+    - TargetAction: {fileID: 11400000, guid: 5c7310e1eec70a34d9f2bc1014b9c789, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 0
+  RouteSets:
+  - {fileID: 11400000, guid: d02d8ad38459bcd4ba90624bb2b49194, type: 2}
+  - {fileID: 11400000, guid: 6dd881877e25d6d4a93fb5a207dec613, type: 2}
+  - {fileID: 11400000, guid: 0c0854d27f04b3448ad82761890f4f52, type: 2}
+  - {fileID: 11400000, guid: 2ebdbeb6fb660fc4197c2a0b6fec7f45, type: 2}
+  - {fileID: 11400000, guid: e02da92887c94ac47b88368313ec3c0e, type: 2}
+  - {fileID: 11400000, guid: 59cb45cc093aeb64894d7fbb2d524c3d, type: 2}
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: 9d6aeb5d6061ce9488b0e1e3da4b15fd, type: 2}
+  references:
+    version: 2
+    RefIds: []

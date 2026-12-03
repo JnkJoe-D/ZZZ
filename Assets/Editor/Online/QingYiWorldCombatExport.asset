@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2964931fd61f4bf49624e7bffd043c8c, type: 3}
+  m_Name: QingYiWorldCombatExport
+  m_EditorClassIdentifier:
+  Movement: {fileID: 11400000, guid: a54c55a5ee15387a16e7ba3b5fecfaa0, type: 2}
+  Attacks:
+  - {fileID: 11400000, guid: f7d99d282c7ed9e43b627b8f7b3facc5, type: 2}
+  - {fileID: 11400000, guid: 840f1bb5a23fa4941a9340566647d749, type: 2}
+  LightAttack: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28, type: 2}
+  HitEffects: {fileID: 11400000, guid: f5e59911cb1947629c8269db99b65567, type: 2}
+  Target:
+    x: -7
+    y: 1
+    z: 4.5
+    radius: 0.35
+    halfHeight: 0.75
+    hp: 500
+    defense: 20
+    attackerAttack: 100
+    aimRange: 6

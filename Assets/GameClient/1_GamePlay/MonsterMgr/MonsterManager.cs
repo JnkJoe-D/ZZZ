@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System;
 using System.Threading.Tasks;
 using UnityEngine;
 using Game.Framework;
+using Object = UnityEngine.Object;
 
 namespace Game.GamePlay
 {
@@ -27,11 +29,18 @@ namespace Game.GamePlay
 
         // 对象池在场景中的根节点，用于收纳失活的怪物
         private Transform _poolRoot;
+        private bool _initialized;
+        private int _generation;
+        private long _nextSpawn;
+        private readonly Dictionary<MonsterEntity, long> _preparing = new Dictionary<MonsterEntity, long>();
 
         // ================= 生命周期 =================
 
         public void Initialize()
         {
+            if (_initialized) return;
+            _initialized = true;
+            _generation++;
             if (_poolRoot == null)
             {
                 var rootObj = new GameObject("[MonsterManager_PoolRoot]");
@@ -49,6 +58,11 @@ namespace Game.GamePlay
 
         public void Shutdown()
         {
+            _initialized = false;
+            _generation++;
+            foreach (var monster in _preparing.Keys)
+                (monster as IMonsterActionLifecycle)?.StopActionRuntime();
+            _preparing.Clear();
             EventCenter.Unsubscribe<EntityDiedEvent>(OnEntityDied);
 
             if (TimeManager.Instance != null)
@@ -65,6 +79,7 @@ namespace Game.GamePlay
                 var monster = _activeMonsters[i];
                 if (monster != null && monster.gameObject != null)
                 {
+                    (monster as IMonsterActionLifecycle)?.StopActionRuntime();
                     Object.Destroy(monster.gameObject);
                 }
             }
@@ -155,7 +170,7 @@ namespace Game.GamePlay
         // ================= 1. 资源统筹 =================
 
         /// <summary>
-        /// 战前调用，向 ActionManager 和 ResourceManager 下达并发预加载指令。
+        /// 战前调用，向ActionSystem总控和资源服务下达预加载请求。
         /// </summary>
         public async Task PreloadMonstersAsync(List<MonsterConfigAsset> monsterConfigs)
         {
@@ -168,7 +183,10 @@ namespace Game.GamePlay
                 if (config == null) continue;
                 
                 // 1. 动作与特效资源预加载
-                loadTasks.Add(ActionManager.Instance.PreloadCharacterActionsAsync(config));
+                if (config.Prefab != null && config.Prefab.GetComponent<MonsterEntity>() is IMonsterActionLifecycle actions)
+                    loadTasks.Add(actions.PreloadActionsAsync(config));
+                else
+                    throw new System.InvalidOperationException("怪物Prefab缺少正式动作生命周期：" + config.name);
                 
                 // 2. 如果未来使用 Addressables 或 AssetBundle 加载预制体，也在这里异步 Load
                 // 目前因为是直接引用，不需要走异步，但结构上预留在此处
@@ -190,6 +208,15 @@ namespace Game.GamePlay
                 return null;
             }
 
+            int generation = _generation;
+            bool usesNewActions = config.Prefab.GetComponent<MonsterEntity>() is IMonsterActionLifecycle;
+            if (usesNewActions)
+            {
+                if (!_initialized) throw new InvalidOperationException("生成新动作怪物前请初始化 MonsterManager。");
+                await ((IMonsterActionLifecycle)config.Prefab.GetComponent<MonsterEntity>()).PreloadActionsAsync(config);
+                if (!_initialized || generation != _generation) throw new OperationCanceledException("怪物管理器已退出。");
+            }
+
             // 获取或创建专属对象池
             int prefabId = config.Prefab.GetInstanceID();
             if (!_pools.TryGetValue(prefabId, out var pool))
@@ -207,7 +234,34 @@ namespace Game.GamePlay
             }
 
             // 2. 执行黑盒初始化：实体内部自行完成专属雷达创建、黑板注册、树的重启等操作。
-            entity.Init(config);
+            if (usesNewActions)
+            {
+                var actions = (IMonsterActionLifecycle)entity;
+                long spawn = ++_nextSpawn;
+                _preparing.Add(entity, spawn);
+                try
+                {
+                    entity.Init(config);
+                    int actionGeneration = actions.ActionGeneration;
+                    await (actions.Initialization ?? throw new InvalidOperationException("新怪物未提供初始化任务。"));
+                    if (!_initialized || generation != _generation || entity == null || !entity.isActiveAndEnabled ||
+                        actions.ActionGeneration != actionGeneration || !_preparing.TryGetValue(entity, out var current) || current != spawn)
+                        throw new OperationCanceledException("本次怪物生成已回收或被替换。");
+                    _preparing.Remove(entity);
+                }
+                catch
+                {
+                    // 只有仍属于本次生成的实例才能归还，不能回收已经再次出池的同一个对象。
+                    if (entity != null && _preparing.TryGetValue(entity, out var current) && current == spawn)
+                    {
+                        _preparing.Remove(entity);
+                        actions.StopActionRuntime();
+                        pool.ReturnMonster(entity);
+                    }
+                    throw;
+                }
+            }
+            else entity.Init(config);
 
             // 3. 显式时钟生命周期装配：出池挂载至怪物时钟通道
             TimeManager.Instance?.RegisterMonsterClock(entity.Clock);
@@ -218,7 +272,7 @@ namespace Game.GamePlay
             EventCenter.Publish(new MonsterSpawnedEvent { Monster = entity });
 
             // 兼容之前异步返回的设计需求（方便以后做按帧拆分出生特效等）
-            await Task.Yield();
+            if (!usesNewActions) await Task.Yield();
 
             return entity;
         }
@@ -231,9 +285,12 @@ namespace Game.GamePlay
         public void RecycleMonster(MonsterEntity monster)
         {
             if (monster == null) return;
+            bool wasPreparing = _preparing.Remove(monster);
+            bool wasActive = _activeMonsters.Contains(monster);
+            if (monster is IMonsterActionLifecycle && !wasPreparing && !wasActive) return;
             
             // 发布怪物退池回收事件（供表现层同步清理血条/UI等）
-            EventCenter.Publish(new MonsterRecycledEvent { Monster = monster });
+            if (wasActive || !wasPreparing) EventCenter.Publish(new MonsterRecycledEvent { Monster = monster });
 
             monster.ResetRuntimeState();
             _pendingRecycleMonsters.Remove(monster);
@@ -259,6 +316,7 @@ namespace Game.GamePlay
         /// </summary>
         public void ClearAllMonsters()
         {
+            foreach (var monster in new List<MonsterEntity>(_preparing.Keys)) RecycleMonster(monster);
             for (int i = _activeMonsters.Count - 1; i >= 0; i--)
             {
                 var monster = _activeMonsters[i];

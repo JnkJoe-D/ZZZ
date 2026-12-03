@@ -225,8 +225,8 @@ namespace ATEditor.Editor
             if (timeline == null) return false;
 
             var db = ATEditorWorkspaceDatabase.Instance;
-            string defaultJsonRoot = db != null ? db.JsonRootDirectory : "Assets/Resources/Serializations/JSON/ActionTimelines";
-            string defaultAssetRoot = db != null ? db.SoRootDirectory : "Assets/Resources/Serializations/ScriptableObjects/ActionTimelines";
+            string defaultJsonRoot = db != null ? db.JsonRootDirectory : "Assets/Content/Unity/Serializations/JSON/ActionTimelines";
+            string defaultAssetRoot = db != null ? db.SoRootDirectory : "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines";
 
             string fileName = !string.IsNullOrEmpty(timeline.name) ? timeline.name : "NewTimeline";
             string jsonDir = defaultJsonRoot;

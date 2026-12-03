@@ -6,10 +6,22 @@ namespace Game.GamePlay
     [CreateAssetMenu(menuName = "AI/BehaviorTree")]
     public class BehaviorTreeAsset : ScriptableObject
     {
+
         public NodeData rootNode;
         
         [HideInInspector]
         public List<NodeData> nodes = new List<NodeData>();
+
+
+        public IEnumerable<global::ActionSystem.ActionConfigAsset> GetActionDependencies()
+        {
+            foreach (var node in nodes)
+            {
+                if (node == null) continue;
+                if (node is IActionDependencySource source)
+                    foreach (var action in source.GetActionDependencies()) yield return action;
+            }
+        }
 
         public NodeData CreateNode(System.Type type)
         {

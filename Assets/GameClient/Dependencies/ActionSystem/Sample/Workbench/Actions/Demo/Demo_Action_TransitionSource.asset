@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: Demo_Action_TransitionSource
+  m_EditorClassIdentifier: 
+  ID: 2001
+  Name: TransitionSource
+  actionTimelineSO: {fileID: 11400000, guid: d358d7dcd71f47ba85c383b657a2e04b, type: 2}
+  Routes:
+  - Targets:
+    - rid: 1001
+    Priority: 10
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 1000
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: 2042cf3e52c145bcb282d6001ac34066, type: 2}
+      BlendDuration: 0.08
+      HasStartTime: 1
+      StartTime: 0.1
+      HasEndTime: 0
+      EndTime: 0
+    - TargetAction: {fileID: 11400000, guid: 43d88d0f8bbb46aaa7d16fa79c07b6dd, type: 2}
+      BlendDuration: 0.15
+      HasStartTime: 1
+      StartTime: 0.2
+      HasEndTime: 1
+      EndTime: 1.2
+  RouteSets: []
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: 43d88d0f8bbb46aaa7d16fa79c07b6dd, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1000
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: -2
+    - rid: 1001
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 2042cf3e52c145bcb282d6001ac34066, type: 2}
+

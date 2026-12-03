@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using cfg;
 using ATEditor;
@@ -11,6 +12,40 @@ namespace Game.GamePlay
         private CharacterController _cc;
         private CharacterEntity _entity;
         private Animator _animator;
+        private MotionConnection _motionConnection;
+        private bool _externalMotionMode;
+        public bool UsesExternalRootMotion => _externalMotionMode;
+        public bool HasRootMotionConsumer => _motionConnection != null;
+
+        /// <summary>显式交接采样结果；旧角色不调用此入口，保持原运动路径。</summary>
+        public IDisposable BindRootMotion(Action<Vector3, Quaternion> consume, Func<bool> allowAnimationRootMotion)
+        {
+            if (consume == null) throw new ArgumentNullException(nameof(consume));
+            if (_motionConnection != null) throw new InvalidOperationException("同一运动组件只能连接一个根运动消费者。");
+            _externalMotionMode = true;
+            filterMode = MotionWindowLocalDeltaFilterMode.None;
+            _collisionMode = RootMotionCollisionMode.DefaultSlide;
+            _currentRotationFilter = null;
+            _accumulatedYaw = 0f;
+            _yawDirectionSign = 0;
+            return _motionConnection = new MotionConnection(this, consume, allowAnimationRootMotion);
+        }
+
+        private sealed class MotionConnection : IDisposable
+        {
+            private readonly MovementComponent _owner;
+            public readonly Action<Vector3, Quaternion> Consume;
+            public readonly Func<bool> AllowAnimation;
+            public MotionConnection(MovementComponent owner, Action<Vector3, Quaternion> consume, Func<bool> allowAnimation)
+            { _owner = owner; Consume = consume; AllowAnimation = allowAnimation; }
+            public void Dispose()
+            {
+                if (_owner != null && ReferenceEquals(_owner._motionConnection, this))
+                    _owner._motionConnection = null;
+                // 外部模式不隐式退回旧过滤；无消费者期间只保留原重力。
+            }
+        }
+
         private IVisualOffsetPresenter _visualOffsetPresenter;
         private IVisualOffsetPresenter VisualOffsetPresenter => 
             _visualOffsetPresenter ??= GetComponent<IVisualOffsetPresenter>();
@@ -81,6 +116,7 @@ namespace Game.GamePlay
 
         public void OnComponentDespawn()
         {
+            _motionConnection?.Dispose();
             ResetVisualOffset();
             ResetVerticalVelocity();
             ClearRotationFilter();
@@ -132,13 +168,14 @@ namespace Game.GamePlay
 
         private void OnDisable()
         {
+            _motionConnection?.Dispose();
             ResetVisualOffset();
             ResetVerticalVelocity();
         }
 
         public void ResetVisualOffset()
         {
-            VisualOffsetPresenter?.ResetVisualOffset();
+            if (!_externalMotionMode) VisualOffsetPresenter?.ResetVisualOffset();
         }
 
         public void Init(CharacterEntity entity)
@@ -164,6 +201,11 @@ namespace Game.GamePlay
         [Header("Root Motion")]
         public bool EnableRootMotion = true;
 
+        private bool _resetAnimationSample;
+
+        /// <summary>从已有世界位姿恢复到动画中途时，下一次采样仅建立根运动基准。重力继续推进。</summary>
+        public void ResetAnimationSample() => _resetAnimationSample = true;
+
         private void OnAnimatorMove()
         {
             if (_animator == null)
@@ -174,11 +216,15 @@ namespace Game.GamePlay
             Vector3 deltaPosition = Vector3.zero;
             Quaternion deltaRotation = Quaternion.identity;
             
-            if (_animator.applyRootMotion && EnableRootMotion)
+            var connection = _motionConnection;
+            bool includeAnimation = !_externalMotionMode || connection != null && (connection.AllowAnimation?.Invoke() ?? true);
+            if (_animator.applyRootMotion && EnableRootMotion && includeAnimation && !_resetAnimationSample)
             {
                 deltaPosition = _animator.deltaPosition;
                 deltaRotation = _animator.deltaRotation;
             }
+
+            _resetAnimationSample = false;
 
             // --- 标准重力与贴地物理运动学解算（使用实体专属时钟有效流速与引擎原生帧步长） ---
             if (_cc != null && _cc.enabled)
@@ -203,6 +249,13 @@ namespace Game.GamePlay
                 }
 
                 deltaPosition.y += _verticalVelocity * scaledDelta;
+            }
+
+            if (_externalMotionMode)
+            {
+                if (connection != null) connection.Consume(deltaPosition, deltaRotation);
+                else if (deltaPosition.sqrMagnitude > 0f) Move(deltaPosition);
+                return;
             }
 
             ApplyRootMotion(deltaPosition);

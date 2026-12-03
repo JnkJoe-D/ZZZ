@@ -1,3 +1,4 @@
+using ActionConfigAsset = global::ActionSystem.ActionConfigAsset;
 using System;
 using Game.Framework;
 using UnityEngine;
@@ -38,9 +39,9 @@ namespace Game.GamePlay
             attrs?.SetValue(AttributeId.Daze, maxDaze);
 
             // 2. 播放失衡起手 StunStart (通过 OnInput 压指令)
-            if (stunCfg?.StunStart != null)
+            if (stunCfg != null && HasConfiguredAction(stunCfg.StunStart))
             {
-                SendCommand(stunCfg.StunStart);
+                SendConfiguredAction(stunCfg.StunStart);
             }
         }
 
@@ -49,7 +50,7 @@ namespace Game.GamePlay
             if (_isRecovering)
             {
                 // 若处于起身阶段但动作已不在播放（防御兜底防止极端异常卡死），恢复并切回 Idle
-                if (Entity.ActionController != null && Entity.ActionController.CurrentPlayingAction != _stunEndAction)
+                if (LastActionRequest == null || LastActionRequest.IsTerminal)
                 {
                     RecoverFromStun();
                 }
@@ -71,9 +72,9 @@ namespace Game.GamePlay
                 attrs?.SetValue(AttributeId.Daze, 0f);
                 GLog.Info(LogTags.Combat, $"[MonsterStunState] 怪物 {Entity.name} 失衡槽归零，倒计时结束，播放 StunEnd");
 
-                if (_stunEndAction != null)
+                if (HasConfiguredAction(_stunEndAction))
                 {
-                    bool commandSent = SendCommand(_stunEndAction, onComplete: () =>
+                    bool commandSent = SendConfiguredAction(_stunEndAction, onComplete: () =>
                     {
                         RecoverFromStun();
                     }, onInterrupt: () =>

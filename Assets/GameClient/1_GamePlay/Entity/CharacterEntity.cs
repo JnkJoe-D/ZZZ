@@ -14,13 +14,9 @@ namespace Game.GamePlay
         public HitReactionComponent HitReactionComponent { get; protected set; }
         public ILifecycleComponent LifecycleComponent { get; protected set; }
 
-        public virtual ActionController ActionController { get; protected set; }
-        public RouteArbitrator RouteArbitrator { get; protected set; }
         /// <summary>
-        /// 动作底层播放器：归属 ActionController 统一调度与驱动，此处提供只读快捷转发，保障外部现有组件平滑兼容。
+        /// 角色与怪物共享的目标查询能力。
         /// </summary>
-        public ActionPlayer ActionPlayer => ActionController?.ActionPlayer;
-        public ATMotionWindowHandler MotionWindowHandler { get; private set; }
         public virtual ITargetFinder TargetFinder { get; protected set; }
         public EntityDataModule DataModule { get; } = new EntityDataModule();
         public StatusModule StatusModule { get; protected set; }
@@ -40,7 +36,6 @@ namespace Game.GamePlay
 
             // 初始化实体专属时钟节点，并监听有效流速变更
             Clock = new TimeClock(gameObject.name);
-            Clock.OnEffectiveScaleChanged += HandleClockEffectiveScaleChanged;
 
             InitRequiredComponents();
 
@@ -57,13 +52,8 @@ namespace Game.GamePlay
             DataModule[typeof(ParryRuntimeData)] ??= new ParryRuntimeData();
             DataModule[typeof(LifecycleRuntimeData)] ??= new LifecycleRuntimeData();
 
-            MotionWindowHandler = new ATMotionWindowHandler(this);
         }
 
-        private void HandleClockEffectiveScaleChanged(float effectiveScale)
-        {
-            ActionPlayer?.SetExternalTimeScale(effectiveScale);
-        }
 
         /// <summary>
         /// 供生成器或管理器（TeamCharacterSpawner / MonsterManager）进行时钟树装配
@@ -108,12 +98,11 @@ namespace Game.GamePlay
             SetupComponents();
 
             // 阶段 4: 领域模块、控制器中枢与状态机 (第四优先级)
-            SetupDomainModulesAndFSM();
+            SetupGameplayModules();
 
             IsRuntimeInitialized = true;
 
-            // 实体各子系统与状态机全部装配完毕后，启动默认根节点动作 (ActionRoot / 默认待机态)
-            ActionController?.PlayRootAction();
+            // 动作根节点由具体装配的ActionSystemPlayer异步启动。
         }
 
         protected virtual void SetupConfig(CharacterConfigAsset config)
@@ -134,16 +123,10 @@ namespace Game.GamePlay
             LifecycleComponent?.Init(this);
             MovementComponent?.Init(this);
             HitReactionComponent?.Init(this);
-            MotionWindowHandler ??= new ATMotionWindowHandler(this);
 
-            if (Clock != null)
-            {
-                Clock.OnEffectiveScaleChanged -= HandleClockEffectiveScaleChanged;
-                Clock.OnEffectiveScaleChanged += HandleClockEffectiveScaleChanged;
-            }
         }
 
-        protected abstract void SetupDomainModulesAndFSM();
+        protected abstract void SetupGameplayModules();
 
         protected virtual void Start()
         {
@@ -154,8 +137,7 @@ namespace Game.GamePlay
             // 1. 推进实体自身专属时钟节点（维护本地时间戳与 DeltaTime）
             float scaledDt = AdvanceEntityTime(logicDeltaTime);
 
-            // 3. 将缩放后的步长自顶向下单向传递给各领域子系统（ActionController 内部自顶向下驱动 ActionPlayer）
-            ActionController?.LogicTick(scaledDt);
+            // 业务状态与具体实体的动作装配消费同一实体步长。
             StatusModule?.LogicTick(scaledDt);
             OnSubLogicTick(scaledDt);
         }
@@ -177,7 +159,6 @@ namespace Game.GamePlay
         protected virtual void OnDestroy()
         {
             Clock?.Detach();
-            ActionController?.Dispose();
             StatusModule?.Clear();
         }
     }

@@ -1,4 +1,5 @@
 using System;
+using System.Buffers.Binary;
 
 namespace Game.Framework
 {
@@ -135,6 +136,26 @@ namespace Game.Framework
             offset += totalLen;
             length -= totalLen;
 
+            return true;
+        }
+
+        /// <summary>解析一个完整数据报，消息体借用原接收缓冲区。</summary>
+        public static bool TryReadDatagram(ArraySegment<byte> frame, out ushort id, out uint sequence,
+            out ArraySegment<byte> payload)
+        {
+            id = 0;
+            sequence = 0;
+            payload = default;
+            if (frame.Count < HeaderSize || frame.Count > MaxPackageSize)
+                return false;
+
+            var header = new ReadOnlySpan<byte>(frame.Array, frame.Offset, HeaderSize);
+            if (BinaryPrimitives.ReadInt32LittleEndian(header) != frame.Count)
+                return false;
+
+            id = BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(4));
+            sequence = BinaryPrimitives.ReadUInt32LittleEndian(header.Slice(6));
+            payload = new ArraySegment<byte>(frame.Array, frame.Offset + HeaderSize, frame.Count - HeaderSize);
             return true;
         }
 

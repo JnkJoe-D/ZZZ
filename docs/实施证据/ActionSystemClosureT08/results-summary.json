@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-20",
+  "unique_cases": 9,
+  "passed": 9,
+  "failed": 0,
+  "evidence_policy": "首轮 8 个通过结果复用；生成代码用例以单项重跑通过结果替代其测试夹具失败结果。未改写原 XML。",
+  "tests": [
+    {
+      "name": "Dependency_RemovalDisablesOnlyDependentExtension_AndDisposedAccessFailsClearly",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "0.042490"
+    },
+    {
+      "name": "Generated_RenameDeleteRestore_KeepOldConsumerCompilable",
+      "result": "Passed",
+      "evidence": "generation-results.xml",
+      "duration": "4.356357"
+    },
+    {
+      "name": "Players_SharePreparation_IsolateCancellation_AndSwitchInputWithoutReplay",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "5.650042"
+    },
+    {
+      "name": "Cache_DistinguishesTypesAndFbxSubAssets",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "0.008208"
+    },
+    {
+      "name": "Cache_FailureAndNullRetry_DisposalRejectsLateResults",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "0.017477"
+    },
+    {
+      "name": "Cache_MergesConcurrentReentrantAndCompletedRequests",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "0.008905"
+    },
+    {
+      "name": "Graph_CollectsRouteSetsCompletionCyclesAndDistinctAssetsWithSameId",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "0.005997"
+    },
+    {
+      "name": "Timeline_FailureRetries_OldSessionCannotPopulateNewSession",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "0.016140"
+    },
+    {
+      "name": "Timeline_SharedPreparationAndResourceCache_LeaveSourcesUnchanged",
+      "result": "Passed",
+      "evidence": "results.xml",
+      "duration": "0.009973"
+    }
+  ],
+  "fixture_sha256": "70ca16287da4fb26688d8420cc29272c20957e1b80932f351d59e5908bb88305",
+  "production_changes_since_generation_rerun": [],
+  "scratch_remaining": []
+}

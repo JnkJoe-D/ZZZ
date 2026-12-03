@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 09:30:38Z" end-time="2026-10-27 09:30:41Z" duration="2.9123463">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="349" result="Passed" start-time="2026-10-27 09:30:38Z" end-time="2026-10-27 09:30:41Z" duration="2.912346" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1409" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="349" result="Passed" start-time="2026-10-27 09:30:39Z" end-time="2026-10-27 09:30:41Z" duration="2.190818" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18596" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1414" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="111" result="Passed" start-time="2026-10-27 09:30:39Z" end-time="2026-10-27 09:30:41Z" duration="2.053440" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1415" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="111" result="Passed" start-time="2026-10-27 09:30:39Z" end-time="2026-10-27 09:30:41Z" duration="2.051757" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1179" name="ActionBuiltinMotionAcceptanceTests" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-27 09:30:39Z" end-time="2026-10-27 09:30:41Z" duration="1.925014" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1188" name="NativeExternalMotionOverrideDoesNotInstallDefaultBridge" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.NativeExternalMotionOverrideDoesNotInstallDefaultBridge" methodname="NativeExternalMotionOverrideDoesNotInstallDefaultBridge" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1830510903" result="Passed" start-time="2026-10-27 09:30:28Z" end-time="2026-10-27 09:30:34Z" duration="5.879340" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1187" name="NativePlayerLoopUsesDefaultAnimationMotionAndCompensation" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.NativePlayerLoopUsesDefaultAnimationMotionAndCompensation" methodname="NativePlayerLoopUsesDefaultAnimationMotionAndCompensation" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="395434811" result="Passed" start-time="2026-10-27 09:30:34Z" end-time="2026-10-27 09:30:41Z" duration="6.575565" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[17:30:40.969] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=1, dt=0, processes=1
+]]></output>
+            </test-case>
+            <test-case id="1180" name="NonTopFilterExitKeepsOtherProcessRegistration" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.NonTopFilterExitKeepsOtherProcessRegistration" methodname="NonTopFilterExitKeepsOtherProcessRegistration" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="625546805" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.005358" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1181" name="RawVisualOffsetAndRecoveryUseBoundPoseAndActionTime" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.RawVisualOffsetAndRecoveryUseBoundPoseAndActionTime" methodname="RawVisualOffsetAndRecoveryUseBoundPoseAndActionTime" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1919682255" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.002834" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1185" name="RotationAlignmentAdvancesThroughDirectorAndRespectsPause" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.RotationAlignmentAdvancesThroughDirectorAndRespectsPause" methodname="RotationAlignmentAdvancesThroughDirectorAndRespectsPause" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1800356295" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.001766" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1186" name="UnenteredAndAlreadyExitedProcessesDoNotCloseLegacyWindows" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.UnenteredAndAlreadyExitedProcessesDoNotCloseLegacyWindows" methodname="UnenteredAndAlreadyExitedProcessesDoNotCloseLegacyWindows" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1659212151" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.001635" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1184" name="VisualYawCurveSeekAndEndRestoreNonzeroBaseline" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.VisualYawCurveSeekAndEndRestoreNonzeroBaseline" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.004638" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1182" name="VisualYawCurveSeekAndEndRestoreNonzeroBaseline(False)" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.VisualYawCurveSeekAndEndRestoreNonzeroBaseline(False)" methodname="VisualYawCurveSeekAndEndRestoreNonzeroBaseline" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="45964232" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.001530" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1183" name="VisualYawCurveSeekAndEndRestoreNonzeroBaseline(True)" fullname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests.VisualYawCurveSeekAndEndRestoreNonzeroBaseline(True)" methodname="VisualYawCurveSeekAndEndRestoreNonzeroBaseline" classname="ATEditor.Test.ActionBuiltinMotionAcceptanceTests" runstate="Runnable" seed="1146712417" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.000851" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1205" name="ActionMotionTests" fullname="ATEditor.Test.ActionMotionTests" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.047084" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1211" name="CompletedRotationWindowBlendsUsingActionTime" fullname="ATEditor.Test.ActionMotionTests.CompletedRotationWindowBlendsUsingActionTime" methodname="CompletedRotationWindowBlendsUsingActionTime" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="103808462" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.001505" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1209" name="LegacyWindowCallsReleaseMostRecentlyEnabledFilter" fullname="ATEditor.Test.ActionMotionTests.LegacyWindowCallsReleaseMostRecentlyEnabledFilter" methodname="LegacyWindowCallsReleaseMostRecentlyEnabledFilter" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1340348514" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.000853" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1208" name="LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" fullname="ATEditor.Test.ActionMotionTests.LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" methodname="LocalFilterPreservesHeightAndDoesNotRescaleSampledDelta" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="739777066" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.000707" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1214" name="MovementTrackReachesEndAndSupportsPausedSeek" fullname="ATEditor.Test.ActionMotionTests.MovementTrackReachesEndAndSupportsPausedSeek" methodname="MovementTrackReachesEndAndSupportsPausedSeek" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="947394738" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.006456" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1213" name="NaturalCompletionFinalizesExitAlignmentBeforeReleasingSession" fullname="ATEditor.Test.ActionMotionTests.NaturalCompletionFinalizesExitAlignmentBeforeReleasingSession" methodname="NaturalCompletionFinalizesExitAlignmentBeforeReleasingSession" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="211748574" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.000964" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1210" name="RotationLimitsJitterAndInterruptedWindowDoesNotAlign" fullname="ATEditor.Test.ActionMotionTests.RotationLimitsJitterAndInterruptedWindowDoesNotAlign" methodname="RotationLimitsJitterAndInterruptedWindowDoesNotAlign" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="474016528" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.000795" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1215" name="RotationOnceAtExitUsesBoundInputOnlyAtExit" fullname="ATEditor.Test.ActionMotionTests.RotationOnceAtExitUsesBoundInputOnlyAtExit" methodname="RotationOnceAtExitUsesBoundInputOnlyAtExit" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1954579548" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.002274" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1212" name="SeekAndStopDoNotApplyRotationExitAlignment" fullname="ATEditor.Test.ActionMotionTests.SeekAndStopDoNotApplyRotationExitAlignment" methodname="SeekAndStopDoNotApplyRotationExitAlignment" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1849239500" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.000789" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1216" name="StopAtObstacleUsesControllerAndIgnoresSelfCollider" fullname="ATEditor.Test.ActionMotionTests.StopAtObstacleUsesControllerAndIgnoresSelfCollider" methodname="StopAtObstacleUsesControllerAndIgnoresSelfCollider" classname="ATEditor.Test.ActionMotionTests" runstate="Runnable" seed="1821619295" result="Passed" start-time="2026-10-27 09:30:41Z" end-time="2026-10-27 09:30:41Z" duration="0.006247" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

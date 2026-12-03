@@ -1,0 +1,902 @@
+Mono path[0] = 'D:/Unity/ZZZ/docs/评估/2026-10-13/evidence/w0/windows-development/ZZZ_Data/Managed'
+Mono config path = 'D:/Unity/ZZZ/docs/评估/2026-10-13/evidence/w0/windows-development/MonoBleedingEdge/etc'
+Found 3 interfaces on host : 0) 198.18.0.1 1) 192.168.1.205 2) 192.168.137.1
+Player connection [21556]  Target information:
+
+Player connection [21556]  * "[IP] 198.18.0.1 [Port] 55000 [Flags] 2 [Guid] 701026360 [EditorId] 2548643750 [Version] 1048832 [Id] WindowsPlayer(2,LAPTOP-GP6OSA3Q) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZZZ" 
+
+Player connection [21556]  * "[IP] 192.168.1.205 [Port] 55000 [Flags] 2 [Guid] 701026360 [EditorId] 2548643750 [Version] 1048832 [Id] WindowsPlayer(2,LAPTOP-GP6OSA3Q) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZZZ" 
+
+Player connection [21556]  * "[IP] 192.168.137.1 [Port] 55000 [Flags] 2 [Guid] 701026360 [EditorId] 2548643750 [Version] 1048832 [Id] WindowsPlayer(2,LAPTOP-GP6OSA3Q) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZZZ" 
+
+Player connection [21556] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Initialize engine version: 2022.3.44f1c1 (3b7236a27678)
+[Subsystems] Discovering subsystems at path D:/Unity/ZZZ/docs/评估/2026-10-13/evidence/w0/windows-development/ZZZ_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce MX350 (ID=0x1c94)
+    Vendor:   NVIDIA
+    VRAM:     1964 MB
+    Driver:   31.0.15.5123
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.242 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+UnloadTime: 0.788800 ms
+[16:29:05.484] [INFO] <color=#4DABF7>[GameRoot]</color> ===== Game Start =====
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:101)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.App.Test_Character:Start () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:32)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.489] [INFO] <color=#4DABF7>[GameRoot]</color> [1/9] Pool ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:104)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.App.Test_Character:Start () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:32)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.517] [INFO] <color=#339AF0>[FSM]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.FSMManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/FSM/FSMManager.cs:19)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:107)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.517] [INFO] <color=#4DABF7>[GameRoot]</color> [2/11] FSM ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:108)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.518] [INFO] <color=#FFD43B>[UI]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager:Initialize (UnityEngine.MonoBehaviour) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:77)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:110)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.519] [INFO] <color=#4DABF7>[GameRoot]</color> [4/11] UI ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:111)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.532] [INFO] <color=#20C997>[Resource]</color> 初始化，模式: EditorSimulateMode，包名: Test1
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:89)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:114)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+YooAssets initialize !
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.YooAssets:Initialize (YooAsset.ILogger) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:55)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:92)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:114)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs Line: 55)
+
+Create resource package : Test1
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.YooAssets:CreatePackage (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:122)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:95)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:114)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs Line: 122)
+
+[16:29:05.535] [WARN] <color=#20C997>[Resource]</color> EditorSimulate 模式仅支持编辑器，已自动降级为 Offline 模式
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:28)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Warning (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:175)
+Game.Framework.ResourceManager:InitEditorSimulate () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:199)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:107)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:114)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 28)
+
+The package Test1 create file system : YooAsset.DefaultBuildinFileSystem
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.FileSystemParameters:CreateFileSystem (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/FileSystemParameters.cs:45)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:87)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/FileSystemParameters.cs Line: 45)
+
+YooAsset use default settings.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.YooAssetSettingsData:LoadSettingData () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs:35)
+YooAsset.YooAssetSettingsData:get_Setting () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs:22)
+YooAsset.YooAssetSettingsData:GetYooStandaloneWinCacheRoot () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs:134)
+YooAsset.YooAssetSettingsData:GetYooDefaultCacheRoot () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs:181)
+YooAsset.DefaultCacheFileSystem:GetDefaultCachePackageRoot (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/DefaultCacheFileSystem.cs:542)
+YooAsset.DefaultCacheFileSystem:OnCreate (string,string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/DefaultCacheFileSystem.cs:295)
+YooAsset.DefaultUnpackFileSystem:OnCreate (string,string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultUnpackFileSystem/DefaultUnpackFileSystem.cs:14)
+YooAsset.DefaultBuildinFileSystem:OnCreate (string,string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/DefaultBuildinFileSystem.cs:229)
+YooAsset.FileSystemParameters:CreateFileSystem (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/FileSystemParameters.cs:65)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:87)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Settings/YooAssetSettingsData.cs Line: 35)
+
+Save application foot print : c606e3ad236949268889be5015dcc723
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.ApplicationFootPrint:Coverage (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/ApplicationFootPrint.cs:60)
+YooAsset.ApplicationFootPrint:Load (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/ApplicationFootPrint.cs:32)
+YooAsset.DCFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/DCFSInitializeOperation.cs:44)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DBFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs:139)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/ApplicationFootPrint.cs Line: 60)
+
+Search cache files elapsed time 0.0 seconds
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.SearchCacheFilesOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/SearchCacheFilesOperation.cs:62)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DCFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/DCFSInitializeOperation.cs:89)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DBFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs:139)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/SearchCacheFilesOperation.cs Line: 62)
+
+Work threads : 800, IO threads : 200
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.VerifyCacheFilesOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/VerifyCacheFilesOperation.cs:56)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DCFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/DCFSInitializeOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DBFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs:139)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/VerifyCacheFilesOperation.cs Line: 56)
+
+Verify max concurrency : 200
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.VerifyCacheFilesOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/VerifyCacheFilesOperation.cs:63)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DCFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/DCFSInitializeOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DBFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs:139)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/VerifyCacheFilesOperation.cs Line: 63)
+
+Verify cache files elapsed time 0.0 seconds
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.VerifyCacheFilesOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/VerifyCacheFilesOperation.cs:88)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DCFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/DCFSInitializeOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DBFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs:139)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/internal/VerifyCacheFilesOperation.cs Line: 88)
+
+Package 'Test1' 'DefaultUnpackFileSystem' cached files count : 0
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.DCFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/DCFSInitializeOperation.cs:114)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.DBFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs:139)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultCacheFileSystem/Operation/DCFSInitializeOperation.cs Line: 114)
+
+Package 'Test1' buildin catalog files count : 30
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+YooAsset.YooLogger:Log (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:32)
+YooAsset.DBFSInitializeOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs:202)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.InitializationOperation:InternalUpdate () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/Operation/InitializationOperation.cs:106)
+YooAsset.AsyncOperationBase:UpdateOperation () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/AsyncOperationBase.cs:178)
+YooAsset.OperationSystem:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/OperationSystem/OperationSystem.cs:108)
+YooAsset.YooAssets:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssets.cs:96)
+YooAsset.YooAssetsDriver:Update () (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/YooAssetsDriver.cs:21)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/FileSystem/DefaultBuildinFileSystem/Operation/DBFSInitializeOperation.cs Line: 202)
+
+[16:29:05.573] [INFO] <color=#20C997>[Resource]</color> Package 初始化成功
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:136)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.573] [INFO] <color=#20C997>[Resource]</color> 当前模式 EditorSimulateMode，正在加载本地清单...
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:160)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.619] [INFO] <color=#20C997>[Resource]</color> 本地清单加载成功，版本号: 2026-03-07-138
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:178)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.619] [INFO] <color=#20C997>[Resource]</color> 初始化完成，资源系统就绪
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.ResourceManager/<InitializeAsync>d__10:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:184)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.619] [INFO] <color=#4DABF7>[GameRoot]</color> [4/9] Assets ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:120)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.619] [INFO] <color=#4DABF7>[GameRoot]</color> [4.5/9] SkillEditor AssetLoader Injected ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:123)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+Failed to mapping location to asset path : Assets/Configs/zzz_tbcharacterbase.json
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+YooAsset.YooLogger:Warning (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:47)
+YooAsset.PackageManifest:ConvertLocationToAssetInfoMapping (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/PackageManifest.cs:357)
+YooAsset.PackageManifest:ConvertLocationToAssetInfo (string,System.Type) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/PackageManifest.cs:326)
+YooAsset.ResourcePackage:ConvertLocationToAssetInfo (string,System.Type) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:1148)
+YooAsset.ResourcePackage:LoadAssetSync<UnityEngine.TextAsset> (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:655)
+Game.Framework.ResourceManager:LoadAsset<UnityEngine.TextAsset> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:257)
+Game.GamePlay.ConfigManager:LoadConfigJson (string) (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:85)
+cfg.Tables:.ctor (System.Func`2<string, SimpleJSON.JSONNode>) (at D:/Unity/ZZZ/Assets/GameClient/Generate/Luban/Config/Tables.cs:40)
+Game.GamePlay.ConfigManager/<InitializeAsync>d__4:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:34)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Game.GamePlay.ConfigManager/<InitializeAsync>d__4> (Game.GamePlay.ConfigManager/<InitializeAsync>d__4&)
+Game.GamePlay.ConfigManager:InitializeAsync ()
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:126)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs Line: 47)
+
+Failed to load asset ! The location is invalid : Assets/Configs/zzz_tbcharacterbase.json
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+YooAsset.YooLogger:Error (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:62)
+YooAsset.ResourceManager:LoadAssetAsync (YooAsset.AssetInfo,uint) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourceManager/ResourceManager.cs:173)
+YooAsset.ResourcePackage:LoadAssetInternal (YooAsset.AssetInfo,bool,uint) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:739)
+YooAsset.ResourcePackage:LoadAssetSync<UnityEngine.TextAsset> (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:656)
+Game.Framework.ResourceManager:LoadAsset<UnityEngine.TextAsset> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:257)
+Game.GamePlay.ConfigManager:LoadConfigJson (string) (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:85)
+cfg.Tables:.ctor (System.Func`2<string, SimpleJSON.JSONNode>) (at D:/Unity/ZZZ/Assets/GameClient/Generate/Luban/Config/Tables.cs:40)
+Game.GamePlay.ConfigManager/<InitializeAsync>d__4:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:34)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Game.GamePlay.ConfigManager/<InitializeAsync>d__4> (Game.GamePlay.ConfigManager/<InitializeAsync>d__4&)
+Game.GamePlay.ConfigManager:InitializeAsync ()
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:126)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs Line: 62)
+
+[16:29:05.628] [ERROR] <color=#20C997>[Resource]</color> 同步加载失败: Assets/Configs/zzz_tbcharacterbase.json
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:33)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Error (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:184)
+Game.Framework.ResourceManager:LoadAsset<UnityEngine.TextAsset> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:260)
+Game.GamePlay.ConfigManager:LoadConfigJson (string) (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:85)
+cfg.Tables:.ctor (System.Func`2<string, SimpleJSON.JSONNode>) (at D:/Unity/ZZZ/Assets/GameClient/Generate/Luban/Config/Tables.cs:40)
+Game.GamePlay.ConfigManager/<InitializeAsync>d__4:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:34)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Game.GamePlay.ConfigManager/<InitializeAsync>d__4> (Game.GamePlay.ConfigManager/<InitializeAsync>d__4&)
+Game.GamePlay.ConfigManager:InitializeAsync ()
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:126)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 33)
+
+[16:29:05.629] [ERROR] <color=#38D9A9>[Config]</color> 找不到配置文件: zzz_tbcharacterbase
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:33)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Error (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:184)
+Game.GamePlay.ConfigManager:LoadConfigJson (string) (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:88)
+cfg.Tables:.ctor (System.Func`2<string, SimpleJSON.JSONNode>) (at D:/Unity/ZZZ/Assets/GameClient/Generate/Luban/Config/Tables.cs:40)
+Game.GamePlay.ConfigManager/<InitializeAsync>d__4:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Config/Global/ConfigManager.cs:34)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<Game.GamePlay.ConfigManager/<InitializeAsync>d__4> (Game.GamePlay.ConfigManager/<InitializeAsync>d__4&)
+Game.GamePlay.ConfigManager:InitializeAsync ()
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:126)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 33)
+
+[16:29:05.634] [INFO] <color=#4DABF7>[GameRoot]</color> [5/9] Config ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:131)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.639] [INFO] <color=#4DABF7>[GameRoot]</color> [6/9] Lua ... (TODO: XLua)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:134)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.642] [INFO] <color=#4DABF7>[GameRoot]</color> [7/9] System Audio ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:137)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.642] [INFO] <color=#0CA678>[Scene]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.SceneManager:Initialize (UnityEngine.MonoBehaviour) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Scene/SceneManager.cs:46)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:139)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.642] [INFO] <color=#4DABF7>[GameRoot]</color> [8/10] Scene ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:140)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.642] [INFO] <color=#FCC419>[Input]</color> 初始化完成
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.GamePlay.InputManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Input/InputManager.cs:18)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:142)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.642] [INFO] <color=#4DABF7>[GameRoot]</color> [9/11] Input ... OK
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:143)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.643] [INFO] <color=#DA77F2>[Camera]</color> Initialized.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.GameCameraManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Camera/GameCameraManager.cs:29)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:145)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.646] [INFO] <color=#FF6B6B>[Combat]</color> [CrossFlashManager] Initialized successfully.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Presentation.VFX.CrossFlash.CrossFlashManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/VFX/CrossFlash/CrossFlashManager.cs:49)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:147)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:05.650] [INFO] <color=#FD7E14>[Team]</color> Initialized.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.GamePlay.TeamManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Team/TeamManager.cs:122)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:149)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+Failed to mapping location to asset path : Assets/Resources/Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel.prefab
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+YooAsset.YooLogger:Warning (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:47)
+YooAsset.PackageManifest:ConvertLocationToAssetInfoMapping (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/PackageManifest.cs:357)
+YooAsset.PackageManifest:ConvertLocationToAssetInfo (string,System.Type) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/PackageManifest.cs:326)
+YooAsset.ResourcePackage:ConvertLocationToAssetInfo (string,System.Type) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:1148)
+YooAsset.ResourcePackage:LoadAssetSync<UnityEngine.GameObject> (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:655)
+Game.Framework.ResourceManager:LoadAsset<UnityEngine.GameObject> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:257)
+Game.UI.MonsterStatusUIManager:LoadPrefab () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus/MonsterStatusUIManager.cs:117)
+Game.UI.MonsterStatusUIManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus/MonsterStatusUIManager.cs:54)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:151)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs Line: 47)
+
+Failed to load asset ! The location is invalid : Assets/Resources/Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel.prefab
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+YooAsset.YooLogger:Error (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:62)
+YooAsset.ResourceManager:LoadAssetAsync (YooAsset.AssetInfo,uint) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourceManager/ResourceManager.cs:173)
+YooAsset.ResourcePackage:LoadAssetInternal (YooAsset.AssetInfo,bool,uint) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:739)
+YooAsset.ResourcePackage:LoadAssetSync<UnityEngine.GameObject> (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:656)
+Game.Framework.ResourceManager:LoadAsset<UnityEngine.GameObject> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:257)
+Game.UI.MonsterStatusUIManager:LoadPrefab () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus/MonsterStatusUIManager.cs:117)
+Game.UI.MonsterStatusUIManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus/MonsterStatusUIManager.cs:54)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:151)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs Line: 62)
+
+[16:29:05.652] [ERROR] <color=#20C997>[Resource]</color> 同步加载失败: Assets/Resources/Prefab/UI/PanelView/MonsterStatus/MonsterStatusPanel.prefab
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:33)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Error (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:184)
+Game.Framework.ResourceManager:LoadAsset<UnityEngine.GameObject> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:260)
+Game.UI.MonsterStatusUIManager:LoadPrefab () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus/MonsterStatusUIManager.cs:117)
+Game.UI.MonsterStatusUIManager:Initialize () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/MonsterStatus/MonsterStatusUIManager.cs:54)
+Game.App.Test_Character/<InitializeSequence>d__17:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:151)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 33)
+
+[16:29:06.158] [INFO] <color=#51CF66>[Player]</color> Requesting CharacterManager to spawn controllable role or party...
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.App.Test_Character/<SpawnRoutine>d__16:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:67)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:06.296] [INFO] <color=#DA77F2>[Camera]</color> Camera target set to: Avatar_Female_Size02_Ellen(Clone)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.Framework.GameCameraManager:SetTarget (UnityEngine.Transform) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Camera/GameCameraManager.cs:65)
+Game.GamePlay.TeamManager:ActivatePartyMember (Game.GamePlay.PartyMember,UnityEngine.Vector3,UnityEngine.Quaternion,bool) (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Team/TeamManager.cs:484)
+Game.GamePlay.TeamManager/<InitializePartyAsync>d__41:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Team/TeamManager.cs:371)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Game.GamePlay.RoleEntity>:Start<Game.GamePlay.TeamManager/<InitializePartyAsync>d__41> (Game.GamePlay.TeamManager/<InitializePartyAsync>d__41&)
+Game.GamePlay.TeamManager:InitializePartyAsync (System.Collections.Generic.IReadOnlyList`1<Game.GamePlay.CharacterConfigAsset>,int,UnityEngine.Vector3,UnityEngine.Quaternion,Game.GamePlay.TeamConfigAsset)
+Game.GamePlay.TeamManager/<InitializePartyAsync>d__37:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/1_GamePlay/Team/TeamManager.cs:181)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Game.GamePlay.RoleEntity>:Start<Game.GamePlay.TeamManager/<InitializePartyAsync>d__37> (Game.GamePlay.TeamManager/<InitializePartyAsync>d__37&)
+Game.GamePlay.TeamManager:InitializePartyAsync (Game.GamePlay.TeamConfigAsset,UnityEngine.Vector3,UnityEngine.Quaternion)
+Game.App.Test_Character/<SpawnRoutine>d__16:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:68)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:06.301] [INFO] <color=#FFD43B>[UI]</color> 加载面板: StatusPanelModule (Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:303)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.UI.UIManager:Open (System.Type,object) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:151)
+Game.UI.UIManager:Open<Game.UI.StatusPanelModule> (object) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:89)
+Game.App.Test_Character/<SpawnRoutine>d__16:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:94)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:06.303] [INFO] <color=#FFD43B>[UI]</color> 加载面板: SkillBtnModule (Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:303)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at E:/unity-git/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+Game.UI.UIManager:Open (System.Type,object) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:151)
+Game.UI.UIManager:Open<Game.UI.SkillBtnModule> (object) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:89)
+Game.App.Test_Character/<SpawnRoutine>d__16:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/App/Test_Character.cs:95)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:06.333] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/RoleStatus/StatusPanel.prefab</color>
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:326)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:06.364] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: StatusPanelModule
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:405)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+[16:29:06.405] [INFO] <color=#FFD43B>[UI]</color> <color=orange>原生/降级加载面板: Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab</color>
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:326)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+
+Failed to mapping location to asset path : Assets/Resources/Settings/UIGlobalSettingSO.asset
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+YooAsset.YooLogger:Warning (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:47)
+YooAsset.PackageManifest:ConvertLocationToAssetInfoMapping (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/PackageManifest.cs:357)
+YooAsset.PackageManifest:ConvertLocationToAssetInfo (string,System.Type) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/PackageManifest.cs:326)
+YooAsset.ResourcePackage:ConvertLocationToAssetInfo (string,System.Type) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:1148)
+YooAsset.ResourcePackage:LoadAssetSync<Game.UI.UIGlobalSettingAsset> (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:655)
+Game.Framework.ResourceManager:LoadAsset<Game.UI.UIGlobalSettingAsset> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:257)
+Game.UI.UIManager:get_Settings () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:47)
+Game.UI.SkillBtnModule:OnCreate () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/SkillKey/SkillBtnModule.cs:29)
+Game.UI.UIModuleBase:Internal_Create (Game.UI.UIView) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIModule.cs:33)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:382)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs Line: 47)
+
+Failed to load asset ! The location is invalid : Assets/Resources/Settings/UIGlobalSettingSO.asset
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+YooAsset.YooLogger:Error (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs:62)
+YooAsset.ResourceManager:LoadAssetAsync (YooAsset.AssetInfo,uint) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourceManager/ResourceManager.cs:173)
+YooAsset.ResourcePackage:LoadAssetInternal (YooAsset.AssetInfo,bool,uint) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:739)
+YooAsset.ResourcePackage:LoadAssetSync<Game.UI.UIGlobalSettingAsset> (string) (at ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/ResourcePackage/ResourcePackage.cs:656)
+Game.Framework.ResourceManager:LoadAsset<Game.UI.UIGlobalSettingAsset> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:257)
+Game.UI.UIManager:get_Settings () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:47)
+Game.UI.SkillBtnModule:OnCreate () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/SkillKey/SkillBtnModule.cs:29)
+Game.UI.UIModuleBase:Internal_Create (Game.UI.UIView) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIModule.cs:33)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:382)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: ./Library/PackageCache/com.tuyoogame.yooasset@2.3.17/Runtime/Utility/YooLogger.cs Line: 62)
+
+[16:29:06.426] [ERROR] <color=#20C997>[Resource]</color> 同步加载失败: Assets/Resources/Settings/UIGlobalSettingSO.asset
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogError (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:33)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Error (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:184)
+Game.Framework.ResourceManager:LoadAsset<Game.UI.UIGlobalSettingAsset> (string) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Resource/ResourceManager.cs:260)
+Game.UI.UIManager:get_Settings () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:47)
+Game.UI.SkillBtnModule:OnCreate () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Modules/SkillKey/SkillBtnModule.cs:29)
+Game.UI.UIModuleBase:Internal_Create (Game.UI.UIView) (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIModule.cs:33)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:382)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 33)
+
+[16:29:06.437] [INFO] <color=#FFD43B>[UI]</color> 面板已打开: SkillBtnModule
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at E:/unity-git/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Game.Framework.UnityLogHandler:Handle (Game.Framework.LogEntry&) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs:24)
+Game.Framework.UnityLogHandler:Game.Framework.ILogHandler.Handle (Game.Framework.LogEntry modreq(System.Runtime.InteropServices.InAttribute)&)
+Game.Framework.GLog:LogInternal (Game.Framework.LogLevel,string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:234)
+Game.Framework.GLog:Info (string,string,string,int) (at D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/GLog.cs:166)
+Game.UI.UIManager/<OpenRoutine>d__26:MoveNext () (at D:/Unity/ZZZ/Assets/GameClient/2_Presentation/UI/Core/UIManager.cs:405)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at E:/unity-git/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: D:/Unity/ZZZ/Assets/GameClient/0_Framework/Logger/Handlers/UnityLogHandler.cs Line: 24)
+

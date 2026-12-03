@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: EventOnlySource
+  m_EditorClassIdentifier: 
+  ID: 0
+  Name: Event Only Source
+  actionTimelineSO: {fileID: 11400000, guid: 255470651426474fb8d55acb58d8677a, type: 2}
+  Routes:
+  - Targets:
+    - rid: 9001
+    - rid: 6293807264573423635
+    - rid: 9002
+    Priority: 0
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 6293807264573423641
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  _transitionTable:
+    _items: []
+  RouteSets: []
+  InheritMode: 0
+  CompleteMode: 0
+  CompleteAction: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001
+      type: {class: EventRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RouteExecuteEvent: {fileID: 11400000, guid: ad4f973929674efd99be4b1423f9ce85,
+          type: 2}
+        _executeCountLimit: 1
+    - rid: 9002
+      type: {class: EventRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RouteExecuteEvent: {fileID: 11400000, guid: 92994b9dea4a4c8fb828a8298066f104,
+          type: 2}
+        _executeCountLimit: 1
+    - rid: 6293807264573423635
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 0}
+    - rid: 6293807264573423641
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 0}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6293807264573423644
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6293807264573423644
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute

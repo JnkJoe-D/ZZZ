@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc907aef54d1b934298be1107be47939, type: 3}
+  m_Name: EllenHitReactionConfig
+  m_EditorClassIdentifier: 
+  reactionEntries:
+  - reactionType: 20
+    turnaroundPolicy: 0
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 11400000, guid: 8beae5502d846e34c8ce4467afbacf20,
+      type: 2}
+    backAction: {fileID: 11400000, guid: ca3032cb0ea3e4940b3ec7b309156952, type: 2}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
+  - reactionType: 30
+    turnaroundPolicy: 0
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 11400000, guid: dd3ac25a70050b146a947e294d90252d,
+      type: 2}
+    backAction: {fileID: 11400000, guid: 90f35a74b259e2745a3ceee72368c50c, type: 2}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
+  - reactionType: 50
+    turnaroundPolicy: 0
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 0}
+    backAction: {fileID: 0}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 30
+  - reactionType: 10
+    turnaroundPolicy: 2
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 0}
+    backAction: {fileID: 0}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
+  - reactionType: 40
+    turnaroundPolicy: 2
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 0}
+    backAction: {fileID: 0}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
+  knockbackForce: 0
+  launchForce: 0
+  superArmorThreshold: 0
+  defaultHitStunDuration: 0.5

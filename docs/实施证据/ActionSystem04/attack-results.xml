@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="23" result="Failed(Child)" total="23" passed="21" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 11:00:46Z" end-time="2026-10-14 11:00:47Z" duration="1.0471712">
+  <test-suite type="TestSuite" id="1000" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="302" result="Failed" site="Child" start-time="2026-10-14 11:00:46Z" end-time="2026-10-14 11:00:47Z" duration="1.047171" total="23" passed="21" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1349" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="302" result="Failed" site="Child" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.271079" total="23" passed="21" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1354" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="93" result="Failed" site="Child" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.256142" total="23" passed="21" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1355" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="93" result="Failed" site="Child" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.251361" total="23" passed="21" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1142" name="ActionAttackTests" fullname="ATEditor.Test.ActionAttackTests" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.242632" total="23" passed="21" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1167" name="AttackSampleReloadsAndRunsWithoutZZZServices" fullname="ATEditor.Test.ActionAttackTests.AttackSampleReloadsAndRunsWithoutZZZServices" methodname="AttackSampleReloadsAndRunsWithoutZZZServices" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1181113101" result="Failed" start-time="2026-10-14 11:00:39Z" end-time="2026-10-14 11:00:41Z" duration="1.290712" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[  Expected: 2
+  But was:  1
+]]></message>
+                <stack-trace><![CDATA[at ATEditor.Test.ActionAttackTests.AttackSampleReloadsAndRunsWithoutZZZServices () [0x000ab] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Test\Editor\Hosting\ActionAttackTests.cs:327
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1143" name="CompoundTargetsUseOneBudgetAndSceneSiblingsAreNotSelf" fullname="ATEditor.Test.ActionAttackTests.CompoundTargetsUseOneBudgetAndSceneSiblingsAreNotSelf" methodname="CompoundTargetsUseOneBudgetAndSceneSiblingsAreNotSelf" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="22041428" result="Passed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:41Z" duration="0.011439" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1150" name="DistinctTargetBudgetAllowsKnownTargetRepeatsButNotNewTargets" fullname="ATEditor.Test.ActionAttackTests.DistinctTargetBudgetAllowsKnownTargetRepeatsButNotNewTargets" methodname="DistinctTargetBudgetAllowsKnownTargetRepeatsButNotNewTargets" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1162535051" result="Passed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:41Z" duration="0.002377" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1164" name="ExternalObservationHandlerReplacesDefaultEventAndBindsZZZEffectsExplicitly" fullname="ATEditor.Test.ActionAttackTests.ExternalObservationHandlerReplacesDefaultEventAndBindsZZZEffectsExplicitly" methodname="ExternalObservationHandlerReplacesDefaultEventAndBindsZZZEffectsExplicitly" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1327393150" result="Passed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:41Z" duration="0.015936" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1158" name="FrozenPoseRemainsAtEntryWhileFollowingPoseMoves" fullname="ATEditor.Test.ActionAttackTests.FrozenPoseRemainsAtEntryWhileFollowingPoseMoves" methodname="FrozenPoseRemainsAtEntryWhileFollowingPoseMoves" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1237547924" result="Passed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:41Z" duration="0.001700" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1160" name="LargeDirectorTickSamplesAfterMovementRegardlessOfTrackOrder" fullname="ATEditor.Test.ActionAttackTests.LargeDirectorTickSamplesAfterMovementRegardlessOfTrackOrder" methodname="LargeDirectorTickSamplesAfterMovementRegardlessOfTrackOrder" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1192347666" result="Failed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:41Z" duration="0.006578" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[  Expected: 4
+  But was:  1
+]]></message>
+                <stack-trace><![CDATA[at ATEditor.Test.ActionAttackTests.LargeDirectorTickSamplesAfterMovementRegardlessOfTrackOrder () [0x000e7] in D:\Unity\ZZZ\Assets\GameClient\Dependencies\ATEditor\Test\Editor\Hosting\ActionAttackTests.cs:210
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1165" name="LegacyHitClipSeekDoesNotInvokeCombatOrRewriteEffectBindings" fullname="ATEditor.Test.ActionAttackTests.LegacyHitClipSeekDoesNotInvokeCombatOrRewriteEffectBindings" methodname="LegacyHitClipSeekDoesNotInvokeCombatOrRewriteEffectBindings" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1990557766" result="Passed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:41Z" duration="0.050393" asserts="0">
+              <properties />
+              <output><![CDATA[[19:00:41.101] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.6, dt=0, processes=1
+]]></output>
+            </test-case>
+            <test-case id="1145" name="MoreThanSixtyFourCollidersAreNotSilentlyTruncated" fullname="ATEditor.Test.ActionAttackTests.MoreThanSixtyFourCollidersAreNotSilentlyTruncated" methodname="MoreThanSixtyFourCollidersAreNotSilentlyTruncated" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1017791279" result="Passed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:41Z" duration="0.006962" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1166" name="NativePlayModeDetectsMovedTargetsAndReleasesOnDisable" fullname="ATEditor.Test.ActionAttackTests.NativePlayModeDetectsMovedTargetsAndReleasesOnDisable" methodname="NativePlayModeDetectsMovedTargetsAndReleasesOnDisable" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="2001086029" result="Passed" start-time="2026-10-14 11:00:41Z" end-time="2026-10-14 11:00:47Z" duration="6.450300" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1149" name="RepeatPolicyUsesActionTimeAndCannotRepeatASample" fullname="ATEditor.Test.ActionAttackTests.RepeatPolicyUsesActionTimeAndCannotRepeatASample" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.009329" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1146" name="RepeatPolicyUsesActionTimeAndCannotRepeatASample(OncePerWindow,1)" fullname="ATEditor.Test.ActionAttackTests.RepeatPolicyUsesActionTimeAndCannotRepeatASample(OncePerWindow,1)" methodname="RepeatPolicyUsesActionTimeAndCannotRepeatASample" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1365291291" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.003591" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1147" name="RepeatPolicyUsesActionTimeAndCannotRepeatASample(OncePerSample,3)" fullname="ATEditor.Test.ActionAttackTests.RepeatPolicyUsesActionTimeAndCannotRepeatASample(OncePerSample,3)" methodname="RepeatPolicyUsesActionTimeAndCannotRepeatASample" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="433399454" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.001170" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1148" name="RepeatPolicyUsesActionTimeAndCannotRepeatASample(Cooldown,2)" fullname="ATEditor.Test.ActionAttackTests.RepeatPolicyUsesActionTimeAndCannotRepeatASample(Cooldown,2)" methodname="RepeatPolicyUsesActionTimeAndCannotRepeatASample" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1726223079" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.000752" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1162" name="ReplayAndLoopHaveUnambiguousPlaybackAndWindowIdentity" fullname="ATEditor.Test.ActionAttackTests.ReplayAndLoopHaveUnambiguousPlaybackAndWindowIdentity" methodname="ReplayAndLoopHaveUnambiguousPlaybackAndWindowIdentity" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1918497831" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.005473" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1144" name="ResolverFiltersBeforeQuotaAndDoesNotRequireGameplayTypes" fullname="ATEditor.Test.ActionAttackTests.ResolverFiltersBeforeQuotaAndDoesNotRequireGameplayTypes" methodname="ResolverFiltersBeforeQuotaAndDoesNotRequireGameplayTypes" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="167827917" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.000974" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1159" name="SamplesAreStableSnapshotsAndWindowsDoNotShareMutableBuffers" fullname="ATEditor.Test.ActionAttackTests.SamplesAreStableSnapshotsAndWindowsDoNotShareMutableBuffers" methodname="SamplesAreStableSnapshotsAndWindowsDoNotShareMutableBuffers" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="555696701" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.001172" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1161" name="SeekDoesNotAttackAndResumeDoesNotReplayHistoricalSamples" fullname="ATEditor.Test.ActionAttackTests.SeekDoesNotAttackAndResumeDoesNotReplayHistoricalSamples" methodname="SeekDoesNotAttackAndResumeDoesNotReplayHistoricalSamples" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="376570701" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.004719" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1156" name="ShapesAcceptInsideAndRejectOutsideTargets" fullname="ATEditor.Test.ActionAttackTests.ShapesAcceptInsideAndRejectOutsideTargets" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.009723" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1151" name="ShapesAcceptInsideAndRejectOutsideTargets(Sphere)" fullname="ATEditor.Test.ActionAttackTests.ShapesAcceptInsideAndRejectOutsideTargets(Sphere)" methodname="ShapesAcceptInsideAndRejectOutsideTargets" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="783464862" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.001450" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1152" name="ShapesAcceptInsideAndRejectOutsideTargets(Box)" fullname="ATEditor.Test.ActionAttackTests.ShapesAcceptInsideAndRejectOutsideTargets(Box)" methodname="ShapesAcceptInsideAndRejectOutsideTargets" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1841832205" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.000924" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1153" name="ShapesAcceptInsideAndRejectOutsideTargets(Capsule)" fullname="ATEditor.Test.ActionAttackTests.ShapesAcceptInsideAndRejectOutsideTargets(Capsule)" methodname="ShapesAcceptInsideAndRejectOutsideTargets" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="974435076" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.000727" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1154" name="ShapesAcceptInsideAndRejectOutsideTargets(Sector)" fullname="ATEditor.Test.ActionAttackTests.ShapesAcceptInsideAndRejectOutsideTargets(Sector)" methodname="ShapesAcceptInsideAndRejectOutsideTargets" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="383012320" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.001790" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1155" name="ShapesAcceptInsideAndRejectOutsideTargets(Ring)" fullname="ATEditor.Test.ActionAttackTests.ShapesAcceptInsideAndRejectOutsideTargets(Ring)" methodname="ShapesAcceptInsideAndRejectOutsideTargets" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="571587048" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.001178" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1163" name="StopFromObservationCancelsRemainingNotifications" fullname="ATEditor.Test.ActionAttackTests.StopFromObservationCancelsRemainingNotifications" methodname="StopFromObservationCancelsRemainingNotifications" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1883955700" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.001272" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1157" name="TriggerPolicyIsExplicitAndDoesNotDependOnGlobalSetting" fullname="ATEditor.Test.ActionAttackTests.TriggerPolicyIsExplicitAndDoesNotDependOnGlobalSetting" methodname="TriggerPolicyIsExplicitAndDoesNotDependOnGlobalSetting" classname="ATEditor.Test.ActionAttackTests" runstate="Runnable" seed="1158445055" result="Passed" start-time="2026-10-14 11:00:47Z" end-time="2026-10-14 11:00:47Z" duration="0.000699" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

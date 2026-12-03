@@ -1,0 +1,982 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="241" result="Passed" total="241" passed="241" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:10Z" duration="2.2569308">
+  <test-suite type="TestSuite" id="1300" name="ZZZ" fullname="ZZZ" runstate="Runnable" testcasecount="241" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:10Z" duration="2.256931" total="241" passed="241" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1580" name="Assembly-CSharp-Editor.dll" fullname="D:/Unity/ZZZ/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="241" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:10Z" duration="2.240176" total="241" passed="241" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20864" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1585" name="ATEditor" fullname="ATEditor" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.388434" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1586" name="Test" fullname="ATEditor.Test" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.385062" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1457" name="ActionRunnerConcurrencyTests" fullname="ATEditor.Test.ActionRunnerConcurrencyTests" classname="ATEditor.Test.ActionRunnerConcurrencyTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.147279" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1462" name="Event_DispatchOrder_StartTickComplete" fullname="ATEditor.Test.ActionRunnerConcurrencyTests.Event_DispatchOrder_StartTickComplete" methodname="Event_DispatchOrder_StartTickComplete" classname="ATEditor.Test.ActionRunnerConcurrencyTests" runstate="Runnable" seed="1521605204" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.067156" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1458" name="Loop_OvershootCompensation_MaintainsTemporalContinuity" fullname="ATEditor.Test.ActionRunnerConcurrencyTests.Loop_OvershootCompensation_MaintainsTemporalContinuity" methodname="Loop_OvershootCompensation_MaintainsTemporalContinuity" classname="ATEditor.Test.ActionRunnerConcurrencyTests" runstate="Runnable" seed="369223823" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.021703" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1459" name="Reentrancy_PlayNewActionInsideOnEnter_SafeBreak" fullname="ATEditor.Test.ActionRunnerConcurrencyTests.Reentrancy_PlayNewActionInsideOnEnter_SafeBreak" methodname="Reentrancy_PlayNewActionInsideOnEnter_SafeBreak" classname="ATEditor.Test.ActionRunnerConcurrencyTests" runstate="Runnable" seed="754695526" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.012582" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1460" name="Reentrancy_StopInsideOnUpdate_SafeBreak" fullname="ATEditor.Test.ActionRunnerConcurrencyTests.Reentrancy_StopInsideOnUpdate_SafeBreak" methodname="Reentrancy_StopInsideOnUpdate_SafeBreak" classname="ATEditor.Test.ActionRunnerConcurrencyTests" runstate="Runnable" seed="1871147801" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.009176" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1461" name="Seek_TriggeredInsideTick_PendingUntilTickEnd" fullname="ATEditor.Test.ActionRunnerConcurrencyTests.Seek_TriggeredInsideTick_PendingUntilTickEnd" methodname="Seek_TriggeredInsideTick_PendingUntilTickEnd" classname="ATEditor.Test.ActionRunnerConcurrencyTests" runstate="Runnable" seed="597146456" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.021266" asserts="0">
+              <properties />
+              <output><![CDATA[[16:10:08.216] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.8, dt=0.02, processes=2
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1463" name="ActionRunnerTickEdgeTests" fullname="ATEditor.Test.ActionRunnerTickEdgeTests" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.081553" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1470" name="Tick_AdjacentClips_ExitsPrecedeEnters_AndNoOverlap" fullname="ATEditor.Test.ActionRunnerTickEdgeTests.Tick_AdjacentClips_ExitsPrecedeEnters_AndNoOverlap" methodname="Tick_AdjacentClips_ExitsPrecedeEnters_AndNoOverlap" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" seed="1323661105" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.011072" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1465" name="Tick_CrossingEndTime_ForcesTerminalClampUpdate" fullname="ATEditor.Test.ActionRunnerTickEdgeTests.Tick_CrossingEndTime_ForcesTerminalClampUpdate" methodname="Tick_CrossingEndTime_ForcesTerminalClampUpdate" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" seed="679811137" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.013013" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1469" name="Tick_EmptyTimeline_NoException" fullname="ATEditor.Test.ActionRunnerTickEdgeTests.Tick_EmptyTimeline_NoException" methodname="Tick_EmptyTimeline_NoException" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" seed="780985484" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001456" asserts="0">
+              <properties />
+              <output><![CDATA[[16:10:08.258] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.1, dt=0.01, processes=0
+]]></output>
+            </test-case>
+            <test-case id="1466" name="Tick_LargeDelta_FrameSkipPenetration_DocumentsBehavior" fullname="ATEditor.Test.ActionRunnerTickEdgeTests.Tick_LargeDelta_FrameSkipPenetration_DocumentsBehavior" methodname="Tick_LargeDelta_FrameSkipPenetration_DocumentsBehavior" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" seed="2030357199" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.011546" asserts="0">
+              <properties />
+              <reason>
+                <message><![CDATA[大步长穿透行为判定完成：Triggered=False, EnterCount=0]]></message>
+              </reason>
+            </test-case>
+            <test-case id="1468" name="Tick_NegativeDelta_ReversePlayback_CorrectOrder" fullname="ATEditor.Test.ActionRunnerTickEdgeTests.Tick_NegativeDelta_ReversePlayback_CorrectOrder" methodname="Tick_NegativeDelta_ReversePlayback_CorrectOrder" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" seed="1586033732" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.009331" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1464" name="Tick_PlayWithStartTime_EntersMidwayImmediately" fullname="ATEditor.Test.ActionRunnerTickEdgeTests.Tick_PlayWithStartTime_EntersMidwayImmediately" methodname="Tick_PlayWithStartTime_EntersMidwayImmediately" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" seed="457956483" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.016084" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1467" name="Tick_ZeroDurationClip_BehaviorVerification" fullname="ATEditor.Test.ActionRunnerTickEdgeTests.Tick_ZeroDurationClip_BehaviorVerification" methodname="Tick_ZeroDurationClip_BehaviorVerification" classname="ATEditor.Test.ActionRunnerTickEdgeTests" runstate="Runnable" seed="992325899" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.012594" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1442" name="CameraTargetClipTests" fullname="ATEditor.Test.CameraTargetClipTests" classname="ATEditor.Test.CameraTargetClipTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.013825" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1444" name="CameraTargetClip_Clone_CreatesDeepCopy" fullname="ATEditor.Test.CameraTargetClipTests.CameraTargetClip_Clone_CreatesDeepCopy" methodname="CameraTargetClip_Clone_CreatesDeepCopy" classname="ATEditor.Test.CameraTargetClipTests" runstate="Runnable" seed="309105677" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.004743" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1443" name="CameraTargetClip_DefaultValues_AreConsistentWithSpec" fullname="ATEditor.Test.CameraTargetClipTests.CameraTargetClip_DefaultValues_AreConsistentWithSpec" methodname="CameraTargetClip_DefaultValues_AreConsistentWithSpec" classname="ATEditor.Test.CameraTargetClipTests" runstate="Runnable" seed="819038249" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000720" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1446" name="RuntimeCameraTargetProcess_OnExit_RespectsRestoreFlag" fullname="ATEditor.Test.CameraTargetClipTests.RuntimeCameraTargetProcess_OnExit_RespectsRestoreFlag" methodname="RuntimeCameraTargetProcess_OnExit_RespectsRestoreFlag" classname="ATEditor.Test.CameraTargetClipTests" runstate="Runnable" seed="1382454002" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002230" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1447" name="RuntimeCameraTargetProcess_OnStop_RespectsRestoreOnStop" fullname="ATEditor.Test.CameraTargetClipTests.RuntimeCameraTargetProcess_OnStop_RespectsRestoreOnStop" methodname="RuntimeCameraTargetProcess_OnStop_RespectsRestoreOnStop" classname="ATEditor.Test.CameraTargetClipTests" runstate="Runnable" seed="1105878946" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000657" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1445" name="RuntimeCameraTargetProcess_Update_CallsHandlerWithTargetAnchor" fullname="ATEditor.Test.CameraTargetClipTests.RuntimeCameraTargetProcess_Update_CallsHandlerWithTargetAnchor" methodname="RuntimeCameraTargetProcess_Update_CallsHandlerWithTargetAnchor" classname="ATEditor.Test.CameraTargetClipTests" runstate="Runnable" seed="1433955373" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001896" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1432" name="ProcessContextTests" fullname="ATEditor.Test.ProcessContextTests" classname="ATEditor.Test.ProcessContextTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.014655" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1435" name="Action_StartActions_ExecutedOnceOnly" fullname="ATEditor.Test.ProcessContextTests.Action_StartActions_ExecutedOnceOnly" methodname="Action_StartActions_ExecutedOnceOnly" classname="ATEditor.Test.ProcessContextTests" runstate="Runnable" seed="1800112208" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001541" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1434" name="Cleanup_DeduplicationByKey_ExecutesOnlyLatest" fullname="ATEditor.Test.ProcessContextTests.Cleanup_DeduplicationByKey_ExecutesOnlyLatest" methodname="Cleanup_DeduplicationByKey_ExecutesOnlyLatest" classname="ATEditor.Test.ProcessContextTests" runstate="Runnable" seed="388616517" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000918" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1437" name="LayerMask_StackManagement_PushesAndPopsCorrectly" fullname="ATEditor.Test.ProcessContextTests.LayerMask_StackManagement_PushesAndPopsCorrectly" methodname="LayerMask_StackManagement_PushesAndPopsCorrectly" classname="ATEditor.Test.ProcessContextTests" runstate="Runnable" seed="1177172647" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.004087" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1433" name="Service_LazyLoading_CachesOnFirstAccess" fullname="ATEditor.Test.ProcessContextTests.Service_LazyLoading_CachesOnFirstAccess" methodname="Service_LazyLoading_CachesOnFirstAccess" classname="ATEditor.Test.ProcessContextTests" runstate="Runnable" seed="376245892" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000756" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1436" name="Speed_PresentationPlaySpeed_EpsilonThreshold" fullname="ATEditor.Test.ProcessContextTests.Speed_PresentationPlaySpeed_EpsilonThreshold" methodname="Speed_PresentationPlaySpeed_EpsilonThreshold" classname="ATEditor.Test.ProcessContextTests" runstate="Runnable" seed="1276610050" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001061" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1438" name="ProcessFactoryPoolTests" fullname="ATEditor.Test.ProcessFactoryPoolTests" classname="ATEditor.Test.ProcessFactoryPoolTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.032050" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1439" name="Factory_BindingAttribute_DiscoversRegisteredProcesses" fullname="ATEditor.Test.ProcessFactoryPoolTests.Factory_BindingAttribute_DiscoversRegisteredProcesses" methodname="Factory_BindingAttribute_DiscoversRegisteredProcesses" classname="ATEditor.Test.ProcessFactoryPoolTests" runstate="Runnable" seed="1356698053" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.009612" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1441" name="Pool_ClearPools_DiscardsCachedInstances" fullname="ATEditor.Test.ProcessFactoryPoolTests.Pool_ClearPools_DiscardsCachedInstances" methodname="Pool_ClearPools_DiscardsCachedInstances" classname="ATEditor.Test.ProcessFactoryPoolTests" runstate="Runnable" seed="2108694631" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.008124" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1440" name="Pool_ReturnAndBorrow_CallsReset_ClearsPollution" fullname="ATEditor.Test.ProcessFactoryPoolTests.Pool_ReturnAndBorrow_CallsReset_ClearsPollution" methodname="Pool_ReturnAndBorrow_CallsReset_ClearsPollution" classname="ATEditor.Test.ProcessFactoryPoolTests" runstate="Runnable" seed="980434425" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.012703" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1448" name="ProcessLifecycleTests" fullname="ATEditor.Test.ProcessLifecycleTests" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.089615" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1452" name="Lifecycle_InactiveClip_InterruptedBeforeEnter" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_InactiveClip_InterruptedBeforeEnter" methodname="Lifecycle_InactiveClip_InterruptedBeforeEnter" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1429638392" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.017040" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1450" name="Lifecycle_Interrupt_StopOnly_NeverExit" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_Interrupt_StopOnly_NeverExit" methodname="Lifecycle_Interrupt_StopOnly_NeverExit" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1230699625" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.011704" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1449" name="Lifecycle_NaturalPlayback_ExitOnly_NeverStop" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_NaturalPlayback_ExitOnly_NeverStop" methodname="Lifecycle_NaturalPlayback_ExitOnly_NeverStop" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1258636895" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.008586" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1454" name="Lifecycle_PauseResume_OnlyActiveProcesses" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_PauseResume_OnlyActiveProcesses" methodname="Lifecycle_PauseResume_OnlyActiveProcesses" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1078705860" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.012821" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1456" name="Lifecycle_PhysicalDisable_ExecutesCleanups" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_PhysicalDisable_ExecutesCleanups" methodname="Lifecycle_PhysicalDisable_ExecutesCleanups" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1697515943" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.016766" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1453" name="Lifecycle_RewindSubscription_NaturalCleanupReturnsToBaseline" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_RewindSubscription_NaturalCleanupReturnsToBaseline" methodname="Lifecycle_RewindSubscription_NaturalCleanupReturnsToBaseline" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="350865814" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001308" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1455" name="Lifecycle_Seek_FourWayStateTransitions" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_Seek_FourWayStateTransitions" methodname="Lifecycle_Seek_FourWayStateTransitions" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="1051746559" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.010689" asserts="0">
+              <properties />
+              <output><![CDATA[[16:10:08.451] [INFO] <color=#ADB5BD>[ATEditor]</color> [SkillRunner] Seek called! targetTime=0.6, dt=0.02, processes=4
+]]></output>
+            </test-case>
+            <test-case id="1451" name="Lifecycle_Stop_StopOnly_NeverExit" fullname="ATEditor.Test.ProcessLifecycleTests.Lifecycle_Stop_StopOnly_NeverExit" methodname="Lifecycle_Stop_StopOnly_NeverExit" classname="ATEditor.Test.ProcessLifecycleTests" runstate="Runnable" seed="233883541" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.008091" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestSuite" id="1587" name="Game" fullname="Game" runstate="Runnable" testcasecount="96" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.487664" total="96" passed="96" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1588" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="96" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.486334" total="96" passed="96" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1595" name="ActionSystem" fullname="Game.Tests.ActionSystem" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.113202" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1511" name="ActionTransitionWorkbenchTests" fullname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" classname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.108758" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1516" name="CompleteAction_TransitionTarget_SupportsCustomExitTime" fullname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests.CompleteAction_TransitionTarget_SupportsCustomExitTime" methodname="CompleteAction_TransitionTarget_SupportsCustomExitTime" classname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" runstate="Runnable" seed="143467282" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.008537" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1514" name="TransitionTable_CRUD_WorksAsExpected" fullname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests.TransitionTable_CRUD_WorksAsExpected" methodname="TransitionTable_CRUD_WorksAsExpected" classname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" runstate="Runnable" seed="1609607182" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.005326" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1517" name="TransitionTable_StartTimeAndAliases_WorkAsExpected" fullname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests.TransitionTable_StartTimeAndAliases_WorkAsExpected" methodname="TransitionTable_StartTimeAndAliases_WorkAsExpected" classname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" runstate="Runnable" seed="285175724" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.005752" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1513" name="TransitionTopology_DuplicateRoutesToSameTarget_AggregatesMaxPriorityAndDeduplicates" fullname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests.TransitionTopology_DuplicateRoutesToSameTarget_AggregatesMaxPriorityAndDeduplicates" methodname="TransitionTopology_DuplicateRoutesToSameTarget_AggregatesMaxPriorityAndDeduplicates" classname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" runstate="Runnable" seed="2013950385" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.006657" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1512" name="TransitionTopology_OrderContract_FollowsPriorityThenLoopThenCompleteAction" fullname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests.TransitionTopology_OrderContract_FollowsPriorityThenLoopThenCompleteAction" methodname="TransitionTopology_OrderContract_FollowsPriorityThenLoopThenCompleteAction" classname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" runstate="Runnable" seed="1603189854" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.006898" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1515" name="WorkspaceService_GetAllWorkspaces_ReturnsConfiguredWorkspaces" fullname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests.WorkspaceService_GetAllWorkspaces_ReturnsConfiguredWorkspaces" methodname="WorkspaceService_GetAllWorkspaces_ReturnsConfiguredWorkspaces" classname="Game.Tests.ActionSystem.ActionTransitionWorkbenchTests" runstate="Runnable" seed="1049612018" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.071162" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1594" name="Architecture" fullname="Game.Tests.Architecture" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.034508" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1507" name="ArchitectureNamingRulesTest" fullname="Game.Tests.Architecture.ArchitectureNamingRulesTest" classname="Game.Tests.Architecture.ArchitectureNamingRulesTest" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.033455" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1508" name="Verify_ComponentSuffix_MustInheritMonoBehaviour" fullname="Game.Tests.Architecture.ArchitectureNamingRulesTest.Verify_ComponentSuffix_MustInheritMonoBehaviour" methodname="Verify_ComponentSuffix_MustInheritMonoBehaviour" classname="Game.Tests.Architecture.ArchitectureNamingRulesTest" runstate="Runnable" seed="820198293" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.007887" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1510" name="Verify_ControllerSuffix_MustNotInheritMonoBehaviour" fullname="Game.Tests.Architecture.ArchitectureNamingRulesTest.Verify_ControllerSuffix_MustNotInheritMonoBehaviour" methodname="Verify_ControllerSuffix_MustNotInheritMonoBehaviour" classname="Game.Tests.Architecture.ArchitectureNamingRulesTest" runstate="Runnable" seed="739320502" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.008070" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1509" name="Verify_ModuleSuffix_MustNotInheritMonoBehaviour" fullname="Game.Tests.Architecture.ArchitectureNamingRulesTest.Verify_ModuleSuffix_MustNotInheritMonoBehaviour" methodname="Verify_ModuleSuffix_MustNotInheritMonoBehaviour" classname="Game.Tests.Architecture.ArchitectureNamingRulesTest" runstate="Runnable" seed="688978351" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.012623" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1596" name="Combat" fullname="Game.Tests.Combat" runstate="Runnable" testcasecount="57" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.230624" total="57" passed="57" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1518" name="ActionRouteCombineAndTapConditionTests" fullname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests" classname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.024801" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1519" name="Test01_CommandRouteEvaluator_InputModifiers_AND_Logic" fullname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests.Test01_CommandRouteEvaluator_InputModifiers_AND_Logic" methodname="Test01_CommandRouteEvaluator_InputModifiers_AND_Logic" classname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests" runstate="Runnable" seed="810695666" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.014445" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1520" name="Test02_CommandRouteEvaluator_InputModifiers_OR_Logic" fullname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests.Test02_CommandRouteEvaluator_InputModifiers_OR_Logic" methodname="Test02_CommandRouteEvaluator_InputModifiers_OR_Logic" classname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests" runstate="Runnable" seed="700109307" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000702" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1521" name="Test03_KeyTapCountCondition_Evaluation" fullname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests.Test03_KeyTapCountCondition_Evaluation" methodname="Test03_KeyTapCountCondition_Evaluation" classname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests" runstate="Runnable" seed="1701171366" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001604" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1522" name="Test04_KeyInputConditionGroup_CompositeNesting" fullname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests.Test04_KeyInputConditionGroup_CompositeNesting" methodname="Test04_KeyInputConditionGroup_CompositeNesting" classname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests" runstate="Runnable" seed="1056349649" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001807" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1523" name="Test05_UserScenario_AutoTransition_NoRapidTap_OR_Hold" fullname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests.Test05_UserScenario_AutoTransition_NoRapidTap_OR_Hold" methodname="Test05_UserScenario_AutoTransition_NoRapidTap_OR_Hold" classname="Game.Tests.Combat.ActionRouteCombineAndTapConditionTests" runstate="Runnable" seed="2084031823" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001692" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1524" name="ActionRouteTargetsAndQuotaTests" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.017394" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1525" name="Test01_ActionRoute_TargetProperties_Action" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests.Test01_ActionRoute_TargetProperties_Action" methodname="Test01_ActionRoute_TargetProperties_Action" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" seed="1519222789" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002727" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1526" name="Test02_ActionRoute_TargetProperties_Event" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests.Test02_ActionRoute_TargetProperties_Event" methodname="Test02_ActionRoute_TargetProperties_Event" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" seed="960026310" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002036" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1527" name="Test03_RouteExecutionTracker_QuotaAndIsConsumed" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests.Test03_RouteExecutionTracker_QuotaAndIsConsumed" methodname="Test03_RouteExecutionTracker_QuotaAndIsConsumed" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" seed="1229547973" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003096" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1528" name="Test04_ActionRoute_Evaluate_ShortCircuitsWhenConsumed" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests.Test04_ActionRoute_Evaluate_ShortCircuitsWhenConsumed" methodname="Test04_ActionRoute_Evaluate_ShortCircuitsWhenConsumed" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" seed="1830854226" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001021" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1529" name="Test05_ActionRoute_MultiTargets_OrderAndConstraint" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests.Test05_ActionRoute_MultiTargets_OrderAndConstraint" methodname="Test05_ActionRoute_MultiTargets_OrderAndConstraint" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" seed="1803513887" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000626" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1530" name="Test06_ActionRoute_ActionTargetMustBeAtMostOne" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests.Test06_ActionRoute_ActionTargetMustBeAtMostOne" methodname="Test06_ActionRoute_ActionTargetMustBeAtMostOne" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" seed="1499232750" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000855" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1531" name="Test07_ActionRoute_PureEventRoute_IsValid" fullname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests.Test07_ActionRoute_PureEventRoute_IsValid" methodname="Test07_ActionRoute_PureEventRoute_IsValid" classname="Game.Tests.Combat.ActionRouteTargetsAndQuotaTests" runstate="Runnable" seed="840407155" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000728" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1532" name="ActionWindowRouteAndDomainTests" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.057493" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1533" name="Test01_WindowRouteTable_BucketingPartitioningCorrectness" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test01_WindowRouteTable_BucketingPartitioningCorrectness" methodname="Test01_WindowRouteTable_BucketingPartitioningCorrectness" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="1270049301" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.015769" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1534" name="Test02_AutoRouteWindow_CompletelyIsolatedFromInputWindows" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test02_AutoRouteWindow_CompletelyIsolatedFromInputWindows" methodname="Test02_AutoRouteWindow_CompletelyIsolatedFromInputWindows" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="1425701826" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001366" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1535" name="Test03_RouteInheritMode_ProjectsParentRoutesSafely" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test03_RouteInheritMode_ProjectsParentRoutesSafely" methodname="Test03_RouteInheritMode_ProjectsParentRoutesSafely" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="1211187234" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002532" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1536" name="Test04_ImmediateArbitrationTiming_MarksCandidateImmediately" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test04_ImmediateArbitrationTiming_MarksCandidateImmediately" methodname="Test04_ImmediateArbitrationTiming_MarksCandidateImmediately" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="612479083" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001413" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1537" name="Test05_ActionDomain_PolymorphicTransitions" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test05_ActionDomain_PolymorphicTransitions" methodname="Test05_ActionDomain_PolymorphicTransitions" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="889705669" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003064" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1538" name="Test06_MonsterEntity_PreservesPassiveDomainWithoutSideEffects" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test06_MonsterEntity_PreservesPassiveDomainWithoutSideEffects" methodname="Test06_MonsterEntity_PreservesPassiveDomainWithoutSideEffects" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="1432672725" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001123" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1539" name="Test07_NoActiveWindow_MustNeverRespondToInput" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test07_NoActiveWindow_MustNeverRespondToInput" methodname="Test07_NoActiveWindow_MustNeverRespondToInput" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="1960446606" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.012898" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.698] [WARN] <color=#FF922B>[Action]</color> ActionPlayer: Tried to play a null config or Missing TimelineAsset.
+]]></output>
+              </test-case>
+              <test-case id="1540" name="Test08_UnifiedOnInput_AutomaticallyResolvesImmediateRoutes" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test08_UnifiedOnInput_AutomaticallyResolvesImmediateRoutes" methodname="Test08_UnifiedOnInput_AutomaticallyResolvesImmediateRoutes" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="881552424" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.011170" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1541" name="Test09_PlayRootAction_CanExecuteWithoutWindows" fullname="Game.Tests.Combat.ActionWindowRouteAndDomainTests.Test09_PlayRootAction_CanExecuteWithoutWindows" methodname="Test09_PlayRootAction_CanExecuteWithoutWindows" classname="Game.Tests.Combat.ActionWindowRouteAndDomainTests" runstate="Runnable" seed="1869907157" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001568" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1542" name="MonsterStunAndActionControllerTests" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.054043" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1543" name="Test01_ActionController_PlayActionIsPrivate" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test01_ActionController_PlayActionIsPrivate" methodname="Test01_ActionController_PlayActionIsPrivate" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="1654945359" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001342" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1544" name="Test02_ActionController_RootActionPlaysSuccessfully" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test02_ActionController_RootActionPlaysSuccessfully" methodname="Test02_ActionController_RootActionPlaysSuccessfully" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="601035219" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000645" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1545" name="Test03_ActionAndInvincibleTriggerPipe_DispatchesParryAidEventsBasedOnDirectClash" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test03_ActionAndInvincibleTriggerPipe_DispatchesParryAidEventsBasedOnDirectClash" methodname="Test03_ActionAndInvincibleTriggerPipe_DispatchesParryAidEventsBasedOnDirectClash" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="468152504" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.009043" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.725] [INFO] <color=#FD7E14>[Team]</color> [Parry] 派发招架起手路由事件: ParryAidStart, StartTime=0.000s
+[16:10:08.726] [INFO] <color=#FD7E14>[Team]</color> 触发切入事件: ParryAid
+[16:10:08.726] [INFO] <color=#FD7E14>[Team]</color> [Parry] 派发招架起手路由事件: ParryAidStart, StartTime=0.000s
+[16:10:08.727] [INFO] <color=#FD7E14>[Team]</color> 触发切入事件: ParryAid
+]]></output>
+              </test-case>
+              <test-case id="1546" name="Test04_MonsterStunState_BrainCoordinatorLossSelfControlWhenDazeFull" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test04_MonsterStunState_BrainCoordinatorLossSelfControlWhenDazeFull" methodname="Test04_MonsterStunState_BrainCoordinatorLossSelfControlWhenDazeFull" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="1767842442" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.004806" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.732] [INFO] <color=#FF6B6B>[Combat]</color> [MonsterStunState] 怪物 TestMonster 进入失衡瘫痪状态，时长: 5.00s
+]]></output>
+              </test-case>
+              <test-case id="1547" name="Test05_MonsterStunState_ImmuneToNormalHitStunInterruption" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test05_MonsterStunState_ImmuneToNormalHitStunInterruption" methodname="Test05_MonsterStunState_ImmuneToNormalHitStunInterruption" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="716102883" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003167" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.734] [INFO] <color=#FF6B6B>[Combat]</color> [MonsterStunState] 怪物 TestMonster 进入失衡瘫痪状态，时长: 5.00s
+]]></output>
+              </test-case>
+              <test-case id="1548" name="Test06_EntityLifecycle_FourStageInitialization_PlaysRootActionSuccessfully" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test06_EntityLifecycle_FourStageInitialization_PlaysRootActionSuccessfully" methodname="Test06_EntityLifecycle_FourStageInitialization_PlaysRootActionSuccessfully" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="1409368730" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001373" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1549" name="Test07_RoleEntity_InputPipelineAndServiceBinding_ReadyOnInitialization" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test07_RoleEntity_InputPipelineAndServiceBinding_ReadyOnInitialization" methodname="Test07_RoleEntity_InputPipelineAndServiceBinding_ReadyOnInitialization" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="1349268680" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002106" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1550" name="Test08_ParryAidStart_DynamicTiming_CalculatesStartTimeAndPassesToCommand" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test08_ParryAidStart_DynamicTiming_CalculatesStartTimeAndPassesToCommand" methodname="Test08_ParryAidStart_DynamicTiming_CalculatesStartTimeAndPassesToCommand" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="2103197272" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.016011" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.750] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 远距切入: Base=(0.00, 0.00, 2.00), ActualSpawn=(0.00, 0.00, 2.25), RootMotionOffset=0.25m (Ratio=25%), CalculatedStartTime=0.150s
+[16:10:08.753] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 2.25)
+[16:10:08.753] [INFO] <color=#FD7E14>[Team]</color> [Parry] 派发招架起手路由事件: ParryAidStart, StartTime=0.150s
+[16:10:08.754] [INFO] <color=#FD7E14>[Team]</color> 触发切入事件: ParryAid
+[16:10:08.754] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 远距切入: Base=(0.00, 0.00, 2.00), ActualSpawn=(0.00, 0.00, 3.00), RootMotionOffset=1.00m (Ratio=100%), CalculatedStartTime=0.000s
+[16:10:08.755] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 3.00)
+]]></output>
+              </test-case>
+              <test-case id="1551" name="Test09_MonsterActionController_GetRouteEvalActor_And_IsStunConditionEvaluatesCorrectly" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test09_MonsterActionController_GetRouteEvalActor_And_IsStunConditionEvaluatesCorrectly" methodname="Test09_MonsterActionController_GetRouteEvalActor_And_IsStunConditionEvaluatesCorrectly" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="2011722331" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002461" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.757] [INFO] <color=#FF6B6B>[Combat]</color> [MonsterStunState] 怪物 TestMonster 进入失衡瘫痪状态，时长: 5.00s
+]]></output>
+              </test-case>
+              <test-case id="1552" name="Test10_HandleActionComplete_PrioritizesArbitratorCandidateOverRootFallback" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test10_HandleActionComplete_PrioritizesArbitratorCandidateOverRootFallback" methodname="Test10_HandleActionComplete_PrioritizesArbitratorCandidateOverRootFallback" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="33067160" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001904" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1553" name="Test11_ActionPlayer_PlayActionWithPlayInfo_BindsAndClearsEventsLifecycle" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test11_ActionPlayer_PlayActionWithPlayInfo_BindsAndClearsEventsLifecycle" methodname="Test11_ActionPlayer_PlayActionWithPlayInfo_BindsAndClearsEventsLifecycle" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="619063378" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003459" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.762] [WARN] <color=#FF922B>[Action]</color> ActionPlayer: Tried to play a null config or Missing TimelineAsset.
+]]></output>
+              </test-case>
+              <test-case id="1554" name="Test12_CheckEarlyCompleteActionTransition_SafeguardedAgainstInterruptRaceCondition" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test12_CheckEarlyCompleteActionTransition_SafeguardedAgainstInterruptRaceCondition" methodname="Test12_CheckEarlyCompleteActionTransition_SafeguardedAgainstInterruptRaceCondition" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="31966684" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000982" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1555" name="Test13_HandleActionComplete_CorrectlyRoutesToCompleteAction" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test13_HandleActionComplete_CorrectlyRoutesToCompleteAction" methodname="Test13_HandleActionComplete_CorrectlyRoutesToCompleteAction" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="1922723835" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001084" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1556" name="Test14_ActionPlayer_ActualPlaybackCompletesAndInterruptsWithRequestEvents" fullname="Game.Tests.Combat.MonsterStunAndActionControllerTests.Test14_ActionPlayer_ActualPlaybackCompletesAndInterruptsWithRequestEvents" methodname="Test14_ActionPlayer_ActualPlaybackCompletesAndInterruptsWithRequestEvents" classname="Game.Tests.Combat.MonsterStunAndActionControllerTests" runstate="Runnable" seed="748617165" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001565" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1557" name="ParryWorkflowTests" fullname="Game.Tests.Combat.ParryWorkflowTests" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.074256" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1559" name="Dim1_ClashPosition_GroundSnapping_AlignsWithAttackerFeet_WhenNoCollider" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim1_ClashPosition_GroundSnapping_AlignsWithAttackerFeet_WhenNoCollider" methodname="Dim1_ClashPosition_GroundSnapping_AlignsWithAttackerFeet_WhenNoCollider" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="656455622" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002100" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1558" name="Dim1_ClashPosition_TransformsCorrectly_AccordingToMonsterOrientation" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim1_ClashPosition_TransformsCorrectly_AccordingToMonsterOrientation" methodname="Dim1_ClashPosition_TransformsCorrectly_AccordingToMonsterOrientation" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1224425829" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000913" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1560" name="Dim2_TargetArbitration_LockOnSupercedesDistanceAndAngle" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim2_TargetArbitration_LockOnSupercedesDistanceAndAngle" methodname="Dim2_TargetArbitration_LockOnSupercedesDistanceAndAngle" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1031779240" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.006597" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.779] [INFO] <color=#FD7E14>[Team]</color> 检测到黄光攻击预警，切人请求由 NormalSwitch 自动升级为 ParryAid (招架支援)
+]]></output>
+              </test-case>
+              <test-case id="1562" name="Dim2_TargetArbitration_MultipleThreats_PrioritizesLockOnOrClosest" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim2_TargetArbitration_MultipleThreats_PrioritizesLockOnOrClosest" methodname="Dim2_TargetArbitration_MultipleThreats_PrioritizesLockOnOrClosest" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1111343633" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001230" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1561" name="Dim2_TargetArbitration_OmniDirectionalBackstabHazardSensing" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim2_TargetArbitration_OmniDirectionalBackstabHazardSensing" methodname="Dim2_TargetArbitration_OmniDirectionalBackstabHazardSensing" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="2080234023" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001772" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.784] [INFO] <color=#FD7E14>[Team]</color> 检测到黄光攻击预警，切人请求由 NormalSwitch 自动升级为 ParryAid (招架支援)
+]]></output>
+              </test-case>
+              <test-case id="1564" name="Dim3_Placement_InsideCoverage_InPlaceParry" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim3_Placement_InsideCoverage_InPlaceParry" methodname="Dim3_Placement_InsideCoverage_InPlaceParry" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1994680890" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003784" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.787] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 就地格挡: Base=(0.00, 0.00, 7.50), ActualSpawn=(0.00, 0.00, 7.50), RootMotionOffset=0.00m (Ratio=0%), CalculatedStartTime=0.200s
+[16:10:08.788] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 7.50)
+]]></output>
+              </test-case>
+              <test-case id="1565" name="Dim3_Placement_OffClashLine_ForcesTeleport_EvenInsideCoverage" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim3_Placement_OffClashLine_ForcesTeleport_EvenInsideCoverage" methodname="Dim3_Placement_OffClashLine_ForcesTeleport_EvenInsideCoverage" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="560890963" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003029" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.790] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 远距切入: Base=(0.00, 0.00, 7.00), ActualSpawn=(0.00, 0.00, 7.00), RootMotionOffset=0.00m (Ratio=0%), CalculatedStartTime=0.200s
+[16:10:08.791] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 7.00)
+]]></output>
+              </test-case>
+              <test-case id="1563" name="Dim3_Placement_OutOfCoverage_TeleportsToClashPosition" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim3_Placement_OutOfCoverage_TeleportsToClashPosition" methodname="Dim3_Placement_OutOfCoverage_TeleportsToClashPosition" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="148908434" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003586" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.793] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 远距切入: Base=(0.00, 0.00, 7.00), ActualSpawn=(0.00, 0.00, 7.00), RootMotionOffset=0.00m (Ratio=0%), CalculatedStartTime=0.200s
+[16:10:08.794] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 7.00)
+]]></output>
+              </test-case>
+              <test-case id="1567" name="Dim3_Placement_PendingSwitchOut_ForcesParryBreakthrough" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim3_Placement_PendingSwitchOut_ForcesParryBreakthrough" methodname="Dim3_Placement_PendingSwitchOut_ForcesParryBreakthrough" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1046240441" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002800" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.797] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 远距切入: Base=(0.00, 0.00, 7.00), ActualSpawn=(0.00, 0.00, 7.00), RootMotionOffset=0.00m (Ratio=0%), CalculatedStartTime=0.200s
+[16:10:08.798] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 7.00)
+]]></output>
+              </test-case>
+              <test-case id="1566" name="Dim3_Placement_RestrictedInnerZone_ForcesTeleport_AvoidsClipping" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim3_Placement_RestrictedInnerZone_ForcesTeleport_AvoidsClipping" methodname="Dim3_Placement_RestrictedInnerZone_ForcesTeleport_AvoidsClipping" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="96248098" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002782" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.800] [INFO] <color=#FD7E14>[Team]</color> [ParryPlacement] 远距切入: Base=(0.00, 0.00, 7.00), ActualSpawn=(0.00, 0.00, 7.00), RootMotionOffset=0.00m (Ratio=0%), CalculatedStartTime=0.200s
+[16:10:08.801] [INFO] <color=#FD7E14>[Team]</color> Incoming 安全落点同步完成:  @ (0.00, 0.00, 7.00)
+]]></output>
+              </test-case>
+              <test-case id="1568" name="Dim3_Placement_RootMotionCompensation_DeductsOffsetCorrectly" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim3_Placement_RootMotionCompensation_DeductsOffsetCorrectly" methodname="Dim3_Placement_RootMotionCompensation_DeductsOffsetCorrectly" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="12763414" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001331" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1569" name="Dim4_ActionDispatch_DynamicStartTimeCalculation" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim4_ActionDispatch_DynamicStartTimeCalculation" methodname="Dim4_ActionDispatch_DynamicStartTimeCalculation" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1039930976" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000813" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1570" name="Dim4_ActionTriggerPipe_InjectsContext_WithoutForcedInvincibleBuff" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim4_ActionTriggerPipe_InjectsContext_WithoutForcedInvincibleBuff" methodname="Dim4_ActionTriggerPipe_InjectsContext_WithoutForcedInvincibleBuff" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1395327023" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002938" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.806] [INFO] <color=#FD7E14>[Team]</color> [Parry] 派发招架起手路由事件: ParryAidStart, StartTime=0.000s
+[16:10:08.806] [INFO] <color=#FD7E14>[Team]</color> 触发切入事件: ParryAid
+]]></output>
+              </test-case>
+              <test-case id="1572" name="Dim5_HitPipeline_ContinuousClash_SupportsMultipleHitsAndExitsOnWindowClose" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim5_HitPipeline_ContinuousClash_SupportsMultipleHitsAndExitsOnWindowClose" methodname="Dim5_HitPipeline_ContinuousClash_SupportsMultipleHitsAndExitsOnWindowClose" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="830686607" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.011203" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.810] [INFO] <color=#FF6B6B>[Combat]</color> [ATParryWindowHandler] 实体 Role_Incoming 开启招架防御窗口: Clip, 时长: 0.5s
+[16:10:08.814] [WARN] <color=#FF6B6B>[Combat]</color> [ATParryWindowHandler] 实体 Role_Incoming 的招架配置中未找到 Heavy 招架条目，无法执行反制
+[16:10:08.815] [WARN] <color=#FF6B6B>[Combat]</color> [ATParryWindowHandler] 实体 Role_Incoming 的招架配置中未找到 Heavy 招架条目，无法执行反制
+[16:10:08.817] [INFO] <color=#FF6B6B>[Combat]</color> [ATParryWindowHandler] 实体 Role_Incoming 退出招架防御窗口 (被打断: False)
+]]></output>
+              </test-case>
+              <test-case id="1571" name="Dim5_HitPipeline_PurePhysics_DamageShortCircuitedAndHitStop" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim5_HitPipeline_PurePhysics_DamageShortCircuitedAndHitStop" methodname="Dim5_HitPipeline_PurePhysics_DamageShortCircuitedAndHitStop" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="386484703" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002145" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.820] [WARN] <color=#FF6B6B>[Combat]</color> [ATParryWindowHandler] 实体 Role_Incoming 的招架配置中未找到 Light 招架条目，无法执行反制
+]]></output>
+              </test-case>
+              <test-case id="1573" name="Dim5_RoleConfig_LightVsHeavyParryActionEntry_Resolution" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim5_RoleConfig_LightVsHeavyParryActionEntry_Resolution" methodname="Dim5_RoleConfig_LightVsHeavyParryActionEntry_Resolution" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="840769731" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001214" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1574" name="Dim6_ZeroFallback_WhenAttackerOrVictimNull_ReturnsSafelyWithoutCrash" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim6_ZeroFallback_WhenAttackerOrVictimNull_ReturnsSafelyWithoutCrash" methodname="Dim6_ZeroFallback_WhenAttackerOrVictimNull_ReturnsSafelyWithoutCrash" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1526198201" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.004237" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.823] [WARN] <color=#FF6B6B>[Combat]</color> [ParryPipe] Victim 或 Attacker 为空，跳过招架判定
+]]></output>
+              </test-case>
+              <test-case id="1576" name="Dim7_ParryHitStopSequence_ExecuteClashTriggeredViaHitStopCallback" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim7_ParryHitStopSequence_ExecuteClashTriggeredViaHitStopCallback" methodname="Dim7_ParryHitStopSequence_ExecuteClashTriggeredViaHitStopCallback" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1910498916" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.006017" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.828] [WARN] <color=#FF6B6B>[Combat]</color> [ATParryWindowHandler] 实体 Role_Incoming 的招架配置中未找到 Heavy 招架条目，无法执行反制
+]]></output>
+              </test-case>
+              <test-case id="1575" name="Dim7_RuntimeDataSeparation_LifecycleRuntimeData_IsDeadDecoupledFromEntity" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim7_RuntimeDataSeparation_LifecycleRuntimeData_IsDeadDecoupledFromEntity" methodname="Dim7_RuntimeDataSeparation_LifecycleRuntimeData_IsDeadDecoupledFromEntity" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1251648975" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003600" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1578" name="Dim8_LateParry_ActionTriggerPipe_PreActivatesIsParrying" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim8_LateParry_ActionTriggerPipe_PreActivatesIsParrying" methodname="Dim8_LateParry_ActionTriggerPipe_PreActivatesIsParrying" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="1691839030" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003097" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.839] [INFO] <color=#FD7E14>[Team]</color> [Parry] 派发招架起手路由事件: ParryAidStart, StartTime=0.150s
+[16:10:08.839] [INFO] <color=#FD7E14>[Team]</color> 触发切入事件: ParryAid
+]]></output>
+              </test-case>
+              <test-case id="1579" name="Dim8_Placement_PhysicsSyncTransforms_SynchronizesCollider" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim8_Placement_PhysicsSyncTransforms_SynchronizesCollider" methodname="Dim8_Placement_PhysicsSyncTransforms_SynchronizesCollider" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="956834568" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001211" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1577" name="Dim8_WarningClipExit_InputDoesNotTriggerParryAid_PreventsGhostParry" fullname="Game.Tests.Combat.ParryWorkflowTests.Dim8_WarningClipExit_InputDoesNotTriggerParryAid_PreventsGhostParry" methodname="Dim8_WarningClipExit_InputDoesNotTriggerParryAid_PreventsGhostParry" classname="Game.Tests.Combat.ParryWorkflowTests" runstate="Runnable" seed="714374544" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001169" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1592" name="InputSystem" fullname="Game.Tests.InputSystem" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.018051" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1489" name="InputTapTrackerTests" fullname="Game.Tests.InputSystem.InputTapTrackerTests" classname="Game.Tests.InputSystem.InputTapTrackerTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.009233" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1490" name="Test01_RingBuffer_BasicRecordAndCount" fullname="Game.Tests.InputSystem.InputTapTrackerTests.Test01_RingBuffer_BasicRecordAndCount" methodname="Test01_RingBuffer_BasicRecordAndCount" classname="Game.Tests.InputSystem.InputTapTrackerTests" runstate="Runnable" seed="2054545448" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003498" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1491" name="Test02_RingBuffer_OverflowBeyondCapacity" fullname="Game.Tests.InputSystem.InputTapTrackerTests.Test02_RingBuffer_OverflowBeyondCapacity" methodname="Test02_RingBuffer_OverflowBeyondCapacity" classname="Game.Tests.InputSystem.InputTapTrackerTests" runstate="Runnable" seed="1416128952" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000443" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1492" name="Test03_RingBuffer_Clear" fullname="Game.Tests.InputSystem.InputTapTrackerTests.Test03_RingBuffer_Clear" methodname="Test03_RingBuffer_Clear" classname="Game.Tests.InputSystem.InputTapTrackerTests" runstate="Runnable" seed="235744090" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000268" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1493" name="Test04_InputTapTracker_MultipleKeysIsolation" fullname="Game.Tests.InputSystem.InputTapTrackerTests.Test04_InputTapTracker_MultipleKeysIsolation" methodname="Test04_InputTapTracker_MultipleKeysIsolation" classname="Game.Tests.InputSystem.InputTapTrackerTests" runstate="Runnable" seed="753773251" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000426" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1494" name="InputTurnRoutingTests" fullname="Game.Tests.InputSystem.InputTurnRoutingTests" classname="Game.Tests.InputSystem.InputTurnRoutingTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.006232" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1498" name="MoveInputDeltaCondition_VectorDifference_CalculatesCorrectly" fullname="Game.Tests.InputSystem.InputTurnRoutingTests.MoveInputDeltaCondition_VectorDifference_CalculatesCorrectly" methodname="MoveInputDeltaCondition_VectorDifference_CalculatesCorrectly" classname="Game.Tests.InputSystem.InputTurnRoutingTests" runstate="Runnable" seed="2010951140" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001396" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1495" name="TurnAroundCondition_180DegreeTurn_MatchesSuccessfully" fullname="Game.Tests.InputSystem.InputTurnRoutingTests.TurnAroundCondition_180DegreeTurn_MatchesSuccessfully" methodname="TurnAroundCondition_180DegreeTurn_MatchesSuccessfully" classname="Game.Tests.InputSystem.InputTurnRoutingTests" runstate="Runnable" seed="1703863577" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001202" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1496" name="TurnAroundCondition_90DegreeTurn_DoesNotTrigger180Turn" fullname="Game.Tests.InputSystem.InputTurnRoutingTests.TurnAroundCondition_90DegreeTurn_DoesNotTrigger180Turn" methodname="TurnAroundCondition_90DegreeTurn_DoesNotTrigger180Turn" classname="Game.Tests.InputSystem.InputTurnRoutingTests" runstate="Runnable" seed="978189118" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000769" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1497" name="TurnAroundCondition_StartFromIdle_DoesNotFalseTrigger" fullname="Game.Tests.InputSystem.InputTurnRoutingTests.TurnAroundCondition_StartFromIdle_DoesNotFalseTrigger" methodname="TurnAroundCondition_StartFromIdle_DoesNotFalseTrigger" classname="Game.Tests.InputSystem.InputTurnRoutingTests" runstate="Runnable" seed="285678714" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001026" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1591" name="Movement" fullname="Game.Tests.Movement" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.012124" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1483" name="RotationFilterTests" fullname="Game.Tests.Movement.RotationFilterTests" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.011110" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1488" name="RotationFilter_AllAxesFiltered_SuppressesExitAlignment" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_AllAxesFiltered_SuppressesExitAlignment" methodname="RotationFilter_AllAxesFiltered_SuppressesExitAlignment" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="1758428323" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003151" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1484" name="RotationFilter_AxisMask_FiltersPitchAndRoll" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_AxisMask_FiltersPitchAndRoll" methodname="RotationFilter_AxisMask_FiltersPitchAndRoll" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="1349492866" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001268" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1487" name="RotationFilter_ExitAlign_SnapsTo180Degrees" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_ExitAlign_SnapsTo180Degrees" methodname="RotationFilter_ExitAlign_SnapsTo180Degrees" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="987850022" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001226" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1485" name="RotationFilter_MaxAngleLimit_ClampsAt180Degrees" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_MaxAngleLimit_ClampsAt180Degrees" methodname="RotationFilter_MaxAngleLimit_ClampsAt180Degrees" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="1617430488" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000998" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1486" name="RotationFilter_UnidirectionalLock_DiscardsReverseJitter" fullname="Game.Tests.Movement.RotationFilterTests.RotationFilter_UnidirectionalLock_DiscardsReverseJitter" methodname="RotationFilter_UnidirectionalLock_DiscardsReverseJitter" classname="Game.Tests.Movement.RotationFilterTests" runstate="Runnable" seed="1589966665" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000893" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1589" name="Presentation" fullname="Game.Tests.Presentation" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.010390" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1471" name="VisualRotationOffsetTests" fullname="Game.Tests.Presentation.VisualRotationOffsetTests" classname="Game.Tests.Presentation.VisualRotationOffsetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.009606" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1472" name="VisualRotationOffset_ApplyOffset_SetsLocalYawCorrectly" fullname="Game.Tests.Presentation.VisualRotationOffsetTests.VisualRotationOffset_ApplyOffset_SetsLocalYawCorrectly" methodname="VisualRotationOffset_ApplyOffset_SetsLocalYawCorrectly" classname="Game.Tests.Presentation.VisualRotationOffsetTests" runstate="Runnable" seed="400121541" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003372" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1473" name="VisualRotationOffset_CounterRotation_CancelsWorldTurnPop" fullname="Game.Tests.Presentation.VisualRotationOffsetTests.VisualRotationOffset_CounterRotation_CancelsWorldTurnPop" methodname="VisualRotationOffset_CounterRotation_CancelsWorldTurnPop" classname="Game.Tests.Presentation.VisualRotationOffsetTests" runstate="Runnable" seed="649440018" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000819" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1474" name="VisualRotationOffset_Reset_ReturnsToIdentity" fullname="Game.Tests.Presentation.VisualRotationOffsetTests.VisualRotationOffset_Reset_ReturnsToIdentity" methodname="VisualRotationOffset_Reset_ReturnsToIdentity" classname="Game.Tests.Presentation.VisualRotationOffsetTests" runstate="Runnable" seed="454619076" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000881" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1590" name="Targeting" fullname="Game.Tests.Targeting" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.038436" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1475" name="TargetLockerTests" fullname="Game.Tests.Targeting.TargetLockerTests" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.037673" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1481" name="RoleTargetFinder_CombatContextTarget_AutoClears_WhenExceedingLoseRadius" fullname="Game.Tests.Targeting.TargetLockerTests.RoleTargetFinder_CombatContextTarget_AutoClears_WhenExceedingLoseRadius" methodname="RoleTargetFinder_CombatContextTarget_AutoClears_WhenExceedingLoseRadius" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" seed="1452441401" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.026367" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1480" name="RoleTargetFinder_CombatContextTarget_HasPrecedenceOverLockerTarget" fullname="Game.Tests.Targeting.TargetLockerTests.RoleTargetFinder_CombatContextTarget_HasPrecedenceOverLockerTarget" methodname="RoleTargetFinder_CombatContextTarget_HasPrecedenceOverLockerTarget" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" seed="1147846466" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001105" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1482" name="TargetLocker_ChasingMonsterBehind_CanBeLocked_WhenNoTargetInFront" fullname="Game.Tests.Targeting.TargetLockerTests.TargetLocker_ChasingMonsterBehind_CanBeLocked_WhenNoTargetInFront" methodname="TargetLocker_ChasingMonsterBehind_CanBeLocked_WhenNoTargetInFront" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" seed="1912517013" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001471" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1477" name="TargetLocker_Hysteresis_RemainsLockedWithinLoseRadius" fullname="Game.Tests.Targeting.TargetLockerTests.TargetLocker_Hysteresis_RemainsLockedWithinLoseRadius" methodname="TargetLocker_Hysteresis_RemainsLockedWithinLoseRadius" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" seed="1756198537" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001019" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1476" name="TargetLocker_InitialScan_LocksClosestTarget" fullname="Game.Tests.Targeting.TargetLockerTests.TargetLocker_InitialScan_LocksClosestTarget" methodname="TargetLocker_InitialScan_LocksClosestTarget" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" seed="1536557199" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001387" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1478" name="TargetLocker_LosesTarget_WhenExceedingLoseRadius" fullname="Game.Tests.Targeting.TargetLockerTests.TargetLocker_LosesTarget_WhenExceedingLoseRadius" methodname="TargetLocker_LosesTarget_WhenExceedingLoseRadius" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" seed="352517623" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000973" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1479" name="TargetLocker_OnEntityDied_InstantlySwitchesToNextTarget" fullname="Game.Tests.Targeting.TargetLockerTests.TargetLocker_OnEntityDied_InstantlySwitchesToNextTarget" methodname="TargetLocker_OnEntityDied_InstantlySwitchesToNextTarget" classname="Game.Tests.Targeting.TargetLockerTests" runstate="Runnable" seed="342081304" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001615" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1593" name="TimeSystem" fullname="Game.Tests.TimeSystem" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.024754" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1499" name="HierarchicalClockTreeTests" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.023492" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1500" name="ClockTree_CascadingScale_CalculatesCorrectly" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests.ClockTree_CascadingScale_CalculatesCorrectly" methodname="ClockTree_CascadingScale_CalculatesCorrectly" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" seed="961774113" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002401" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1503" name="ClockTree_Detach_RemovesParentLinkCleanly" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests.ClockTree_Detach_RemovesParentLinkCleanly" methodname="ClockTree_Detach_RemovesParentLinkCleanly" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" seed="972508194" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001617" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1505" name="ClockTree_EventDriven_WakeUpAndHitStopFlow_Passes" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests.ClockTree_EventDriven_WakeUpAndHitStopFlow_Passes" methodname="ClockTree_EventDriven_WakeUpAndHitStopFlow_Passes" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" seed="1034578594" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.010383" asserts="0">
+                <properties />
+                <output><![CDATA[[16:10:08.939] [INFO] <color=#FF6B6B>[Combat]</color> [TimeManager] 监听到极限闪避触发事件，实体  触发子弹时间 (5s @ 0.1x)
+[16:10:08.941] [INFO] <color=#FF6B6B>[Combat]</color> [TimeManager] 监听到怪物 TestVictim 受击打断，自发触发打醒并解除子弹时间！
+]]></output>
+              </test-case>
+              <test-case id="1501" name="ClockTree_HitStopInBulletTime_HarmonizesMathematically" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests.ClockTree_HitStopInBulletTime_HarmonizesMathematically" methodname="ClockTree_HitStopInBulletTime_HarmonizesMathematically" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" seed="185732454" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000694" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1506" name="ClockTree_HitStopWithCallback_ExecutesOnCompleteWhenTimerExpires" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests.ClockTree_HitStopWithCallback_ExecutesOnCompleteWhenTimerExpires" methodname="ClockTree_HitStopWithCallback_ExecutesOnCompleteWhenTimerExpires" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" seed="722953732" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.001893" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1502" name="ClockTree_PauseGameplay_CascadesToZeroWithoutAffectingUI" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests.ClockTree_PauseGameplay_CascadesToZeroWithoutAffectingUI" methodname="ClockTree_PauseGameplay_CascadesToZeroWithoutAffectingUI" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" seed="1263756779" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000703" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1504" name="ClockTree_WakeUpOnHit_RestoresMonsterToNormalSpeed" fullname="Game.Tests.TimeSystem.HierarchicalClockTreeTests.ClockTree_WakeUpOnHit_RestoresMonsterToNormalSpeed" methodname="ClockTree_WakeUpOnHit_RestoresMonsterToNormalSpeed" classname="Game.Tests.TimeSystem.HierarchicalClockTreeTests" runstate="Runnable" seed="105125293" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000534" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestSuite" id="1581" name="GameClient" fullname="GameClient" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:10Z" duration="1.236239" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1582" name="Tests" fullname="GameClient.Tests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:10Z" duration="1.235597" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1583" name="Editor" fullname="GameClient.Tests.Editor" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:10Z" duration="1.231841" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1301" name="ActionConfigAssetEditorTests" fullname="GameClient.Tests.Editor.ActionConfigAssetEditorTests" classname="GameClient.Tests.Editor.ActionConfigAssetEditorTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.011933" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Editor" />
+              </properties>
+              <test-case id="1302" name="Test01_SerializedProperty_NonContiguousEnum_ResolvesTransitToAction" fullname="GameClient.Tests.Editor.ActionConfigAssetEditorTests.Test01_SerializedProperty_NonContiguousEnum_ResolvesTransitToAction" methodname="Test01_SerializedProperty_NonContiguousEnum_ResolvesTransitToAction" classname="GameClient.Tests.Editor.ActionConfigAssetEditorTests" runstate="Runnable" seed="1255187498" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.004844" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1303" name="Test02_SerializedProperty_NonContiguousEnum_ResolvesStayAndDefault" fullname="GameClient.Tests.Editor.ActionConfigAssetEditorTests.Test02_SerializedProperty_NonContiguousEnum_ResolvesStayAndDefault" methodname="Test02_SerializedProperty_NonContiguousEnum_ResolvesStayAndDefault" classname="GameClient.Tests.Editor.ActionConfigAssetEditorTests" runstate="Runnable" seed="1321200202" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.002591" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1304" name="ActionMappingDiagnosticTests" fullname="GameClient.Tests.Editor.ActionMappingDiagnosticTests" classname="GameClient.Tests.Editor.ActionMappingDiagnosticTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:09Z" duration="0.203533" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Workbench" />
+              </properties>
+              <test-case id="1305" name="Test01_CalculateMatchScore_PrioritizesSameId" fullname="GameClient.Tests.Editor.ActionMappingDiagnosticTests.Test01_CalculateMatchScore_PrioritizesSameId" methodname="Test01_CalculateMatchScore_PrioritizesSameId" classname="GameClient.Tests.Editor.ActionMappingDiagnosticTests" runstate="Runnable" seed="855261265" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.003849" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1306" name="Test02_CalculateMatchScore_PenalizesConflictingNumbers" fullname="GameClient.Tests.Editor.ActionMappingDiagnosticTests.Test02_CalculateMatchScore_PenalizesConflictingNumbers" methodname="Test02_CalculateMatchScore_PenalizesConflictingNumbers" classname="GameClient.Tests.Editor.ActionMappingDiagnosticTests" runstate="Runnable" seed="27434599" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000738" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1307" name="Test03_CalculateMatchScore_RewardsSameNumberSuffix" fullname="GameClient.Tests.Editor.ActionMappingDiagnosticTests.Test03_CalculateMatchScore_RewardsSameNumberSuffix" methodname="Test03_CalculateMatchScore_RewardsSameNumberSuffix" classname="GameClient.Tests.Editor.ActionMappingDiagnosticTests" runstate="Runnable" seed="1669211465" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:08Z" duration="0.000564" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1308" name="Test04_SyncActionId_UpdatesAssetId" fullname="GameClient.Tests.Editor.ActionMappingDiagnosticTests.Test04_SyncActionId_UpdatesAssetId" methodname="Test04_SyncActionId_UpdatesAssetId" classname="GameClient.Tests.Editor.ActionMappingDiagnosticTests" runstate="Runnable" seed="798083494" result="Passed" start-time="2026-10-14 08:10:08Z" end-time="2026-10-14 08:10:09Z" duration="0.195767" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1309" name="EffectiveConfigResolverTests" fullname="GameClient.Tests.Editor.EffectiveConfigResolverTests" classname="GameClient.Tests.Editor.EffectiveConfigResolverTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.022759" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1310" name="Test01_DefaultResolution_InheritsFromWorkspace" fullname="GameClient.Tests.Editor.EffectiveConfigResolverTests.Test01_DefaultResolution_InheritsFromWorkspace" methodname="Test01_DefaultResolution_InheritsFromWorkspace" classname="GameClient.Tests.Editor.EffectiveConfigResolverTests" runstate="Runnable" seed="1706113120" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.011979" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1311" name="Test02_CharacterOverride_TakesPrecedenceOverWorkspace" fullname="GameClient.Tests.Editor.EffectiveConfigResolverTests.Test02_CharacterOverride_TakesPrecedenceOverWorkspace" methodname="Test02_CharacterOverride_TakesPrecedenceOverWorkspace" classname="GameClient.Tests.Editor.EffectiveConfigResolverTests" runstate="Runnable" seed="2145878148" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001254" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1312" name="Test03_TaskOverride_TakesHighestPrecedence" fullname="GameClient.Tests.Editor.EffectiveConfigResolverTests.Test03_TaskOverride_TakesHighestPrecedence" methodname="Test03_TaskOverride_TakesHighestPrecedence" classname="GameClient.Tests.Editor.EffectiveConfigResolverTests" runstate="Runnable" seed="1231816135" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001054" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1313" name="Test04_LubanCharacterSourceAdapter_LoadsAndValidates" fullname="GameClient.Tests.Editor.EffectiveConfigResolverTests.Test04_LubanCharacterSourceAdapter_LoadsAndValidates" methodname="Test04_LubanCharacterSourceAdapter_LoadsAndValidates" classname="GameClient.Tests.Editor.EffectiveConfigResolverTests" runstate="Runnable" seed="1980748448" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000919" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1314" name="Test05_ConfigValidator_DetectsErrorsAndTraversals" fullname="GameClient.Tests.Editor.EffectiveConfigResolverTests.Test05_ConfigValidator_DetectsErrorsAndTraversals" methodname="Test05_ConfigValidator_DetectsErrorsAndTraversals" classname="GameClient.Tests.Editor.EffectiveConfigResolverTests" runstate="Runnable" seed="1322227713" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.002690" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1315" name="Test06_Storage_SafeRoundTrip_PreservesFields" fullname="GameClient.Tests.Editor.EffectiveConfigResolverTests.Test06_Storage_SafeRoundTrip_PreservesFields" methodname="Test06_Storage_SafeRoundTrip_PreservesFields" classname="GameClient.Tests.Editor.EffectiveConfigResolverTests" runstate="Runnable" seed="3587910" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000969" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1316" name="SharedWorkspacePhase0Tests" fullname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests" classname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.010174" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1319" name="ATEditorWorkspaceDatabase_PreservesPreviewPrefabAssets" fullname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests.ATEditorWorkspaceDatabase_PreservesPreviewPrefabAssets" methodname="ATEditorWorkspaceDatabase_PreservesPreviewPrefabAssets" classname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests" runstate="Runnable" seed="905107200" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000784" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1317" name="FixedCategories_AreStrictlyRoleMonsterCommon" fullname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests.FixedCategories_AreStrictlyRoleMonsterCommon" methodname="FixedCategories_AreStrictlyRoleMonsterCommon" classname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests" runstate="Runnable" seed="886419133" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000699" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1318" name="SharedWorkspaceFileIO_LoadsAndParsesStandardJson" fullname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests.SharedWorkspaceFileIO_LoadsAndParsesStandardJson" methodname="SharedWorkspaceFileIO_LoadsAndParsesStandardJson" classname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests" runstate="Runnable" seed="414517060" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001747" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1320" name="SharedWorkspaceWatcher_FiresNotification" fullname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests.SharedWorkspaceWatcher_FiresNotification" methodname="SharedWorkspaceWatcher_FiresNotification" classname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests" runstate="Runnable" seed="848041476" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.002254" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1321" name="WorkspaceDirectoryPrefix_ComposesActualDirectoriesAndEliminatesHardcoding" fullname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests.WorkspaceDirectoryPrefix_ComposesActualDirectoriesAndEliminatesHardcoding" methodname="WorkspaceDirectoryPrefix_ComposesActualDirectoriesAndEliminatesHardcoding" classname="GameClient.Tests.Editor.SharedWorkspacePhase0Tests" runstate="Runnable" seed="66844232" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001988" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1322" name="WorkbenchChangePlanTests" fullname="GameClient.Tests.Editor.WorkbenchChangePlanTests" classname="GameClient.Tests.Editor.WorkbenchChangePlanTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.013405" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Workbench" />
+              </properties>
+              <test-case id="1323" name="Test01_DeduceActionAssetName_CorrectlyFormatsName" fullname="GameClient.Tests.Editor.WorkbenchChangePlanTests.Test01_DeduceActionAssetName_CorrectlyFormatsName" methodname="Test01_DeduceActionAssetName_CorrectlyFormatsName" classname="GameClient.Tests.Editor.WorkbenchChangePlanTests" runstate="Runnable" seed="259436338" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000626" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1324" name="Test02_PlanActionGeneration_BuildsCorrectPlanItems" fullname="GameClient.Tests.Editor.WorkbenchChangePlanTests.Test02_PlanActionGeneration_BuildsCorrectPlanItems" methodname="Test02_PlanActionGeneration_BuildsCorrectPlanItems" classname="GameClient.Tests.Editor.WorkbenchChangePlanTests" runstate="Runnable" seed="232709709" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.006036" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1325" name="Test03_PlanTimelineRebind_CategorizesAlreadyLinkedAndUnlinked" fullname="GameClient.Tests.Editor.WorkbenchChangePlanTests.Test03_PlanTimelineRebind_CategorizesAlreadyLinkedAndUnlinked" methodname="Test03_PlanTimelineRebind_CategorizesAlreadyLinkedAndUnlinked" classname="GameClient.Tests.Editor.WorkbenchChangePlanTests" runstate="Runnable" seed="1948248942" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.002978" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1326" name="Test04_BatchExecutionReport_TracksSuccessAndFailures" fullname="GameClient.Tests.Editor.WorkbenchChangePlanTests.Test04_BatchExecutionReport_TracksSuccessAndFailures" methodname="Test04_BatchExecutionReport_TracksSuccessAndFailures" classname="GameClient.Tests.Editor.WorkbenchChangePlanTests" runstate="Runnable" seed="434108363" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001483" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1327" name="WorkbenchPathResolverTests" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.011212" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1328" name="Test01_NormalizePath_CleansSlashesAndTrailing" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests.Test01_NormalizePath_CleansSlashesAndTrailing" methodname="Test01_NormalizePath_CleansSlashesAndTrailing" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" seed="264802432" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000925" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1329" name="Test02_PathSecurity_InterceptsDirectoryTraversal" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests.Test02_PathSecurity_InterceptsDirectoryTraversal" methodname="Test02_PathSecurity_InterceptsDirectoryTraversal" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" seed="1077735454" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000669" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1330" name="Test03_AssetPathConversion_RelativeAndAbsolute" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests.Test03_AssetPathConversion_RelativeAndAbsolute" methodname="Test03_AssetPathConversion_RelativeAndAbsolute" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" seed="1471259907" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001253" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1331" name="Test04_RoleDirectoryResolution_MatchesConventions" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests.Test04_RoleDirectoryResolution_MatchesConventions" methodname="Test04_RoleDirectoryResolution_MatchesConventions" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" seed="703707959" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001719" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1332" name="Test05_DetectAssetKind_RecognizesKindsCorrectly" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests.Test05_DetectAssetKind_RecognizesKindsCorrectly" methodname="Test05_DetectAssetKind_RecognizesKindsCorrectly" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" seed="652882847" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000964" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1333" name="Test06_CounterpartResolution_EliminatesBrittleStringReplace" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests.Test06_CounterpartResolution_EliminatesBrittleStringReplace" methodname="Test06_CounterpartResolution_EliminatesBrittleStringReplace" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" seed="1943370205" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.001300" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1334" name="Test07_CustomRootProviders_AllowsDynamicRedirection" fullname="GameClient.Tests.Editor.WorkbenchPathResolverTests.Test07_CustomRootProviders_AllowsDynamicRedirection" methodname="Test07_CustomRootProviders_AllowsDynamicRedirection" classname="GameClient.Tests.Editor.WorkbenchPathResolverTests" runstate="Runnable" seed="1326016115" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.000882" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1335" name="WorkbenchPhase6IntegrationTests" fullname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" classname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.538971" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Workbench" />
+              </properties>
+              <test-case id="1336" name="Dimension1_ConfigurationScopeAndPrecedence_ResolvesCorrectly" fullname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests.Dimension1_ConfigurationScopeAndPrecedence_ResolvesCorrectly" methodname="Dimension1_ConfigurationScopeAndPrecedence_ResolvesCorrectly" classname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" runstate="Runnable" seed="1153479526" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.010949" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1337" name="Dimension2_PathGovernanceAndSecurity_InterceptsInvalidPaths" fullname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests.Dimension2_PathGovernanceAndSecurity_InterceptsInvalidPaths" methodname="Dimension2_PathGovernanceAndSecurity_InterceptsInvalidPaths" classname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" runstate="Runnable" seed="1341395503" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.009780" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1338" name="Dimension3_StorageAndPersistence_RoundtripSerialization" fullname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests.Dimension3_StorageAndPersistence_RoundtripSerialization" methodname="Dimension3_StorageAndPersistence_RoundtripSerialization" classname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" runstate="Runnable" seed="33484933" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.009258" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1339" name="Dimension4_PipelineAndChangePlanner_GeneratesValidCreatePlan" fullname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests.Dimension4_PipelineAndChangePlanner_GeneratesValidCreatePlan" methodname="Dimension4_PipelineAndChangePlanner_GeneratesValidCreatePlan" classname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" runstate="Runnable" seed="760257692" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.485011" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1340" name="Dimension5_ActionMappingDiagnostic_ClassifiesCorrectly" fullname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests.Dimension5_ActionMappingDiagnostic_ClassifiesCorrectly" methodname="Dimension5_ActionMappingDiagnostic_ClassifiesCorrectly" classname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" runstate="Runnable" seed="718511358" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.009526" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1341" name="Dimension6_ATEditorInteroperability_PreservesNeutralProtocol" fullname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests.Dimension6_ATEditorInteroperability_PreservesNeutralProtocol" methodname="Dimension6_ATEditorInteroperability_PreservesNeutralProtocol" classname="GameClient.Tests.Editor.WorkbenchPhase6IntegrationTests" runstate="Runnable" seed="1628795828" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:09Z" duration="0.011645" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1342" name="WorkbenchPipelineTests" fullname="GameClient.Tests.Editor.WorkbenchPipelineTests" classname="GameClient.Tests.Editor.WorkbenchPipelineTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:10Z" duration="0.414048" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1343" name="Test01_BuildContext_BuildsValidContextWithActionsAndTimelines" fullname="GameClient.Tests.Editor.WorkbenchPipelineTests.Test01_BuildContext_BuildsValidContextWithActionsAndTimelines" methodname="Test01_BuildContext_BuildsValidContextWithActionsAndTimelines" classname="GameClient.Tests.Editor.WorkbenchPipelineTests" runstate="Runnable" seed="242266918" result="Passed" start-time="2026-10-14 08:10:09Z" end-time="2026-10-14 08:10:10Z" duration="0.316370" asserts="0">
+                <properties />
+                <output><![CDATA[[Test01] 艾莲 Context 扫描成功: 动作=40, JSON=40, SO=40
+]]></output>
+              </test-case>
+              <test-case id="1344" name="Test02_ActionTimelineMatcher_DiagnosesMatch" fullname="GameClient.Tests.Editor.WorkbenchPipelineTests.Test02_ActionTimelineMatcher_DiagnosesMatch" methodname="Test02_ActionTimelineMatcher_DiagnosesMatch" classname="GameClient.Tests.Editor.WorkbenchPipelineTests" runstate="Runnable" seed="1115323925" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.033701" asserts="0">
+                <properties />
+                <output><![CDATA[[Test02] 首个动作 [Ellen_Action_Attack_AssultAid_Near] 匹配诊断状态: FullyMatched, JSON 路径=Assets/Resources/Serializations/JSON/ActionTimelines/Role/Ellen/Ellen_Action_Attack_AssultAid_Near.json
+]]></output>
+              </test-case>
+              <test-case id="1345" name="Test03_FindOrphanTimelines_RunsWithoutException" fullname="GameClient.Tests.Editor.WorkbenchPipelineTests.Test03_FindOrphanTimelines_RunsWithoutException" methodname="Test03_FindOrphanTimelines_RunsWithoutException" classname="GameClient.Tests.Editor.WorkbenchPipelineTests" runstate="Runnable" seed="1139422408" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.021504" asserts="0">
+                <properties />
+                <output><![CDATA[[Test03] 艾莲孤立时间轴数量: 2
+]]></output>
+              </test-case>
+              <test-case id="1346" name="Test04_ActionTransitionWorkspaceService_Integration" fullname="GameClient.Tests.Editor.WorkbenchPipelineTests.Test04_ActionTransitionWorkspaceService_Integration" methodname="Test04_ActionTransitionWorkspaceService_Integration" classname="GameClient.Tests.Editor.WorkbenchPipelineTests" runstate="Runnable" seed="1564474283" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.013831" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1347" name="Test05_Context_LookupHelpers" fullname="GameClient.Tests.Editor.WorkbenchPipelineTests.Test05_Context_LookupHelpers" methodname="Test05_Context_LookupHelpers" classname="GameClient.Tests.Editor.WorkbenchPipelineTests" runstate="Runnable" seed="667687794" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.026162" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestSuite" id="1584" name="NPBehave" fullname="NPBehave" runstate="Runnable" testcasecount="73" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.126806" total="73" passed="73" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestFixture" id="1416" name="BlackboardQueryTest" fullname="NPBehave.BlackboardQueryTest" classname="NPBehave.BlackboardQueryTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.010858" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1417" name="ShouldNotThrowErrors_WhenObservingKeysThatDontExist" fullname="NPBehave.BlackboardQueryTest.ShouldNotThrowErrors_WhenObservingKeysThatDontExist" methodname="ShouldNotThrowErrors_WhenObservingKeysThatDontExist" classname="NPBehave.BlackboardQueryTest" runstate="Runnable" seed="191511524" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.006420" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1348" name="BlackboardTest" fullname="NPBehave.BlackboardTest" classname="NPBehave.BlackboardTest" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.012494" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1353" name="NewDefaultValuesShouldBeCompatible" fullname="NPBehave.BlackboardTest.NewDefaultValuesShouldBeCompatible" methodname="NewDefaultValuesShouldBeCompatible" classname="NPBehave.BlackboardTest" runstate="Runnable" seed="183788026" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000951" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1352" name="ShouldAllowToSetToNull_WhenAlreadySertToNull" fullname="NPBehave.BlackboardTest.ShouldAllowToSetToNull_WhenAlreadySertToNull" methodname="ShouldAllowToSetToNull_WhenAlreadySertToNull" classname="NPBehave.BlackboardTest" runstate="Runnable" seed="1122328815" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.002224" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1354" name="ShouldListenToEvents_WhenUsingChildBlackboard" fullname="NPBehave.BlackboardTest.ShouldListenToEvents_WhenUsingChildBlackboard" methodname="ShouldListenToEvents_WhenUsingChildBlackboard" classname="NPBehave.BlackboardTest" runstate="Runnable" seed="721928103" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.005785" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1350" name="ShouldNotifyObservers_WhenClockUpdate" fullname="NPBehave.BlackboardTest.ShouldNotifyObservers_WhenClockUpdate" methodname="ShouldNotifyObservers_WhenClockUpdate" classname="NPBehave.BlackboardTest" runstate="Runnable" seed="833904537" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000515" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1351" name="ShouldNotNotifyObserver_WhenRemovedDuringOtherObserver" fullname="NPBehave.BlackboardTest.ShouldNotNotifyObserver_WhenRemovedDuringOtherObserver" methodname="ShouldNotNotifyObserver_WhenRemovedDuringOtherObserver" classname="NPBehave.BlackboardTest" runstate="Runnable" seed="2025477860" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000554" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1349" name="ShouldNotNotifyObservers_WhenNoClockUpdate" fullname="NPBehave.BlackboardTest.ShouldNotNotifyObservers_WhenNoClockUpdate" methodname="ShouldNotNotifyObservers_WhenNoClockUpdate" classname="NPBehave.BlackboardTest" runstate="Runnable" seed="878426782" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000401" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1355" name="ClockTest" fullname="NPBehave.ClockTest" classname="NPBehave.ClockTest" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.005337" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1357" name="ShouldNotUpdateObserver_WhenRemovedDuringUpdate" fullname="NPBehave.ClockTest.ShouldNotUpdateObserver_WhenRemovedDuringUpdate" methodname="ShouldNotUpdateObserver_WhenRemovedDuringUpdate" classname="NPBehave.ClockTest" runstate="Runnable" seed="450500086" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001385" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1359" name="ShouldNotUpdateTimer_WhenRemovedDuringTimer" fullname="NPBehave.ClockTest.ShouldNotUpdateTimer_WhenRemovedDuringTimer" methodname="ShouldNotUpdateTimer_WhenRemovedDuringTimer" classname="NPBehave.ClockTest" runstate="Runnable" seed="1114078943" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000579" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1358" name="ShouldNotUpdateTimer_WhenRemovedDuringUpdate" fullname="NPBehave.ClockTest.ShouldNotUpdateTimer_WhenRemovedDuringUpdate" methodname="ShouldNotUpdateTimer_WhenRemovedDuringUpdate" classname="NPBehave.ClockTest" runstate="Runnable" seed="1306246382" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000508" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1360" name="ShouldUpdateAgain_WhenUsingInfiniteRepititions" fullname="NPBehave.ClockTest.ShouldUpdateAgain_WhenUsingInfiniteRepititions" methodname="ShouldUpdateAgain_WhenUsingInfiniteRepititions" classname="NPBehave.ClockTest" runstate="Runnable" seed="405686336" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000436" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1356" name="ShouldUpdateObserversInOrder" fullname="NPBehave.ClockTest.ShouldUpdateObserversInOrder" methodname="ShouldUpdateObserversInOrder" classname="NPBehave.ClockTest" runstate="Runnable" seed="26100693" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000621" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1418" name="CooldownTest" fullname="NPBehave.CooldownTest" classname="NPBehave.CooldownTest" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.005181" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1421" name="ShouldFailAndNotSetCooldown_WhenDecorateeFails_DueToParameter" fullname="NPBehave.CooldownTest.ShouldFailAndNotSetCooldown_WhenDecorateeFails_DueToParameter" methodname="ShouldFailAndNotSetCooldown_WhenDecorateeFails_DueToParameter" classname="NPBehave.CooldownTest" runstate="Runnable" seed="780417971" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000808" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1420" name="ShouldFailAndSetCooldown_WhenDecorateeFails" fullname="NPBehave.CooldownTest.ShouldFailAndSetCooldown_WhenDecorateeFails" methodname="ShouldFailAndSetCooldown_WhenDecorateeFails" classname="NPBehave.CooldownTest" runstate="Runnable" seed="955082018" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000874" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1422" name="ShouldFailInsteadOfWait_WhenCooldownActive_DueToParameter" fullname="NPBehave.CooldownTest.ShouldFailInsteadOfWait_WhenCooldownActive_DueToParameter" methodname="ShouldFailInsteadOfWait_WhenCooldownActive_DueToParameter" classname="NPBehave.CooldownTest" runstate="Runnable" seed="678685449" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000491" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1419" name="ShouldSucceedAndSetCooldown_WhenDecorateeSucceeds" fullname="NPBehave.CooldownTest.ShouldSucceedAndSetCooldown_WhenDecorateeSucceeds" methodname="ShouldSucceedAndSetCooldown_WhenDecorateeSucceeds" classname="NPBehave.CooldownTest" runstate="Runnable" seed="1030143329" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000352" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1423" name="ShouldSucceedAndSetCooldownRightAway_WhenDecorateeSucceeds" fullname="NPBehave.CooldownTest.ShouldSucceedAndSetCooldownRightAway_WhenDecorateeSucceeds" methodname="ShouldSucceedAndSetCooldownRightAway_WhenDecorateeSucceeds" classname="NPBehave.CooldownTest" runstate="Runnable" seed="356537410" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000341" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1424" name="ShouldSucceedButSetCooldownAfterDecorator_WhenDecorateeSucceeds_DueToParameter" fullname="NPBehave.CooldownTest.ShouldSucceedButSetCooldownAfterDecorator_WhenDecorateeSucceeds_DueToParameter" methodname="ShouldSucceedButSetCooldownAfterDecorator_WhenDecorateeSucceeds_DueToParameter" classname="NPBehave.CooldownTest" runstate="Runnable" seed="1188178009" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000443" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1430" name="GeneralTest" fullname="NPBehave.GeneralTest" classname="NPBehave.GeneralTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.002027" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1431" name="ShouldNotActivateLowerPriorityBranchInCaseMultipleBranchesGetValid" fullname="NPBehave.GeneralTest.ShouldNotActivateLowerPriorityBranchInCaseMultipleBranchesGetValid" methodname="ShouldNotActivateLowerPriorityBranchInCaseMultipleBranchesGetValid" classname="NPBehave.GeneralTest" runstate="Runnable" seed="567585040" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000966" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1361" name="ParallelTest" fullname="NPBehave.ParallelTest" classname="NPBehave.ParallelTest" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.028280" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1371" name="ShouldFail_WhenAllChildrenFailed_AndFailPolicyAll" fullname="NPBehave.ParallelTest.ShouldFail_WhenAllChildrenFailed_AndFailPolicyAll" methodname="ShouldFail_WhenAllChildrenFailed_AndFailPolicyAll" classname="NPBehave.ParallelTest" runstate="Runnable" seed="858359706" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.007070" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1372" name="ShouldFail_WhenNotAllChildrenFailed_AndFailPolicyAll_AndSucessPolicyAll" fullname="NPBehave.ParallelTest.ShouldFail_WhenNotAllChildrenFailed_AndFailPolicyAll_AndSucessPolicyAll" methodname="ShouldFail_WhenNotAllChildrenFailed_AndFailPolicyAll_AndSucessPolicyAll" classname="NPBehave.ParallelTest" runstate="Runnable" seed="137466619" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000844" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1370" name="ShouldFail_WhenNotAllChildrenSuccessful_AndSuccessPolicyAll" fullname="NPBehave.ParallelTest.ShouldFail_WhenNotAllChildrenSuccessful_AndSuccessPolicyAll" methodname="ShouldFail_WhenNotAllChildrenSuccessful_AndSuccessPolicyAll" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1098236564" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001622" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1368" name="ShouldFail_WhenOneChildFailed_AndFailurePolicyOne" fullname="NPBehave.ParallelTest.ShouldFail_WhenOneChildFailed_AndFailurePolicyOne" methodname="ShouldFail_WhenOneChildFailed_AndFailurePolicyOne" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1584973544" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000900" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1362" name="ShouldFail_WhenSingleChildFails" fullname="NPBehave.ParallelTest.ShouldFail_WhenSingleChildFails" methodname="ShouldFail_WhenSingleChildFails" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1254807509" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001230" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1364" name="ShouldFail_WhenStoppedExplicitly" fullname="NPBehave.ParallelTest.ShouldFail_WhenStoppedExplicitly" methodname="ShouldFail_WhenStoppedExplicitly" classname="NPBehave.ParallelTest" runstate="Runnable" seed="539816475" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001213" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1366" name="ShouldStartAllChildrenInParallel" fullname="NPBehave.ParallelTest.ShouldStartAllChildrenInParallel" methodname="ShouldStartAllChildrenInParallel" classname="NPBehave.ParallelTest" runstate="Runnable" seed="921204421" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000694" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1369" name="ShouldSucceed_WhenAllChildrenSuccessful_AndSuccessPolicyAll" fullname="NPBehave.ParallelTest.ShouldSucceed_WhenAllChildrenSuccessful_AndSuccessPolicyAll" methodname="ShouldSucceed_WhenAllChildrenSuccessful_AndSuccessPolicyAll" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1304240014" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000736" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1373" name="ShouldSucceed_WhenNotAllChildrenFailed_AndFailPolicyAll_AndSucessPolicyOne" fullname="NPBehave.ParallelTest.ShouldSucceed_WhenNotAllChildrenFailed_AndFailPolicyAll_AndSucessPolicyOne" methodname="ShouldSucceed_WhenNotAllChildrenFailed_AndFailPolicyAll_AndSucessPolicyOne" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1454271211" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000689" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1367" name="ShouldSucceed_WhenOneChildSuccessful_AndSuccessPolicyOne" fullname="NPBehave.ParallelTest.ShouldSucceed_WhenOneChildSuccessful_AndSuccessPolicyOne" methodname="ShouldSucceed_WhenOneChildSuccessful_AndSuccessPolicyOne" classname="NPBehave.ParallelTest" runstate="Runnable" seed="452143227" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001100" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1363" name="ShouldSucceed_WhenSingleChildSucceeds" fullname="NPBehave.ParallelTest.ShouldSucceed_WhenSingleChildSucceeds" methodname="ShouldSucceed_WhenSingleChildSucceeds" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1493204528" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000960" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1365" name="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" fullname="NPBehave.ParallelTest.ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" methodname="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1780063055" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000875" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1374" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartChild" fullname="NPBehave.ParallelTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartChild" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartChild" classname="NPBehave.ParallelTest" runstate="Runnable" seed="578331625" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001300" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1375" name="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldThrowError" fullname="NPBehave.ParallelTest.StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldThrowError" methodname="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldThrowError" classname="NPBehave.ParallelTest" runstate="Runnable" seed="1529118738" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000644" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1376" name="RandomSelectorTest" fullname="NPBehave.RandomSelectorTest" classname="NPBehave.RandomSelectorTest" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.012271" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1377" name="ShouldFail_WhenSingleChildFails" fullname="NPBehave.RandomSelectorTest.ShouldFail_WhenSingleChildFails" methodname="ShouldFail_WhenSingleChildFails" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="1917566576" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001168" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1379" name="ShouldFail_WhenStoppedExplicitly" fullname="NPBehave.RandomSelectorTest.ShouldFail_WhenStoppedExplicitly" methodname="ShouldFail_WhenStoppedExplicitly" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="202330761" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000543" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1382" name="ShouldProcceedToSecondChild_WhenFirstChildFailed" fullname="NPBehave.RandomSelectorTest.ShouldProcceedToSecondChild_WhenFirstChildFailed" methodname="ShouldProcceedToSecondChild_WhenFirstChildFailed" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="124338065" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000771" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1381" name="ShouldSucceed_WhenFirstChildSuccessful" fullname="NPBehave.RandomSelectorTest.ShouldSucceed_WhenFirstChildSuccessful" methodname="ShouldSucceed_WhenFirstChildSuccessful" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="1362476633" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000528" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1378" name="ShouldSucceed_WhenSingleChildSucceeds" fullname="NPBehave.RandomSelectorTest.ShouldSucceed_WhenSingleChildSucceeds" methodname="ShouldSucceed_WhenSingleChildSucceeds" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="1645479764" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000466" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1380" name="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" fullname="NPBehave.RandomSelectorTest.ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" methodname="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="347130289" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000470" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1385" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildSucceeds" fullname="NPBehave.RandomSelectorTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildSucceeds" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildSucceeds" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="1358868018" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001820" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1384" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildFails" fullname="NPBehave.RandomSelectorTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildFails" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildFails" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="2878037" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001166" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1383" name="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" fullname="NPBehave.RandomSelectorTest.StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" methodname="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" classname="NPBehave.RandomSelectorTest" runstate="Runnable" seed="1119032015" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000964" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1386" name="RandomSequenceTest" fullname="NPBehave.RandomSequenceTest" classname="NPBehave.RandomSequenceTest" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.014600" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1391" name="ShouldFail_WhenFirstChildFails" fullname="NPBehave.RandomSequenceTest.ShouldFail_WhenFirstChildFails" methodname="ShouldFail_WhenFirstChildFails" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="1346723881" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001362" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1387" name="ShouldFail_WhenSingleChildFails" fullname="NPBehave.RandomSequenceTest.ShouldFail_WhenSingleChildFails" methodname="ShouldFail_WhenSingleChildFails" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="1109492744" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000646" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1389" name="ShouldFail_WhenStoppedExplicitly" fullname="NPBehave.RandomSequenceTest.ShouldFail_WhenStoppedExplicitly" methodname="ShouldFail_WhenStoppedExplicitly" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="883447952" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000604" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1392" name="ShouldProcceedToSecondChild_WhenFirstChildSucceeded" fullname="NPBehave.RandomSequenceTest.ShouldProcceedToSecondChild_WhenFirstChildSucceeded" methodname="ShouldProcceedToSecondChild_WhenFirstChildSucceeded" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="1866148651" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000862" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1388" name="ShouldSucceed_WhenSingleChildSucceeds" fullname="NPBehave.RandomSequenceTest.ShouldSucceed_WhenSingleChildSucceeds" methodname="ShouldSucceed_WhenSingleChildSucceeds" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="1675098541" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000448" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1390" name="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" fullname="NPBehave.RandomSequenceTest.ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" methodname="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="634740132" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001013" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1395" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildFails" fullname="NPBehave.RandomSequenceTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildFails" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildFails" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="938973553" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001017" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1394" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildSucceeds" fullname="NPBehave.RandomSequenceTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildSucceeds" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildSucceeds" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="533284645" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000531" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1393" name="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" fullname="NPBehave.RandomSequenceTest.StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" methodname="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" classname="NPBehave.RandomSequenceTest" runstate="Runnable" seed="1825164514" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000693" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1425" name="RepeaterTest" fullname="NPBehave.RepeaterTest" classname="NPBehave.RepeaterTest" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.005554" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1426" name="ShouldFail_WhenDecorateeFails" fullname="NPBehave.RepeaterTest.ShouldFail_WhenDecorateeFails" methodname="ShouldFail_WhenDecorateeFails" classname="NPBehave.RepeaterTest" runstate="Runnable" seed="1169316089" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001103" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1429" name="ShouldNotLeaveObserversRegistered_WhenInactive" fullname="NPBehave.RepeaterTest.ShouldNotLeaveObserversRegistered_WhenInactive" methodname="ShouldNotLeaveObserversRegistered_WhenInactive" classname="NPBehave.RepeaterTest" runstate="Runnable" seed="15017961" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000745" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1427" name="ShouldSucceed_WhenDecorateeSucceededGivenTimes" fullname="NPBehave.RepeaterTest.ShouldSucceed_WhenDecorateeSucceededGivenTimes" methodname="ShouldSucceed_WhenDecorateeSucceededGivenTimes" classname="NPBehave.RepeaterTest" runstate="Runnable" seed="146067423" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000701" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1428" name="ShouldWaitForNextUpdate_WhenDecorateeSucceedsImmediately" fullname="NPBehave.RepeaterTest.ShouldWaitForNextUpdate_WhenDecorateeSucceedsImmediately" methodname="ShouldWaitForNextUpdate_WhenDecorateeSucceedsImmediately" classname="NPBehave.RepeaterTest" runstate="Runnable" seed="1321968281" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000732" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1396" name="SelectorTest" fullname="NPBehave.SelectorTest" classname="NPBehave.SelectorTest" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.010445" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1397" name="ShouldFail_WhenSingleChildFails" fullname="NPBehave.SelectorTest.ShouldFail_WhenSingleChildFails" methodname="ShouldFail_WhenSingleChildFails" classname="NPBehave.SelectorTest" runstate="Runnable" seed="2073400159" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000627" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1399" name="ShouldFail_WhenStoppedExplicitly" fullname="NPBehave.SelectorTest.ShouldFail_WhenStoppedExplicitly" methodname="ShouldFail_WhenStoppedExplicitly" classname="NPBehave.SelectorTest" runstate="Runnable" seed="926764041" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000654" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1402" name="ShouldProcceedToSecondChild_WhenFirstChildFailed" fullname="NPBehave.SelectorTest.ShouldProcceedToSecondChild_WhenFirstChildFailed" methodname="ShouldProcceedToSecondChild_WhenFirstChildFailed" classname="NPBehave.SelectorTest" runstate="Runnable" seed="1361747408" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000747" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1401" name="ShouldSucceed_WhenFirstChildSuccessful" fullname="NPBehave.SelectorTest.ShouldSucceed_WhenFirstChildSuccessful" methodname="ShouldSucceed_WhenFirstChildSuccessful" classname="NPBehave.SelectorTest" runstate="Runnable" seed="2002759107" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000618" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1398" name="ShouldSucceed_WhenSingleChildSucceeds" fullname="NPBehave.SelectorTest.ShouldSucceed_WhenSingleChildSucceeds" methodname="ShouldSucceed_WhenSingleChildSucceeds" classname="NPBehave.SelectorTest" runstate="Runnable" seed="180919759" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000491" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1400" name="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" fullname="NPBehave.SelectorTest.ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" methodname="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" classname="NPBehave.SelectorTest" runstate="Runnable" seed="1867204705" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000861" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1405" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildSucceeds" fullname="NPBehave.SelectorTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildSucceeds" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildSucceeds" classname="NPBehave.SelectorTest" runstate="Runnable" seed="1087502137" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000922" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1404" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildFails" fullname="NPBehave.SelectorTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildFails" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildFails" classname="NPBehave.SelectorTest" runstate="Runnable" seed="763006133" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000715" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1403" name="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" fullname="NPBehave.SelectorTest.StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" methodname="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" classname="NPBehave.SelectorTest" runstate="Runnable" seed="1536728841" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000531" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1406" name="SequenceTest" fullname="NPBehave.SequenceTest" classname="NPBehave.SequenceTest" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.012289" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1411" name="ShouldFail_WhenFirstChildFails" fullname="NPBehave.SequenceTest.ShouldFail_WhenFirstChildFails" methodname="ShouldFail_WhenFirstChildFails" classname="NPBehave.SequenceTest" runstate="Runnable" seed="1931586636" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.001411" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1407" name="ShouldFail_WhenSingleChildFails" fullname="NPBehave.SequenceTest.ShouldFail_WhenSingleChildFails" methodname="ShouldFail_WhenSingleChildFails" classname="NPBehave.SequenceTest" runstate="Runnable" seed="312869095" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000661" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1409" name="ShouldFail_WhenStoppedExplicitly" fullname="NPBehave.SequenceTest.ShouldFail_WhenStoppedExplicitly" methodname="ShouldFail_WhenStoppedExplicitly" classname="NPBehave.SequenceTest" runstate="Runnable" seed="762587333" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000887" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1412" name="ShouldProcceedToSecondChild_WhenFirstChildSucceeded" fullname="NPBehave.SequenceTest.ShouldProcceedToSecondChild_WhenFirstChildSucceeded" methodname="ShouldProcceedToSecondChild_WhenFirstChildSucceeded" classname="NPBehave.SequenceTest" runstate="Runnable" seed="1020934633" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000709" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1408" name="ShouldSucceed_WhenSingleChildSucceeds" fullname="NPBehave.SequenceTest.ShouldSucceed_WhenSingleChildSucceeds" methodname="ShouldSucceed_WhenSingleChildSucceeds" classname="NPBehave.SequenceTest" runstate="Runnable" seed="44695246" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000452" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1410" name="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" fullname="NPBehave.SequenceTest.ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" methodname="ShouldSucceed_WhenStoppedExplicitlyButChildStillFinishesSuccessfully" classname="NPBehave.SequenceTest" runstate="Runnable" seed="1994277322" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000431" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1415" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildFails" fullname="NPBehave.SequenceTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildFails" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldNotRestartFirstChild_WhenSecondChildFails" classname="NPBehave.SequenceTest" runstate="Runnable" seed="1598623640" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000837" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1414" name="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildSucceeds" fullname="NPBehave.SequenceTest.StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildSucceeds" methodname="StopLowerPriorityChildrenForChild_WithImmediateRestart_ShouldRestartFirstChild_WhenSecondChildSucceeds" classname="NPBehave.SequenceTest" runstate="Runnable" seed="2121598158" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000761" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1413" name="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" fullname="NPBehave.SequenceTest.StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" methodname="StopLowerPriorityChildrenForChild_WithoutImmediateRestart_ShouldCancelSecondChild" classname="NPBehave.SequenceTest" runstate="Runnable" seed="395699953" result="Passed" start-time="2026-10-14 08:10:10Z" end-time="2026-10-14 08:10:10Z" duration="0.000507" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

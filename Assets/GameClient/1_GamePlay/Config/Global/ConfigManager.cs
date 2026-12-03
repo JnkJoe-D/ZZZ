@@ -16,6 +16,9 @@ namespace Game.GamePlay
     public class ConfigManager : Singleton<ConfigManager>
     {
         private Tables _tables;
+        private Dictionary<int, HitEffectAsset> _hitEffects = new();
+        public IEnumerable<HitEffectAsset> HitEffects => _hitEffects.Values;
+        public HitEffectAsset GetHitEffect(int id) => _hitEffects.TryGetValue(id, out var effect) ? effect : null;
         
         // 缓存全局级别 (A类) 的 ScriptableObject 配置资产
         private Dictionary<Type, ScriptableObject> _SOConfigBanks = new Dictionary<Type, ScriptableObject>();
@@ -45,10 +48,14 @@ namespace Game.GamePlay
         private async Task LoadGlobalSOConfigsAsync()
         {
             _SOConfigBanks.Clear();
+            _hitEffects.Clear();
+            var hitEffects = await ResourceManager.Instance.LoadAssetAsync<HitEffectCatalog>(HitEffectCatalog.AssetPath);
+            if (hitEffects == null) throw new InvalidOperationException("命中效果目录缺失：" + HitEffectCatalog.AssetPath);
+            _hitEffects = hitEffects.BuildIndex();
             
-            var globalAudioConfig = await Game.Framework.ResourceManager.Instance.LoadAssetAsync<GlobalAudioConfigAsset>("Assets/Resources/Settings/GlobalAudioConfigSO.asset");
+            var globalAudioConfig = await Game.Framework.ResourceManager.Instance.LoadAssetAsync<GlobalAudioConfigAsset>("Assets/Content/Unity/Settings/GlobalAudioConfigSO.asset");
             if (globalAudioConfig != null) _SOConfigBanks[typeof(GlobalAudioConfigAsset)] = globalAudioConfig;
-            var actionAudioConfig = await Game.Framework.ResourceManager.Instance.LoadAssetAsync<CommonActionAudioAsset>("Assets/Resources/Settings/CommonActionAudioSO.asset");
+            var actionAudioConfig = await Game.Framework.ResourceManager.Instance.LoadAssetAsync<CommonActionAudioAsset>("Assets/Content/Unity/Settings/CommonActionAudioSO.asset");
             if (actionAudioConfig != null) _SOConfigBanks[typeof(CommonActionAudioAsset)] = actionAudioConfig;
             
             // 为了避免编译警告，此处添加一个空等待以确保异步签名正确
@@ -80,6 +87,9 @@ namespace Game.GamePlay
         /// <returns>解析后的 JSONNode</returns>
         private JSONNode LoadConfigJson(string file)
         {
+            // 生成总表仍声明历史表；返回空数据，不再加载或消费旧HitEffect文件。
+            // 保留生成文件，避免下一次Luban生成覆盖手工修改。
+            if (file == "zzz_tbhiteffect") return new JSONArray();
             // 拼接寻址路径：Assets/Configs/{file}.json
             string assetPath = $"Assets/Configs/{file}.json";
             var asset = ResourceManager.Instance.LoadAsset<TextAsset>(assetPath);

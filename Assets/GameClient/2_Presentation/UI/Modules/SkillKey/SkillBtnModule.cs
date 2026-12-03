@@ -1,6 +1,7 @@
 using Game.Framework;
 using Game.GamePlay;
-using Game.Input;
+using AS = global::ActionSystem;
+using InputAccess = Game.GamePlay.ActionSystemIntegration.Generated.InputAccess;
 
 namespace Game.UI
 {
@@ -14,16 +15,14 @@ namespace Game.UI
     ///   4. 响应切人 (ActiveRoleChangedEvent)、属性 (PlayerStatChangedEvent)、支援点 (AssistPointsChangedEvent)
     ///      只负责将最新数据推送给 Model，由 Model 进行权威计算并驱动表现
     /// </summary>
-    [UIPanel(ViewPrefab = "Assets/Resources/Prefab/UI/PanelView/SkillBtn/SkillBtnPanel.prefab", Layer = UILayer.Main)]
+    [UIPanel(ViewAddress = "SkillBtnPanel", Layer = UILayer.Main)]
     public class SkillBtnModule : UIModule<SkillBtnView, SkillKeyModel>
     {
-        private PlayerControl _playerControl;
+        private AS.ActionSystemPlayer _player;
 
         protected override void OnCreate()
         {
             base.OnCreate();
-
-            _playerControl = new PlayerControl();
 
             // 1. 将全局静态资源配置注入 Model
             if (UIManager.Instance?.Settings?.AssetConfig != null)
@@ -62,8 +61,7 @@ namespace Game.UI
                 Model.OnChanged -= OnModelChanged;
             }
 
-            _playerControl?.Dispose();
-            _playerControl = null;
+            BindPlayer(null);
 
             base.OnRemove();
         }
@@ -82,39 +80,35 @@ namespace Game.UI
         /// </summary>
         public void RefreshKeyBindings()
         {
-            if (_playerControl == null) return;
-
             var keyConfig = UIManager.Instance?.Settings?.KeyBindingConfig;
-
-            var actNormal = _playerControl.GamePlay.LightAttack;
-            var actEvade = _playerControl.GamePlay.Evade;
-            var actSpecial = _playerControl.GamePlay.SpecialSkill;
-            var actSwitch = _playerControl.GamePlay.SwitchNext;
-            var actUlt = _playerControl.GamePlay.Ultimate;
-
-            if (keyConfig != null)
+            var input = _player != null ? _player.InputRuntime : null;
+            var access = input != null && !input.IsDisposed ? new InputAccess(input) : null;
+            AS.InputDefinition normal = null, evade = null, special = null, change = null, ultimate = null;
+            access?.TryGetLightAttack(out normal);
+            access?.TryGetEvade(out evade);
+            access?.TryGetSpecialSkill(out special);
+            access?.TryGetSwitchNext(out change);
+            access?.TryGetUltimate(out ultimate);
+            void Set(SkillKeySlot slot, AS.InputDefinition definition)
             {
-                var itemNormal = keyConfig.GetDisplayItem(actNormal);
-                var itemEvade = keyConfig.GetDisplayItem(actEvade);
-                var itemSpecial = keyConfig.GetDisplayItem(actSpecial);
-                var itemSwitch = keyConfig.GetDisplayItem(actSwitch);
-                var itemUlt = keyConfig.GetDisplayItem(actUlt);
-
-                Model.SetKeyBinding(SkillKeySlot.Normal, itemNormal.DisplayText, itemNormal.KeyIcon);
-                Model.SetKeyBinding(SkillKeySlot.Evade, itemEvade.DisplayText, itemEvade.KeyIcon);
-                Model.SetKeyBinding(SkillKeySlot.Special, itemSpecial.DisplayText, itemSpecial.KeyIcon);
-                Model.SetKeyBinding(SkillKeySlot.Switch, itemSwitch.DisplayText, itemSwitch.KeyIcon);
-                Model.SetKeyBinding(SkillKeySlot.Ult, itemUlt.DisplayText, itemUlt.KeyIcon);
+                if (input == null || !input.TryGetBindingDisplay(definition, out var display))
+                { Model.SetKeyBinding(slot, "—", null); return; }
+                var item = keyConfig != null ? keyConfig.GetDisplayItem(display) : null;
+                Model.SetKeyBinding(slot, item?.DisplayText ?? display.Text, item?.KeyIcon);
             }
-            else
-            {
-                Model.SetKeyBinding(SkillKeySlot.Normal, "鼠标左键", null);
-                Model.SetKeyBinding(SkillKeySlot.Evade, "Shift", null);
-                Model.SetKeyBinding(SkillKeySlot.Special, "E", null);
-                Model.SetKeyBinding(SkillKeySlot.Switch, "空格", null);
-                Model.SetKeyBinding(SkillKeySlot.Ult, "Q", null);
-            }
+            Set(SkillKeySlot.Normal, normal); Set(SkillKeySlot.Evade, evade);
+            Set(SkillKeySlot.Special, special); Set(SkillKeySlot.Switch, change); Set(SkillKeySlot.Ult, ultimate);
         }
+
+        private void BindPlayer(RoleEntity entity)
+        {
+            var player = entity != null ? entity.GetComponent<AS.ActionSystemPlayer>() : null;
+            if (_player != null) _player.InputRuntimeChanged -= OnInputRuntimeChanged;
+            _player = player;
+            if (_player != null) _player.InputRuntimeChanged += OnInputRuntimeChanged;
+            if (Model != null) RefreshKeyBindings();
+        }
+        private void OnInputRuntimeChanged(AS.ActionInputRuntime _) => RefreshKeyBindings();
 
         // ─────────────────────────────────────────────
         // 角色切换与状态刷新
@@ -122,6 +116,7 @@ namespace Game.UI
 
         private void OnActiveRoleChanged(ActiveRoleChangedEvent evt)
         {
+            BindPlayer(evt.NewEntity);
             if (evt.NewEntity != null)
             {
                 Model.UpdateCharacter(evt.NewEntity, evt.NewEntity.Config as RoleConfigAsset);
@@ -144,6 +139,7 @@ namespace Game.UI
                 var activeMember = members[activeSlot];
                 if (activeMember?.Entity != null)
                 {
+                    BindPlayer(activeMember.Entity);
                     Model.UpdateCharacter(activeMember.Entity, activeMember.Config as RoleConfigAsset);
                     return;
                 }
@@ -151,6 +147,7 @@ namespace Game.UI
 
             if (tm.LocalCharacter != null)
             {
+                BindPlayer(tm.LocalCharacter);
                 Model.UpdateCharacter(tm.LocalCharacter, tm.LocalCharacter.Config as RoleConfigAsset);
             }
         }
