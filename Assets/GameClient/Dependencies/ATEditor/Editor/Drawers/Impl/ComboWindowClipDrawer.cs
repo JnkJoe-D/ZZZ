@@ -30,6 +30,10 @@ namespace ATEditor.Editor
             {
                 EditorGUILayout.BeginVertical("box");
 
+                var config = ActionTagOptions.LoadConfig();
+                if (config != null && GUILayout.Button("打开窗口预设配置"))
+                    Selection.activeObject = config;
+
                 var presetWindows = ActionTagOptions.GetRouteWindows();
                 string[] presetLabels = ActionTagOptions.GetRouteWindowDisplayOptions();
 
@@ -79,6 +83,14 @@ namespace ATEditor.Editor
                             comboWindow.routewindow = presetWindows[newIndex]?.Clone();
                         }
                     }
+                }
+
+                var current = comboWindow.routewindow;
+                if (config != null && !string.IsNullOrWhiteSpace(current?.Tag) &&
+                    ActionTagOptions.FindMatchingWindow(current) == null && GUILayout.Button("将当前窗口登记为预设"))
+                {
+                    try { ActionTagOptions.RegisterRouteWindow(current); }
+                    catch (Exception error) { EditorUtility.DisplayDialog("登记失败", error.Message, "确定"); }
                 }
 
                 EditorGUILayout.EndVertical();

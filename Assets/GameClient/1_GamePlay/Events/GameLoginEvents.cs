@@ -1,6 +1,6 @@
 using Game.Framework;
 
-namespace Game.App
+namespace Game.GamePlay
 {
     public struct GameLoginStageStartEvent : IGameEvent { }
 }

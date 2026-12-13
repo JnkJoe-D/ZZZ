@@ -9,6 +9,7 @@ namespace Game.GamePlay
     public abstract class CharacterEntity : MonoBehaviour, ILogicTickable
     {
         public CharacterConfigAsset Config { get; private set; }
+        public int Level { get; private set; } = 1;
 
         public IMovementComponent MovementComponent { get; protected set; }
         public HitReactionComponent HitReactionComponent { get; protected set; }
@@ -80,7 +81,7 @@ namespace Game.GamePlay
         /// 实体标准化四阶段初始化管线（唯一真理入口）
         /// 严格遵循优先级：静态配置注入(Phase 1) -> 运行时状态容器(Phase 2) -> 底层引擎适配与表现装配(Phase 3) -> 领域控制器与状态机(Phase 4)
         /// </summary>
-        public void Init(CharacterConfigAsset config)
+        public void Init(CharacterConfigAsset config, int level = 1)
         {
             if (config == null)
             {
@@ -89,6 +90,9 @@ namespace Game.GamePlay
             }
 
             // 阶段 1: 静态配置数据注入 (最高优先级)
+            if (level < 1)
+                throw new System.ArgumentOutOfRangeException(nameof(level));
+            Level = level;
             SetupConfig(config);
 
             // 阶段 2: 运行时状态容器装配 (次高优先级)
@@ -144,8 +148,11 @@ namespace Game.GamePlay
 
         protected virtual float AdvanceEntityTime(float logicDeltaTime)
         {
-            Clock?.Advance(logicDeltaTime);
-            return logicDeltaTime * (Clock != null ? Clock.EffectiveScale : 1f);
+            if (Clock == null) return logicDeltaTime;
+
+            // 正式宿主传入 Gameplay 域步长。独立宿主未接入时钟树，按根步长推进。
+            var gameplay = FrameworkTimeManager.Instance.GameplayClock;
+            return Clock.AdvanceFrom(logicDeltaTime, Clock.HasAncestor(gameplay) ? gameplay : null);
         }
 
         protected virtual void OnSubLogicTick(float scaledDeltaTime)
@@ -158,6 +165,7 @@ namespace Game.GamePlay
 
         protected virtual void OnDestroy()
         {
+            SpawnObjectManager.ReleaseOwner(this);
             Clock?.Detach();
             StatusModule?.Clear();
         }

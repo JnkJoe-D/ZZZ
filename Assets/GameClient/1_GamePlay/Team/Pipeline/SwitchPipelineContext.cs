@@ -31,6 +31,7 @@ namespace Game.GamePlay
 
         // ── 战斗上下文关联目标 ────────────────────
         public AttackWarningMarker WarningMarker { get; set; }
+        internal bool WarningSampled { get; set; }
         public CharacterEntity TargetAttacker { get; set; }
 
         // ── 动作播放与位移快进时间 ──────────────────
@@ -71,6 +72,7 @@ namespace Game.GamePlay
             InvincibleDuration = 0.5f;
 
             WarningMarker = null;
+            WarningSampled = false;
             TargetAttacker = null;
 
             CalculatedStartTime = 0f;

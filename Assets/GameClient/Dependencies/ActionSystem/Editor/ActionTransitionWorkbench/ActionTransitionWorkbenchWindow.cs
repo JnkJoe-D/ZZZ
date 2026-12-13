@@ -1,6 +1,8 @@
 // 提炼来源：Assets/Editor/ActionTransitionWorkbench/ActionTransitionWorkbenchWindow.cs；原文件保持不变。
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using ActionSystem.Editor.Workbench;
 using UnityEngine;
 using UnityEditor;
 using UnityEngine.UIElements;
@@ -66,6 +68,7 @@ namespace ActionSystem.Editor.ActionTransition
         private List<ActionConfigAsset> _workspaceActions = new();
         private ActionConfigAsset _sourceAction;
         [SerializeField] private GameObject _previewPrefab;
+        private bool _previewManuallySelected;
         private List<TransitionTargetInfo> _allTargets = new();
         private List<TransitionTargetInfo> _filteredTargets = new();
         private int _selectedTargetIndex = -1;
@@ -195,6 +198,8 @@ namespace ActionSystem.Editor.ActionTransition
 
             EditorApplication.update += OnEditorUpdate;
             Undo.undoRedoPerformed += HandleUndoRedo;
+            WorkspaceStore.Changed += QueueWorkspaceRefresh;
+            ATEditorWorkspaceDatabase.WorkspacesChanged += QueueWorkspaceRefresh;
 
             // 尝试自动匹配选中或默认资源
             TryAutoSelectInitialAssets();
@@ -207,6 +212,9 @@ namespace ActionSystem.Editor.ActionTransition
         {
             EditorApplication.update -= OnEditorUpdate;
             Undo.undoRedoPerformed -= HandleUndoRedo;
+            WorkspaceStore.Changed -= QueueWorkspaceRefresh;
+            ATEditorWorkspaceDatabase.WorkspacesChanged -= QueueWorkspaceRefresh;
+            EditorApplication.delayCall -= RefreshWorkspaceCatalog;
 
             if (_viewport != null)
             {
@@ -269,6 +277,33 @@ namespace ActionSystem.Editor.ActionTransition
             }
         }
 
+        private void QueueWorkspaceRefresh()
+        {
+            EditorApplication.delayCall -= RefreshWorkspaceCatalog;
+            EditorApplication.delayCall += RefreshWorkspaceCatalog;
+        }
+
+        private void RefreshWorkspaceCatalog()
+        {
+            var all = ActionTransitionWorkspaceService.GetAllWorkspaces();
+            var same = all.FirstOrDefault(workspace => workspace.Id == _activeWorkspace?.Id);
+            _activeWorkspace = same ?? all.FirstOrDefault();
+            if (same == null) _previewManuallySelected = false;
+            if (!_previewManuallySelected)
+            {
+                var prefab = ActionTransitionWorkspaceService.GetPreviewPrefab(_activeWorkspace);
+                if (_previewPrefab != prefab)
+                {
+                    _previewPrefab = prefab;
+                    _viewport?.SetPreviewPrefab(prefab);
+                }
+            }
+            _workspaceActions = _activeWorkspace == null ? new List<ActionConfigAsset>() :
+                ActionTransitionWorkspaceService.GetActionsForWorkspace(_activeWorkspace);
+            if (same == null) _sourceAction = _workspaceActions.FirstOrDefault();
+            BuildUI();
+        }
+
         private void BuildUI()
         {
             rootVisualElement.Clear();
@@ -299,6 +334,7 @@ namespace ActionSystem.Editor.ActionTransition
             };
             previewField.RegisterValueChangedCallback(evt =>
             {
+                _previewManuallySelected = true;
                 _previewPrefab = evt.newValue as GameObject;
                 _viewport?.SetPreviewPrefab(_previewPrefab);
                 SyncPlayerClips();
@@ -708,6 +744,7 @@ namespace ActionSystem.Editor.ActionTransition
         {
             if (ws == null) return;
             _activeWorkspace = ws;
+            _previewManuallySelected = false;
 
             // 预览对象来自独立能力，不把参数加回公共工作区；切换时清掉上一工作区模型。
             _previewPrefab = ActionTransitionWorkspaceService.GetPreviewPrefab(ws);

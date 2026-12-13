@@ -35,7 +35,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Role
             StopActionRuntime();
             AttributeResolver = new RoleAttributeResolver(this);
             StatusModule ??= EntityModuleFactory.Create<StatusModule>(this);
-            StatusModule.Init(this, new RoleStatusDataProvider((cfg.ZZZ.CharacterId)Config.ID), 1);
+            StatusModule.Init(this, new RoleStatusDataProvider((cfg.ZZZ.CharacterId)Config.ID), Level);
             TargetFinder = TeamContext?.TargetFinder;
             TargetFinder?.Initialize(this);
             Player = GetComponent<AS.ActionSystemPlayer>() ?? gameObject.AddComponent<AS.ActionSystemPlayer>();

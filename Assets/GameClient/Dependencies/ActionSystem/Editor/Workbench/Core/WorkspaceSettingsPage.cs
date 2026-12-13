@@ -11,6 +11,7 @@ namespace ActionSystem.Editor.Workbench
 {
     internal sealed class WorkspaceSettingsPage
     {
+        internal static Action<string> DrawTimelineWorkspace;
         private static int _subTab = 0; // 0: 工作区全局配置, 1: 角色差异化覆盖, 2: 角色工作区管理
         private WorkspaceCatalog _catalog;
         private Vector2 _scroll;
@@ -38,6 +39,7 @@ namespace ActionSystem.Editor.Workbench
         private int _editingWsCatIndex;
         private string _editingWsDisplayName = string.Empty;
         private string _editingWsFolderName = string.Empty;
+        private WorkspaceDefinition _editingWorkspaceBaseline;
         private int _editingOrder;
         private string _editingDescription = string.Empty;
 
@@ -383,6 +385,7 @@ namespace ActionSystem.Editor.Workbench
 
             var settings = ActionWorkbenchSettings.instance;
             string currentWsId = context.Workspace.Id;
+            DrawTimelineWorkspace?.Invoke(currentWsId);
 
             if (_wsDraft == null || _loadedWsId != currentWsId)
             {
@@ -1058,6 +1061,7 @@ namespace ActionSystem.Editor.Workbench
                             {
                                 GUI.FocusControl(null);
                                 _editingWsId = ws.Id;
+                                _editingWorkspaceBaseline = ws.Clone();
                                 _editingWsCatIndex = Array.FindIndex(CategoryOptions, c => string.Equals(c, ws.Category, StringComparison.OrdinalIgnoreCase));
                                 if (_editingWsCatIndex < 0) _editingWsCatIndex = 0;
                                 _editingWsDisplayName = ws.DisplayName;
@@ -1137,6 +1141,11 @@ namespace ActionSystem.Editor.Workbench
                         {
                             EditorUtility.DisplayDialog("提示", "显示名称不能为空！", "确定");
                         }
+                        else if (!MatchesWorkspaceBaseline(ws))
+                        {
+                            EditorUtility.DisplayDialog("工作区配置已更新", "请重新打开编辑表单后再保存。", "确定");
+                            _editingWsId = null;
+                        }
                         else
                         {
                             GUI.FocusControl(null);
@@ -1162,6 +1171,14 @@ namespace ActionSystem.Editor.Workbench
                 EditorGUILayout.EndHorizontal();
             }
             EditorGUILayout.EndVertical();
+        }
+
+        private bool MatchesWorkspaceBaseline(WorkspaceDefinition workspace)
+        {
+            var baseline = _editingWorkspaceBaseline;
+            return baseline != null && baseline.Id == workspace.Id && baseline.Category == workspace.Category &&
+                baseline.DisplayName == workspace.DisplayName && baseline.FolderName == workspace.FolderName &&
+                baseline.Order == workspace.Order && baseline.Description == workspace.Description;
         }
 
         private static void Save(WorkspaceCatalog catalog)

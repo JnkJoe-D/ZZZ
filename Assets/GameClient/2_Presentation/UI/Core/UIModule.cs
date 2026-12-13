@@ -53,6 +53,8 @@ namespace Game.UI
             if (View != null)
             {
                 View.OnRemove();
+                // Destroy 延迟到帧末。先让子控件在面板和字体资源仍有效时完成 OnDisable。
+                View.gameObject.SetActive(false);
                 Object.Destroy(View.gameObject);
                 View = null;
             }

@@ -38,6 +38,7 @@ namespace Game.Presentation
 
         public void SetCameraActive(bool active)
         {
+            if (!active) EndTimeline();
             if (_virtualCamera == null)
             {
                 return;
@@ -154,25 +155,39 @@ namespace Game.Presentation
                 : UnityEngine.Object.Instantiate(prefab, transform);
         }
 
+        // 本地视口仅允许一段角色镜头接管主相机。换人时先归还旧设置再捕获新设置。
+        private static RoleCameraController _timelineOwner;
+        private GameObject _timelineCamera;
+        private System.Action _finishTimeline;
+
+        private void EndTimeline()
+        {
+            var finish = _finishTimeline;
+            _finishTimeline = null;
+            _timelineCamera = null;
+            if (_timelineOwner == this) _timelineOwner = null;
+            finish?.Invoke();
+        }
+
         public void DestroyCamera(GameObject cameraInstance)
         {
-            if (cameraInstance != null)
-            {
-                UnityEngine.Object.Destroy(cameraInstance);
-            }
+            if (ReferenceEquals(cameraInstance, _timelineCamera)) EndTimeline();
+            else if (cameraInstance != null) UnityEngine.Object.Destroy(cameraInstance);
         }
+
+        private void OnDisable() => EndTimeline();
 
         private void OnDestroy()
         {
+            EndTimeline();
             ReleaseOwnedVirtualCamera();
         }
 
-        public void PlayCameraTimeline(GameObject cameraInstance, ATEditor.CameraControlParams paramsObj)
+        public void PlayCameraTimeline(GameObject cameraInstance, ATEditor.CameraControlParams paramsObj,
+            System.Action<GameObject> released = null)
         {
-            if (cameraInstance == null || paramsObj == null || paramsObj.timelineAsset == null)
-            {
-                return;
-            }
+            if (cameraInstance == null || paramsObj == null || paramsObj.timelineAsset == null) return;
+            if (_timelineOwner != null) _timelineOwner.EndTimeline();
 
             UnityEngine.Playables.PlayableDirector director = cameraInstance.GetComponent<UnityEngine.Playables.PlayableDirector>();
             if (director == null)
@@ -181,24 +196,14 @@ namespace Game.Presentation
             }
 
             director.playableAsset = paramsObj.timelineAsset;
+            // Hold 会在末帧保持，无法通过 stopped 触发自然结束的清理。
+            director.extrapolationMode = UnityEngine.Playables.DirectorWrapMode.None;
 
             UnityEngine.Camera mainCam = UnityEngine.Camera.main;
             CameraClearFlags originalClearFlags = 0;
             Color originalBgColor = Color.black;
             int originalMask = -1;
             bool didOverride = false;
-
-            if (paramsObj.overrideSettings && mainCam != null)
-            {
-                originalClearFlags = mainCam.clearFlags;
-                originalBgColor = mainCam.backgroundColor;
-                originalMask = mainCam.cullingMask;
-
-                mainCam.clearFlags = CameraClearFlags.SolidColor;
-                mainCam.backgroundColor = paramsObj.backgroundColor;
-                mainCam.cullingMask = paramsObj.cullingMask;
-                didOverride = true;
-            }
 
             CinemachineVirtualCameraBase virtualCam = cameraInstance.GetComponentInChildren<CinemachineVirtualCameraBase>();
             Animator animator = cameraInstance.GetComponentInChildren<Animator>();
@@ -231,22 +236,51 @@ namespace Game.Presentation
                 }
             }
 
-            director.stopped += _ =>
+            if (paramsObj.overrideSettings && mainCam != null)
             {
+                originalClearFlags = mainCam.clearFlags;
+                originalBgColor = mainCam.backgroundColor;
+                originalMask = mainCam.cullingMask;
+
+                mainCam.clearFlags = CameraClearFlags.SolidColor;
+                mainCam.backgroundColor = paramsObj.backgroundColor;
+                mainCam.cullingMask = paramsObj.cullingMask;
+                didOverride = true;
+            }
+
+            void Stopped(UnityEngine.Playables.PlayableDirector source)
+            {
+                if (ReferenceEquals(_timelineCamera, cameraInstance)) EndTimeline();
+            }
+
+            _timelineOwner = this;
+            _timelineCamera = cameraInstance;
+            _finishTimeline = () =>
+            {
+                if (director != null) director.stopped -= Stopped;
                 if (didOverride && mainCam != null)
                 {
                     mainCam.clearFlags = originalClearFlags;
                     mainCam.backgroundColor = originalBgColor;
                     mainCam.cullingMask = originalMask;
                 }
-
+                released?.Invoke(cameraInstance);
                 if (cameraInstance != null)
                 {
-                    DestroyCamera(cameraInstance);
+                    cameraInstance.SetActive(false);
+                    UnityEngine.Object.Destroy(cameraInstance);
                 }
             };
-
-            director.Play();
+            director.stopped += Stopped;
+            try
+            {
+                director.Play();
+            }
+            catch
+            {
+                if (ReferenceEquals(_timelineCamera, cameraInstance)) EndTimeline();
+                throw;
+            }
         }
 
         private Transform FindBindingBone(string name)

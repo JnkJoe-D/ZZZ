@@ -34,10 +34,11 @@ namespace Game.GamePlay.Online
         private uint _moveGeneration;
         private bool _movePressed;
         private string _pendingFailure;
-        public event Action<int[]> PartyRoster;
+        public event Action<int[], OnlineRoster> PartyRoster;
         public event Action<WorldPartyActionState> PartyAction;
         public event Action<ulong, WorldPose> PartyPose;
         public event Action<long> PartyLeft;
+        public event Action<OnlineCombatHit> CombatHit;
         public void Submit(WorldPartyActionIntent action) => _handler?.SendPartyAction(action);
         public void Submit(WorldPartyInput input) => _handler?.SendPartyInput(input);
         public void Submit(WorldPartyPoseSample pose) => _handler?.SendPartyPose(pose);
@@ -104,7 +105,7 @@ namespace Game.GamePlay.Online
             var entry = ++_entryVersion;
             try
             {
-                var endpoint = await _control.RequestWorldTicketAsync(_compatibility);
+                var (endpoint, admissionRoster) = await _control.RequestWorldTicketAsync(_compatibility);
                 if (entry != _entryVersion) return;
 
                 ArenaHalfSize = endpoint.ArenaHalfSize;
@@ -114,7 +115,7 @@ namespace Game.GamePlay.Online
                 _joinDeadline = _clock.Elapsed.TotalSeconds + 5;
                 _handler = new WorldNetHandler(endpoint);
                 _handler.Joined += Join;
-                _handler.PartyRoster += ids => PartyRoster?.Invoke(ids);
+                _handler.PartyRoster += ids => PartyRoster?.Invoke(ids, admissionRoster);
                 _handler.PartyAction += state =>
                 {
                     if (state.EntityId == LocalEntityId) LocalCharacterDefinitionId = state.ActiveRole;
@@ -250,7 +251,7 @@ namespace Game.GamePlay.Online
             if (_selectRoleMotion != null &&
                 (!_actors.TryGetValue(hit.Attacker, out var attacker) || !CanUseAction(attacker, hit.ActionId)))
                 return;
-            CombatTarget?.Apply(hit);
+            if (CombatTarget?.Apply(hit) == true) CombatHit?.Invoke(hit);
         }
 
         private void Join(long localEntity, ulong tick, OnlineWorldActor[] actors, OnlineCombatTarget combatTarget)

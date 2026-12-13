@@ -52,6 +52,33 @@ namespace Game.GamePlay
             _hitRecords.Clear();
             _cachedValidHits.Clear();
 
+            // 初始化移动参数
+            if (data.movementConfig != null)
+            {
+                _currentSpeed = data.movementConfig.initialSpeed;
+                _velocity = transform.forward * _currentSpeed;
+            }
+            else
+            {
+                _currentSpeed = 10f;
+                _velocity = transform.forward * _currentSpeed;
+            }
+
+            _pendingActivation = true;
+            if (gameObject.activeInHierarchy) BeginSpawn();
+        }
+
+        private bool _pendingActivation;
+
+        protected virtual void OnEnable()
+        {
+            if (_pendingActivation) BeginSpawn();
+        }
+
+        private void BeginSpawn()
+        {
+            _pendingActivation = false;
+            var data = _spawnData;
             // 重置拖尾与粒子状态（防止对象池复用时的旧轨迹/粒子残留）
             var trails = GetComponentsInChildren<TrailRenderer>();
             for (int i = 0; i < trails.Length; i++)
@@ -65,18 +92,6 @@ namespace Game.GamePlay
             {
                 particles[i].Clear(true);
                 particles[i].Play(true);
-            }
-
-            // 初始化移动参数
-            if (data.movementConfig != null)
-            {
-                _currentSpeed = data.movementConfig.initialSpeed;
-                _velocity = transform.forward * _currentSpeed;
-            }
-            else
-            {
-                _currentSpeed = 10f;
-                _velocity = transform.forward * _currentSpeed;
             }
 
             // 如果刚生成且检测频率为 Once，首帧执行一次攻击检测
@@ -131,6 +146,7 @@ namespace Game.GamePlay
 
         public virtual void Terminate()
         {
+            _pendingActivation = false;
             _isActive = false;
 
             // 停止挂载的粒子发射

@@ -33,6 +33,9 @@ MonoBehaviour:
     isLocked: 0
     tracks:
     - rid: 6293807354509262989
+    - rid: 7295979931284799553
+    - rid: 7295979931284799554
+    - rid: 7295979931284799555
   references:
     version: 2
     RefIds:
@@ -125,16 +128,12 @@ MonoBehaviour:
         clipId: 7c770858-3a9d-4e7c-9d8e-12e913afc635
         clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
         isEnabled: 1
-        startTime: 0
-        duration: 3.7833335
+        startTime: 0.5
+        duration: 3.2833335
         blendInDuration: 0
         blendOutDuration: 0
         routewindow:
-          rid: 6293807278184202270
-    - rid: 6293807278184202270
-      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        Tag: Execute1
+          rid: 7295979931284799559
     - rid: 6293807354509262989
       type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -164,3 +163,94 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: ReceiveHit
+    - rid: 7295979931284799553
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: d999e521-e285-4ff7-9182-10684cc5ce61
+        trackType: RouteWindowTrack
+        trackName: Evade
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979931284799556
+    - rid: 7295979931284799554
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: d30061f3-6229-45c9-a401-5004af367a72
+        trackType: RouteWindowTrack
+        trackName: SwitchCapture
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979931284799557
+    - rid: 7295979931284799555
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: d6bca35c-be63-4695-aa65-98e9f0e6212f
+        trackType: RouteWindowTrack
+        trackName: SwitchExecute
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979931284799558
+    - rid: 7295979931284799556
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 33a69152-fea9-4ae3-b634-ffd7d0ba0b35
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0.5
+        duration: 3.2833335
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979931284799560
+    - rid: 7295979931284799557
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 76c68403-209a-4910-b427-7aef43988444
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0
+        duration: 3.7833335
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979931284799561
+    - rid: 7295979931284799558
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: c85a5d58-e333-46c0-bc5f-502c51a03a52
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0.5
+        duration: 3.2833335
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979931284799562
+    - rid: 7295979931284799559
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: BackSwing1
+    - rid: 7295979931284799560
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Evade
+    - rid: 7295979931284799561
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchCapture
+    - rid: 7295979931284799562
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchExecute

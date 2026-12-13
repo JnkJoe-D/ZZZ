@@ -13,6 +13,9 @@ namespace Game.GamePlay
     {
         private readonly Dictionary<AttributeId, AttributeInstance> _attributes = new(16);
         private CharacterEntity _owner;
+        private Dictionary<AttributeId, long> _lastActionReward;
+        private long _strikePlayback;
+        private HashSet<(AttributeId Attribute, string Clip, int Round, int Hit)> _strikeRewards;
 
         // Max → Current 的映射表（如 MaxHp → HP），用于联动 Clamp
         private static readonly Dictionary<AttributeId, AttributeId> MaxToCurrentMap = new()
@@ -76,8 +79,39 @@ namespace Game.GamePlay
             return 1f;
         }
 
+        // PlaybackId 由播放端单调分配。同一次施放跨片段和目标共享一次收益。
+        internal void GrantOncePerAction(AttributeId id, float value, long playbackId)
+        {
+            if (playbackId <= 0 || !Has(id)) return;
+            _lastActionReward ??= new Dictionary<AttributeId, long>();
+            if (_lastActionReward.TryGetValue(id, out var last) && last >= playbackId) return;
+            _lastActionReward[id] = playbackId;
+            Modify(id, value);
+        }
+
+        // 一个攻击者只保留当前播放的记录。目标不参与键，避免一次挥击扫中多个敌人重复获益。
+        internal void GrantOncePerStrike(AttributeId id, float value, long playbackId, string clip, int round, int hit)
+        {
+            if (playbackId <= 0 || playbackId < _strikePlayback || string.IsNullOrEmpty(clip) || !Has(id)) return;
+            _strikeRewards ??= new HashSet<(AttributeId, string, int, int)>();
+            if (_strikePlayback != playbackId)
+            {
+                _strikePlayback = playbackId;
+                _strikeRewards.Clear();
+            }
+            if (!_strikeRewards.Add((id, clip, round, hit))) return;
+
+            // 电压的最小配置单位为 0.001，避免逐击累加误差使恰好 75 点时无法强化。
+            if (id == AttributeId.QingYi_Voltage)
+                SetValue(id, (float)Math.Round((double)GetCurrent(id) + value, 3));
+            else
+                Modify(id, value);
+        }
+
         /// <summary>修改当前值（增量），并发布事件。</summary>
-        public void Modify(AttributeId id, float delta)
+        public void Modify(AttributeId id, float delta) => Modify(id, delta, false);
+
+        internal void Modify(AttributeId id, float delta, bool isCorrection)
         {
             if (!_attributes.TryGetValue(id, out var inst)) return;
 
@@ -87,7 +121,7 @@ namespace Game.GamePlay
             // 如果有对应的 Max 属性，Clamp 到 Max
             ClampToMax(id);
 
-            PublishChange(id, old, inst.CurrentValue);
+            PublishChange(id, old, inst.CurrentValue, isCorrection);
         }
 
         /// <summary>设置当前值（绝对值），并发布事件。</summary>
@@ -107,6 +141,8 @@ namespace Game.GamePlay
             foreach (var pair in _attributes)
             {
                 AttributeInstance inst = pair.Value;
+                if (pair.Key == AttributeId.Energy && _attributes.TryGetValue(AttributeId.HP, out var hp) &&
+                    hp.CurrentValue <= 0f) continue;
                 float regen = inst.RegenPerSecond;
                 if (Mathf.Approximately(regen, 0f)) continue;
 
@@ -125,6 +161,9 @@ namespace Game.GamePlay
         public void Clear()
         {
             _attributes.Clear();
+            _lastActionReward?.Clear();
+            _strikePlayback = 0;
+            _strikeRewards?.Clear();
         }
 
         /// <summary>
@@ -162,7 +201,7 @@ namespace Game.GamePlay
             };
         }
 
-        private void PublishChange(AttributeId id, float oldValue, float newValue)
+        private void PublishChange(AttributeId id, float oldValue, float newValue, bool isCorrection = false)
         {
             if (Mathf.Approximately(oldValue, newValue)) return;
             if (_owner == null) return;
@@ -173,26 +212,52 @@ namespace Game.GamePlay
                 ? maxInst.FinalValue
                 : 0f;
 
-            EventCenter.Publish(new PlayerStatChangedEvent
+            if (MapToStatType(id) is StatType stat)
             {
-                PlayerId = _owner.GetInstanceID(),
-                StatType = MapToStatType(id),
-                OldValue = oldValue,
-                NewValue = newValue,
-                MaxValue = maxValue
-            });
+                EventCenter.Publish(new PlayerStatChangedEvent
+                {
+                    PlayerId = _owner.GetInstanceID(),
+                    StatType = stat,
+                    OldValue = oldValue,
+                    NewValue = newValue,
+                    MaxValue = maxValue
+                });
+            }
+            else if (TryGetMechanic(id, out var data))
+            {
+                data.IsCorrection = isCorrection;
+                EventCenter.Publish(new MechanicStatChangedEvent(_owner.GetInstanceID(), data));
+            }
 
             OnAttributeChanged?.Invoke(id, oldValue, newValue);
         }
 
-        private static StatType MapToStatType(AttributeId id)
+        public bool TryGetMechanic(out MechanicData data) =>
+            TryGetMechanic(AttributeId.Ellen_FlashFreeze, out data) ||
+            TryGetMechanic(AttributeId.Anbi_Voltage, out data) ||
+            TryGetMechanic(AttributeId.QingYi_Voltage, out data);
+
+        private bool TryGetMechanic(AttributeId id, out MechanicData data)
+        {
+            data = default;
+            if (id != AttributeId.Ellen_FlashFreeze && id != AttributeId.Anbi_Voltage &&
+                id != AttributeId.QingYi_Voltage) return false;
+            if (!_attributes.TryGetValue(id, out var attr)) return false;
+            data.Attribute = id;
+            data.StackCount = Mathf.FloorToInt(attr.CurrentValue);
+            data.Progress = Mathf.InverseLerp(attr.MinValue, attr.MaxValue, attr.CurrentValue);
+            data.MaxProgress = attr.MaxValue;
+            return true;
+        }
+
+        private static StatType? MapToStatType(AttributeId id)
         {
             return id switch
             {
                 AttributeId.HP => StatType.HP,
                 AttributeId.Energy => StatType.MP,
                 AttributeId.Decibel => StatType.Stamina,
-                _ => StatType.Experience // fallback
+                _ => null
             };
         }
     }

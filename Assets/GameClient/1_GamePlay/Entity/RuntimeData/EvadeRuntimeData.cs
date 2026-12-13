@@ -1,11 +1,30 @@
-using Game.GamePlay;
+using System;
 
 namespace Game.GamePlay
 {
     public class EvadeRuntimeData : EntityRuntimeDataBase
     {
-        public int EvadeCount { get; private set; }
-        public float EvadeTimer { get; private set; }
+        private Func<long> _worldTimeMs;
+        private double _localTime;
+        private double _resetTime;
+        private int _count;
+        private double Now => _worldTimeMs == null ? _localTime : _worldTimeMs() / 1000d;
+        public int EvadeCount => Now < _resetTime ? _count : 0;
+        public float EvadeTimer => (float)Math.Max(0d, _resetTime - Now);
+
+        // 联机用世界时间，后台角色也能恢复。离线仍由实体逻辑步长驱动。
+        internal void BindWorldClock(Func<long> worldTimeMs)
+        {
+            _worldTimeMs = worldTimeMs;
+            _localTime = _resetTime = 0;
+            _count = 0;
+        }
+
+        internal void ApplyAuthority(int count, long resetWorldMs)
+        {
+            _count = count;
+            _resetTime = resetWorldMs / 1000d;
+        }
 
         /// <summary>
         /// 是否处于极限闪避触发的子弹时间反击判定窗口期内（数据驱动单一真理源）
@@ -19,15 +38,7 @@ namespace Game.GamePlay
 
         public void Update(float deltaTime)
         {
-            if (EvadeTimer > 0f)
-            {
-                EvadeTimer -= deltaTime;
-                if (EvadeTimer <= 0f)
-                {
-                    EvadeCount = 0;
-                    EvadeTimer = 0f;
-                }
-            }
+            if (_worldTimeMs == null) _localTime += deltaTime;
 
             if (BulletTimeWindowTimer > 0f)
             {
@@ -43,35 +54,25 @@ namespace Game.GamePlay
 
         public bool CanEvade(CharacterConfigAsset config)
         {
-            if (config is RoleConfigAsset roleConfig)
-            {
-                if (EvadeCount >= roleConfig.EvadeConfig.LimitedTimes && EvadeTimer > 0f)
-                {
-                    return false;
-                }
-            }
-            return true;
+            var settings = (config as RoleConfigAsset)?.EvadeConfig;
+            return settings == null || settings.LimitedTimes <= 0 || settings.CoolDown <= 0f ||
+                EvadeCount < settings.LimitedTimes;
         }
 
         public void RecordEvade(CharacterConfigAsset config)
         {
-            if (config is RoleConfigAsset roleConfig)
-            {
-                EvadeCount++;
-                EvadeTimer = roleConfig.EvadeConfig.CoolDown;
-            }
-            else
-            {
-                EvadeCount++;
-                EvadeTimer = 1f;
-            }
+            var settings = (config as RoleConfigAsset)?.EvadeConfig;
+            if (settings == null || settings.LimitedTimes <= 0 || settings.CoolDown <= 0f) return;
+            double now = Now;
+            _count = now >= _resetTime ? 1 : _count + 1;
+            _resetTime = now + settings.CoolDown;
         }
 
         public override void Reset()
         {
             base.Reset();
-            EvadeCount = 0;
-            EvadeTimer = 0f;
+            _localTime = _resetTime = 0;
+            _count = 0;
             BulletTimeWindowTimer = 0f;
         }
     }

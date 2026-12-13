@@ -1,0 +1,245 @@
+E04-04D  2026-12-12  本机运行轨迹摘录
+每行前两列为进程启动后的实时时间（秒）和客户端估计的世界步。权威动作起点取 tick 字段。# 后为动作实例号，实体号仅在同一轮内可比。
+
+formal-growth/A.trace
+2.672 85 MEMBER 1/1 level=3 hp=12500 atk=887 def=624 impact=110
+2.672 85 MEMBER 1/2 level=1 hp=12000 atk=850 def=600 impact=110
+2.673 85 READY 1 role=1 local=1003 focus=True
+3.647 106 READY 1 role=1 local=1004 focus=True
+3.685 107 READY 1 role=2 local=1004 focus=True
+5.694 147 DONE train entity=1 roster=101
+6.609 165 MEMBER 4/1 level=4 hp=12750 atk=905.5 def=636 impact=110
+6.609 165 MEMBER 4/2 level=1 hp=12000 atk=850 def=600 impact=110
+6.609 165 READY 4 role=1 local=1003 focus=True
+7.340 125 DONE logout entity=0 roster=
+9.086 214 MEMBER 5/1 level=4 hp=12750 atk=905.5 def=636 impact=110
+9.086 214 MEMBER 5/2 level=1 hp=12000 atk=850 def=600 impact=110
+9.086 214 READY 5 role=1 local=1003 focus=True
+
+formal-growth/B.trace
+3.561 103 VIEWS 1/1,2/2001
+3.684 107 VIEW 1/2 #2 QingYi_Action_SwitchIn_Normal shown=True
+3.684 107 VIEWS 1/1,2/2001,1/2
+3.733 108 VIEW 1/1 #2 Ellen_Action_SwitchOut_Normal shown=True
+4.656 126 VIEWS 2/2001,1/2
+6.063 154 VIEWS 2/2001
+6.598 165 VIEW 4/1 #1 Ellen_Action_Idle shown=True
+6.598 165 VIEWS 2/2001,4/1
+7.350 180 VIEWS 2/2001
+9.091 215 VIEW 5/1 #1 Ellen_Action_Idle shown=True
+9.091 215 VIEWS 2/2001,5/1
+
+formal-skill/A.trace
+2.640 94 TARGET 99999 rev=0
+3.597 115 STATE 1/1 #2 Ellen_Action_Attack_Branch_Ex active=1 visible=True exit=False switch=None reject=False tick=114 until=0 seq=1 res=10:12500,110:0.00959999999999894,300:6,2000:0 pos=-7.0,0.0 guid=f6934dbf51e3c3a409273ea0d5f848af
+4.286 129 TARGET 99132 rev=1
+4.435 132 TARGET 98265 rev=2
+4.568 135 TARGET 97398 rev=3
+7.132 186 TARGET 96531 rev=4
+7.669 197 TARGET 95664 rev=5
+7.871 201 TARGET 94797 rev=6
+8.625 216 TARGET 93930 rev=7
+10.032 244 TARGET 93063 rev=8
+10.366 251 TARGET 92196 rev=9
+10.585 255 TARGET 91329 rev=10
+12.772 299 STATE 1/2 #2 QingYi_Action_Attack_ParryAid_Start active=2 visible=True exit=False switch=Parry reject=False tick=298 until=0 seq=12 res=10:12000,110:40,300:6 pos=-4.9,6.8 guid=6e1c82acf4f9c5d44b7d4c76513d3491
+
+formal-skill/B.trace
+3.499 111 TARGET 99999 rev=0
+3.624 116 VIEW 1/1 #2 Ellen_Action_Attack_Branch_Ex shown=True
+4.278 129 TARGET 99132 rev=1
+4.426 132 TARGET 98265 rev=2
+4.562 135 TARGET 97398 rev=3
+5.317 150 VIEW 1/1 #3 EllenPilot_Hit_H_Front shown=True
+7.126 186 TARGET 96531 rev=4
+7.661 197 TARGET 95664 rev=5
+7.878 201 TARGET 94797 rev=6
+8.631 216 TARGET 93930 rev=7
+10.039 244 TARGET 93063 rev=8
+10.374 251 TARGET 92196 rev=9
+10.575 255 TARGET 91329 rev=10
+12.776 299 STATE 1/2 #2 QingYi_Action_Attack_ParryAid_Start active=2 visible=True exit=False switch=Parry reject=False tick=298 until=0 seq=12 res=10:12000,110:40,300:6 pos=-4.9,6.8 guid=6e1c82acf4f9c5d44b7d4c76513d3491
+12.777 299 VIEW 1/2 #2 QingYi_Action_Attack_ParryAid_Start shown=True
+13.335 310 VIEW 1/2 #3 QingYi_Action_Attack_ParryAid_L shown=True
+
+formal-parry/A.trace
+8.478 236 STATE 1/2 #2 QingYi_Action_Attack_ParryAid_Start active=2 visible=True exit=False switch=Parry reject=False tick=236 until=0 seq=1 res=10:12000,110:40,300:6 pos=-6.4,2.2 guid=6e1c82acf4f9c5d44b7d4c76513d3491
+21.839 504 STATE 1/2 #8 QingYi_Action_Attack_ParryAid_Start active=2 visible=True exit=False switch=Parry reject=False tick=503 until=0 seq=7 res=10:12000,110:46.6564,300:4 pos=-5.3,-0.2 guid=6e1c82acf4f9c5d44b7d4c76513d3491
+32.476 716 STATE 1/2 #13 QingYi_Action_Attack_ParryAid_Start active=2 visible=True exit=False switch=Parry reject=False tick=716 until=0 seq=12 res=10:12000,110:59.4172,300:2 pos=-3.7,-1.6 guid=6e1c82acf4f9c5d44b7d4c76513d3491
+32.949 726 STATE 1/2 #14 QingYi_Action_Attack_ParryAid_H active=2 visible=True exit=False switch=None reject=False tick=726 until=0 seq=12 res=10:12000,110:59.4172,300:0 pos=-4.1,-1.0 guid=49a936795cdbefc49a1e24c10b6dc9c2
+32.949 726 STATE 1/2 #14 QingYi_Action_Attack_ParryAid_H active=2 visible=True exit=False switch=None reject=False tick=726 until=0 seq=0 res=10:12000,110:59.4172,300:0 pos=-4.1,-1.0 guid=49a936795cdbefc49a1e24c10b6dc9c2
+59.111 1249 STATE 1/2 #22 QingYi_Action_Evade_Back active=2 visible=True exit=False switch=Evasion reject=False tick=1249 until=0 seq=22 res=10:12000,110:98.9764,300:0 pos=0.3,-2.1 guid=473395c96c5c83f488b7629bbfa287fa
+
+formal-parry/B.trace
+59.113 1249 STATE 1/2 #22 QingYi_Action_Evade_Back active=2 visible=True exit=False switch=Evasion reject=False tick=1249 until=0 seq=22 res=10:12000,110:98.9764,300:0 pos=0.3,-2.1 guid=473395c96c5c83f488b7629bbfa287fa
+59.113 1249 VIEW 1/2 #22 QingYi_Action_Evade_Back shown=True
+
+fixture-keys-repeat/A.trace
+2.500 86 TARGET 99999 rev=0
+3.534 108 DEVICE keyMouse focus=True keyboard=Keyboard mouse=Mouse
+3.622 110 LOCAL 1/1 #2 Ellen_Action_Attack_E04_04B active=True visible=True exit=False
+3.968 117 TARGET 99095 rev=1
+4.419 126 HANDOFF 2 crossed
+4.672 131 LOCAL 1/1 #3 Ellen_Action_Idle active=True visible=True exit=False
+6.432 166 DEVICE keyE focus=True keyboard=Keyboard mouse=Mouse
+
+fixture-keys-repeat/B.trace
+3.419 105 TARGET 99999 rev=0
+3.655 111 VIEW 1/1 #2 Ellen_Action_Attack_E04_04B shown=True
+3.971 117 TARGET 99095 rev=1
+4.555 129 REMOTE_HANDOFF 1/1 2 crossed
+4.757 133 VIEW 1/1 #3 Ellen_Action_Idle shown=True
+
+fixture-keys-ex/A.trace
+2.567 82 TARGET 99999 rev=0
+3.577 104 DEVICE keyE focus=True keyboard=Keyboard mouse=Mouse
+3.661 106 LOCAL 1/1 #2 Ellen_Action_Attack_Branch_Ex active=True visible=True exit=False
+4.350 120 TARGET 99095 rev=1
+4.498 123 TARGET 98191 rev=2
+4.632 126 TARGET 97287 rev=3
+
+fixture-keys-ex/B.trace
+3.364 101 TARGET 99999 rev=0
+3.600 107 VIEW 1/1 #2 Ellen_Action_Attack_Branch_Ex shown=True
+4.272 120 TARGET 99095 rev=1
+4.420 123 TARGET 98191 rev=2
+4.553 126 TARGET 97287 rev=3
+
+fixture-keys-support-repeat/A.trace
+2.510 81 PROMPT False
+2.510 81 TARGET 99999 rev=0
+2.510 81 READY 1 role=1 local=1003 focus=True
+16.790 369 STATE 1/1 #5 EllenPilot_HitFly_Front active=1 visible=True exit=False switch=None reject=False tick=368 until=428 seq=4 res=10:12394,110:51.8044,300:6,2000:0 pos=-7.0,-3.1 guid=372c12894eab56242ac627cdd86efd3e
+16.791 369 PROMPT True
+17.666 386 DEVICE keySpace focus=True keyboard=Keyboard mouse=Mouse
+17.739 387 STATE 1/2 #2 QingYi_Action_Attack_AssultAid active=2 visible=True exit=False switch=QuickAid reject=False tick=387 until=0 seq=5 res=10:12000,110:40,300:6 pos=-5.6,-9.7 guid=c433e1b316f56e441bb39b463300f292
+17.740 387 PROMPT False
+17.740 387 READY 1 role=2 local=1004 focus=True
+17.996 393 TARGET 99169 rev=1
+18.146 396 TARGET 98339 rev=2
+18.700 407 TARGET 97509 rev=3
+18.767 408 TARGET 96679 rev=4
+18.799 409 TARGET 95849 rev=5
+18.852 410 TARGET 95019 rev=6
+
+fixture-keys-support-repeat/B.trace
+3.407 100 VIEWS 1/1,2/2001
+3.407 100 PROMPT False
+3.407 100 TARGET 99999 rev=0
+3.407 100 READY 3 role=2 local=1004 focus=True
+17.333 379 STATE 1/1 #5 EllenPilot_HitFly_Front active=1 visible=True exit=False switch=None reject=False tick=368 until=428 seq=0 res=10:12394,110:51.8044,300:6,2000:0 pos=-7.0,-7.2 guid=372c12894eab56242ac627cdd86efd3e
+17.337 379 READY 4 role=2 local=1004 focus=True
+17.713 387 STATE 1/2 #2 QingYi_Action_Attack_AssultAid active=2 visible=True exit=False switch=QuickAid reject=False tick=387 until=0 seq=5 res=10:12000,110:40,300:6 pos=-5.6,-9.7 guid=c433e1b316f56e441bb39b463300f292
+17.713 387 VIEW 1/2 #2 QingYi_Action_Attack_AssultAid shown=True
+17.713 387 VIEWS 1/2,2/2001
+17.997 393 TARGET 99169 rev=1
+18.146 396 TARGET 98339 rev=2
+18.698 407 TARGET 97509 rev=3
+18.748 408 TARGET 96679 rev=4
+18.799 409 TARGET 95849 rev=5
+18.849 410 TARGET 95019 rev=6
+
+fixture-aidexpiry/A.trace
+2.591 84 PROMPT False
+13.519 304 STATE 1/1 #5 EllenPilot_HitFly_Front active=1 visible=True exit=False switch=None reject=False tick=304 until=364 seq=4 res=10:12108,110:47.77,300:6,2000:0 pos=-7.0,-3.1 guid=372c12894eab56242ac627cdd86efd3e
+13.520 304 PROMPT True
+13.739 309 STATE 3/2 #4 QingYi_HitFly_Front active=2 visible=True exit=False switch=None reject=False tick=309 until=369 seq=3 res=10:11750,110:47.68,300:6 pos=-3.0,0.0 guid=87854cc87df4e4e459ceebcf6136bd2d
+16.486 364 PROMPT False
+16.844 371 INPUT SwitchNext result=EllenPilot_HitFly_Front
+16.863 371 STATE 1/2 #2 QingYi_Action_SwitchIn_Normal active=2 visible=True exit=False switch=Normal reject=False tick=371 until=0 seq=5 res=10:12000,110:40,300:6 pos=-5.5,-10.3 guid=ffce137aeaad68e4ab16cbcfce9fe123
+
+fixture-aidexpiry/B.trace
+3.509 103 VIEWS 1/1,2/2001
+16.878 371 STATE 1/2 #2 QingYi_Action_SwitchIn_Normal active=2 visible=True exit=False switch=Normal reject=False tick=371 until=0 seq=5 res=10:12000,110:40,300:6 pos=-5.5,-10.3 guid=ffce137aeaad68e4ab16cbcfce9fe123
+16.878 371 VIEW 1/2 #2 QingYi_Action_SwitchIn_Normal shown=True
+16.878 371 VIEWS 1/1,2/2001,1/2
+17.902 392 VIEWS 2/2001,1/2
+
+formal-editor-growth/A.trace
+6.660 629 MEMBER 1/1 level=4 hp=12750 atk=905.5 def=636 impact=110
+6.660 629 MEMBER 1/2 level=1 hp=12000 atk=850 def=600 impact=110
+6.661 629 READY 1 role=1 local=1003 focus=False
+6.858 635 READY 1 role=1 local=1004 focus=False
+6.897 636 READY 1 role=2 local=1004 focus=False
+8.896 676 DONE train entity=1 roster=101
+9.810 694 MEMBER 3/1 level=5 hp=13000 atk=924 def=648 impact=110
+9.810 694 MEMBER 3/2 level=1 hp=12000 atk=850 def=600 impact=110
+9.810 694 READY 3 role=1 local=1003 focus=False
+12.297 744 MEMBER 4/1 level=5 hp=13000 atk=924 def=648 impact=110
+12.297 744 MEMBER 4/2 level=1 hp=12000 atk=850 def=600 impact=110
+12.297 744 READY 4 role=1 local=1003 focus=False
+
+formal-editor-skill/A.trace
+6.970 628 TARGET 99999 rev=0
+7.119 633 INPUT SpecialSkill result=Ellen_Action_Attack_Branch_Ex
+7.133 634 LOCAL 1/1 #2 Ellen_Action_Attack_Branch_Ex active=True visible=True exit=False
+7.899 649 TARGET 99095 rev=1
+8.030 652 TARGET 98191 rev=2
+8.197 655 TARGET 97287 rev=3
+8.848 668 LOCAL 1/1 #3 EllenPilot_Hit_H_Front active=True visible=True exit=False
+10.680 705 TARGET 96383 rev=4
+11.246 716 TARGET 95479 rev=5
+11.447 720 TARGET 94575 rev=6
+12.130 734 TARGET 93671 rev=7
+
+fixture-editor-aid/A.trace
+6.667 662 PROMPT False
+6.667 662 READY 1 role=1 local=1003 focus=False
+21.120 953 CMD 1 ui
+21.122 953 PROMPT True
+21.136 953 PROMPT False
+24.303 1017 CMD 2 ui
+37.814 1287 CMD 3 ui
+37.815 1287 PROMPT True
+37.830 1287 PROMPT False
+38.116 1293 STATE 1/2 #2 QingYi_Action_Attack_AssultAid active=2 visible=True exit=False switch=QuickAid reject=False tick=1292 until=0 seq=10 res=10:12000,110:40,300:6 pos=-5.5,-14.9 guid=c433e1b316f56e441bb39b463300f292
+38.117 1293 READY 1 role=2 local=1004 focus=False
+
+fixture-editor-fight/A.trace
+6.832 624 LOCAL 1/1 #2 Ellen_Action_Attack_E04_04B active=True visible=True exit=False
+7.243 632 TARGET 99095 rev=1
+7.589 639 HANDOFF 2 crossed
+7.840 644 LOCAL 1/1 #3 Ellen_Action_Idle active=True visible=True exit=False
+
+fixture-bad/A.trace
+2.133 25 FAILURE 动作数据版本或 SHA-256 不一致，请使用同一批发布数据。
+
+formal-editor-bad/A.trace
+7.203 27 FAILURE 动作数据版本或 SHA-256 不一致，请使用同一批发布数据。
+
+MServer 定向检查
+PASS parry 1->2 weight=1
+PASS parry 1->2 weight=2
+PASS expired warning uses normal transfer from 1
+PASS normal switch 1->2 with automatic retirement
+PASS evasion 1->2
+PASS parry 2->1 weight=1
+PASS parry 2->1 weight=2
+PASS expired warning uses normal transfer from 2
+PASS normal switch 2->1 with automatic retirement
+PASS evasion 2->1
+PASS selected party receives the authored warning; observing party receives none
+PASS real enemy attack defers target settlement and accepts press delivered after impact
+PASS role 1 special vs EX at 39/40 energy, duplicate costs once
+PASS role 2 special vs EX at 39/40 energy, duplicate costs once
+PASS role 1 defense buff 9000 [0,1033333)
+PASS role 1 defense buff 9001 [0,416667)
+PASS role 2 defense buff 9000 [0,683333)
+PASS role 2 defense buff 9001 [0,500000)
+PASS TyrfingInfested_Action_Attack_01 resilience 1->6->1
+PASS TyrfingInfested_Action_Attack_02 resilience 1->6->1
+PASS interrupt power 5: cancels unprotected enemy, damages without interrupting actual attack
+PASS insufficient assistance points uses configured fallback evade without debit
+PASS QingYi Attack_04 multi-hit: 4 ordered hits on contact, 0 on miss
+PASS QingYi Attack_05 runs each of 10 configured detection rounds once, including repeat ticks
+PASS real two KCP peers: same outgoing instance 2, incoming instance 2; observer saw outgoing retire
+PASS role 1 EllenPilot_Hit_H_Back at 950000us: blocked before window
+PASS role 1 EllenPilot_Hit_H_Back at 1050000us: accepted Walk_Start
+PASS role 2 QingYi_Hit_H_Back at 950000us: blocked before window
+PASS role 2 QingYi_Hit_H_Back at 1050000us: accepted Walk_Start
+PASS QuickAid 1->2, configured action at zero support points
+PASS QuickAid expired for role 1, ordinary switch is still valid
+PASS QuickAid hidden for role 1 without a reserve
+PASS QuickAid 2->1, configured action at zero support points
+PASS QuickAid expired for role 2, ordinary switch is still valid
+PASS QuickAid hidden for role 2 without a reserve

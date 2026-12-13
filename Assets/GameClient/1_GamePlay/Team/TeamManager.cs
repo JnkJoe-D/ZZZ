@@ -226,7 +226,8 @@ namespace Game.GamePlay
         public async Task<RoleEntity> InitializePartyAsync(
             TeamConfigAsset teamConfig,
             Vector3 spawnPos,
-            Quaternion spawnRot)
+            Quaternion spawnRot,
+            System.Func<CharacterConfigAsset, int> resolveLevel = null)
         {
             if (teamConfig == null)
             {
@@ -234,7 +235,7 @@ namespace Game.GamePlay
             }
 
             List<CharacterConfigAsset> members = teamConfig.BuildRuntimeMembers();
-            return await InitializePartyAsync(members, teamConfig.InitialSlotIndex, spawnPos, spawnRot, teamConfig);
+            return await InitializePartyAsync(members, teamConfig.InitialSlotIndex, spawnPos, spawnRot, teamConfig, resolveLevel);
         }
 
         /// <summary>
@@ -361,14 +362,16 @@ namespace Game.GamePlay
             int initialSlotIndex,
             Vector3 spawnPos,
             Quaternion spawnRot,
-            TeamConfigAsset teamConfig)
+            TeamConfigAsset teamConfig,
+            System.Func<CharacterConfigAsset, int> resolveLevel)
         {
             UnpossessCurrentCharacter();
 
             int initializationVersion = PartyVersion;
             try
             {
-                return await BuildPartyAsync(members, initialSlotIndex, spawnPos, spawnRot, teamConfig, initializationVersion);
+                return await BuildPartyAsync(members, initialSlotIndex, spawnPos, spawnRot, teamConfig,
+                    initializationVersion, resolveLevel);
             }
             catch
             {
@@ -378,7 +381,8 @@ namespace Game.GamePlay
         }
 
         private async Task<RoleEntity> BuildPartyAsync(IReadOnlyList<CharacterConfigAsset> members,
-            int initialSlotIndex, Vector3 spawnPos, Quaternion spawnRot, TeamConfigAsset teamConfig, int initializationVersion)
+            int initialSlotIndex, Vector3 spawnPos, Quaternion spawnRot, TeamConfigAsset teamConfig, int initializationVersion,
+            System.Func<CharacterConfigAsset, int> resolveLevel)
         {
 
             if (members == null || members.Count == 0)
@@ -424,7 +428,8 @@ namespace Game.GamePlay
                     continue;
                 }
 
-                RoleEntity entity = _spawner.SpawnRoleEntity(config, prefab, spawnPos, spawnRot, _teamContext);
+                int level = resolveLevel?.Invoke(config) ?? 1;
+                RoleEntity entity = _spawner.SpawnRoleEntity(config, prefab, spawnPos, spawnRot, _teamContext, level: level);
                 if (entity == null)
                 {
                     continue;
@@ -529,7 +534,8 @@ namespace Game.GamePlay
         /// 3. 设置模型显示可见、开启控制输入、激活主控相机锁定并标记 ActiveSlotIndex；
         /// 4. 自增激活版本号，实现异步行为的时效防夹校验。
         /// </summary>
-        internal void ActivatePartyMember(PartyMember member, Vector3 position, Quaternion rotation, bool assignCameraTarget = true)
+        internal void ActivatePartyMember(PartyMember member, Vector3 position, Quaternion rotation,
+            bool assignCameraTarget = true, bool resolvePlacement = true)
         {
             if (member?.Entity == null)
             {
@@ -547,13 +553,12 @@ namespace Game.GamePlay
             Quaternion spawnRot = rotation;
 
             RoleEntity outgoing = _teamContext?.ActiveRole;
-            if (outgoing != null && outgoing != entity)
+            if (resolvePlacement)
             {
-                _placementService.ResolveSwitchInPlacement(outgoing.transform, entity, _teamConfig, out spawnPos, out spawnRot);
-            }
-            else
-            {
-                _placementService.ResolvePlacementAtPosition(position, rotation, entity, _teamConfig, out spawnPos, out spawnRot);
+                if (outgoing != null && outgoing != entity)
+                    _placementService.ResolveSwitchInPlacement(outgoing.transform, entity, _teamConfig, out spawnPos, out spawnRot);
+                else
+                    _placementService.ResolvePlacementAtPosition(position, rotation, entity, _teamConfig, out spawnPos, out spawnRot);
             }
 
             SynchronizePartyMemberTransform(entity, spawnPos, spawnRot);

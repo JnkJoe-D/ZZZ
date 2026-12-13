@@ -49,6 +49,33 @@ MonoBehaviour:
     ExtraConditionCombine: 0
     ExtraConditions: []
     CommitOperations: []
+  - Targets:
+    - rid: 7295979931284799638
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979931284799639
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979931284799640
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979931284799641
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979931284799642
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979931284799643
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
   references:
     version: 2
     RefIds:
@@ -101,6 +128,45 @@ MonoBehaviour:
       data:
         Tag: ReceiveHit
     - rid: 6293807354509262865
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979931284799638
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 372c12894eab56242ac627cdd86efd3e, type: 2}
+    - rid: 7295979931284799639
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979931284799644
+    - rid: 7295979931284799640
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 580bade439ab6b848a70378c7312fa41, type: 2}
+    - rid: 7295979931284799641
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979931284799645
+    - rid: 7295979931284799642
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 8f9a28057a668014d8e30a73831bbe35, type: 2}
+    - rid: 7295979931284799643
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979931284799646
+    - rid: 7295979931284799644
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979931284799645
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979931284799646
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: ReceiveHit

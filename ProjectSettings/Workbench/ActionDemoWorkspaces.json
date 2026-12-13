@@ -4,7 +4,8 @@
         "Sample",
         "TEST",
         "Role",
-        "Monster"
+        "Monster",
+        "Common"
     ],
     "Workspaces": [
         {
@@ -46,6 +47,30 @@
             "FolderName": "Monster/TyrfingInfested",
             "Order": 0,
             "Description": ""
+        },
+        {
+            "Id": "Role_Anby",
+            "Category": "Role",
+            "DisplayName": "Anby",
+            "FolderName": "Role/Anby",
+            "Order": 20,
+            "Description": "初始角色 - 安比"
+        },
+        {
+            "Id": "Role_Unagi",
+            "Category": "Role",
+            "DisplayName": "Unagi",
+            "FolderName": "Role/Unagi",
+            "Order": 30,
+            "Description": "初始角色 - 星见雅"
+        },
+        {
+            "Id": "Common_Shared",
+            "Category": "Common",
+            "DisplayName": "通用模板 (Common)",
+            "FolderName": "Common",
+            "Order": 999,
+            "Description": "通用基础与共享模板"
         }
     ]
 }

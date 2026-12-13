@@ -46,8 +46,10 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
 
         public void PlayCameraTimeline(GameObject cameraInstance, CameraControlParams paramsObj)
         {
-            _entity?.CameraController?.PlayCameraTimeline(cameraInstance, paramsObj);
+            _entity?.CameraController?.PlayCameraTimeline(cameraInstance, paramsObj, OnReleased);
         }
+
+        private void OnReleased(GameObject instance) => _cameraInstances.Remove(instance);
 
         public void LockCameraRotation(bool lockYaw, bool lockPitch)
         {

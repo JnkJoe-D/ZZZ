@@ -141,48 +141,11 @@ namespace ATEditor.Editor
             }
         }
 
-        public string GetActiveWorkspaceAssetDirectory()
-        {
-            string root = DefaultAssetDirectory;
-            var ws = ActiveWorkspace;
-            if (ws != null && !string.IsNullOrEmpty(ws.FolderName))
-            {
-                return ResolveDirectoryWithLegacyFallback(root, ws.FolderName);
-            }
-            return root;
-        }
+        public string GetActiveWorkspaceAssetDirectory() =>
+            ATEditorWorkspaceDatabase.Instance.GetWorkspaceAssetDirectory(ActiveWorkspace);
 
-        public string GetActiveWorkspaceJsonDirectory()
-        {
-            string root = DefaultJsonDirectory;
-            var ws = ActiveWorkspace;
-            if (ws != null && !string.IsNullOrEmpty(ws.FolderName))
-            {
-                return ResolveDirectoryWithLegacyFallback(root, ws.FolderName);
-            }
-            return root;
-        }
-
-        private static string ResolveDirectoryWithLegacyFallback(string root, string folderName)
-        {
-            if (string.IsNullOrEmpty(folderName)) return root;
-            string standard = System.IO.Path.Combine(root, folderName).Replace("\\", "/");
-            if (System.IO.Directory.Exists(standard)) return standard;
-
-            // 保护现有资产：若物理目录尚为 Player/{Char}，自动兼容返回现有目录
-            if (folderName.StartsWith("Role/", StringComparison.OrdinalIgnoreCase))
-            {
-                string legacy = System.IO.Path.Combine(root, "Player" + folderName.Substring(4)).Replace("\\", "/");
-                if (System.IO.Directory.Exists(legacy)) return legacy;
-            }
-            else if (folderName.StartsWith("Player/", StringComparison.OrdinalIgnoreCase))
-            {
-                string modern = System.IO.Path.Combine(root, "Role" + folderName.Substring(6)).Replace("\\", "/");
-                if (System.IO.Directory.Exists(modern)) return modern;
-            }
-
-            return standard;
-        }
+        public string GetActiveWorkspaceJsonDirectory() =>
+            ATEditorWorkspaceDatabase.Instance.GetWorkspaceJsonDirectory(ActiveWorkspace);
 
         public string Language
         {

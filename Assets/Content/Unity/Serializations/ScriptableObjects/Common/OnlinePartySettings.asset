@@ -71,11 +71,13 @@ MonoBehaviour:
     Defense: 20
   Team: {fileID: 11400000, guid: e85fd1ce5701301479bc93af3d83d74d, type: 2}
   ActionSystem: {fileID: 11400000, guid: 83cca9a8223245f4ab1b34c3de7f019c, type: 2}
+  QuickAidWindowSeconds: 3
   Catalog: {fileID: 4900000, guid: 4cd065e6c77c494288b2f82e74406fe7, type: 3}
   Characters:
   - CharacterDefinitionId: 1
     Role: {fileID: 11400000, guid: 35be64e568c1bf043abe3997a63946cd, type: 2}
     Model: {fileID: 5158763610275107262, guid: 1f300285bcdc3454fbb8009c7f2ebf82, type: 3}
+    QuickAidAction: {fileID: 11400000, guid: bfe55f54d36127b40b5085c67f63d293, type: 2}
     Actions:
     - AssetGuid: 186e4c8329681ca4da088c603a3e6971
       Asset: {fileID: 11400000, guid: 186e4c8329681ca4da088c603a3e6971, type: 2}
@@ -85,6 +87,8 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: 2a397a939ac3e55468df20b1d3931f42, type: 2}
     - AssetGuid: 36c5fb72f21a64c4d8366278ed776d1c
       Asset: {fileID: 11400000, guid: 36c5fb72f21a64c4d8366278ed776d1c, type: 2}
+    - AssetGuid: 372c12894eab56242ac627cdd86efd3e
+      Asset: {fileID: 11400000, guid: 372c12894eab56242ac627cdd86efd3e, type: 2}
     - AssetGuid: 39c4fe095b4025b48817b9d943445e33
       Asset: {fileID: 11400000, guid: 39c4fe095b4025b48817b9d943445e33, type: 2}
     - AssetGuid: 491e040262f918645924a8f7105b3a5f
@@ -97,6 +101,8 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: 578188352c2a2bb4ba9fec6cc44a7626, type: 2}
     - AssetGuid: 57ce84037a963a04c817f28ff958214b
       Asset: {fileID: 11400000, guid: 57ce84037a963a04c817f28ff958214b, type: 2}
+    - AssetGuid: 580bade439ab6b848a70378c7312fa41
+      Asset: {fileID: 11400000, guid: 580bade439ab6b848a70378c7312fa41, type: 2}
     - AssetGuid: 5ba0c19f8bdb00b499ee4d5bdbf13858
       Asset: {fileID: 11400000, guid: 5ba0c19f8bdb00b499ee4d5bdbf13858, type: 2}
     - AssetGuid: 5c7310e1eec70a34d9f2bc1014b9c789
@@ -107,6 +113,8 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: 603b9d5c61ee2f24c9216a573f2ff86f, type: 2}
     - AssetGuid: 6d9a96734ac366044a927531ce089a8c
       Asset: {fileID: 11400000, guid: 6d9a96734ac366044a927531ce089a8c, type: 2}
+    - AssetGuid: 839a463e30ab49e9aeae23e692a95ba8
+      Asset: {fileID: 11400000, guid: 839a463e30ab49e9aeae23e692a95ba8, type: 2}
     - AssetGuid: 8851f78a68448ec4c8c30abe67949b5f
       Asset: {fileID: 11400000, guid: 8851f78a68448ec4c8c30abe67949b5f, type: 2}
     - AssetGuid: 8beae5502d846e34c8ce4467afbacf20
@@ -115,6 +123,8 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: 8c3b6ac9b4acb4549b087a3829257f90, type: 2}
     - AssetGuid: 8f7d54b1c42915a4084c74c2f0d78011
       Asset: {fileID: 11400000, guid: 8f7d54b1c42915a4084c74c2f0d78011, type: 2}
+    - AssetGuid: 8f9a28057a668014d8e30a73831bbe35
+      Asset: {fileID: 11400000, guid: 8f9a28057a668014d8e30a73831bbe35, type: 2}
     - AssetGuid: 90f35a74b259e2745a3ceee72368c50c
       Asset: {fileID: 11400000, guid: 90f35a74b259e2745a3ceee72368c50c, type: 2}
     - AssetGuid: 9280ea5fbb7bb864ea7067d0bf2e3d10
@@ -168,6 +178,7 @@ MonoBehaviour:
   - CharacterDefinitionId: 2
     Role: {fileID: 11400000, guid: fcdc3f2eabc6a9343aa7cdd8a590f100, type: 2}
     Model: {fileID: 439019796899693374, guid: 8f2bb153c5a59d44097665d18ea176c8, type: 3}
+    QuickAidAction: {fileID: 11400000, guid: c433e1b316f56e441bb39b463300f292, type: 2}
     Actions:
     - AssetGuid: 002a2b69fb606774c935db21cf5ef235
       Asset: {fileID: 11400000, guid: 002a2b69fb606774c935db21cf5ef235, type: 2}
@@ -175,10 +186,16 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: 07b7b181beb47d048b7e6762ec8223c9, type: 2}
     - AssetGuid: 18f29dc89b86abe4dbd592a08a8c9b5d
       Asset: {fileID: 11400000, guid: 18f29dc89b86abe4dbd592a08a8c9b5d, type: 2}
+    - AssetGuid: 245d943429654ec58040f3e7dc9fd365
+      Asset: {fileID: 11400000, guid: 245d943429654ec58040f3e7dc9fd365, type: 2}
     - AssetGuid: 2a60be8727be528499011864ea59b453
       Asset: {fileID: 11400000, guid: 2a60be8727be528499011864ea59b453, type: 2}
+    - AssetGuid: 2c8f7b5cda69ee749871b156841ffd9e
+      Asset: {fileID: 11400000, guid: 2c8f7b5cda69ee749871b156841ffd9e, type: 2}
     - AssetGuid: 37d9662346b891f4991fe159517b7fa4
       Asset: {fileID: 11400000, guid: 37d9662346b891f4991fe159517b7fa4, type: 2}
+    - AssetGuid: 381b3978268c62241b9aad65525c1e1c
+      Asset: {fileID: 11400000, guid: 381b3978268c62241b9aad65525c1e1c, type: 2}
     - AssetGuid: 390d90a368a4e8e4ca3cdf4241e4e1e8
       Asset: {fileID: 11400000, guid: 390d90a368a4e8e4ca3cdf4241e4e1e8, type: 2}
     - AssetGuid: 4259940d52481a3418834db3f19a8a27
@@ -197,6 +214,8 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: 617526e0942b7d1419750cafa490f456, type: 2}
     - AssetGuid: 67986f2e282866c47beb1f771c8582bf
       Asset: {fileID: 11400000, guid: 67986f2e282866c47beb1f771c8582bf, type: 2}
+    - AssetGuid: 6c89b4333ce6180448d3e3f0556d236e
+      Asset: {fileID: 11400000, guid: 6c89b4333ce6180448d3e3f0556d236e, type: 2}
     - AssetGuid: 6d3785b0554cbc14eb3561e55dc9e31e
       Asset: {fileID: 11400000, guid: 6d3785b0554cbc14eb3561e55dc9e31e, type: 2}
     - AssetGuid: 6e1c82acf4f9c5d44b7d4c76513d3491
@@ -207,10 +226,14 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: 759cd35609e375240a89753d10f246bd, type: 2}
     - AssetGuid: 7825f533220594145b4fc573f8da3bc6
       Asset: {fileID: 11400000, guid: 7825f533220594145b4fc573f8da3bc6, type: 2}
+    - AssetGuid: 7e0b74b5bd06495429856ad5a566d7c2
+      Asset: {fileID: 11400000, guid: 7e0b74b5bd06495429856ad5a566d7c2, type: 2}
     - AssetGuid: 82e9c0470ef09c54a855b82198d629d9
       Asset: {fileID: 11400000, guid: 82e9c0470ef09c54a855b82198d629d9, type: 2}
     - AssetGuid: 840f1bb5a23fa4941a9340566647d749
       Asset: {fileID: 11400000, guid: 840f1bb5a23fa4941a9340566647d749, type: 2}
+    - AssetGuid: 87854cc87df4e4e459ceebcf6136bd2d
+      Asset: {fileID: 11400000, guid: 87854cc87df4e4e459ceebcf6136bd2d, type: 2}
     - AssetGuid: 8e607013da7630d468b849bcd86c9e91
       Asset: {fileID: 11400000, guid: 8e607013da7630d468b849bcd86c9e91, type: 2}
     - AssetGuid: 97603947dfff38e47a5521929c3ee634
@@ -231,6 +254,8 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: be2576100dfec1a4f94e53c4b812f842, type: 2}
     - AssetGuid: c433e1b316f56e441bb39b463300f292
       Asset: {fileID: 11400000, guid: c433e1b316f56e441bb39b463300f292, type: 2}
+    - AssetGuid: ca81accc6c18a0c4da06ec059df49218
+      Asset: {fileID: 11400000, guid: ca81accc6c18a0c4da06ec059df49218, type: 2}
     - AssetGuid: d82dab90d447046499bba0a95e6add61
       Asset: {fileID: 11400000, guid: d82dab90d447046499bba0a95e6add61, type: 2}
     - AssetGuid: dd87d3f70ead2eb4ca55ac14fbfd08bd
@@ -243,6 +268,8 @@ MonoBehaviour:
       Asset: {fileID: 11400000, guid: e7d559291fdd449468b824bb1276f50c, type: 2}
     - AssetGuid: eb77231600dccbc4f8be0757212a1be6
       Asset: {fileID: 11400000, guid: eb77231600dccbc4f8be0757212a1be6, type: 2}
+    - AssetGuid: ef1fa4c5ae9c1a041a1e8d53de42ba1d
+      Asset: {fileID: 11400000, guid: ef1fa4c5ae9c1a041a1e8d53de42ba1d, type: 2}
     - AssetGuid: f7d99d282c7ed9e43b627b8f7b3facc5
       Asset: {fileID: 11400000, guid: f7d99d282c7ed9e43b627b8f7b3facc5, type: 2}
     - AssetGuid: fdbc253b744c4144d968c3c5971b8c6c
@@ -306,6 +333,8 @@ MonoBehaviour:
     Asset: {fileID: 11400000, guid: 5ae3ec9b535ae484fbb1a9814c520824, type: 2}
   - AssetGuid: 5d832999da2e76f479e985d46ea0b89a
     Asset: {fileID: 11400000, guid: 5d832999da2e76f479e985d46ea0b89a, type: 2}
+  - AssetGuid: 5ea245111b724105ad2cec5aa2bb77fa
+    Asset: {fileID: 11400000, guid: 5ea245111b724105ad2cec5aa2bb77fa, type: 2}
   - AssetGuid: 605b355975ef3494088096930e66d3d8
     Asset: {fileID: 11400000, guid: 605b355975ef3494088096930e66d3d8, type: 2}
   - AssetGuid: 65e0f066c2d752145b5c17e119ad8b5f
@@ -350,6 +379,8 @@ MonoBehaviour:
     Asset: {fileID: 11400000, guid: a852467acb84298429a5d3e945da3d7a, type: 2}
   - AssetGuid: a8f936a22bd4481f8869eabccdf54323
     Asset: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+  - AssetGuid: a9b0bc056233401b99cd18a5e65cb991
+    Asset: {fileID: 11400000, guid: a9b0bc056233401b99cd18a5e65cb991, type: 2}
   - AssetGuid: a9e876ac277441eeb681f8da475df89a
     Asset: {fileID: 11400000, guid: a9e876ac277441eeb681f8da475df89a, type: 2}
   - AssetGuid: aeb35e894d6337d42ae933c576a6ce0f
@@ -368,6 +399,8 @@ MonoBehaviour:
     Asset: {fileID: 11400000, guid: cf26fc3e4ff740f4a01486959e2997dc, type: 2}
   - AssetGuid: d02d8ad38459bcd4ba90624bb2b49194
     Asset: {fileID: 11400000, guid: d02d8ad38459bcd4ba90624bb2b49194, type: 2}
+  - AssetGuid: d0e824f0e2ff7b543991b436aafacc2f
+    Asset: {fileID: 11400000, guid: d0e824f0e2ff7b543991b436aafacc2f, type: 2}
   - AssetGuid: d6deb80d99de4e06bfa6760422d413dd
     Asset: {fileID: 11400000, guid: d6deb80d99de4e06bfa6760422d413dd, type: 2}
   - AssetGuid: e02da92887c94ac47b88368313ec3c0e

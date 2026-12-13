@@ -113,6 +113,14 @@ namespace Game.GamePlay
             }
         }
 
+        internal void ApplyCorrection(AttributeId attrId, float delta)
+        {
+            if (AttributeScopeRegistry.GetScope(attrId) == AttributeScope.Team)
+                ModifyAttribute(attrId, delta);
+            else
+                _role.StatusModule.Attributes.Modify(attrId, delta, isCorrection: true);
+        }
+
         public override bool HasAttribute(AttributeId attrId)
         {
             if (AttributeScopeRegistry.GetScope(attrId) == AttributeScope.Team)

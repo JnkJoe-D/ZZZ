@@ -20,6 +20,8 @@ namespace Game.UI
     {
         private AS.ActionSystemPlayer _player;
 
+        public void SetQuickAidAvailable(bool available) => Model?.SetQuickAidAvailable(available);
+
         protected override void OnCreate()
         {
             base.OnCreate();

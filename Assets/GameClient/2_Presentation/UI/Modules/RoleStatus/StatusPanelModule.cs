@@ -11,12 +11,17 @@ namespace Game.UI
         // 存放对应槽位生成的 Mechanic UI View
         private System.Collections.Generic.Dictionary<int, BaseMechanicView> _mechanicViews = new();
 
+        // 暂停菜单由宿主决定如何响应。联机界面不能直接冻结本地时钟。
+        public event System.Action PauseRequested;
+        private void RequestPause() => PauseRequested?.Invoke();
+
         protected override void OnCreate()
         {
             base.OnCreate();
 
             // 将 Model 注入到 View 中，实现完全的 MVC 数据驱动
             View.Model = Model;
+            View.PauseButton.onClick.AddListener(RequestPause);
 
             // 订阅底层属性数值变化事件 (HP/MP)
             EventCenter.Subscribe<PlayerStatChangedEvent>(OnPlayerStatChanged);
@@ -34,6 +39,8 @@ namespace Game.UI
 
         protected override void OnRemove()
         {
+            View.PauseButton.onClick.RemoveListener(RequestPause);
+            PauseRequested = null;
             base.OnRemove();
             EventCenter.Unsubscribe<PlayerStatChangedEvent>(OnPlayerStatChanged);
             EventCenter.Unsubscribe<MechanicStatChangedEvent>(OnMechanicStatChanged);
@@ -41,7 +48,11 @@ namespace Game.UI
             EventCenter.Unsubscribe<PartyCreatedEvent>(OnPartyCreated);
             EventCenter.Unsubscribe<PartyDestroyedEvent>(OnPartyDestroyed);
             
-            // 清理动态生成的UI
+            ClearMechanics();
+        }
+
+        private void ClearMechanics()
+        {
             foreach (var view in _mechanicViews.Values)
             {
                 if (view != null) GameObject.Destroy(view.gameObject);
@@ -56,6 +67,7 @@ namespace Game.UI
 
         private void OnPartyDestroyed(PartyDestroyedEvent evt)
         {
+            ClearMechanics();
             Model.VisibleMemberCount = 0;
             View.UpdateSlotsVisibility(0);
         }
@@ -106,7 +118,11 @@ namespace Game.UI
 
                 if (member.Entity?.StatusModule != null)
                 {
-                    float hpPercent = member.Entity.StatusModule.Attributes.GetPercent(AttributeId.HP);
+                    var stats = member.Entity.StatusModule.Attributes;
+                    var slot = Model.RoleData[viewSlotIndex];
+                    slot.CurrentHp = stats.GetCurrent(AttributeId.HP);
+                    slot.MaxHp = stats.GetFinal(AttributeId.MaxHp);
+                    slot.DecibelPercent = DecibelRatio(stats);
                     
                     float currentEnergy = member.Entity.StatusModule.Attributes.GetCurrent(AttributeId.Energy);
                     float maxEnergy = member.Entity.StatusModule.Attributes.GetFinal(AttributeId.MaxEnergy);
@@ -120,11 +136,11 @@ namespace Game.UI
                         thresholdPercent = maxEnergy > 0 ? cost / maxEnergy : 0f;
                     }
 
-                    Model.RoleData[viewSlotIndex].HpPercent = hpPercent;
                     Model.RoleData[viewSlotIndex].EnergyPercent = energyPercent;
                     Model.RoleData[viewSlotIndex].EnergyThresholdPercent = thresholdPercent;
 
                     View.UpdateHp(viewSlotIndex);
+                    View.UpdateDecibel(viewSlotIndex);
                     View.UpdateEnergy(viewSlotIndex);
                 }
 
@@ -149,6 +165,14 @@ namespace Game.UI
                         {
                             // 角色切换导致该角色的UI槽位发生变化，重新挂载到新的视图槽位下
                             mechanicView.transform.SetParent(anchor, false);
+                        }
+
+                        var attributes = member.Entity?.StatusModule?.Attributes;
+                        if (mechanicView != null)
+                        {
+                            MechanicData? snapshot = attributes != null && attributes.TryGetMechanic(out var data)
+                                ? data : null;
+                            mechanicView.BindSlot(viewSlotIndex, snapshot);
                         }
                     }
                 }
@@ -179,6 +203,13 @@ namespace Game.UI
             }
         }
 
+        // 喧响上限存在成员自身的属性实例上，没有独立 Max 属性，事件中的 MaxValue 可能是 0。
+        private static float DecibelRatio(AttributeSet stats)
+        {
+            var value = stats?.Get(AttributeId.Decibel);
+            return value != null && value.MaxValue > 0f ? Mathf.Clamp01(value.CurrentValue / value.MaxValue) : 0f;
+        }
+
         private void OnPlayerStatChanged(PlayerStatChangedEvent evt)
         {
             var partyMembers = TeamManager.Instance?.PartyMembers;
@@ -201,9 +232,14 @@ namespace Game.UI
             // StatType.HP 对应 AttributeId.HP
             if (evt.StatType == StatType.HP)
             {
-                float percent = evt.MaxValue > 0 ? evt.NewValue / evt.MaxValue : 0;
-                Model.RoleData[viewSlotIndex].HpPercent = percent;
+                Model.RoleData[viewSlotIndex].CurrentHp = evt.NewValue;
+                Model.RoleData[viewSlotIndex].MaxHp = evt.MaxValue;
                 View.UpdateHp(viewSlotIndex);
+            }
+            else if (evt.StatType == StatType.Stamina)
+            {
+                Model.RoleData[viewSlotIndex].DecibelPercent = DecibelRatio(targetMember.Entity.StatusModule?.Attributes);
+                View.UpdateDecibel(viewSlotIndex);
             }
             // StatType.MP 对应 AttributeId.Energy (框架底层的默认映射)
             else if (evt.StatType == StatType.MP)

@@ -9,8 +9,10 @@ using Game.GamePlay.ActionSystemIntegration;
 using Game.GamePlay.ActionSystemIntegration.Party;
 using Game.GamePlay.ActionSystemIntegration.Role;
 using Game.GamePlay.Online;
+using Game.Online.Motion;
 using Game.Online.Protocol;
 using Game.Presentation;
+using Game.UI;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -26,7 +28,7 @@ namespace Game.App
         private AudioManager _audio;
         private FSMManager _fsm;
         private OnlinePartyReplicas _replicas;
-        private readonly OnlinePartyThreats _threats = new();
+        private readonly OnlinePartyThreats _threats;
         private TeamConfigAsset _team;
         private readonly Dictionary<int, OnlinePartyMemberLink> _members = new();
         private readonly Dictionary<int, WorldPartyActionState> _latest = new();
@@ -36,18 +38,43 @@ namespace Game.App
         private GameObject _arenaWalls;
         private long _enemyEntity;
         private bool _targetLocked;
+        private Transform _effectiveTarget;
+        private float _enemyDaze;
+        private long _stunEndUs;
         private int _generation;
         private bool _services;
         private bool _closed;
         private bool _acceptsInput;
-        private uint _inputSequence, _sequence, _sample, _lastTeamCost;
+        private readonly OnlinePartyResources _resources = new();
+        private uint _inputSequence, _sequence, _sample;
         private double _nextSample;
+        private bool _predictingSwitch;
+        private uint _pendingSwitch;
+        private PartySwitchOutcome _predictedOutcome;
+        private int _predictedIncoming;
+#if UNITY_EDITOR
+        private FileLogHandler _parryTrace;
+        private readonly Dictionary<string, string> _parrySymbols = new();
+        private double _parryTraceUntil;
+#endif
 
         public OnlinePartyRuntime(GameObject owner, OnlinePartySettings settings, OnlineWorldSession world)
         {
             _owner = owner;
             _world = world;
             _catalog = new OnlinePartyCatalog(settings);
+            _threats = new OnlinePartyThreats(EnemyView);
+#if UNITY_EDITOR
+            var traceDirectory = System.IO.Path.Combine(Application.dataPath, "..", ".tmp", "online-combat-regression", "parry-trace");
+            if (System.IO.File.Exists(System.IO.Path.Combine(traceDirectory, "enabled")))
+            {
+                _parryTrace = new FileLogHandler(traceDirectory, maxArchiveFiles: 60, enableInEditor: true);
+                foreach (var item in settings.Semantics)
+                    if (item.Asset.name is "SwitchNext" or "SwitchPre" or "ParryAidStart" or "ParryAid")
+                        _parrySymbols[item.AssetGuid] = item.Asset.name;
+                TraceParry("session-start");
+            }
+#endif
         }
 
         public async Task PrepareAsync()
@@ -78,8 +105,10 @@ namespace Game.App
             var team = TeamManager.Instance;
             team.Initialize();
             team.ConfigureActionAccess(new PartyActionAccess(_host), ActionPartyPipeline.Create());
+            team.SwitchExecutor.WaitForSwitchAuthority = true;
 
-            _replicas = new OnlinePartyReplicas(_catalog, _host);
+            _replicas = new OnlinePartyReplicas(_catalog, _host,
+                (entity, instance, parameters) => _threats.FilterFlash(entity, instance, _world.PartyTimeUs, parameters));
             _world.PartyRoster += BeginParty;
             _world.PartyAction += OnAction;
             _world.PartyPose += OnPose;
@@ -107,15 +136,20 @@ namespace Game.App
             return root;
         }
 
-        private void BeginParty(int[] allowed)
+        private void BeginParty(int[] allowed, OnlineRoster roster)
         {
             EndParty();
-            _spawning = SpawnAsync(allowed, _generation);
+            _spawning = SpawnAsync(allowed, roster, _generation);
         }
 
-        private async Task SpawnAsync(int[] allowed, int generation)
+        private async Task SpawnAsync(int[] allowed, OnlineRoster roster, int generation)
         {
             var ids = new HashSet<int>(allowed);
+            var levels = roster.Characters.Where(character => ids.Contains(character.DefinitionId))
+                .ToDictionary(character => character.DefinitionId, character => character.Level);
+            if (levels.Count != ids.Count || levels.Values.Any(level => level < 1))
+                throw new InvalidOperationException("队伍准入角色与入场档案的等级不一致。");
+
             _team = Object.Instantiate(_catalog.Settings.Team);
             _team.hideFlags = HideFlags.DontSave;
             var members = _team.BuildRuntimeMembers().Where(m => ids.Contains(_catalog.Definition(m))).ToArray();
@@ -124,7 +158,8 @@ namespace Game.App
             _team.Members = members;
             _team.InitialSlotIndex = active;
             var pose = _world.Actors[_world.LocalEntityId].Pose;
-            await TeamManager.Instance.InitializePartyAsync(_team, new Vector3(pose.X, 0, pose.Z), Quaternion.Euler(0, pose.Yaw, 0));
+            await TeamManager.Instance.InitializePartyAsync(_team, new Vector3(pose.X, 0, pose.Z),
+                Quaternion.Euler(0, pose.Yaw, 0), config => levels[_catalog.Definition(config)]);
             if (_closed || generation != _generation) return;
             if (_catalog.Settings.Enemy?.Config == null && _world.CombatTarget is { } target)
             {
@@ -145,18 +180,29 @@ namespace Game.App
             foreach (var member in TeamManager.Instance.PartyMembers)
             {
                 int id = _catalog.Definition(member.Config);
-                var link = new OnlinePartyMemberLink(id, (ActionRoleEntity)member.Entity, _catalog, _ordered);
+                var link = new OnlinePartyMemberLink(id, (ActionRoleEntity)member.Entity, _catalog, _ordered,
+                    () => _threats.Capture(member.Entity, _world.PartyTimeUs),
+                    () => _predictingSwitch || _pendingSwitch != 0, () => _world.PartyTimeUs / 1000);
                 _members.Add(id, link);
+#if UNITY_EDITOR
+                if (_parryTrace != null) link.MotionTrace = new OnlinePartyMotionTrace(link, TraceMotion);
+#endif
                 if (_latest.TryGetValue(id, out var state)) ApplyLocal(link, state, true);
             }
             _host.InputSource.SynchronizeState();
+            UIManager.Instance.Open<StatusPanelModule>();
+            UIManager.Instance.Open<SkillBtnModule>();
         }
 
         private Transform FindWorldTarget(CharacterEntity actor)
         {
             var view = EnemyView(_enemyEntity);
             var target = view != null ? view : _target;
-            if (target == null || (view == null && _world.CombatTarget?.Hp <= 0)) return null;
+            if (target == null || !target.activeInHierarchy || _world.CombatTarget?.Hp <= 0)
+            {
+                _targetLocked = false;
+                return null;
+            }
             var delta = target.transform.position - actor.transform.position;
             var cfg = _team.TargetLockerConfig;
             float range = _targetLocked ? Mathf.Max(cfg.LoseRadius, cfg.LockRadius) : cfg.LockRadius;
@@ -186,15 +232,26 @@ namespace Game.App
             }
             _acceptsInput = inputEnabled && _members.Count != 0;
             var active = TeamManager.Instance.LocalCharacter;
+            bool showQuickAid = _acceptsInput && _pendingSwitch == 0 && active != null &&
+                HasQuickAid(_catalog.Definition(active.Config));
+            UIManager.Instance.Get<SkillBtnModule>()?.SetQuickAidAvailable(showQuickAid);
             if (active is ActionRoleEntity role && role.Player != null && role.Player.InputEnabled != _acceptsInput)
                 TeamManager.Instance.SetInputEnable(_acceptsInput);
             // 同一帧的碰撞查询和远端展示使用同一根位置。
             _replicas.Tick(_world.PartyTimeUs);
-            _threats.Tick();
+            _threats.Tick(_world.PartyTimeUs, TeamManager.Instance.TargetFinder);
             TimeManager.Instance.Update();
             EventCenter.FlushPending();
+            // 每帧推进锁定迟滞，转向、镜头和 HUD 共享同一个生效目标。
+            _effectiveTarget = TeamManager.Instance.TargetFinder?.GetEffectiveTarget();
             GameCameraManager.Instance.Update(Time.unscaledDeltaTime * TimeManager.Instance.FinalUIScale);
             FlushTransitions();
+            if (_cinematic != null)
+            {
+                var owner = TeamManager.Instance.LocalCharacter as ActionRoleEntity;
+                var controller = owner?.Player?.Controller;
+                _cinematic.Refresh(owner?.transform, controller?.CurrentSession, controller?.CurrentTime ?? 0f);
+            }
             if (Time.unscaledTimeAsDouble < _nextSample) return;
             _nextSample = Time.unscaledTimeAsDouble + 1d / 20d;
             foreach (var member in _members.Values)
@@ -214,17 +271,45 @@ namespace Game.App
 
         private void FlushTransitions()
         {
+            if (_pendingSwitch != 0) return;
+            OnlinePartyMemberLink.Transition switchEdge = null;
             foreach (var edge in _ordered)
             {
-                if (!edge.Committed || edge.Member.Instance == 0) continue;
                 var member = edge.Member;
-                if (!member.Visible && member.Role != TeamManager.Instance.LocalCharacter) continue;
+                bool canSend = edge.Committed && member.Instance != 0 &&
+                    (member.Visible || member.Role == TeamManager.Instance.LocalCharacter);
+#if UNITY_EDITOR
+                string semantic = null;
+                if (_parryTrace != null)
+                {
+                    if (edge.Input != null && edge.Input.Phase == (uint)InputPhase.Started)
+                        _parrySymbols.TryGetValue(edge.Input.DefinitionGuid, out semantic);
+                    else if (edge.Trigger != null)
+                    {
+                        int separator = edge.Trigger.IndexOf(':');
+                        if (separator >= 0) _parrySymbols.TryGetValue(edge.Trigger.Substring(separator + 1), out semantic);
+                    }
+                    if (semantic != null)
+                    {
+                        _parryTraceUntil = Time.realtimeSinceStartupAsDouble + 8;
+                        if (!canSend)
+                            TraceParry($"not-sent semantic={semantic} role={member.Definition} instance={member.Instance} committed={edge.Committed} visible={member.Visible} active={member.Role == TeamManager.Instance.LocalCharacter}");
+                    }
+                }
+#endif
+                if (!canSend) continue;
                 if (edge.Input != null)
                 {
                     edge.Input.Sequence = ++_inputSequence;
                     edge.Input.Instance = member.Instance;
                     if (edge.Input.SampledPose != null) StampPose(member, edge.Input.SampledPose);
+#if UNITY_EDITOR
+                    if (semantic != null)
+                        TraceParry($"pressed semantic={semantic} input={edge.Input.Sequence} role={member.Definition} instance={member.Instance} sampledUs={edge.Input.SampledTimeUs} phaseUs={edge.Input.SampledPhaseUs}");
+#endif
                     _world.Submit(edge.Input);
+                    if (edge.SwitchInput != null && member.Role == TeamManager.Instance.LocalCharacter)
+                        switchEdge = edge;
                     continue;
                 }
                 if (edge.SourcePose != null) StampPose(member, edge.SourcePose);
@@ -237,25 +322,105 @@ namespace Game.App
                     DecisionTimeUs = edge.DecisionTimeUs
                 };
                 if (edge.Timing.HasValue) { intent.WindowTiming = edge.Timing.Value; intent.WindowTag = edge.WindowTag ?? ""; }
+#if UNITY_EDITOR
+                if (semantic != null)
+                    TraceParry($"intent semantic={semantic} seq={intent.Sequence} input={intent.InputSequence} role={intent.Role} instance={intent.SourceInstance} phaseUs={intent.SourcePhaseUs} decisionUs={intent.DecisionTimeUs} route={intent.RouteKey} target={intent.TargetGuid}");
+#endif
                 _world.Submit(intent);
-                if (edge.CommitsResources) _lastTeamCost = member.LastCostSequence = _sequence;
+                if (edge.EvadeStarted) member.EvadeSent(_sequence);
+                _resources.Sent(member.Definition, edge.CostSkill, _sequence);
                 if (edge.Target != null) member.Instance++;
             }
             _ordered.Clear();
             foreach (var member in _members.Values) member.Flushed();
+            if (switchEdge != null) BeginSwitch(switchEdge);
         }
 
+        private void BeginSwitch(OnlinePartyMemberLink.Transition edge)
+        {
+            var team = TeamManager.Instance;
+            var role = edge.Member.Role;
+            int slot = edge.SwitchInput == "SwitchPre" ? RouteEventBindings.ResolvePreviousSlot(role) : -1;
+            var next = slot >= 0 ? team.PartyMembers[slot] : team.GetNextPartyMember(role);
+            if (next?.Entity == null) return;
+
+            var observation = edge.ObservedThreat;
+            var marker = observation?.Marker;
+            bool canParry = marker != null && marker.SignalType == ATEditor.WarningSignalType.Yellow_Parryable &&
+                Game.GamePlay.ActionSystemIntegration.Timeline.TimelineAttackWarningHandler.CanPayParry(next.Entity, marker.ParryWeight);
+            var type = marker == null ? SwitchType.NormalSwitch : canParry ? SwitchType.ParryAid : SwitchType.FallbackEvasion;
+            _predictedOutcome = marker == null ? PartySwitchOutcome.Normal :
+                canParry ? PartySwitchOutcome.Parry : PartySwitchOutcome.Evasion;
+            _predictedIncoming = _catalog.Definition(next.Entity.Config);
+            bool quickAid = edge.SwitchInput == "SwitchNext" && HasQuickAid(edge.Member.Definition);
+            if (quickAid)
+            {
+                _predictedOutcome = PartySwitchOutcome.None;
+            }
+            else
+            {
+                _predictingSwitch = true;
+                try
+                {
+                    if (!team.SwitchExecutor.PredictSwitch(type, role, slot, marker))
+                        _predictedOutcome = PartySwitchOutcome.None;
+                }
+                finally { _predictingSwitch = false; }
+            }
+
+            _pendingSwitch = ++_sequence;
+            var intent = new WorldPartyActionIntent
+            {
+                Role = edge.Member.Definition, Sequence = _pendingSwitch, SourceInstance = edge.Input.Instance,
+                SourcePhaseUs = edge.Input.SampledPhaseUs, Trigger = "party-switch", InputSequence = edge.Input.Sequence,
+                DecisionTimeUs = edge.Input.SampledTimeUs, SwitchThreat = observation?.Key,
+                SwitchPressTick = observation?.PressTick ?? 0
+            };
+#if UNITY_EDITOR
+            TraceParry($"switch-intent seq={intent.Sequence} input={intent.InputSequence} role={intent.Role} predicted={_predictedOutcome} pressTick={intent.SwitchPressTick} enemy={intent.SwitchThreat?.SourceEntityId}/{intent.SwitchThreat?.SourceInstance}");
+#endif
+            _world.Submit(intent);
+        }
+
+        private bool HasQuickAid(int role) =>
+            _latest.TryGetValue(role, out var state) && state.ActiveRole == role &&
+            _members.TryGetValue(role, out var member) && state.Instance == member.Instance &&
+            (long)state.QuickAidUntilTick * WorldActionMotor.StepUs > _world.PartyTimeUs;
 
         private void OnAction(WorldPartyActionState state)
+        {
+            bool own = state.EntityId == _world.LocalEntityId;
+            bool completesSwitch = own && _pendingSwitch != 0 && state.Sequence == _pendingSwitch &&
+                (state.SwitchIncoming != null || state.Rejected);
+            bool matched = completesSwitch && state.SwitchIncoming is { } accepted &&
+                accepted.Role == _predictedIncoming && accepted.SwitchOutcome == _predictedOutcome;
+            if (completesSwitch)
+            {
+                _pendingSwitch = 0;
+                TeamManager.Instance.SwitchExecutor.Reset();
+            }
+            ApplyActionState(state, matched, completesSwitch);
+            if (state.SwitchIncoming is { } incoming) ApplyActionState(incoming, matched, completesSwitch);
+            else if (completesSwitch && state.Rejected)
+            {
+                if (_members.TryGetValue(_predictedIncoming, out var predicted) && _latest.TryGetValue(_predictedIncoming, out var confirmed))
+                    ApplyLocal(predicted, confirmed, false, applyResources: false);
+                RestoreControlledMember(state.ActiveRole, confirmedPlacement: true);
+            }
+        }
+
+        private void ApplyActionState(WorldPartyActionState state, bool keepPrediction, bool switchReconciled)
         {
             if (!_world.Actors.ContainsKey(state.EntityId)) return;
             if (state.EntityId != _world.LocalEntityId)
             {
                 _replicas.Apply(state, _world.PartyTimeUs);
-                if (_catalog.IsEnemy(state.Role) && _enemyEntity != state.EntityId)
+                if (_catalog.IsEnemy(state.Role))
                 {
+                    bool joining = _enemyEntity != state.EntityId;
                     _enemyEntity = state.EntityId;
-                    if (_world.CombatTarget?.EntityId != _enemyEntity && state.Resources.TryGetValue(10, out double hp))
+                    UpdateEnemyDaze(state, joining);
+                    if (_world.CombatTarget?.EntityId != _enemyEntity && state.Resources.TryGetValue((int)AttributeId.HP, out double hp))
                     {
                         var config = _catalog.Settings.Enemy;
                         var body = config.Config.Prefab.GetComponent<CharacterController>();
@@ -269,71 +434,172 @@ namespace Game.App
             }
             _latest[state.Role] = state;
             if (!_members.TryGetValue(state.Role, out var member)) return;
-            ApplyLocal(member, state, false);
+#if UNITY_EDITOR
+            if (state.RequestedReactionGuid.Length != 0)
+                member.MotionTrace?.Hit(state.Sequence, state.Instance, state.RequestedReactionGuid);
+            if (state.Rejected)
+                member.MotionTrace?.Record($"server-rejected seq={state.Sequence} serverInstance={state.Instance} serverAction={state.ActionGuid}");
+#endif
+            if (_pendingSwitch == 0 || state.Sequence >= _pendingSwitch)
+                ApplyLocal(member, state, false, keepPrediction, switchReconciled: switchReconciled);
+            else
+                ApplyResources(member, state);
+#if UNITY_EDITOR
+            if (_parryTrace != null)
+            {
+                if (state.Threat is { } warning)
+                    TraceParry($"warning enemy={warning.SourceEntityId}/{warning.SourceInstance} clip={warning.ClipId} closed={warning.Closed} signal={warning.Signal} impact={warning.ImpactTick} expires={warning.ExpiresTick}");
+                else if (Time.realtimeSinceStartupAsDouble <= _parryTraceUntil)
+                {
+                    var action = member.Role.Player.Controller.CurrentSession?.Action;
+                    var controlled = TeamManager.Instance.LocalCharacter;
+                    TraceParry($"state seq={state.Sequence} role={state.Role} active={state.ActiveRole} localActive={controlled?.Config?.ID} switch={state.SwitchOutcome} rejected={state.Rejected} instance={state.Instance} action={state.ActionGuid} localAction={action?.name} entryUs={state.EntryUs} startTick={state.Tick} placement={state.Placement?.Generation} visible={state.Visible} exiting={state.ExitPlaying} hp={state.Resources[10]} assist={state.Resources[300]} reaction={state.RequestedReactionGuid}");
+                }
+            }
+#endif
             if (state.Threat != null)
-                _threats.Apply(state.Threat, _world.PartyTimeUs, EnemyView(state.Threat.SourceEntityId));
+                _threats.Apply(state.Threat, _world.PartyTimeUs);
             if (state.GrantedEventGuid.Length > 0 && member.Instance == state.Instance &&
                 _catalog.TryEvent(state.GrantedEventGuid, out var signal))
                 member.Role.Player.Controller.SignalEvent(signal);
             if (state.RequestedReactionGuid.Length > 0 && state.Instance == member.Instance &&
                 member.Role.HitReactionComponent is ActionRoleHitReactionComponent receiver)
-                receiver.RequestReaction(_catalog.Action(state.Role, state.RequestedReactionGuid));
+            {
+                if (state.Pose != null)
+                {
+                    var forward = Quaternion.Euler(0f, state.Pose.YawDegrees, 0f) * Vector3.forward;
+                    member.Role.MovementComponent?.FaceToImmediately(forward);
+                }
+                var request = receiver.RequestReaction(_catalog.Action(state.Role, state.RequestedReactionGuid));
+#if UNITY_EDITOR
+                member.MotionTrace?.Record($"hit-request seq={state.Sequence} id={request?.RequestId} target={request?.Target.name} accepted={request?.Accepted} result={request?.Execution?.Status} reason={request?.Reason}");
+#endif
+            }
         }
 
-        private void ApplyLocal(OnlinePartyMemberLink member, WorldPartyActionState state, bool joining)
+        private void ApplyLocal(OnlinePartyMemberLink member, WorldPartyActionState state, bool joining,
+            bool keepPrediction = false, bool applyResources = true, bool switchReconciled = false)
         {
-            member.ApplyPlacement(state.Placement);
+            // Instance 在发送预测请求时就会递增，演出必须按服务器已确认的实例独立去重。
+            bool firstConfirmation = !state.Rejected && state.Instance > member.ConfirmedInstance;
+            if (firstConfirmation) member.ConfirmedInstance = state.Instance;
+            bool newPlacement = state.Placement != null && state.Placement.Generation > member.PlacementGeneration;
+            member.ApplyPlacement(state.Placement, keepPrediction);
+            bool switchConfirmed = state.SwitchOutcome != PartySwitchOutcome.None && state.Role == state.ActiveRole;
+            if (switchConfirmed && _threats.Attacker(state.SwitchThreat) is { } attacker)
+                member.Role.TargetFinder?.SetCombatContextTarget(attacker);
+            if (member.Visible != state.Visible || state.Rejected || switchConfirmed || switchReconciled)
+                member.Role.Presentation?.SetPresentationVisible(state.Visible);
+            if (member.Visible != state.Visible || member.ExitPlaying != state.ExitPlaying || joining ||
+                state.Rejected || switchConfirmed || switchReconciled)
+                member.Role.Presentation?.SetColliderActive(state.Visible && !state.ExitPlaying);
             member.Visible = state.Visible;
-            ApplyResources(member, state);
+            member.ExitPlaying = state.ExitPlaying;
+            if (applyResources) ApplyResources(member, state, joining);
             if (state.Rejected)
                 GLog.Warning(LogTags.Network, $"动作请求被世界拒绝，序号 {state.Sequence}，角色 {state.Role}，确认实例 {state.Instance}，动作 {state.ActionGuid}。");
             var confirmed = _catalog.Action(state.Role, state.ActionGuid);
-            if (joining || state.Rejected || state.Instance > member.Instance ||
-                (state.Instance == member.Instance && confirmed != member.Role.Player.Controller.CurrentSession?.Action))
+            var current = member.Role.Player.Controller.CurrentSession?.Action;
+            var parryStart = member.Role.Config?.AssistConfig?.ParryStartAction;
+            if (keepPrediction && current == confirmed)
+                member.Instance = state.Instance;
+            else if (joining || state.Instance > member.Instance || (switchConfirmed && newPlacement) ||
+                ((state.Rejected || state.Instance == member.Instance) && (state.Instance != member.Instance || confirmed != current)))
             {
-                member.RestoreAction(state, confirmed, _world.PartyTimeUs);
-                member.Role.Presentation?.SetPresentationVisible(state.Visible);
-                if (state.Rejected && _members.TryGetValue(state.ActiveRole, out var active) &&
-                    active.Role != TeamManager.Instance.LocalCharacter)
+                var transition = current != confirmed && (switchConfirmed || state.ExitPlaying || current == parryStart)
+                    ? current?.GetTransition(confirmed) : null;
+                member.RestoreAction(state, confirmed, _world.PartyTimeUs, transition);
+            }
+            if ((switchConfirmed || state.Rejected) && state.Role == state.ActiveRole)
+                RestoreControlledMember(state.ActiveRole, confirmedPlacement: true);
+
+            // 只响应本机新确认实例，不用重连基线、资源同步或拒绝回执启动演出。
+            if (member.Role != TeamManager.Instance.LocalCharacter || state.Instance != member.Instance) return;
+            if (!member.Visible || state.Role != state.ActiveRole ||
+                (state.Resources.TryGetValue((int)AttributeId.HP, out var hp) && hp <= 0))
+            {
+                StopCinematic();
+                return;
+            }
+            if (joining || !firstConfirmation) return;
+            StopCinematic();
+            var controller = member.Role.Player.Controller;
+            if (controller.CurrentSession?.Action == confirmed)
+                _cinematic = BattleCinematic.Begin(member.Role.transform, controller.CurrentSession, controller.CurrentTime);
+        }
+
+        private void RestoreControlledMember(int activeRole, bool confirmedPlacement)
+        {
+            var team = TeamManager.Instance;
+            if (!_members.TryGetValue(activeRole, out var active) || active.Role == team.LocalCharacter) return;
+            var slot = team.FindPartyMember(active.Role);
+            if (slot == null) return;
+            team.SwitchExecutor.Reset();
+            foreach (var other in _members.Values)
+            {
+                if (other == active) continue;
+                team.SetMemberInput(other.Role, false);
+                other.Role.Presentation?.SetCameraActive(false);
+                if (_latest.TryGetValue(other.Definition, out var last))
                 {
-                    var team = TeamManager.Instance;
-                    var slot = team.FindPartyMember(active.Role);
-                    if (slot != null)
-                    {
-                        team.SwitchExecutor.Reset();
-                        foreach (var other in _members.Values)
-                        {
-                            if (other == active) continue;
-                            team.SetMemberInput(other.Role, false);
-                            other.Role.Presentation?.SetCameraActive(false);
-                            if (_latest.TryGetValue(other.Definition, out var last))
-                            {
-                                other.Role.Presentation?.SetPresentationVisible(last.Visible);
-                                other.Role.Presentation?.SetColliderActive(last.Visible);
-                            }
-                        }
-                        team.ActivatePartyMember(slot, active.Role.transform.position, active.Role.transform.rotation);
-                        team.SetMemberInput(active.Role, _acceptsInput);
-                    }
+                    other.Role.Presentation?.SetPresentationVisible(last.Visible);
+                    other.Role.Presentation?.SetColliderActive(last.Visible && !last.ExitPlaying);
                 }
+            }
+            team.ActivatePartyMember(slot, active.Role.transform.position, active.Role.transform.rotation,
+                resolvePlacement: !confirmedPlacement);
+            team.SetMemberInput(active.Role, _acceptsInput);
+        }
+
+        private void ApplyResources(OnlinePartyMemberLink member, WorldPartyActionState state, bool joining = false)
+        {
+            member.ApplyEvade(state);
+            _resources.Apply(member.Definition, member.Role.AttributeResolver, state, _ordered, joining);
+        }
+
+        private void UpdateEnemyDaze(WorldPartyActionState state, bool joining)
+        {
+            var enemy = _catalog.Settings.Enemy;
+            state.Resources.TryGetValue((int)AttributeId.Daze, out double daze);
+            _enemyDaze = Mathf.Clamp01((float)daze / enemy.MaxDaze);
+            var stun = enemy.Config.stunConfig;
+            var action = _catalog.Action(state.Role, state.ActionGuid);
+            if (stun == null || (action != stun.StunStart && action != stun.StunLoop))
+            {
+                _stunEndUs = 0;
+                return;
+            }
+
+            // 中途入场收到的是剩余比例。正常起手使用权威起始 Tick，切入循环时沿用截止时间。
+            if (joining || _stunEndUs == 0)
+            {
+                long startUs = joining ? _world.PartyTimeUs : (long)state.Tick * WorldActionMotor.StepUs;
+                _stunEndUs = startUs + (long)(_enemyDaze * stun.DefaultStunDuration * 1_000_000d);
             }
         }
 
-        private void ApplyResources(OnlinePartyMemberLink member, WorldPartyActionState state)
+        public void RefreshEnemyHud(OnlineWorldHud hud, Camera camera)
         {
-            var attributes = member.Role.AttributeResolver;
-            foreach (var pair in state.Resources)
+            var target = _world.CombatTarget;
+            var view = EnemyView(_enemyEntity);
+            if (!_world.IsInWorld || view == null || !view.activeInHierarchy || target == null ||
+                target.EntityId != _enemyEntity || target.Hp <= 0 || target.MaxHp <= 0)
             {
-                var id = (AttributeId)pair.Key;
-                bool shared = AttributeScopeRegistry.GetScope(id) == AttributeScope.Team;
-                // 后发预测仍有扣费时，等待含它的确认。支援点的确认序号跨角色比较。
-                if (state.Sequence < (shared ? _lastTeamCost : member.LastCostSequence) ||
-                    _ordered.Any(t => t.Committed && t.CommitsResources && (shared || t.Member == member))) continue;
-                if (!attributes.HasAttribute(id))
-                    throw new InvalidOperationException($"联机角色 {member.Definition} 缺少权威属性 {id}。");
-                float delta = (float)pair.Value - attributes.GetAttribute(id);
-                if (delta != 0f) attributes.ModifyAttribute(id, delta);
+                hud.HideEnemy();
+                return;
             }
+
+            bool locked = _effectiveTarget != null &&
+                          (_effectiveTarget == view.transform || _threats.IsSource(_enemyEntity, _effectiveTarget));
+            float daze = _enemyDaze;
+            if (_stunEndUs > 0)
+            {
+                float duration = _catalog.Settings.Enemy.Config.stunConfig.DefaultStunDuration;
+                long remaining = _stunEndUs - (_world.PartyTimeUs - OnlinePartyThreats.RenderDelayUs);
+                daze = duration > 0 ? Mathf.Clamp01(remaining / (duration * 1_000_000f)) : 0;
+            }
+            hud.ShowEnemy(camera, view.transform.position, target.HalfHeight,
+                target.Hp / target.MaxHp, daze, _stunEndUs > 0, locked);
         }
 
         private void OnPose(ulong tick, WorldPose pose)
@@ -354,20 +620,57 @@ namespace Game.App
             _world.SetPartyCombatTarget(null);
         }
 
+#if UNITY_EDITOR
+        internal void SampleMotionTrace()
+        {
+            if (_parryTrace == null || !_world.IsInWorld || _members.Count == 0) return;
+            var controlled = TeamManager.Instance.LocalCharacter;
+            foreach (var member in _members.Values)
+                member.MotionTrace?.Sample(member.Role == controlled);
+        }
+
+        private void TraceMotion(string message)
+        {
+            _parryTrace?.Handle(new LogEntry(LogLevel.Info, LogTags.Network,
+                $"[MotionTrace] entity={_world.LocalEntityId} worldUs={_world.PartyTimeUs} frame={Time.frameCount} {message}",
+                DateTime.Now, nameof(OnlinePartyMotionTrace), 0));
+        }
+
+        private void TraceParry(string message)
+        {
+            _parryTrace?.Handle(new LogEntry(LogLevel.Info, LogTags.Network,
+                $"[ParryTrace] entity={_world.LocalEntityId} worldEstimateUs={_world.PartyTimeUs} frame={Time.frameCount} {message}",
+                DateTime.Now, nameof(OnlinePartyRuntime), 0));
+        }
+#endif
+
+        private BattleCinematic _cinematic;
+
+        private void StopCinematic()
+        {
+            if (_cinematic != null) _cinematic.Release();
+            _cinematic = null;
+        }
+
         private void EndParty()
         {
+            StopCinematic();
             ++_generation;
+            UIManager.Instance.Close<SkillBtnModule>();
+            UIManager.Instance.Close<StatusPanelModule>();
             _threats.Dispose();
             if (_target != null) Object.Destroy(_target);
             _target = null;
             _enemyEntity = 0;
             _targetLocked = false;
             _acceptsInput = false;
+            if (_team != null) SpawnObjectManager.EndSession();
             foreach (var member in _members.Values) member.Dispose();
             _members.Clear();
             _latest.Clear();
             _ordered.Clear();
-            _sequence = _sample = _inputSequence = _lastTeamCost = 0;
+            _sequence = _sample = _inputSequence = _pendingSwitch = 0;
+            _resources.Clear();
             if (_team != null)
             {
                 TeamManager.Instance.UnpossessCurrentCharacter();
@@ -387,8 +690,13 @@ namespace Game.App
             _world.PartyPose -= OnPose;
             if (_replicas != null) _world.PartyLeft -= RemoveReplica;
             EndParty();
+#if UNITY_EDITOR
+            TraceParry("session-end");
+            _parryTrace?.Dispose();
+#endif
             if (_arenaWalls != null) Object.Destroy(_arenaWalls);
             if (!_services) return;
+            TeamManager.Instance.SwitchExecutor.WaitForSwitchAuthority = false;
             TeamManager.Instance.Shutdown();
             Game.Presentation.VFX.CrossFlash.CrossFlashManager.Instance.Shutdown();
             TeamCameraPresenter.Instance.Shutdown();

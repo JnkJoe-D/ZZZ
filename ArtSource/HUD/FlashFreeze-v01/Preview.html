@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>急冻充能 · 静态切片试排</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101318;color:#f2f6fc;font:14px/1.5 "Microsoft YaHei UI",sans-serif}
+main{width:min(944px,94%);margin:36px auto}header,.line,.choices,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.line{justify-content:space-between}
+h1{font-size:30px;letter-spacing:1px;margin:0}small,.mono,output{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.4px;color:#96a6b8}
+small,output{color:#6befed}output{font-size:20px}p{color:#9facbc;margin:6px 0 16px}
+button{color:#d9e0ea;cursor:pointer;background:#262e3b;border:1px solid #394350;border-radius:7px;padding:7px 14px;font-weight:600}
+button[aria-pressed=true]{background:#73efed;color:#0c2534;border-color:#73efed}button:hover{border-color:#73efed}
+section{border:1px solid #303947;border-radius:16px;overflow:hidden;margin-top:18px;background:#181e27}
+.line{padding:18px 22px}.bar{gap:6px}.stage{display:grid;grid-template-columns:1.32fr 1fr;background:#282f3c}
+.stage[data-tone="light"]{background:#deddd6}.stage[data-tone="grid"]{background:repeating-conic-gradient(#868f99 0 25%,#b3bac4 0 50%) 0/22px 22px}
+.stage>div{display:grid;align-content:center;justify-content:center;min-height:164px;gap:16px}
+.stage>div+div{border-left:1px solid #808a9650}.tag{font-size:12px;color:white;justify-self:start;background:#10151edb;padding:3px 9px;border-radius:5px}
+.hud,.rail{position:relative}.hud img,.rail img{position:absolute;display:block}.hud{height:66px;width:302px}.reserve{width:100px}
+.inspection{padding:20px;display:grid;place-items:center;overflow:auto;background:#11161e}.inspection .rail{flex-shrink:0}
+.legend{display:flex;justify-content:space-around;padding:16px 8px;gap:8px;flex-wrap:wrap}
+.legend div{display:flex;gap:12px;align-items:center;color:#bac9db}.legend img{width:40px}
+footer{margin:18px 0;color:#a2b0c3;font-size:13px}a{color:#80dfec}
+@media(max-width:700px){.stage{grid-template-columns:1fr}.line{padding:12px}.stage>div{min-height:128px}.stage>div+div{border:0}header{gap:2px}.bar{gap:4px}button{padding:6px 11px}.inspection{justify-items:start}}
+</style>
+<main>
+<header><div><small>HUD &nbsp;/&nbsp; FLASH FREEZE &nbsp; 01</small><h1>艾莲 · 急冻充能</h1></div><output id="readout" aria-live="polite"></output></header>
+<p>静态素材试排 · 以 1920 × 1080 面板为比例参考。主位和副位同时显示，便于比较。</p>
+<section>
+<div class="line">
+<div class="bar" id="steps" aria-label="充能层数"></div>
+<div class="bar" id="tones"><button value="dark">暗底</button><button value="light">亮底</button><button value="grid">透明检查</button></div>
+</div>
+<div class="stage" data-tone="dark">
+<div><span class="tag">主位　144 × 24</span><div class="hud" id="lead"></div></div>
+<div><span class="tag">副位　100 × 18</span><div class="hud reserve" id="reserve"></div></div>
+</div>
+</section>
+<section>
+<div class="line"><b>轮廓与满层高光　<span class="mono">4×</span></b><div class="bar" id="scales"><button value="1">1× 切片</button><button value="2">2× 切片</button></div></div>
+<div class="inspection" id="detail"></div>
+<div class="legend"><div><img src="Source/Empty.png" alt="">未充能</div><div><img src="Source/Charged.png" alt="">已充能</div><div><img src="Source/Glint.png" alt="">满层高光</div></div>
+</section>
+<footer>点击层数或按 ← → 切换。血条和能量条使用项目内的静态图片，仅示意相对位置，不含运行时着色器。<br>
+<a href="Export/Lead/Layers.psd">主位 PSD</a>　<a href="Export/Reserve/Layers.psd">副位 PSD</a>　<a href="Export/report.json">导出记录</a></footer>
+</main>
+<script>
+const sizes = [{"name":"Lead","width":144,"height":24,"side":22,"pitch":23,"x":1,"y":1,"star":18,"starX":126,"starY":0},{"name":"Reserve","width":100,"height":18,"side":15,"pitch":16,"x":1,"y":2,"star":15,"starX":85,"starY":0}];
+let count=5,scale=2,tone='dark';
+const get=id=>document.getElementById(id);
+function place(host,src,w,h,x,y) {
+    const im=new Image(w,h);
+    im.src=src;
+    im.style.left=x+'px';
+    im.style.top=y+'px';
+    im.alt='';
+    host.append(im);
+}
+function show(host,s,z,x=0,y=0) {
+    const rail=document.createElement('div');
+    rail.className='rail';
+    rail.style.cssText='width:'+s.width*z+'px;height:'+s.height*z+'px;left:'+x+'px;top:'+y+'px';
+    const slice=(name,w,l,t)=>place(rail,'Export/'+s.name+'/'+name+'@'+scale+'x.png',w*z,w*z,l*z,t*z);
+    for(let i=0;i<6;i++)slice(i<count?'on':'slot',s.side,s.x+i*s.pitch,s.y);
+    if(count===6)slice('accent',s.star,s.starX,s.starY);
+    host.append(rail);
+}
+function render() {
+    get('readout').textContent=count+' / 6';
+    const bars='../../../Assets/Content/Source/RawArtAssets/UI/Sprite/Icon/Bar/';
+    for(const [i,id] of ['lead','reserve'].entries()){
+        const box=get(id),offset=i?0:150;
+        box.replaceChildren();
+        place(box,bars+'RoleHPFill0'+(i+1)+'.png',i?100:302,i?14:36,0,0);
+        place(box,bars+'RoleSPFill0'+(i+1)+'.png',i?100:144,14,offset,18);
+        show(box,sizes[i],1,offset,38);
+    }
+    get('detail').replaceChildren();
+    show(get('detail'),sizes[0],4);
+    document.querySelector('.stage').dataset.tone=tone;
+    for(const [id,val] of [['steps',count],['tones',tone],['scales',scale]])
+        for(const b of get(id).children)b.setAttribute('aria-pressed',String(val)===b.value);
+}
+for(let i=0;i<=6;i++) {
+    const b=document.createElement('button');
+    b.value=i;
+    b.textContent=i;
+    get('steps').append(b);
+}
+for(const [id,set] of [['steps',v=>count=+v],['tones',v=>tone=v],['scales',v=>scale=+v]])
+    get(id).onclick=e=>{if(e.target.tagName==='BUTTON'){set(e.target.value);render()}};
+document.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        count=Math.max(0,Math.min(6,count+(e.key==='ArrowRight'?1:-1)));
+        render();
+    }
+};
+render();
+</script>
+</html>

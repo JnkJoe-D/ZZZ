@@ -5,7 +5,10 @@ namespace Game.UI
 {
     public class RoleStatusData
     {
-        public float HpPercent;
+        public float CurrentHp;
+        public float MaxHp;
+        public float HpPercent => MaxHp > 0f ? Mathf.Clamp01(CurrentHp / MaxHp) : 0f;
+        public float DecibelPercent;
         public float EnergyPercent;
         public float EnergyThresholdPercent;
         public Sprite RoleIcon;

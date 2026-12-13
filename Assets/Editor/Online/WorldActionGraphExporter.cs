@@ -50,12 +50,15 @@ namespace Game.Editor.Online
                     }).ToArray();
                 registrations.Add(entry, actions);
                 if (!actions.Any(a => a.Asset == root)) throw new InvalidDataException($"未收集到根动作 {root}。");
+                if (entry.QuickAidAction != null && !actions.Any(a => a.Asset == entry.QuickAidAction))
+                    throw new InvalidDataException($"角色 {role.name} 的快速支援动作不在该角色的动作目录。");
                 var body = role.Prefab.GetComponent<CharacterController>();
                 using var sampler = new WorldActionMotionSampler(role.Prefab);
                 roles.Add(new JSONObject
                 {
                     ["characterDefinitionId"] = entry.CharacterDefinitionId, ["roleId"] = role.ID,
                     ["characterRadius"] = body != null ? body.radius + body.skinWidth : .5f,
+                    ["quickAidActionGuid"] = values.Reference(entry.QuickAidAction),
                     ["rootActionGuid"] = values.Reference(root), ["inputConfig"] = values.Write(role.InputConfig),
                     ["evadeConfig"] = values.Write(role.EvadeConfig), ["assistConfig"] = values.Write(role.AssistConfig),
                     ["hitReactions"] = values.Write(role.hitReactionConfig?.reactionEntries),
@@ -69,9 +72,16 @@ namespace Game.Editor.Online
                 !float.IsFinite(arena.yMax) || arena.width <= 2f || arena.height <= 2f || !arena.Contains(Vector2.zero))
                 throw new InvalidDataException("联机场地边界无效，必须包含原点并留出角色体积。");
             var effects = AssetDatabase.LoadAssetAtPath<HitEffectCatalog>(HitEffectCatalog.AssetPath).BuildIndex();
+            foreach (var asset in effects.Values)
+            foreach (var effect in asset.Effects)
+                if ((effect.TriggerPolicy == cfg.ZZZ.EffectTriggerPolicy.OncePerAction ||
+                     effect.TriggerPolicy == cfg.ZZZ.EffectTriggerPolicy.OncePerStrike) &&
+                    (effect.EffectType != cfg.ZZZ.HitEffectType.ModifyAttribute || effect.EffectTarget != cfg.ZZZ.EffectTarget.Attacker))
+                    throw new InvalidDataException($"命中效果 {asset.Id} 的施放或逐击收益只能用于攻击者属性。");
             var graph = new JSONObject
             {
                 ["schemaVersion"] = 3, ["sampleRate"] = WorldActionMotionSampler.SampleRate,
+                ["quickAidWindowUs"] = Mathf.RoundToInt(settings.QuickAidWindowSeconds * 1_000_000f),
                 ["teamSlots"] = Array(team.Cast<RoleConfigAsset>(), role => characters[role].CharacterDefinitionId),
                 ["initialSlotIndex"] = settings.Team.InitialSlotIndex, ["switchInOffsets"] = values.Write(settings.Team.SwitchInOffset),
                 ["arena"] = new JSONObject
@@ -179,6 +189,7 @@ namespace Game.Editor.Online
         {
             var timeline = action.Timeline;
             if (timeline == null) throw new InvalidDataException($"{action.name} 缺少时间轴。");
+            ATEditor.Editor.TimelineAuthoring.Validate(timeline);
             var clips = timeline.Groups.Where(g => g.isEnabled).SelectMany(g => g.tracks)
                 .Where(t => t.isEnabled && !t.isMuted && t.CanPlay).SelectMany(t => t.clips)
                 .Where(c => c != null && c.isEnabled).ToArray();

@@ -156,6 +156,10 @@ namespace cfg.ZZZ
         /// 电荷值
         /// </summary>
         Anbi_Voltage = 2010,
+        /// <summary>
+        /// 闪络电压
+        /// </summary>
+        QingYi_Voltage = 2020,
     }
 
 } 

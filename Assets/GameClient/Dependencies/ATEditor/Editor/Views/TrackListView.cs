@@ -503,23 +503,8 @@ namespace ATEditor.Editor
             try 
             {
                 TrackBase newTrack = (TrackBase)Activator.CreateInstance(trackType);
-                if (newTrack is AnimationTrack newAnimationTrack && state?.currentTimeline != null)
-                {
-                    bool hasExistingAnimationTrack = false;
-                    foreach (TrackBase existingTrack in state.currentTimeline.AllTracks)
-                    {
-                        if (existingTrack is AnimationTrack)
-                        {
-                            hasExistingAnimationTrack = true;
-                            break;
-                        }
-                    }
-
-                    if (!hasExistingAnimationTrack)
-                    {
-                        newAnimationTrack.isMasterTrack = true;
-                    }
-                }
+                if (state?.currentTimeline != null)
+                    TimelineAuthoring.SetInitialMasterTrack(state.currentTimeline, newTrack);
 
                 return newTrack;
             }

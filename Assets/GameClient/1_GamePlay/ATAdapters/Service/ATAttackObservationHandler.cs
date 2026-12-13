@@ -22,8 +22,12 @@ namespace Game.GamePlay
             var effect = _resolveEffect(observation);
             // 无绑定时仅保留观察，不猜测配表 ID，也不执行伤害。
             if (effect == null || effect.hitEffectId <= 0) return;
-            _combat.OnHitDetect(LegacyHitDataFactory.Create(observation.Owner, observation.QueryCenter,
-                new[] { observation.Collider }, effect));
+            var hit = LegacyHitDataFactory.Create(observation.Owner, observation.QueryCenter,
+                new[] { observation.Collider }, effect);
+            hit.sourceClipId = observation.SourceClipId;
+            hit.detectionRound = observation.SampleIndex;
+            if (_combat is ATHitHandler handler) handler.OnHitDetect(hit, observation.PlaybackId);
+            else _combat.OnHitDetect(hit);
         }
     }
 

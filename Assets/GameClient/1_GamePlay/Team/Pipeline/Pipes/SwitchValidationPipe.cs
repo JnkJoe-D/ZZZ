@@ -74,7 +74,8 @@ namespace Game.GamePlay
             // 1.3 智能切人决策：若为普通切人请求，且当前在场角色正受到怪物的攻击预警威胁，自动推导升级为招架或避险
             if (ctx.Type == SwitchType.NormalSwitch)
             {
-                var warning = ctx.WarningMarker ?? CombatWarningManager.GetAnyValidWarning(ctx.OutgoingEntity);
+                var warning = ctx.WarningSampled ? ctx.WarningMarker :
+                    ctx.WarningMarker ?? CombatWarningManager.GetAnyValidWarning(ctx.OutgoingEntity);
                 if (warning != null)
                 {
                     if (warning.SignalType == ATEditor.WarningSignalType.Yellow_Parryable)

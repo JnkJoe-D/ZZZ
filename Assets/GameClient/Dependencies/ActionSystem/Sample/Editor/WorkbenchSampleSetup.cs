@@ -32,7 +32,8 @@ namespace ActionSystem.Samples.Editor
 
         static WorkbenchSampleSetup()
         {
-            WorkspaceStore.FilePath = Root + "/Workspaces.json";
+            if (WorkspaceStore.FilePath == "ProjectSettings/Workbench/Workspaces.json")
+                WorkspaceStore.FilePath = Root + "/Workspaces.json";
             EditorApplication.delayCall += ConfigureProfiles;
             EditorApplication.projectChanged += ConfigureProfiles;
         }

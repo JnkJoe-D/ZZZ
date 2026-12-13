@@ -44,6 +44,7 @@ namespace Game.GamePlay
         public float HitStunDuration { get; set; }
 
         // ── 多段打击标记 ──────────────────
+        public long PlaybackId { get; set; }
         public int CurrentHitIndex { get; set; }
         public int TotalHitCount { get; set; }
 
@@ -72,6 +73,7 @@ namespace Game.GamePlay
             HitCollider = null;
             RawHitData = default;
             HitEffectConfig = null;
+            PlaybackId = 0;
 
             HitPoint = Vector3.zero;
             HitDirection = Vector3.forward;

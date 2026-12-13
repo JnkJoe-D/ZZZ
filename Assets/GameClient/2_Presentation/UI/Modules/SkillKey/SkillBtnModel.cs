@@ -52,6 +52,14 @@ namespace Game.UI
         // ── 支援点数状态 (KeySwitch 切人圆弧) ────────────────
         public int CurrentAssistPoints { get; private set; } = 6;
         public int MaxAssistPoints { get; private set; } = 6;
+        public bool QuickAidAvailable { get; private set; }
+
+        public void SetQuickAidAvailable(bool available)
+        {
+            if (QuickAidAvailable == available) return;
+            QuickAidAvailable = available;
+            NotifyChanged();
+        }
 
         // ── 衍生计算属性 (Computed Properties - View 直接只读消费) ─
 

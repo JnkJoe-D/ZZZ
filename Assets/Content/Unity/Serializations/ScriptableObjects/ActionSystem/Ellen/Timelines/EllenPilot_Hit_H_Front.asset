@@ -32,6 +32,10 @@ MonoBehaviour:
     isLocked: 0
     tracks:
     - rid: 6293807354509262986
+    - rid: 7295979931284799563
+    - rid: 7295979931284799564
+    - rid: 7295979931284799565
+    - rid: 7295979931284799566
   references:
     version: 2
     RefIds:
@@ -134,3 +138,119 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: ReceiveHit
+    - rid: 7295979931284799563
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: f4a20989-33a1-4691-b515-be396e52fab5
+        trackType: RouteWindowTrack
+        trackName: BackSwing1
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979931284799567
+    - rid: 7295979931284799564
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: cfb2255a-2054-48f2-87df-9d201cb5ccb7
+        trackType: RouteWindowTrack
+        trackName: Evade
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979931284799568
+    - rid: 7295979931284799565
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: e31bb9d9-76ca-4ed0-9afe-36717c00b6f6
+        trackType: RouteWindowTrack
+        trackName: SwitchCapture
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979931284799569
+    - rid: 7295979931284799566
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: a861dbc6-5bd8-4bd8-b362-c7e6c29df089
+        trackType: RouteWindowTrack
+        trackName: SwitchExecute
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979931284799570
+    - rid: 7295979931284799567
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 7f5c5d2c-0636-4b17-a2c3-368f64caeea2
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 1
+        duration: 3.6166668
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979931284799571
+    - rid: 7295979931284799568
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: fa446484-2a6b-4f23-8188-6476d6f0342c
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 1
+        duration: 3.6166668
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979931284799572
+    - rid: 7295979931284799569
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: f5b44f05-10f4-494e-b241-37b8897abc37
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0
+        duration: 4.616667
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979931284799573
+    - rid: 7295979931284799570
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: b07ebd26-98c8-4d28-b173-e45c4dae424b
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 1
+        duration: 3.6166668
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979931284799574
+    - rid: 7295979931284799571
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: BackSwing1
+    - rid: 7295979931284799572
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Evade
+    - rid: 7295979931284799573
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchCapture
+    - rid: 7295979931284799574
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchExecute

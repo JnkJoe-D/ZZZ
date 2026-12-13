@@ -23,6 +23,16 @@ MonoBehaviour:
     ExtraConditions: []
     CommitOperations:
     - rid: 8500000000000000000
+  - Targets:
+    - rid: 6379258143149916764
+    Priority: 1
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 4681868330708500887
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 8500000000000000100
   references:
     version: 2
     RefIds:
@@ -47,4 +57,26 @@ MonoBehaviour:
     - rid: 8500000000000000000
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
-      data: 
+      data:
+    - rid: 4681868330708500887
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 6379258143149916763
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 6379258143149916763
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 6379258143149916764
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 36c5fb72f21a64c4d8366278ed776d1c, type: 2}
+    - rid: 8500000000000000100
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data:

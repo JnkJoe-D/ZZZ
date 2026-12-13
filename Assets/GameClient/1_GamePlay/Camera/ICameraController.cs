@@ -36,7 +36,8 @@ namespace Game.GamePlay
 
         GameObject CreateCamera(GameObject prefab);
         void DestroyCamera(GameObject cameraInstance);
-        void PlayCameraTimeline(GameObject cameraInstance, ATEditor.CameraControlParams paramsObj);
+        void PlayCameraTimeline(GameObject cameraInstance, ATEditor.CameraControlParams paramsObj,
+            System.Action<GameObject> released = null);
 
         // 常规相机控制
         void LockRotation(bool lockYaw, bool lockPitch);

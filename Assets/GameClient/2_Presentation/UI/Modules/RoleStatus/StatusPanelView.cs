@@ -7,6 +7,14 @@ namespace Game.UI
     public class StatusPanelView : UIView
     {
         public StatusPanelModel Model { get; set; }
+        public Button PauseButton { get; private set; }
+
+        [SerializeField] private Sprite[] _healthGlyphs;
+        private RectTransform _healthReadout;
+        private Image[] _healthCells;
+        private readonly int[] _symbols = new int[21]; // 两个非负整数及分隔符
+        private Image _decibel02, _decibel03;
+        private int _lastHp = -1, _lastMaxHp = -1;
 
         // 槽位根节点（用于按角色数量整体显隐 1、2、3 号位 UI）
         public GameObject RoleSlot01 { get; private set; }
@@ -49,6 +57,11 @@ namespace Game.UI
 
             // 自动绑定UI组件
             Content = transform.Find("View/Content").GetComponent<Image>();
+            PauseButton = Content.transform.Find("Pause").GetComponent<Button>();
+            _healthReadout = (RectTransform)slot01.Find("HealthReadout");
+            _healthCells = _healthReadout.GetComponentsInChildren<Image>(true);
+            _decibel02 = slot02.Find("DecibelFill02").GetComponent<Image>();
+            _decibel03 = slot03.Find("DecibelFill03").GetComponent<Image>();
             Role01 = transform.Find("View/Content/Role01/Role01").GetComponent<Image>();
             HpBg01 = transform.Find("View/Content/Role01/HpBg01").GetComponent<Image>();
             HpFill01 = transform.Find("View/Content/Role01/HpFill01").GetComponent<Image>();
@@ -107,10 +120,15 @@ namespace Game.UI
         /// </summary>
         public void UpdateSlotsVisibility(int visibleCount)
         {
+            float width = 0;
             for (int i = 0; i < StatusPanelModel.MaxSlots; i++)
             {
                 SetSlotVisible(i, i < visibleCount);
+                if (i < visibleCount) width += ((RectTransform)GetRoleSlot(i).transform).sizeDelta.x;
             }
+            // 九切保留暂停键斜边、血量数字下沿和右端斜角。
+            Content.gameObject.SetActive(visibleCount > 0);
+            if (width > 0) Content.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
         }
 
         public override void OnInit()
@@ -130,6 +148,8 @@ namespace Game.UI
             CloneMaterial(SPFill01);
             CloneMaterial(SPFill02);
             CloneMaterial(SPFill03);
+            CloneMaterial(_decibel02);
+            CloneMaterial(_decibel03);
         }
 
         private void CloneMaterial(Image img)
@@ -138,16 +158,79 @@ namespace Game.UI
                 img.material = new Material(img.material);
         }
 
+        public override void OnRemove()
+        {
+            foreach (var bar in new[] { HpFill01, HpFill02, HpFill03, SPFill01, SPFill02, SPFill03, _decibel02, _decibel03 })
+            {
+                if (bar == null) continue;
+                var instance = bar.material;
+                bar.material = null;
+                if (instance != null && instance != bar.defaultMaterial) Destroy(instance);
+            }
+            base.OnRemove();
+        }
+
+        public void UpdateDecibel(int slotIndex)
+        {
+            if (slotIndex == 0 || Model == null) return;
+            var fill = slotIndex == 1 ? _decibel02 : _decibel03;
+            fill.material.SetFloat("_FillAmount", Model.RoleData[slotIndex].DecibelPercent);
+        }
+
         public void UpdateHp(int slotIndex)
         {
             if (Model == null) return;
-            float percent = Model.RoleData[slotIndex].HpPercent;
+            var data = Model.RoleData[slotIndex];
+            float percent = data.HpPercent;
+            if (slotIndex == 0)
+                ShowHealth(Mathf.CeilToInt(Mathf.Max(0, data.CurrentHp)), Mathf.CeilToInt(Mathf.Max(0, data.MaxHp)));
 
             Image hpFill = GetHpFill(slotIndex);
             if (hpFill == null || hpFill.material == null) return;
 
             // 主血条瞬间到位
             hpFill.material.SetFloat("_FillAmount", percent);
+        }
+
+        // 从图集读取 0–9 和斜杠。字位在预制体中复用，宽度不足时字形和间距一起等比缩小。
+        private void ShowHealth(int hp, int max)
+        {
+            if (_lastHp == hp && _lastMaxHp == max) return;
+            _lastHp = hp;
+            _lastMaxHp = max;
+            int start = _symbols.Length;
+            WriteNumber(max, ref start);
+            _symbols[--start] = 10;
+            WriteNumber(hp, ref start);
+            float advance = 0;
+            for (int i = start; i < _symbols.Length; i++) advance += Advance(_symbols[i]);
+            float width = _healthReadout.rect.width;
+            float scale = Mathf.Min(1f, (width - 5f) / advance);
+            float x = (width - advance * scale) * 0.5f;
+            for (int i = 0; i < _healthCells.Length; i++)
+            {
+                var cell = _healthCells[i];
+                bool visible = i + start < _symbols.Length && max > 0;
+                cell.enabled = visible;
+                if (!visible) continue;
+                int symbol = _symbols[start + i];
+                float step = Advance(symbol) * scale;
+                cell.sprite = _healthGlyphs[symbol];
+                cell.rectTransform.anchoredPosition = new Vector2(x + step * 0.5f, 0);
+                cell.rectTransform.localScale = new Vector3(scale, scale, 1f);
+                x += step;
+            }
+        }
+
+        private static float Advance(int symbol) => symbol == 1 ? 8.5f : symbol == 10 ? 10f : 12.6f;
+
+        private void WriteNumber(int value, ref int start)
+        {
+            do
+            {
+                _symbols[--start] = value % 10;
+                value /= 10;
+            } while (value > 0);
         }
 
         public void UpdateEnergy(int slotIndex)
@@ -250,14 +333,9 @@ namespace Game.UI
 
         public Transform GetRoleAnchor(int slotIndex)
         {
-            switch (slotIndex)
-            {
-                // 这里暂时用Role图标节点作为锚点
-                case 0: return Role01 != null ? Role01.transform : null;
-                case 1: return Role02 != null ? Role02.transform : null;
-                case 2: return Role03 != null ? Role03.transform : null;
-                default: return null;
-            }
+            // 主副位的机制条共用一份预制体，位置与缩放由头像下的 UGUI 挂点控制。
+            var portrait = GetRoleImage(slotIndex);
+            return portrait != null ? portrait.transform.Find("MechanicAnchor") : null;
         }
 
         public void UpdateRoleIcon(int viewSlotIndex)

@@ -54,16 +54,22 @@ namespace Game.GamePlay.Online
             Roster = roster;
         });
 
-        public async Task<OnlineWorldEndpoint> RequestWorldTicketAsync(OnlineWorldCompatibility compatibility)
+        public async Task<(OnlineWorldEndpoint Endpoint, OnlineRoster Roster)> RequestWorldTicketAsync(OnlineWorldCompatibility compatibility)
         {
-            OnlineWorldEndpoint endpoint = default;
+            (OnlineWorldEndpoint Endpoint, OnlineRoster Roster) entry = default;
             await RunAsync(async token =>
             {
                 EnsureLoggedIn();
-                endpoint = await WorldNetHandler.RequestTicketAsync(_protocol, compatibility, token);
+                entry = await WorldNetHandler.RequestTicketAsync(_protocol, compatibility, token);
                 token.ThrowIfCancellationRequested();
+                if (entry.Roster != null)
+                {
+                    if (entry.Roster.PlayerId != Roster.PlayerId || entry.Roster.Realm != Roster.Realm)
+                        throw new OnlineRequestException("入场档案与当前玩家或次元不一致。", false);
+                    Roster = entry.Roster;
+                }
             });
-            return endpoint;
+            return entry;
         }
 
         public Task RefreshAsync() => RunAsync(async token =>

@@ -105,16 +105,28 @@ namespace Game.Framework
         public static GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation,
             Transform parent = null)
         {
+            return SpawnConfigured(prefab, position, rotation, parent, null);
+        }
+
+        public static GameObject SpawnConfigured(GameObject prefab, Vector3 position, Quaternion rotation,
+            Transform parent, Action<GameObject> configure)
+        {
             var pool = GetPool(prefab);
-            var instance = pool.Spawn(position, rotation, parent);
-
-            // 记录反查信息
-            if (instance != null)
+            var instance = pool.Prepare(position, rotation, parent);
+            int id = instance.GetInstanceID();
+            _activeInstances[id] = prefab.GetInstanceID();
+            try
             {
-                _activeInstances[instance.GetInstanceID()] = prefab.GetInstanceID();
+                configure?.Invoke(instance);
+                if (!_activeInstances.ContainsKey(id)) return null;
+                pool.Activate(instance);
+                return _activeInstances.ContainsKey(id) ? instance : null;
             }
-
-            return instance;
+            catch
+            {
+                if (_activeInstances.Remove(id)) pool.Return(instance);
+                throw;
+            }
         }
 
         /// <summary>
@@ -138,9 +150,8 @@ namespace Game.Framework
                 }
             }
 
-            // 不属于任何池，直接销毁
-            GLog.Warning(LogTags.Pool, $"归还的对象不属于任何已注册的池: {instance.name}");
-            UnityEngine.Object.Destroy(instance);
+            // 重复归还不能销毁已经回到空闲队列的对象。
+            GLog.Warning(LogTags.Pool, $"对象已归还或未注册: {instance.name}");
         }
 
         // ────────────────────────────

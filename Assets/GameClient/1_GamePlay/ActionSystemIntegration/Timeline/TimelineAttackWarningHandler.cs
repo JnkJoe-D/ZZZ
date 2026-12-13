@@ -75,7 +75,11 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
             PartyMember nextMember = tm.GetNextPartyMember(tm.LocalCharacter);
             if (nextMember?.Entity == null) return false;
 
-            RoleEntity incomingRole = nextMember.Entity;
+            return CanPayParry(nextMember.Entity, weight);
+        }
+
+        internal static bool CanPayParry(RoleEntity incomingRole, ParryWeight weight)
+        {
             if (incomingRole.Config is not RoleConfigAsset roleConfig || roleConfig.AssistConfig == null)
                 return false;
 

@@ -138,6 +138,11 @@ namespace Game.GamePlay.ActionSystemIntegration
 
         private void HandleExecuted(AS.ActionExecutionResult result)
         {
+            // 路由检查、预输入和准备播放都可能失败。仅在动作确实启动后记一次。
+            if (result.Status == AS.ActionExecutionStatus.Started && _actor is RoleEntity role &&
+                SkillCostOperation.IsEvadePress(result.Request.Kind, result.Request.Input))
+                role.DataModule.Get<EvadeRuntimeData>().RecordEvade(role.Config);
+
             if (!_pending.TryGetValue(result.Request.RequestId, out var pending)) return;
             _pending.Remove(result.Request.RequestId);
             ApplyResult(pending.Request, pending.Callback, result);

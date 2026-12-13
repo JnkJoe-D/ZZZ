@@ -9,9 +9,7 @@ namespace ActionSystem.Editor
 {
     public sealed class ATEditorActionWorkspaceSource : IActionWorkspaceSource
     {
-        // 仅查看 Inspector 不创建或同步数据库；管理操作仍交给原工作区管理器。
-        private static ATEditorWorkspaceDatabase Database =>
-            AssetDatabase.LoadAssetAtPath<ATEditorWorkspaceDatabase>(ATEditorWorkspaceDatabase.DefaultAssetPath);
+        private static ATEditorWorkspaceDatabase Database => ATEditorWorkspaceDatabase.Instance;
 
         public IReadOnlyList<ActionWorkspace> GetWorkspaces()
         {

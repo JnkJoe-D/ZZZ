@@ -53,6 +53,16 @@ MonoBehaviour:
     ExtraConditions: []
     CommitOperations:
     - rid: 8000000000000000002
+  - Targets:
+    - rid: 189201
+    Priority: 80
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 189202
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 189203
   references:
     version: 2
     RefIds:
@@ -143,4 +153,24 @@ MonoBehaviour:
     - rid: 8500000000000000002
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
-      data: 
+      data:
+    - rid: 189201
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 839a463e30ab49e9aeae23e692a95ba8, type: 2}
+    - rid: 189202
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 4de0343823564a0a96bf55d631332fbf, type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 189204
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 189203
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration, asm: Assembly-CSharp}
+      data:
+    - rid: 189204
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: BackSwing1

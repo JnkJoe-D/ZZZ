@@ -1,7 +1,6 @@
 using Game.Framework;
 
 using Game.GamePlay;
-using Game.App;
 using UnityEngine;
 
 namespace Game.UI
@@ -39,6 +38,8 @@ namespace Game.UI
         {
             base.OnRemove();
             EventCenter.Unsubscribe<HotUpdateProgressEvent>(OnDownloadProgress);
+            EventCenter.Unsubscribe<HotUpdateRequireConfirmEvent>(OnRequireConfirm);
+            EventCenter.Unsubscribe<HotUpdateFailedEvent>(OnUpdateFailed);
             EventCenter.Unsubscribe<HotUpdateStatusEvent>(OnStatusUpdate);
             EventCenter.Unsubscribe<HotUpdateCompletedEvent>(OnUpdateCompleted);
             

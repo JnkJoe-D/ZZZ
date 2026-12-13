@@ -171,6 +171,23 @@ namespace Game.Editor.ActionConfig
             return _cachedConfig;
         }
 
+        public static bool RegisterRouteWindow(RouteWindow window)
+        {
+            if (window == null || string.IsNullOrWhiteSpace(window.Tag) || window.Tag.Trim() != window.Tag)
+                throw new ArgumentException("路由窗口标签不能为空，也不能带首尾空格。", nameof(window));
+            var config = LoadConfig();
+            if (config == null) throw new InvalidOperationException("未找到 ActionTagConfig 资产。");
+            config.availableRouteWindows ??= new List<RouteWindow>();
+            if (config.availableRouteWindows.Exists(entry => entry != null && entry.Matches(window))) return false;
+
+            Undo.RecordObject(config, "登记路由窗口预设");
+            config.availableRouteWindows.Add(window.Clone());
+            EditorUtility.SetDirty(config);
+            AssetDatabase.SaveAssetIfDirty(config);
+            InvalidateCache();
+            return true;
+        }
+
         private static void UpdateRouteWindowsCacheIfNeeded()
         {
             ATEditor.ActionTagConfig config = LoadConfig();

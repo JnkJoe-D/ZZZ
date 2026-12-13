@@ -15,6 +15,7 @@ namespace Game.App
             public int CharacterDefinitionId;
             public RoleConfigAsset Role;
             public GameObject Model;
+            public ActionConfigAsset QuickAidAction;
             public ActionEntry[] Actions;
         }
         [Serializable]
@@ -61,6 +62,7 @@ namespace Game.App
         public PracticeTarget Target = new();
         public TeamConfigAsset Team;
         public ActionSystemConfig ActionSystem;
+        [Min(0f)] public float QuickAidWindowSeconds = 3f;
         public TextAsset Catalog;
         public CharacterEntry[] Characters;
         public SemanticEntry[] Semantics;

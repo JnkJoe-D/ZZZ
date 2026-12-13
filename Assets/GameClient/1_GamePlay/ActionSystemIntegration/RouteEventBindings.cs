@@ -82,7 +82,12 @@ namespace Game.GamePlay.ActionSystemIntegration
         {
             if (context == null || input == null || input.IsDisposed) return -1;
             var access = new InputAccess(input);
-            if (!access.TryGetSwitchPre(out var previous) || context.Request.Input.Definition != previous) return -1;
+            return access.TryGetSwitchPre(out var previous) && context.Request.Input.Definition == previous
+                ? ResolvePreviousSlot(role) : -1;
+        }
+
+        internal static int ResolvePreviousSlot(RoleEntity role)
+        {
             var team = TeamManager.Instance;
             var member = team.FindPartyMember(role);
             if (member == null || team.PartySize < 2) return -1;

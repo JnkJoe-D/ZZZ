@@ -73,6 +73,7 @@ namespace Game.GamePlay
         private readonly TeamManager _manager;
         private SwitchPipeline _pipeline;
         private bool _subscribed;
+        internal bool WaitForSwitchAuthority { get; set; }
 
         internal void ConfigurePipeline(SwitchPipeline pipeline)
         {
@@ -258,6 +259,16 @@ namespace Game.GamePlay
         /// </summary>
         public bool RequestSwitch(SwitchType type, RoleEntity sourceEntity, int slotHint = -1, CharacterEntity targetAttacker = null, AttackWarningMarker warningMarker = null)
         {
+            return !WaitForSwitchAuthority && ExecuteSwitch(type, sourceEntity, slotHint, targetAttacker, warningMarker, false);
+        }
+
+        // 联机入口使用按键时捕获的预警，继续走同一套切入、切出和相机管线。
+        internal bool PredictSwitch(SwitchType type, RoleEntity source, int slotHint, AttackWarningMarker warning) =>
+            ExecuteSwitch(type, source, slotHint, warning?.Attacker, warning, true);
+
+        private bool ExecuteSwitch(SwitchType type, RoleEntity sourceEntity, int slotHint,
+            CharacterEntity targetAttacker, AttackWarningMarker warningMarker, bool warningSampled)
+        {
             if (sourceEntity == null) return false;
             if (_manager.ActionAccess != null &&
                 (sourceEntity != _manager.LocalCharacter || !sourceEntity.IsControlActive || !_manager.ActionAccess.IsReady(sourceEntity)))
@@ -272,6 +283,7 @@ namespace Game.GamePlay
             ctx.TargetSlotHint = slotHint;
             ctx.TargetAttacker = targetAttacker;
             ctx.WarningMarker = warningMarker;
+            ctx.WarningSampled = warningSampled;
 
             try { _pipeline.Execute(ctx); return !ctx.IsAborted; }
             finally { _pipeline.ReleaseContext(ctx); }

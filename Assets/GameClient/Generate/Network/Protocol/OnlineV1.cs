@@ -116,27 +116,38 @@ namespace Game.Online.Protocol {
             "Cg5wYXJ0eV9pbnN0YW5jZRgHIAEoBBISCgpwYXJ0eV9yb2xlGAggASgFEhsK",
             "DnBhcnR5X3BoYXNlX3VzGAkgASgFSACIAQESHAoUcGxhY2VtZW50X2dlbmVy",
             "YXRpb24YCiABKA0SGAoQcGFydHlfc2tpcHBlZF91cxgLIAEoBUIRCg9fcGFy",
-            "dHlfcGhhc2VfdXMi4QIKFldvcmxkUGFydHlBY3Rpb25JbnRlbnQSEAoIc2Vx",
-            "dWVuY2UYASABKA0SFwoPc291cmNlX2luc3RhbmNlGAIgASgEEhcKD3NvdXJj",
-            "ZV9waGFzZV91cxgDIAEoBRIMCgRyb2xlGAQgASgFEhMKC3RhcmdldF9ndWlk",
-            "GAUgASgJEg8KB3RyaWdnZXIYBiABKAkSDQoFcGhhc2UYByABKA0SEQoJcm91",
-            "dGVfa2V5GAggASgJEhYKDmlucHV0X3NlcXVlbmNlGAkgASgNEjkKC3NvdXJj",
-            "ZV9wb3NlGAogASgLMiQuZ2FtZS5vbmxpbmUudjEuV29ybGRQYXJ0eVBvc2VT",
-            "YW1wbGUSGAoQZGVjaXNpb25fdGltZV91cxgLIAEoAxIaCg13aW5kb3dfdGlt",
-            "aW5nGAwgASgFSACIAQESEgoKd2luZG93X3RhZxgNIAEoCUIQCg5fd2luZG93",
-            "X3RpbWluZyKoBAoVV29ybGRQYXJ0eUFjdGlvblN0YXRlEhEKCWVudGl0eV9p",
-            "ZBgBIAEoAxIMCgRyb2xlGAIgASgFEhMKC2FjdGlvbl9ndWlkGAMgASgJEhAK",
-            "CGluc3RhbmNlGAQgASgEEgwKBHRpY2sYBSABKAQSEAoIZW50cnlfdXMYBiAB",
-            "KAUSEAoIc2VxdWVuY2UYByABKA0SEAoIcmVqZWN0ZWQYCCABKAgSEwoLYWN0",
-            "aXZlX3JvbGUYCSABKAUSDwoHdmlzaWJsZRgKIAEoCBInCgRwb3NlGAsgASgL",
-            "MhkuZ2FtZS5vbmxpbmUudjEuV29ybGRQb3NlEkcKCXJlc291cmNlcxgMIAMo",
-            "CzI0LmdhbWUub25saW5lLnYxLldvcmxkUGFydHlBY3Rpb25TdGF0ZS5SZXNv",
-            "dXJjZXNFbnRyeRIfChdyZXF1ZXN0ZWRfcmVhY3Rpb25fZ3VpZBgNIAEoCRIw",
-            "CgZ0aHJlYXQYDiABKAsyIC5nYW1lLm9ubGluZS52MS5Xb3JsZFBhcnR5VGhy",
-            "ZWF0EhoKEmdyYW50ZWRfZXZlbnRfZ3VpZBgPIAEoCRI2CglwbGFjZW1lbnQY",
-            "ECABKAsyIy5nYW1lLm9ubGluZS52MS5Xb3JsZFBhcnR5UGxhY2VtZW50EhIK",
-            "CnNraXBwZWRfdXMYESABKAUaMAoOUmVzb3VyY2VzRW50cnkSCwoDa2V5GAEg",
-            "ASgFEg0KBXZhbHVlGAIgASgBOgI4ASJMChNXb3JsZFBhcnR5UGxhY2VtZW50",
+            "dHlfcGhhc2VfdXMiWQoTV29ybGRQYXJ0eVRocmVhdEtleRIYChBzb3VyY2Vf",
+            "ZW50aXR5X2lkGAEgASgDEhcKD3NvdXJjZV9pbnN0YW5jZRgCIAEoBBIPCgdj",
+            "bGlwX2lkGAMgASgJIrgDChZXb3JsZFBhcnR5QWN0aW9uSW50ZW50EhAKCHNl",
+            "cXVlbmNlGAEgASgNEhcKD3NvdXJjZV9pbnN0YW5jZRgCIAEoBBIXCg9zb3Vy",
+            "Y2VfcGhhc2VfdXMYAyABKAUSDAoEcm9sZRgEIAEoBRITCgt0YXJnZXRfZ3Vp",
+            "ZBgFIAEoCRIPCgd0cmlnZ2VyGAYgASgJEg0KBXBoYXNlGAcgASgNEhEKCXJv",
+            "dXRlX2tleRgIIAEoCRIWCg5pbnB1dF9zZXF1ZW5jZRgJIAEoDRI5Cgtzb3Vy",
+            "Y2VfcG9zZRgKIAEoCzIkLmdhbWUub25saW5lLnYxLldvcmxkUGFydHlQb3Nl",
+            "U2FtcGxlEhgKEGRlY2lzaW9uX3RpbWVfdXMYCyABKAMSGgoNd2luZG93X3Rp",
+            "bWluZxgMIAEoBUgAiAEBEhIKCndpbmRvd190YWcYDSABKAkSOgoNc3dpdGNo",
+            "X3RocmVhdBgOIAEoCzIjLmdhbWUub25saW5lLnYxLldvcmxkUGFydHlUaHJl",
+            "YXRLZXkSGQoRc3dpdGNoX3ByZXNzX3RpY2sYDyABKARCEAoOX3dpbmRvd190",
+            "aW1pbmci5QYKFVdvcmxkUGFydHlBY3Rpb25TdGF0ZRIRCgllbnRpdHlfaWQY",
+            "ASABKAMSDAoEcm9sZRgCIAEoBRITCgthY3Rpb25fZ3VpZBgDIAEoCRIQCghp",
+            "bnN0YW5jZRgEIAEoBBIMCgR0aWNrGAUgASgEEhAKCGVudHJ5X3VzGAYgASgF",
+            "EhAKCHNlcXVlbmNlGAcgASgNEhAKCHJlamVjdGVkGAggASgIEhMKC2FjdGl2",
+            "ZV9yb2xlGAkgASgFEg8KB3Zpc2libGUYCiABKAgSJwoEcG9zZRgLIAEoCzIZ",
+            "LmdhbWUub25saW5lLnYxLldvcmxkUG9zZRJHCglyZXNvdXJjZXMYDCADKAsy",
+            "NC5nYW1lLm9ubGluZS52MS5Xb3JsZFBhcnR5QWN0aW9uU3RhdGUuUmVzb3Vy",
+            "Y2VzRW50cnkSHwoXcmVxdWVzdGVkX3JlYWN0aW9uX2d1aWQYDSABKAkSMAoG",
+            "dGhyZWF0GA4gASgLMiAuZ2FtZS5vbmxpbmUudjEuV29ybGRQYXJ0eVRocmVh",
+            "dBIaChJncmFudGVkX2V2ZW50X2d1aWQYDyABKAkSNgoJcGxhY2VtZW50GBAg",
+            "ASgLMiMuZ2FtZS5vbmxpbmUudjEuV29ybGRQYXJ0eVBsYWNlbWVudBISCgpz",
+            "a2lwcGVkX3VzGBEgASgFEjoKDnN3aXRjaF9vdXRjb21lGBIgASgOMiIuZ2Ft",
+            "ZS5vbmxpbmUudjEuUGFydHlTd2l0Y2hPdXRjb21lEjoKDXN3aXRjaF90aHJl",
+            "YXQYEyABKAsyIy5nYW1lLm9ubGluZS52MS5Xb3JsZFBhcnR5VGhyZWF0S2V5",
+            "EhQKDGV4aXRfcGxheWluZxgUIAEoCBI+Cg9zd2l0Y2hfaW5jb21pbmcYFSAB",
+            "KAsyJS5nYW1lLm9ubGluZS52MS5Xb3JsZFBhcnR5QWN0aW9uU3RhdGUSHAoU",
+            "cXVpY2tfYWlkX3VudGlsX3RpY2sYFiABKAQSEwoLZXZhZGVfY291bnQYFyAB",
+            "KAUSIQoUZXZhZGVfcmVzZXRfd29ybGRfbXMYGCABKANIAIgBARowCg5SZXNv",
+            "dXJjZXNFbnRyeRILCgNrZXkYASABKAUSDQoFdmFsdWUYAiABKAE6AjgBQhcK",
+            "FV9ldmFkZV9yZXNldF93b3JsZF9tcyJMChNXb3JsZFBhcnR5UGxhY2VtZW50",
             "EhIKCmdlbmVyYXRpb24YASABKA0SCQoBeBgCIAEoAhIJCgF6GAMgASgCEgsK",
             "A3lhdxgEIAEoAiLcAQoQV29ybGRQYXJ0eVRocmVhdBIYChBzb3VyY2VfZW50",
             "aXR5X2lkGAEgASgDEhcKD3NvdXJjZV9pbnN0YW5jZRgCIAEoBBIPCgdjbGlw",
@@ -176,11 +187,15 @@ namespace Game.Online.Protocol {
             "E1NUT1JBR0VfVU5BVkFJTEFCTEUQCxIICgRCVVNZEAwSGAoUSU5WQUxJRF9X",
             "T1JMRF9USUNLRVQQDRIOCgpXT1JMRF9GVUxMEA4SFwoTV09STERfTU9ERV9N",
             "SVNNQVRDSBAPEh4KGldPUkxEX0FDVElPTl9EQVRBX01JU01BVENIEBASHwob",
-            "V09STERfQ0hBUkFDVEVSX1VOU1VQUE9SVEVEEBFCF6oCFEdhbWUuT25saW5l",
-            "LlByb3RvY29sYgZwcm90bzM="));
+            "V09STERfQ0hBUkFDVEVSX1VOU1VQUE9SVEVEEBEqugEKElBhcnR5U3dpdGNo",
+            "T3V0Y29tZRIdChlQQVJUWV9TV0lUQ0hfT1VUQ09NRV9OT05FEAASHwobUEFS",
+            "VFlfU1dJVENIX09VVENPTUVfTk9STUFMEAESHgoaUEFSVFlfU1dJVENIX09V",
+            "VENPTUVfUEFSUlkQAhIgChxQQVJUWV9TV0lUQ0hfT1VUQ09NRV9FVkFTSU9O",
+            "EAMSIgoeUEFSVFlfU1dJVENIX09VVENPTUVfUVVJQ0tfQUlEEARCF6oCFEdh",
+            "bWUuT25saW5lLlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Game.Online.Protocol.MessageId), typeof(global::Game.Online.Protocol.OnlineCode), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Game.Online.Protocol.MessageId), typeof(global::Game.Online.Protocol.OnlineCode), typeof(global::Game.Online.Protocol.PartySwitchOutcome), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.OnlineReply), global::Game.Online.Protocol.OnlineReply.Parser, new[]{ "Code", "ProtocolVersion", "Roster", "Training", "WorldTicket" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.HelloRequest), global::Game.Online.Protocol.HelloRequest.Parser, new[]{ "ProtocolVersion" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.Credentials), global::Game.Online.Protocol.Credentials.Parser, new[]{ "Username", "Password" }, null, null, null, null),
@@ -209,8 +224,9 @@ namespace Game.Online.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldActorAction), global::Game.Online.Protocol.WorldActorAction.Parser, new[]{ "EntityId", "ActionId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldMoveCheckpoint), global::Game.Online.Protocol.WorldMoveCheckpoint.Parser, new[]{ "Action", "ElapsedUs", "FromActionId", "SourcePhaseUs", "Generation", "SampleSequence", "Pressed", "MoveX", "MoveZ", "LastStrikeSequence", "SmoothedMagnitude", "SmoothVelocity", "LastEvadeSequence", "EvadePressed", "RawX", "RawZ", "ResidualX", "ResidualZ", "ResidualVelocityX", "ResidualVelocityZ" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPose), global::Game.Online.Protocol.WorldPose.Parser, new[]{ "EntityId", "X", "Z", "YawDegrees", "LastProcessedInput", "Movement", "PartyInstance", "PartyRole", "PartyPhaseUs", "PlacementGeneration", "PartySkippedUs" }, new[]{ "PartyPhaseUs" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyActionIntent), global::Game.Online.Protocol.WorldPartyActionIntent.Parser, new[]{ "Sequence", "SourceInstance", "SourcePhaseUs", "Role", "TargetGuid", "Trigger", "Phase", "RouteKey", "InputSequence", "SourcePose", "DecisionTimeUs", "WindowTiming", "WindowTag" }, new[]{ "WindowTiming" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyActionState), global::Game.Online.Protocol.WorldPartyActionState.Parser, new[]{ "EntityId", "Role", "ActionGuid", "Instance", "Tick", "EntryUs", "Sequence", "Rejected", "ActiveRole", "Visible", "Pose", "Resources", "RequestedReactionGuid", "Threat", "GrantedEventGuid", "Placement", "SkippedUs" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyThreatKey), global::Game.Online.Protocol.WorldPartyThreatKey.Parser, new[]{ "SourceEntityId", "SourceInstance", "ClipId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyActionIntent), global::Game.Online.Protocol.WorldPartyActionIntent.Parser, new[]{ "Sequence", "SourceInstance", "SourcePhaseUs", "Role", "TargetGuid", "Trigger", "Phase", "RouteKey", "InputSequence", "SourcePose", "DecisionTimeUs", "WindowTiming", "WindowTag", "SwitchThreat", "SwitchPressTick" }, new[]{ "WindowTiming" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyActionState), global::Game.Online.Protocol.WorldPartyActionState.Parser, new[]{ "EntityId", "Role", "ActionGuid", "Instance", "Tick", "EntryUs", "Sequence", "Rejected", "ActiveRole", "Visible", "Pose", "Resources", "RequestedReactionGuid", "Threat", "GrantedEventGuid", "Placement", "SkippedUs", "SwitchOutcome", "SwitchThreat", "ExitPlaying", "SwitchIncoming", "QuickAidUntilTick", "EvadeCount", "EvadeResetWorldMs" }, new[]{ "EvadeResetWorldMs" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyPlacement), global::Game.Online.Protocol.WorldPartyPlacement.Parser, new[]{ "Generation", "X", "Z", "Yaw" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyThreat), global::Game.Online.Protocol.WorldPartyThreat.Parser, new[]{ "SourceEntityId", "SourceInstance", "ClipId", "ClipDataJson", "X", "Z", "Yaw", "ImpactTick", "ExpiresTick", "Closed", "Signal" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Online.Protocol.WorldPartyPoseSample), global::Game.Online.Protocol.WorldPartyPoseSample.Parser, new[]{ "Sequence", "Instance", "X", "Z", "Yaw", "Role", "PlacementGeneration" }, null, null, null, null),
@@ -268,6 +284,14 @@ namespace Game.Online.Protocol {
     [pbr::OriginalName("WORLD_MODE_MISMATCH")] WorldModeMismatch = 15,
     [pbr::OriginalName("WORLD_ACTION_DATA_MISMATCH")] WorldActionDataMismatch = 16,
     [pbr::OriginalName("WORLD_CHARACTER_UNSUPPORTED")] WorldCharacterUnsupported = 17,
+  }
+
+  public enum PartySwitchOutcome {
+    [pbr::OriginalName("PARTY_SWITCH_OUTCOME_NONE")] None = 0,
+    [pbr::OriginalName("PARTY_SWITCH_OUTCOME_NORMAL")] Normal = 1,
+    [pbr::OriginalName("PARTY_SWITCH_OUTCOME_PARRY")] Parry = 2,
+    [pbr::OriginalName("PARTY_SWITCH_OUTCOME_EVASION")] Evasion = 3,
+    [pbr::OriginalName("PARTY_SWITCH_OUTCOME_QUICK_AID")] QuickAid = 4,
   }
 
   #endregion
@@ -9908,6 +9932,270 @@ namespace Game.Online.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class WorldPartyThreatKey : pb::IMessage<WorldPartyThreatKey>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<WorldPartyThreatKey> _parser = new pb::MessageParser<WorldPartyThreatKey>(() => new WorldPartyThreatKey());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<WorldPartyThreatKey> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[28]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldPartyThreatKey() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldPartyThreatKey(WorldPartyThreatKey other) : this() {
+      sourceEntityId_ = other.sourceEntityId_;
+      sourceInstance_ = other.sourceInstance_;
+      clipId_ = other.clipId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public WorldPartyThreatKey Clone() {
+      return new WorldPartyThreatKey(this);
+    }
+
+    /// <summary>Field number for the "source_entity_id" field.</summary>
+    public const int SourceEntityIdFieldNumber = 1;
+    private long sourceEntityId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long SourceEntityId {
+      get { return sourceEntityId_; }
+      set {
+        sourceEntityId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "source_instance" field.</summary>
+    public const int SourceInstanceFieldNumber = 2;
+    private ulong sourceInstance_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong SourceInstance {
+      get { return sourceInstance_; }
+      set {
+        sourceInstance_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "clip_id" field.</summary>
+    public const int ClipIdFieldNumber = 3;
+    private string clipId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ClipId {
+      get { return clipId_; }
+      set {
+        clipId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as WorldPartyThreatKey);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(WorldPartyThreatKey other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (SourceEntityId != other.SourceEntityId) return false;
+      if (SourceInstance != other.SourceInstance) return false;
+      if (ClipId != other.ClipId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (SourceEntityId != 0L) hash ^= SourceEntityId.GetHashCode();
+      if (SourceInstance != 0UL) hash ^= SourceInstance.GetHashCode();
+      if (ClipId.Length != 0) hash ^= ClipId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (SourceEntityId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(SourceEntityId);
+      }
+      if (SourceInstance != 0UL) {
+        output.WriteRawTag(16);
+        output.WriteUInt64(SourceInstance);
+      }
+      if (ClipId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ClipId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (SourceEntityId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(SourceEntityId);
+      }
+      if (SourceInstance != 0UL) {
+        output.WriteRawTag(16);
+        output.WriteUInt64(SourceInstance);
+      }
+      if (ClipId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ClipId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (SourceEntityId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(SourceEntityId);
+      }
+      if (SourceInstance != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(SourceInstance);
+      }
+      if (ClipId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ClipId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(WorldPartyThreatKey other) {
+      if (other == null) {
+        return;
+      }
+      if (other.SourceEntityId != 0L) {
+        SourceEntityId = other.SourceEntityId;
+      }
+      if (other.SourceInstance != 0UL) {
+        SourceInstance = other.SourceInstance;
+      }
+      if (other.ClipId.Length != 0) {
+        ClipId = other.ClipId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            SourceEntityId = input.ReadInt64();
+            break;
+          }
+          case 16: {
+            SourceInstance = input.ReadUInt64();
+            break;
+          }
+          case 26: {
+            ClipId = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            SourceEntityId = input.ReadInt64();
+            break;
+          }
+          case 16: {
+            SourceInstance = input.ReadUInt64();
+            break;
+          }
+          case 26: {
+            ClipId = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class WorldPartyActionIntent : pb::IMessage<WorldPartyActionIntent>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9923,7 +10211,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[28]; }
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[29]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9957,6 +10245,8 @@ namespace Game.Online.Protocol {
       decisionTimeUs_ = other.decisionTimeUs_;
       windowTiming_ = other.windowTiming_;
       windowTag_ = other.windowTag_;
+      switchThreat_ = other.switchThreat_ != null ? other.switchThreat_.Clone() : null;
+      switchPressTick_ = other.switchPressTick_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -10140,6 +10430,30 @@ namespace Game.Online.Protocol {
       }
     }
 
+    /// <summary>Field number for the "switch_threat" field.</summary>
+    public const int SwitchThreatFieldNumber = 14;
+    private global::Game.Online.Protocol.WorldPartyThreatKey switchThreat_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Online.Protocol.WorldPartyThreatKey SwitchThreat {
+      get { return switchThreat_; }
+      set {
+        switchThreat_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "switch_press_tick" field.</summary>
+    public const int SwitchPressTickFieldNumber = 15;
+    private ulong switchPressTick_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong SwitchPressTick {
+      get { return switchPressTick_; }
+      set {
+        switchPressTick_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -10168,6 +10482,8 @@ namespace Game.Online.Protocol {
       if (DecisionTimeUs != other.DecisionTimeUs) return false;
       if (WindowTiming != other.WindowTiming) return false;
       if (WindowTag != other.WindowTag) return false;
+      if (!object.Equals(SwitchThreat, other.SwitchThreat)) return false;
+      if (SwitchPressTick != other.SwitchPressTick) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -10188,6 +10504,8 @@ namespace Game.Online.Protocol {
       if (DecisionTimeUs != 0L) hash ^= DecisionTimeUs.GetHashCode();
       if (HasWindowTiming) hash ^= WindowTiming.GetHashCode();
       if (WindowTag.Length != 0) hash ^= WindowTag.GetHashCode();
+      if (switchThreat_ != null) hash ^= SwitchThreat.GetHashCode();
+      if (SwitchPressTick != 0UL) hash ^= SwitchPressTick.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -10258,6 +10576,14 @@ namespace Game.Online.Protocol {
         output.WriteRawTag(106);
         output.WriteString(WindowTag);
       }
+      if (switchThreat_ != null) {
+        output.WriteRawTag(114);
+        output.WriteMessage(SwitchThreat);
+      }
+      if (SwitchPressTick != 0UL) {
+        output.WriteRawTag(120);
+        output.WriteUInt64(SwitchPressTick);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -10320,6 +10646,14 @@ namespace Game.Online.Protocol {
         output.WriteRawTag(106);
         output.WriteString(WindowTag);
       }
+      if (switchThreat_ != null) {
+        output.WriteRawTag(114);
+        output.WriteMessage(SwitchThreat);
+      }
+      if (SwitchPressTick != 0UL) {
+        output.WriteRawTag(120);
+        output.WriteUInt64(SwitchPressTick);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -10368,6 +10702,12 @@ namespace Game.Online.Protocol {
       }
       if (WindowTag.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(WindowTag);
+      }
+      if (switchThreat_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(SwitchThreat);
+      }
+      if (SwitchPressTick != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(SwitchPressTick);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -10422,6 +10762,15 @@ namespace Game.Online.Protocol {
       }
       if (other.WindowTag.Length != 0) {
         WindowTag = other.WindowTag;
+      }
+      if (other.switchThreat_ != null) {
+        if (switchThreat_ == null) {
+          SwitchThreat = new global::Game.Online.Protocol.WorldPartyThreatKey();
+        }
+        SwitchThreat.MergeFrom(other.SwitchThreat);
+      }
+      if (other.SwitchPressTick != 0UL) {
+        SwitchPressTick = other.SwitchPressTick;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -10491,6 +10840,17 @@ namespace Game.Online.Protocol {
           }
           case 106: {
             WindowTag = input.ReadString();
+            break;
+          }
+          case 114: {
+            if (switchThreat_ == null) {
+              SwitchThreat = new global::Game.Online.Protocol.WorldPartyThreatKey();
+            }
+            input.ReadMessage(SwitchThreat);
+            break;
+          }
+          case 120: {
+            SwitchPressTick = input.ReadUInt64();
             break;
           }
         }
@@ -10563,6 +10923,17 @@ namespace Game.Online.Protocol {
             WindowTag = input.ReadString();
             break;
           }
+          case 114: {
+            if (switchThreat_ == null) {
+              SwitchThreat = new global::Game.Online.Protocol.WorldPartyThreatKey();
+            }
+            input.ReadMessage(SwitchThreat);
+            break;
+          }
+          case 120: {
+            SwitchPressTick = input.ReadUInt64();
+            break;
+          }
         }
       }
     }
@@ -10578,6 +10949,7 @@ namespace Game.Online.Protocol {
   {
     private static readonly pb::MessageParser<WorldPartyActionState> _parser = new pb::MessageParser<WorldPartyActionState>(() => new WorldPartyActionState());
     private pb::UnknownFieldSet _unknownFields;
+    private int _hasBits0;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pb::MessageParser<WorldPartyActionState> Parser { get { return _parser; } }
@@ -10585,7 +10957,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[29]; }
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[30]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10605,6 +10977,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public WorldPartyActionState(WorldPartyActionState other) : this() {
+      _hasBits0 = other._hasBits0;
       entityId_ = other.entityId_;
       role_ = other.role_;
       actionGuid_ = other.actionGuid_;
@@ -10622,6 +10995,13 @@ namespace Game.Online.Protocol {
       grantedEventGuid_ = other.grantedEventGuid_;
       placement_ = other.placement_ != null ? other.placement_.Clone() : null;
       skippedUs_ = other.skippedUs_;
+      switchOutcome_ = other.switchOutcome_;
+      switchThreat_ = other.switchThreat_ != null ? other.switchThreat_.Clone() : null;
+      exitPlaying_ = other.exitPlaying_;
+      switchIncoming_ = other.switchIncoming_ != null ? other.switchIncoming_.Clone() : null;
+      quickAidUntilTick_ = other.quickAidUntilTick_;
+      evadeCount_ = other.evadeCount_;
+      evadeResetWorldMs_ = other.evadeResetWorldMs_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -10837,6 +11217,111 @@ namespace Game.Online.Protocol {
       }
     }
 
+    /// <summary>Field number for the "switch_outcome" field.</summary>
+    public const int SwitchOutcomeFieldNumber = 18;
+    private global::Game.Online.Protocol.PartySwitchOutcome switchOutcome_ = global::Game.Online.Protocol.PartySwitchOutcome.None;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Online.Protocol.PartySwitchOutcome SwitchOutcome {
+      get { return switchOutcome_; }
+      set {
+        switchOutcome_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "switch_threat" field.</summary>
+    public const int SwitchThreatFieldNumber = 19;
+    private global::Game.Online.Protocol.WorldPartyThreatKey switchThreat_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Online.Protocol.WorldPartyThreatKey SwitchThreat {
+      get { return switchThreat_; }
+      set {
+        switchThreat_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "exit_playing" field.</summary>
+    public const int ExitPlayingFieldNumber = 20;
+    private bool exitPlaying_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool ExitPlaying {
+      get { return exitPlaying_; }
+      set {
+        exitPlaying_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "switch_incoming" field.</summary>
+    public const int SwitchIncomingFieldNumber = 21;
+    private global::Game.Online.Protocol.WorldPartyActionState switchIncoming_;
+    /// <summary>
+    /// 成功切人将切出和切入状态放进同一份可靠消息。
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Online.Protocol.WorldPartyActionState SwitchIncoming {
+      get { return switchIncoming_; }
+      set {
+        switchIncoming_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "quick_aid_until_tick" field.</summary>
+    public const int QuickAidUntilTickFieldNumber = 22;
+    private ulong quickAidUntilTick_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong QuickAidUntilTick {
+      get { return quickAidUntilTick_; }
+      set {
+        quickAidUntilTick_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "evade_count" field.</summary>
+    public const int EvadeCountFieldNumber = 23;
+    private int evadeCount_;
+    /// <summary>
+    /// 普通闪避按角色计次，使用世界时间。过期后次数视为零。
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int EvadeCount {
+      get { return evadeCount_; }
+      set {
+        evadeCount_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "evade_reset_world_ms" field.</summary>
+    public const int EvadeResetWorldMsFieldNumber = 24;
+    private readonly static long EvadeResetWorldMsDefaultValue = 0L;
+
+    private long evadeResetWorldMs_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long EvadeResetWorldMs {
+      get { if ((_hasBits0 & 1) != 0) { return evadeResetWorldMs_; } else { return EvadeResetWorldMsDefaultValue; } }
+      set {
+        _hasBits0 |= 1;
+        evadeResetWorldMs_ = value;
+      }
+    }
+    /// <summary>Gets whether the "evade_reset_world_ms" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasEvadeResetWorldMs {
+      get { return (_hasBits0 & 1) != 0; }
+    }
+    /// <summary>Clears the value of the "evade_reset_world_ms" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearEvadeResetWorldMs() {
+      _hasBits0 &= ~1;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -10869,6 +11354,13 @@ namespace Game.Online.Protocol {
       if (GrantedEventGuid != other.GrantedEventGuid) return false;
       if (!object.Equals(Placement, other.Placement)) return false;
       if (SkippedUs != other.SkippedUs) return false;
+      if (SwitchOutcome != other.SwitchOutcome) return false;
+      if (!object.Equals(SwitchThreat, other.SwitchThreat)) return false;
+      if (ExitPlaying != other.ExitPlaying) return false;
+      if (!object.Equals(SwitchIncoming, other.SwitchIncoming)) return false;
+      if (QuickAidUntilTick != other.QuickAidUntilTick) return false;
+      if (EvadeCount != other.EvadeCount) return false;
+      if (EvadeResetWorldMs != other.EvadeResetWorldMs) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -10893,6 +11385,13 @@ namespace Game.Online.Protocol {
       if (GrantedEventGuid.Length != 0) hash ^= GrantedEventGuid.GetHashCode();
       if (placement_ != null) hash ^= Placement.GetHashCode();
       if (SkippedUs != 0) hash ^= SkippedUs.GetHashCode();
+      if (SwitchOutcome != global::Game.Online.Protocol.PartySwitchOutcome.None) hash ^= SwitchOutcome.GetHashCode();
+      if (switchThreat_ != null) hash ^= SwitchThreat.GetHashCode();
+      if (ExitPlaying != false) hash ^= ExitPlaying.GetHashCode();
+      if (switchIncoming_ != null) hash ^= SwitchIncoming.GetHashCode();
+      if (QuickAidUntilTick != 0UL) hash ^= QuickAidUntilTick.GetHashCode();
+      if (EvadeCount != 0) hash ^= EvadeCount.GetHashCode();
+      if (HasEvadeResetWorldMs) hash ^= EvadeResetWorldMs.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -10976,6 +11475,34 @@ namespace Game.Online.Protocol {
         output.WriteRawTag(136, 1);
         output.WriteInt32(SkippedUs);
       }
+      if (SwitchOutcome != global::Game.Online.Protocol.PartySwitchOutcome.None) {
+        output.WriteRawTag(144, 1);
+        output.WriteEnum((int) SwitchOutcome);
+      }
+      if (switchThreat_ != null) {
+        output.WriteRawTag(154, 1);
+        output.WriteMessage(SwitchThreat);
+      }
+      if (ExitPlaying != false) {
+        output.WriteRawTag(160, 1);
+        output.WriteBool(ExitPlaying);
+      }
+      if (switchIncoming_ != null) {
+        output.WriteRawTag(170, 1);
+        output.WriteMessage(SwitchIncoming);
+      }
+      if (QuickAidUntilTick != 0UL) {
+        output.WriteRawTag(176, 1);
+        output.WriteUInt64(QuickAidUntilTick);
+      }
+      if (EvadeCount != 0) {
+        output.WriteRawTag(184, 1);
+        output.WriteInt32(EvadeCount);
+      }
+      if (HasEvadeResetWorldMs) {
+        output.WriteRawTag(192, 1);
+        output.WriteInt64(EvadeResetWorldMs);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -11051,6 +11578,34 @@ namespace Game.Online.Protocol {
         output.WriteRawTag(136, 1);
         output.WriteInt32(SkippedUs);
       }
+      if (SwitchOutcome != global::Game.Online.Protocol.PartySwitchOutcome.None) {
+        output.WriteRawTag(144, 1);
+        output.WriteEnum((int) SwitchOutcome);
+      }
+      if (switchThreat_ != null) {
+        output.WriteRawTag(154, 1);
+        output.WriteMessage(SwitchThreat);
+      }
+      if (ExitPlaying != false) {
+        output.WriteRawTag(160, 1);
+        output.WriteBool(ExitPlaying);
+      }
+      if (switchIncoming_ != null) {
+        output.WriteRawTag(170, 1);
+        output.WriteMessage(SwitchIncoming);
+      }
+      if (QuickAidUntilTick != 0UL) {
+        output.WriteRawTag(176, 1);
+        output.WriteUInt64(QuickAidUntilTick);
+      }
+      if (EvadeCount != 0) {
+        output.WriteRawTag(184, 1);
+        output.WriteInt32(EvadeCount);
+      }
+      if (HasEvadeResetWorldMs) {
+        output.WriteRawTag(192, 1);
+        output.WriteInt64(EvadeResetWorldMs);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -11109,6 +11664,27 @@ namespace Game.Online.Protocol {
       }
       if (SkippedUs != 0) {
         size += 2 + pb::CodedOutputStream.ComputeInt32Size(SkippedUs);
+      }
+      if (SwitchOutcome != global::Game.Online.Protocol.PartySwitchOutcome.None) {
+        size += 2 + pb::CodedOutputStream.ComputeEnumSize((int) SwitchOutcome);
+      }
+      if (switchThreat_ != null) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(SwitchThreat);
+      }
+      if (ExitPlaying != false) {
+        size += 2 + 1;
+      }
+      if (switchIncoming_ != null) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(SwitchIncoming);
+      }
+      if (QuickAidUntilTick != 0UL) {
+        size += 2 + pb::CodedOutputStream.ComputeUInt64Size(QuickAidUntilTick);
+      }
+      if (EvadeCount != 0) {
+        size += 2 + pb::CodedOutputStream.ComputeInt32Size(EvadeCount);
+      }
+      if (HasEvadeResetWorldMs) {
+        size += 2 + pb::CodedOutputStream.ComputeInt64Size(EvadeResetWorldMs);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -11179,6 +11755,33 @@ namespace Game.Online.Protocol {
       }
       if (other.SkippedUs != 0) {
         SkippedUs = other.SkippedUs;
+      }
+      if (other.SwitchOutcome != global::Game.Online.Protocol.PartySwitchOutcome.None) {
+        SwitchOutcome = other.SwitchOutcome;
+      }
+      if (other.switchThreat_ != null) {
+        if (switchThreat_ == null) {
+          SwitchThreat = new global::Game.Online.Protocol.WorldPartyThreatKey();
+        }
+        SwitchThreat.MergeFrom(other.SwitchThreat);
+      }
+      if (other.ExitPlaying != false) {
+        ExitPlaying = other.ExitPlaying;
+      }
+      if (other.switchIncoming_ != null) {
+        if (switchIncoming_ == null) {
+          SwitchIncoming = new global::Game.Online.Protocol.WorldPartyActionState();
+        }
+        SwitchIncoming.MergeFrom(other.SwitchIncoming);
+      }
+      if (other.QuickAidUntilTick != 0UL) {
+        QuickAidUntilTick = other.QuickAidUntilTick;
+      }
+      if (other.EvadeCount != 0) {
+        EvadeCount = other.EvadeCount;
+      }
+      if (other.HasEvadeResetWorldMs) {
+        EvadeResetWorldMs = other.EvadeResetWorldMs;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -11270,6 +11873,40 @@ namespace Game.Online.Protocol {
           }
           case 136: {
             SkippedUs = input.ReadInt32();
+            break;
+          }
+          case 144: {
+            SwitchOutcome = (global::Game.Online.Protocol.PartySwitchOutcome) input.ReadEnum();
+            break;
+          }
+          case 154: {
+            if (switchThreat_ == null) {
+              SwitchThreat = new global::Game.Online.Protocol.WorldPartyThreatKey();
+            }
+            input.ReadMessage(SwitchThreat);
+            break;
+          }
+          case 160: {
+            ExitPlaying = input.ReadBool();
+            break;
+          }
+          case 170: {
+            if (switchIncoming_ == null) {
+              SwitchIncoming = new global::Game.Online.Protocol.WorldPartyActionState();
+            }
+            input.ReadMessage(SwitchIncoming);
+            break;
+          }
+          case 176: {
+            QuickAidUntilTick = input.ReadUInt64();
+            break;
+          }
+          case 184: {
+            EvadeCount = input.ReadInt32();
+            break;
+          }
+          case 192: {
+            EvadeResetWorldMs = input.ReadInt64();
             break;
           }
         }
@@ -11364,6 +12001,40 @@ namespace Game.Online.Protocol {
             SkippedUs = input.ReadInt32();
             break;
           }
+          case 144: {
+            SwitchOutcome = (global::Game.Online.Protocol.PartySwitchOutcome) input.ReadEnum();
+            break;
+          }
+          case 154: {
+            if (switchThreat_ == null) {
+              SwitchThreat = new global::Game.Online.Protocol.WorldPartyThreatKey();
+            }
+            input.ReadMessage(SwitchThreat);
+            break;
+          }
+          case 160: {
+            ExitPlaying = input.ReadBool();
+            break;
+          }
+          case 170: {
+            if (switchIncoming_ == null) {
+              SwitchIncoming = new global::Game.Online.Protocol.WorldPartyActionState();
+            }
+            input.ReadMessage(SwitchIncoming);
+            break;
+          }
+          case 176: {
+            QuickAidUntilTick = input.ReadUInt64();
+            break;
+          }
+          case 184: {
+            EvadeCount = input.ReadInt32();
+            break;
+          }
+          case 192: {
+            EvadeResetWorldMs = input.ReadInt64();
+            break;
+          }
         }
       }
     }
@@ -11389,7 +12060,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[30]; }
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[31]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11693,7 +12364,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[31]; }
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[32]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12253,7 +12924,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[32]; }
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[33]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12666,7 +13337,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[33]; }
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[34]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -13251,7 +13922,7 @@ namespace Game.Online.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[34]; }
+      get { return global::Game.Online.Protocol.OnlineV1Reflection.Descriptor.MessageTypes[35]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

@@ -44,7 +44,8 @@ MonoBehaviour:
       rid: 4681868330708500816
     ExtraConditionCombine: 0
     ExtraConditions: []
-    CommitOperations: []
+    CommitOperations:
+    - rid: 8500000000000000004
   - Targets:
     - rid: 6379258146697248830
     Priority: 30
@@ -53,7 +54,8 @@ MonoBehaviour:
       rid: 6379258146697248820
     ExtraConditionCombine: 0
     ExtraConditions: []
-    CommitOperations: []
+    CommitOperations:
+    - rid: 8500000000000000005
   - Targets:
     - rid: 6379258146697248831
     Priority: 20
@@ -212,4 +214,12 @@ MonoBehaviour:
     - rid: 8500000000000000003
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
-      data: 
+      data:
+    - rid: 8500000000000000004
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data:
+    - rid: 8500000000000000005
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data:

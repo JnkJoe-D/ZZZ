@@ -29,6 +29,7 @@ MonoBehaviour:
   - rid: 8011
   - rid: 6379258143149917007
   - rid: 6379258143149916921
+  - rid: 8012
   references:
     version: 2
     RefIds:
@@ -88,3 +89,7 @@ MonoBehaviour:
       type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: SwitchAuto
+    - rid: 8012
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit

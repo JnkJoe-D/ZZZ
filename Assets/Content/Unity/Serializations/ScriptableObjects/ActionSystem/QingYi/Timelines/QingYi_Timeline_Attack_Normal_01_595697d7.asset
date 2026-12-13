@@ -52,6 +52,7 @@ MonoBehaviour:
     isEnabled: 1
     isLocked: 0
     tracks:
+    - rid: 7063150239780898290
     - rid: 6379258001640914953
     - rid: 4681868069779800887
     - rid: 4681868069779800888
@@ -71,6 +72,13 @@ MonoBehaviour:
     isLocked: 0
     tracks:
     - rid: 4681868069779800892
+  - groupId: defed77a-df4e-4b6c-89a2-7537dd55f250
+    groupName: "\u53D7\u51FB\u8BF7\u6C42"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 7295979910221266994
   references:
     version: 2
     RefIds:
@@ -510,3 +518,61 @@ MonoBehaviour:
       type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: SwitchAuto
+    - rid: 7295979910221266994
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 4ccd7088-9b8e-4294-bfd2-1ae2db29b20d
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979910221266995
+    - rid: 7295979910221266995
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 99f6f2cc-843b-44ec-833f-4bb9e5b9d4f4
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0
+        duration: 5.5
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979910221266996
+    - rid: 7295979910221266996
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7063150239780898290
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: ed4da6b9-1b1a-4869-a861-38d0c0fcf8ed
+        trackType: RouteWindowTrack
+        trackName: Execute2
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7063150239780898291
+    - rid: 7063150239780898291
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 6962d1d6-4d06-4b62-9af6-e2da6f221531
+        clipName: Execute2
+        isEnabled: 1
+        startTime: 0
+        duration: 5.5
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7063150239780898292
+    - rid: 7063150239780898292
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute2

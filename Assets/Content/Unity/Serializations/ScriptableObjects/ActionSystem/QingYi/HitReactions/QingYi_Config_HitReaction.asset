@@ -12,7 +12,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc907aef54d1b934298be1107be47939, type: 3}
   m_Name: QingYi_Config_HitReaction
   m_EditorClassIdentifier: 
-  reactionEntries: []
+  reactionEntries:
+  - reactionType: 20
+    turnaroundPolicy: 0
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 11400000, guid: 7e0b74b5bd06495429856ad5a566d7c2, type: 2}
+    backAction: {fileID: 11400000, guid: ca81accc6c18a0c4da06ec059df49218, type: 2}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
+  - reactionType: 30
+    turnaroundPolicy: 0
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 11400000, guid: 381b3978268c62241b9aad65525c1e1c, type: 2}
+    backAction: {fileID: 11400000, guid: ef1fa4c5ae9c1a041a1e8d53de42ba1d, type: 2}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
+  - reactionType: 50
+    turnaroundPolicy: 0
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 11400000, guid: 87854cc87df4e4e459ceebcf6136bd2d, type: 2}
+    backAction: {fileID: 11400000, guid: 6c89b4333ce6180448d3e3f0556d236e, type: 2}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
+  - reactionType: 10
+    turnaroundPolicy: 2
+    overrideHitStunDuration: -1
+    frontAction: {fileID: 11400000, guid: 2c8f7b5cda69ee749871b156841ffd9e, type: 2}
+    backAction: {fileID: 0}
+    leftAction: {fileID: 0}
+    rightAction: {fileID: 0}
+    frontUpAction: {fileID: 0}
+    frontDownAction: {fileID: 0}
+    backUpAction: {fileID: 0}
+    backDownAction: {fileID: 0}
+    fallbackType: 0
   knockbackForce: 0
   launchForce: 0
   superArmorThreshold: 0

@@ -78,6 +78,13 @@ MonoBehaviour:
     isLocked: 0
     tracks:
     - rid: 6379257891250765825
+  - groupId: 7441e49e-f705-4fe5-9b55-4ea03ef68c4c
+    groupName: "\u53D7\u51FB\u8BF7\u6C42"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 7295979910221267097
   references:
     version: 2
     RefIds:
@@ -396,3 +403,32 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: BackSwing1
+    - rid: 7295979910221267097
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 2b0042f4-661e-445e-9451-af9c08ca9d4c
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979910221267098
+    - rid: 7295979910221267098
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: ded6fc58-7a34-4cc3-9443-29fe107d7646
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0
+        duration: 5.1500006
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979910221267099
+    - rid: 7295979910221267099
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit

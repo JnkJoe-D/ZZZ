@@ -87,5 +87,7 @@ namespace Game.GamePlay
         Ellen_FlashFreeze = 2000,
         /// <summary>电荷值 (安比专属)</summary>
         Anbi_Voltage = 2010,
+        /// <summary>闪络电压（青衣专属）</summary>
+        QingYi_Voltage = 2020,
     }
 }

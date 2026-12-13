@@ -3,6 +3,7 @@ using UnityEditor;
 using System.IO;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace ATEditor.Editor
 {
@@ -15,8 +16,6 @@ namespace ATEditor.Editor
         private string[] tabs = new string[] { "从 Asset(SO) 导入", "从 JSON 导入" };
 
         private string searchString = "";
-        private string rootSoDir;
-        private string rootJsonDir;
 
         // 当前选中的工作区
         private string selectedWorkspaceId;
@@ -51,6 +50,16 @@ namespace ATEditor.Editor
         private void OnEnable()
         {
             wantsMouseMove = true;
+            ATEditorWorkspaceDatabase.WorkspacesChanged += RefreshWorkspace;
+        }
+
+        private void OnDisable() => ATEditorWorkspaceDatabase.WorkspacesChanged -= RefreshWorkspace;
+
+        private void RefreshWorkspace()
+        {
+            var database = ATEditorWorkspaceDatabase.Instance;
+            SelectWorkspace(database.GetWorkspaceById(selectedWorkspaceId) ?? database.Workspaces.FirstOrDefault());
+            Repaint();
         }
 
         private void EnsureStyles()
@@ -108,14 +117,12 @@ namespace ATEditor.Editor
             }
         }
 
-        public static void Show(string soDir, string jsonDir, Action<ActionTimeline, string> onSelected, string initialSelectedPath = null)
+        public static void Show(Action<ActionTimeline, string> onSelected, string initialSelectedPath = null)
         {
             var window = GetWindow<ImportTimelineWindow>(true, "导入 ActionTimeline", true);
             window.minSize = new Vector2(650, 480);
             window.titleContent = new GUIContent("Import Timeline");
             window.onTimelineSelected = onSelected;
-            window.rootSoDir = soDir;
-            window.rootJsonDir = jsonDir;
 
             if (!string.IsNullOrEmpty(initialSelectedPath))
             {
@@ -130,7 +137,7 @@ namespace ATEditor.Editor
             // 初始化默认选中当前激活的工作区
             var db = ATEditorWorkspaceDatabase.Instance;
             string currentActiveId = EditorPrefs.GetString("ATEditor_ActiveWorkspaceId", "Role_Ellen");
-            var targetWs = db.GetWorkspaceById(currentActiveId);
+            var targetWs = db.GetWorkspaceByAssetPath(initialSelectedPath) ?? db.GetWorkspaceById(currentActiveId);
             if (targetWs == null && db.Workspaces.Count > 0)
             {
                 targetWs = db.Workspaces[0];
@@ -153,19 +160,13 @@ namespace ATEditor.Editor
             allSOPaths = new string[0];
             allJsonPaths = new string[0];
 
-            if (selectedWorkspace != null && !string.IsNullOrEmpty(selectedWorkspace.FolderName))
+            if (selectedWorkspace != null)
             {
-                string soFolder = Path.Combine(rootSoDir, selectedWorkspace.FolderName).Replace("\\", "/");
-                string jsonFolder = Path.Combine(rootJsonDir, selectedWorkspace.FolderName).Replace("\\", "/");
-
-                if (Directory.Exists(soFolder))
-                {
-                    allSOPaths = Directory.GetFiles(soFolder, "*.asset", SearchOption.AllDirectories);
-                }
+                var database = ATEditorWorkspaceDatabase.Instance;
+                string jsonFolder = database.GetWorkspaceJsonDirectory(selectedWorkspace);
+                allSOPaths = TimelineAuthoring.ListAssets(selectedWorkspace.Id);
                 if (Directory.Exists(jsonFolder))
-                {
                     allJsonPaths = Directory.GetFiles(jsonFolder, "*.json", SearchOption.AllDirectories);
-                }
             }
 
             FilterFiles();
@@ -606,58 +607,32 @@ namespace ATEditor.Editor
 
         private void GetDualPaths(string currentPath, out string soPath, out string jsonPath)
         {
-            string fileName = Path.GetFileNameWithoutExtension(currentPath);
-            var ws = selectedWorkspace ?? ATEditorWorkspaceDatabase.Instance.GetWorkspaceByAssetPath(currentPath);
-            string folderName = ws != null && !string.IsNullOrEmpty(ws.FolderName) ? ws.FolderName : "";
-
-            string soFolder = Path.Combine(rootSoDir, folderName).Replace('\\', '/');
-            string jsonFolder = Path.Combine(rootJsonDir, folderName).Replace('\\', '/');
-
-            string normalized = currentPath.Replace('\\', '/');
-
-            string subRelDir = "";
-            if (!string.IsNullOrEmpty(soFolder) && normalized.StartsWith(soFolder, StringComparison.OrdinalIgnoreCase))
-            {
-                string rel = Path.GetRelativePath(soFolder, normalized);
-                subRelDir = Path.GetDirectoryName(rel)?.Replace('\\', '/');
-            }
-            else if (!string.IsNullOrEmpty(jsonFolder) && normalized.StartsWith(jsonFolder, StringComparison.OrdinalIgnoreCase))
-            {
-                string rel = Path.GetRelativePath(jsonFolder, normalized);
-                subRelDir = Path.GetDirectoryName(rel)?.Replace('\\', '/');
-            }
-
-            string targetSoDir = string.IsNullOrEmpty(subRelDir) ? soFolder : Path.Combine(soFolder, subRelDir).Replace('\\', '/');
-            string targetJsonDir = string.IsNullOrEmpty(subRelDir) ? jsonFolder : Path.Combine(jsonFolder, subRelDir).Replace('\\', '/');
-
-            soPath = Path.Combine(targetSoDir, fileName + ".asset").Replace('\\', '/');
-            jsonPath = Path.Combine(targetJsonDir, fileName + ".json").Replace('\\', '/');
+            var database = ATEditorWorkspaceDatabase.Instance;
+            var workspace = database.GetWorkspaceByAssetPath(currentPath) ?? selectedWorkspace;
+            (soPath, jsonPath) = TimelineAssetPaths.Pair(database, workspace, currentPath, null);
+            if (workspace?.SaveSoOnly != true) return;
+            if (currentPath.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) soPath = null;
+            else jsonPath = null;
         }
 
-        private static string ToRelativeAssetPath(string fullPath)
-        {
-            string normalized = fullPath.Replace('\\', '/');
-            string dataPath = Application.dataPath.Replace('\\', '/');
-            if (normalized.StartsWith(dataPath, StringComparison.OrdinalIgnoreCase))
-            {
-                return "Assets" + normalized.Substring(dataPath.Length);
-            }
-            if (normalized.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
-            {
-                return normalized;
-            }
-            return null;
-        }
+        private static string ToRelativeAssetPath(string path) =>
+            TimelineAssetPaths.TryProjectPath(path, out var relative) ? relative : null;
 
         private void PerformRename(string currentPath, string oldFileName, string newName)
         {
             if (string.IsNullOrWhiteSpace(newName) || string.Equals(oldFileName, newName, StringComparison.OrdinalIgnoreCase))
                 return;
 
+            if (!TimelineAssetPaths.IsValidRelativeFolder(newName) || newName.IndexOfAny(new[] { '/', '\\' }) >= 0)
+            {
+                EditorUtility.DisplayDialog("重命名失败", "请输入有效的文件名。", "确定");
+                return;
+            }
+
             GetDualPaths(currentPath, out string soPath, out string jsonPath);
 
-            string newSoPath = Path.Combine(Path.GetDirectoryName(soPath), newName + ".asset").Replace('\\', '/');
-            string newJsonPath = Path.Combine(Path.GetDirectoryName(jsonPath), newName + ".json").Replace('\\', '/');
+            string newSoPath = soPath == null ? null : Path.Combine(Path.GetDirectoryName(soPath), newName + ".asset").Replace('\\', '/');
+            string newJsonPath = jsonPath == null ? null : Path.Combine(Path.GetDirectoryName(jsonPath), newName + ".json").Replace('\\', '/');
 
             // 检查目标文件是否已存在
             if (File.Exists(newSoPath) || File.Exists(newJsonPath))
@@ -668,59 +643,32 @@ namespace ATEditor.Editor
 
             try
             {
-                bool soRenamed = false;
-                bool jsonRenamed = false;
-
-                // 1. 重命名 SO 资产
-                if (File.Exists(soPath))
+                var moves = new List<(string Source, string Target)>();
+                if (File.Exists(soPath)) moves.Add((ToRelativeAssetPath(soPath), ToRelativeAssetPath(newSoPath)));
+                if (File.Exists(jsonPath)) moves.Add((ToRelativeAssetPath(jsonPath), ToRelativeAssetPath(newJsonPath)));
+                foreach (var move in moves)
                 {
-                    string relSoPath = ToRelativeAssetPath(soPath);
-                    if (!string.IsNullOrEmpty(relSoPath))
-                    {
-                        string error = AssetDatabase.RenameAsset(relSoPath, newName);
-                        if (string.IsNullOrEmpty(error))
-                        {
-                            soRenamed = true;
-                            // 更新资产内部 Object.name
-                            string updatedRelSo = Path.Combine(Path.GetDirectoryName(relSoPath), newName + ".asset").Replace('\\', '/');
-                            var asset = AssetDatabase.LoadAssetAtPath<ActionTimeline>(updatedRelSo);
-                            if (asset != null)
-                            {
-                                asset.name = newName;
-                                EditorUtility.SetDirty(asset);
-                            }
-                        }
-                    }
-
-                    if (!soRenamed)
-                    {
-                        File.Move(soPath, newSoPath);
-                        if (File.Exists(soPath + ".meta")) File.Move(soPath + ".meta", newSoPath + ".meta");
-                    }
+                    string error = AssetDatabase.ValidateMoveAsset(move.Source, move.Target);
+                    if (!string.IsNullOrEmpty(error)) throw new IOException(error);
                 }
-
-                // 2. 重命名 JSON 资产
-                if (File.Exists(jsonPath))
+                for (int i = 0; i < moves.Count; i++)
                 {
-                    string relJsonPath = ToRelativeAssetPath(jsonPath);
-                    if (!string.IsNullOrEmpty(relJsonPath))
+                    string error = AssetDatabase.MoveAsset(moves[i].Source, moves[i].Target);
+                    if (string.IsNullOrEmpty(error)) continue;
+                    for (int rollback = i - 1; rollback >= 0; rollback--)
                     {
-                        string error = AssetDatabase.RenameAsset(relJsonPath, newName);
-                        if (string.IsNullOrEmpty(error))
-                        {
-                            jsonRenamed = true;
-                        }
+                        string rollbackError = AssetDatabase.MoveAsset(moves[rollback].Target, moves[rollback].Source);
+                        if (!string.IsNullOrEmpty(rollbackError)) Debug.LogError(rollbackError);
                     }
-
-                    if (!jsonRenamed)
-                    {
-                        File.Move(jsonPath, newJsonPath);
-                        if (File.Exists(jsonPath + ".meta")) File.Move(jsonPath + ".meta", newJsonPath + ".meta");
-                    }
+                    throw new IOException(error);
                 }
-
-                AssetDatabase.SaveAssets();
-                AssetDatabase.Refresh();
+                var asset = newSoPath == null ? null : AssetDatabase.LoadAssetAtPath<ActionTimeline>(newSoPath);
+                if (asset != null)
+                {
+                    asset.name = newName;
+                    EditorUtility.SetDirty(asset);
+                    AssetDatabase.SaveAssetIfDirty(asset);
+                }
 
                 // 3. 同步更新打开中的主窗口状态
                 if (EditorWindow.HasOpenInstances<ATEditorWindow>())
@@ -731,7 +679,7 @@ namespace ATEditor.Editor
                         string curr = editorWindow.State.currentFilePath?.Replace('\\', '/');
                         if (!string.IsNullOrEmpty(curr) && (string.Equals(curr, soPath, StringComparison.OrdinalIgnoreCase) || string.Equals(curr, jsonPath, StringComparison.OrdinalIgnoreCase)))
                         {
-                            editorWindow.State.currentFilePath = selectedTab == 0 ? newSoPath : newJsonPath;
+                            editorWindow.State.currentFilePath = string.Equals(curr, soPath, StringComparison.OrdinalIgnoreCase) ? newSoPath : newJsonPath;
                             if (editorWindow.State.currentTimeline != null)
                             {
                                 editorWindow.State.currentTimeline.name = newName;
@@ -768,7 +716,7 @@ namespace ATEditor.Editor
 
             bool confirm = EditorUtility.DisplayDialog(
                 "⚠️ 确认删除动作资产",
-                $"确定要彻底删除动作资产【{fileName}】吗？\n\n该操作将同时永久删除磁盘上的双轨资产文件：\n{fileListStr}\n注意：此操作无法撤销！",
+                $"确定要彻底删除动作资产【{fileName}】吗？\n\n将把所列资产移到回收站：\n{fileListStr}",
                 "确认删除",
                 "取消");
 
@@ -776,29 +724,10 @@ namespace ATEditor.Editor
 
             try
             {
-                if (soExists)
-                {
-                    string rel = ToRelativeAssetPath(soPath);
-                    if (!string.IsNullOrEmpty(rel)) AssetDatabase.DeleteAsset(rel);
-                    else
-                    {
-                        File.Delete(soPath);
-                        if (File.Exists(soPath + ".meta")) File.Delete(soPath + ".meta");
-                    }
-                }
-
-                if (jsonExists)
-                {
-                    string rel = ToRelativeAssetPath(jsonPath);
-                    if (!string.IsNullOrEmpty(rel)) AssetDatabase.DeleteAsset(rel);
-                    else
-                    {
-                        File.Delete(jsonPath);
-                        if (File.Exists(jsonPath + ".meta")) File.Delete(jsonPath + ".meta");
-                    }
-                }
-
-                AssetDatabase.Refresh();
+                if (soExists && !AssetDatabase.MoveAssetToTrash(ToRelativeAssetPath(soPath)))
+                    throw new IOException($"无法移到回收站：{soPath}");
+                if (jsonExists && !AssetDatabase.MoveAssetToTrash(ToRelativeAssetPath(jsonPath)))
+                    throw new IOException($"无法移到回收站：{jsonPath}");
 
                 // 如果主编辑器当前恰好载入了此动作，重置为空白状态
                 if (EditorWindow.HasOpenInstances<ATEditorWindow>())

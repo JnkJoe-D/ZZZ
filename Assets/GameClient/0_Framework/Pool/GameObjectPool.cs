@@ -29,6 +29,7 @@ namespace Game.Framework
         private readonly Stack<GameObject> _inactive;
         private readonly HashSet<GameObject> _active;
         private Transform _poolRoot;
+        private Transform _staging;
         private bool _disposed;
 
         /// <summary>
@@ -79,6 +80,28 @@ namespace Game.Framework
         /// </summary>
         public GameObject Get()
         {
+            var instance = RentInactive();
+            Activate(instance);
+            return instance;
+        }
+
+        // 在非激活父节点下实例化，默认激活的预制体也不会提前触发 OnEnable。
+        private GameObject CreateInactive()
+        {
+            if (_staging == null)
+            {
+                _staging = new GameObject("Inactive").transform;
+                _staging.gameObject.SetActive(false);
+                _staging.SetParent(_poolRoot, false);
+            }
+            var instance = UnityEngine.Object.Instantiate(_prefab, _staging, false);
+            instance.SetActive(false);
+            instance.transform.SetParent(_poolRoot, false);
+            return instance;
+        }
+
+        private GameObject RentInactive()
+        {
             ThrowIfDisposed();
 
             GameObject instance = null;
@@ -94,14 +117,17 @@ namespace Game.Framework
             // 池中无可用对象，创建新的
             if (instance == null)
             {
-                instance = UnityEngine.Object.Instantiate(_prefab);
+                instance = CreateInactive();
             }
 
-            instance.SetActive(true);
             _active.Add(instance);
-            OnSpawn?.Invoke(instance);
-
             return instance;
+        }
+
+        internal void Activate(GameObject instance)
+        {
+            instance.SetActive(true);
+            if (_active.Contains(instance)) OnSpawn?.Invoke(instance);
         }
 
         /// <summary>
@@ -112,8 +138,14 @@ namespace Game.Framework
         /// <param name="parent">父节点（null 则无父节点）</param>
         public GameObject Spawn(Vector3 position, Quaternion rotation, Transform parent = null)
         {
-            var instance = Get();
+            var instance = Prepare(position, rotation, parent);
+            Activate(instance);
+            return instance;
+        }
 
+        internal GameObject Prepare(Vector3 position, Quaternion rotation, Transform parent)
+        {
+            var instance = RentInactive();
             instance.transform.SetPositionAndRotation(position, rotation);
             if (parent != null)
             {
@@ -218,6 +250,7 @@ namespace Game.Framework
                 }
             }
             _active.Clear();
+            if (_staging != null) UnityEngine.Object.Destroy(_staging.gameObject);
 
             OnSpawn = null;
             OnReturn = null;
@@ -232,12 +265,7 @@ namespace Game.Framework
         {
             for (int i = 0; i < count; i++)
             {
-                var obj = UnityEngine.Object.Instantiate(_prefab);
-                obj.SetActive(false);
-                if (_poolRoot != null)
-                {
-                    obj.transform.SetParent(_poolRoot);
-                }
+                var obj = CreateInactive();
                 _inactive.Push(obj);
             }
         }

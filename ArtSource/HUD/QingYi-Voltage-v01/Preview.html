@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青衣 · 闪络电压试排</title>
+<style>
+*{box-sizing:border-box}body{background:#10141a;color:#edf3f7;margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1064px,96%);margin:26px auto}header,.row,.controls,.rail{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:1px}h2{font-size:15px}small,p,.meta{color:#abb8c5;font-size:13px}
+section{padding:18px 22px;border:1px solid #323d4b;background:#1b222b;border-radius:14px;margin-top:14px}
+b,output{color:#6edaff;font:bold 17px Consolas,monospace}button{border:1px solid #465368;border-radius:6px;padding:6px 13px;background:#293444;color:#ecf2ff;cursor:pointer;font:inherit}button:hover,button.on{border-color:#7ad8ff;color:#8edefe}button:focus-visible{outline:2px solid white}
+input{accent-color:#71d4ff;width:100%}.rail{margin:12px 0}.rail input{flex:1}.rail output{width:52px;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure{margin:0;min-width:0}figcaption{color:#c9d3dd;font-size:13px;margin:4px 0 8px}
+.well{height:102px;display:flex;justify-content:center;align-items:center;background:#10161e;border-radius:7px;overflow:hidden}
+
+.mag{width:420px;height:80px;position:relative;flex:none;overflow:hidden}.mag>img{position:absolute;width:2560px;left:-380px;top:-360px;image-rendering:pixelated}
+.meter{position:absolute;transform-origin:top left;width:84px;height:16px}.meter img,.meter div,.slot img,.slot{position:absolute}
+.meter img{display:block;left:0;top:0}.mag .meter{transform:scale(5);image-rendering:pixelated}.meter div{height:6px;top:5px;overflow:hidden}
+.meter .blue{left:12px}.meter .gold{left:58px;height:10px;top:3px}.meter div img{width:100%;height:100%}.meter .plate{width:84px;height:16px}
+.slot{width:478px;height:104px;top:12px;left:14px;transform-origin:0 0}
+.slot .meter{top:66px;left:30px;transform:scale(1.5)}.stage{height:132px;background:#2b3644;border-radius:7px;position:relative;overflow:hidden;margin:10px 0}
+#reserve{left:506px;transform:scale(.5)}#reserve img.hp{width:200px;left:180px}#reserve img.sp{width:190px;left:180px;top:34px}
+.hp{width:302px;height:36px;left:176px}.sp{width:144px;height:14px;left:326px;top:18px}
+.ctrl{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.n{display:flex;align-items:center;gap:10px;flex:1;min-width:240px}.n input{width:140px}.n output{min-width:40px}
+#source{display:block;width:100%;max-width:512px;height:auto}#notes{flex:1;min-width:220px}.time{color:#fed276}footer{margin-top:13px;color:#9aabbd;font-size:12px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.stage{overflow:auto}}@media(max-width:500px){.well{justify-content:flex-start;overflow:auto}}
+</style>
+<main>
+<header><h1>青衣 <span style="color:#8a98aa">/</span> 闪络电压</h1><small>原帧拆件　·　720p　 /　试排 01</small></header>
+<section>
+<div class="row"><h2>电压状态</h2><div class="ctrl" id="states"></div></div>
+<div class="rail"><input type="range" id="v" min="0" max="100" value="95" aria-label="电压"><output id="num">95%</output><button id="flash">查看转金瞬间</button></div>
+<div class="grid">
+<figure><figcaption>视频原帧　·　5 倍　 <span class="time" id="stamp"></span></figcaption><div class="well"><div class="mag"><img id="ref" alt="视频中头像下方的闪络电压"></div></div></figure>
+<figure><figcaption>拆件组合　·　5 倍　 <span id="phase"></span></figcaption><div class="well"><div class="mag" id="mock"></div></div></figure>
+</div></section>
+<section>
+<div class="row"><h2>项目布局　·　主位与副位尺寸对照</h2><small>沿用工程头像　 /　副位按 50% 估算</small></div>
+<div class="stage"><div id="lead" class="slot"></div><div id="reserve" class="slot"></div></div>
+<div class="controls"><label class="n">向右偏移<input id="x" type="range" min="0" max="54" value="30"><output id="dx"></output></label><label class="n">向下间距<input id="y" type="range" min="-8" max="16" value="2"><output id="dy"></output></label><button id="reset">复位</button></div></section>
+<section class="row"><img id="source" alt="原片左上角局部"><div id="notes"><h2>原片 HUD　·　原尺寸</h2><p id="note"></p><p>左侧参考自动切到相近的采样帧。百分比是试排输入，画面没有电压数字。满槽用延长段推算。</p></div></section>
+<footer>仅用于素材与位置确认。两种尺寸并排展示同一角色，游戏中按实际槽位显示一份。拖动进度不会修改工程数据。</footer>
+</main>
+<script>
+const $=s=>document.getElementById(s), controls=[];
+const choices=[[0,'Spent','01:20.62'],[25,'Blue','00:38.00'],[67,'Rising','02:11.80'],[75,'Ready','02:12.18'],[95,'Over','02:15.57'],[100,'Over','02:15.57']];
+const root='../../../Assets/Content/Source/RawArtAssets/UI/Sprite/Icon/';
+for(const name of ['lead','reserve','mock']){
+ const host=$(name);
+ if(name!=='mock') host.innerHTML='<img src="'+root+'RoleGeneral/IconRoleGeneral29.png" width="180" height="64" alt="青衣"><img class="hp" src="'+root+'Bar/RoleHPFill01.png" alt=""><img class="sp" src="'+root+'Bar/RoleSPFill01.png" alt="">';
+ const m=document.createElement('div');m.className='meter';
+ m.innerHTML='<img class="plate" alt=""><div class="blue"><img width="45" height="6" src="Export/ChargeBlue.png" alt=""></div><div class="gold"><img width="14" height="10" src="Export/OverGold.png" alt=""></div>';
+ host.append(m);controls.push(m);
+}
+let flash=false;
+function draw(){
+ const v=+$('v').value, on=v>=75;
+ const pick=flash?[75,'Flash','02:11.89']:choices.filter(a=>(a[0]>=75)===on).reduce((a,b)=>Math.abs(a[0]-v)<=Math.abs(b[0]-v)?a:b);
+ $('stamp').textContent=pick[2];$('source').src=$('ref').src='Reference/'+pick[1]+'.png';
+ $('num').value=v+'%';$('num').style.color=on?'#fed276':'#6edaff';
+ $('phase').textContent=flash?'阈值闪光':v===100?'满槽推算':on?'闪络就绪':v?'正在积累':'空槽';
+ $('note').textContent=flash?'浅金白光出现在蓝条转金的交界。':on?'达到 75% 后整体转金，右侧仍能继续积累。':'青蓝条从左向右增长，上下三角的位置保持不变。';
+ $('dx').value=$('x').value;$('dy').value=$('y').value;
+ for(const m of controls){
+   m.children[0].src='Export/'+(flash?'ReadyFlash':on?'ReadyTrack':'EmptyTrack')+'.png';
+   m.children[1].style.width=(on?0:v*.6)+'px';
+   m.children[2].style.width=(on&&!flash?14*(v-75)/25:0)+'px';
+   if(m.parentNode.id!=='mock'){m.style.left=$('x').value+'px';m.style.top=(64 + +$('y').value)+'px'}
+ }
+ for(const b of $('states').children)b.classList.toggle('on',!flash&&v===+b.value);
+ $('flash').classList.toggle('on',flash);
+}
+for(const [v] of choices){const b=document.createElement('button');b.value=v;b.textContent=v+'%';b.onclick=()=>{flash=false;$('v').value=v;draw()};$('states').append(b)}
+$('flash').onclick=()=>{flash=!flash;$('v').value=75;draw()};
+$('v').oninput=()=>{flash=false;draw()};$('x').oninput=$('y').oninput=draw;
+$('reset').onclick=()=>{flash=false;$('x').value=30;$('y').value=2;$('v').value=95;draw()};draw();
+
+// 同一套布局输出多状态静帧，便于横向核对截图与拆件组合。
+if(location.hash==='#sheet'){
+ const sheet=document.createElement('main');
+ sheet.style.cssText='width:956px;margin:16px auto';
+ sheet.innerHTML='<header><h1>青衣　/　闪络电压</h1><small>左侧为视频截图　·　右侧为拆件试排　 /　5 倍</small></header>';
+ for(const [label,value,blink] of [['空槽',0],['积累',25],['临界前',67],['转金',75,true],['就绪',75],['超额',95]]){
+   $('v').value=value;flash=!!blink;draw();
+   const row=document.createElement('div');
+   row.style.cssText='margin-top:10px;display:grid;grid-template-columns:84px 420px 420px;gap:16px;align-items:center';
+   row.innerHTML='<div>'+label+'<br><small class="time">'+$('stamp').textContent+'</small></div>';
+   for(const source of [$('ref').parentElement,$('mock')]){
+     const panel=source.cloneNode(true);panel.removeAttribute('id');
+     panel.style.background='#24303d';row.append(panel);
+   }
+   sheet.append(row);
+ }
+ document.body.replaceChildren(sheet);
+}
+</script></html>

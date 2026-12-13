@@ -16,6 +16,12 @@ namespace Game.UI
         {
         }
 
+        /// <summary>初次挂载与换位时同步已有状态，区别于后续的属性变化。</summary>
+        public virtual void BindSlot(int viewSlotIndex, MechanicData? snapshot)
+        {
+            if (snapshot.HasValue) UpdateView(snapshot.Value);
+        }
+
         /// <summary>
         /// 由 StatusPanelModule 根据收到的 MechanicData 数据驱动子类进行表现更新
         /// </summary>

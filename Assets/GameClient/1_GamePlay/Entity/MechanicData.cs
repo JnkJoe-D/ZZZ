@@ -8,7 +8,9 @@ namespace Game.GamePlay
     /// </summary>
     public struct MechanicData
     {
-        public int StackCount;      // 层数/次数（如：急冻层数 1-3）
+        public AttributeId Attribute;
+        public bool IsCorrection;   // 入场同步或预测回退，只还原状态
+        public int StackCount;      // 离散层数
         public float Progress;      // 进度/能量（如：狼哥蓄力值 0-1）
         public float MaxProgress;   // 最大进度（可选）
         public int StateFlag;       // 特殊状态枚举（如：0=正常，1=过热，2=强化）

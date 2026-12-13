@@ -8,6 +8,7 @@
 - 规范与实际设计不符时指出具体冲突。已获授权的设计变更可同步更新指南相应条款；尚未确定的架构取舍先讨论，不通过改文档自行批准重构。
 - `AGENT.md` 是旧入口，Codex 不把它作为规范加载；历史 Rules、报告、其他 Agent 的流程不自动成为 Codex 指令。`character-config-codex` 已废弃。
 - `.agents/rules/zzz-code-guide.md` 是此处明确引入的共享例外，其他 rules/workflows 只在当前任务需要时读取。Skills 按任务选用，不批量加载；Codex 禁用 Karpathy Guidelines。
+- 已有稳定制作或接入流程的任务，按需通过 [zzz-development-workflows](.agents/skills/zzz-development-workflows/SKILL.md) 找到对应项目文档。涉及架构取舍或模块设计时，按需查阅 [unity-architecture-patterns](.agents/skills/unity-architecture-patterns/SKILL.md)。
 
 ## 分阶段工作（仅 Codex）
 

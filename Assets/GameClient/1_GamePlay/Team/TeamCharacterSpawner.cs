@@ -33,7 +33,8 @@ namespace Game.GamePlay
             Vector3 spawnPos,
             Quaternion spawnRot,
             RoleTeamContext teamContext,
-            System.Action<RoleEntity> onBeforeInit = null)
+            System.Action<RoleEntity> onBeforeInit = null,
+            int level = 1)
         {
             if (prefab == null)
             {
@@ -58,7 +59,7 @@ namespace Game.GamePlay
                 entity.AssignTeamContext(teamContext);
             }
 
-            entity.Init(config);
+            entity.Init(config, level);
             entity.EnsureRuntimeInitialized();
             entity.SetControlActive(false);
 

@@ -63,30 +63,7 @@ namespace ATEditor.Editor
                 var window = GetWindow<ATEditorWindow>();
                 if (window != null && window.state != null)
                 {
-                    string path = AssetDatabase.GetAssetPath(timeline);
-
-                    // 1. 检查并对齐资产所属的工作区
-                    var db = ATEditorWorkspaceDatabase.Instance;
-                    var matchedWs = db.GetWorkspaceByAssetPath(path);
-                    if (matchedWs != null && matchedWs.Id != window.state.ActiveWorkspaceId)
-                    {
-                        window.state.ActiveWorkspaceId = matchedWs.Id;
-                    }
-
-                    // 2. 加载 timeline
-                    window.SetCurrentTimeline(timeline);
-                    window.state.currentFilePath = path;
-                    
-                    // 3. 确保当前工作区的预览对象已就绪 (T-Pose) 并预热
-                    window.EnsureWorkspacePreviewTarget();
-                    window.InitPreview();
-
-                    // 4. 重置先前的播放状态
-                    window.state.isStopped = true;
-                    window.state.timeIndicator = 0f;
-                    window.Stop();
-                    window.events.OnRepaintRequest?.Invoke();
-                    window.Repaint();
+                    window.OpenTimeline(timeline, AssetDatabase.GetAssetPath(timeline));
                 }
                 return true;
             }
@@ -122,6 +99,7 @@ namespace ATEditor.Editor
             
             // 绑定 Undo 回调
             Undo.undoRedoPerformed += OnUndoRedo;
+            ATEditorWorkspaceDatabase.WorkspacesChanged += OnWorkspacesChanged;
             
             // 监听运行模式切换（防止从运行模式切回时当前 Timeline 被销毁导致视图空白）
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
@@ -140,6 +118,7 @@ namespace ATEditor.Editor
 
             // 解绑 Undo 回调
             Undo.undoRedoPerformed -= OnUndoRedo;
+            ATEditorWorkspaceDatabase.WorkspacesChanged -= OnWorkspacesChanged;
 
             // 解绑运行模式切换回调
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
@@ -160,6 +139,17 @@ namespace ATEditor.Editor
 
             // 注销 SceneView 绘制
             SceneView.duringSceneGui -= OnSceneGUI;
+        }
+
+        private void OnWorkspacesChanged()
+        {
+            if (state != null && !string.IsNullOrEmpty(state.currentFilePath))
+            {
+                var owner = ATEditorWorkspaceDatabase.Instance.GetWorkspaceByAssetPath(state.currentFilePath);
+                if (owner == null || owner.Id != state.ActiveWorkspaceId || state.previewTarget == null)
+                    RefreshWorkspacePreview();
+            }
+            Repaint();
         }
 
         private void OnUndoRedo()
@@ -520,6 +510,38 @@ namespace ATEditor.Editor
         /// <summary>
         /// 设置当前 Timeline
         /// </summary>
+        internal void OpenTimeline(ActionTimeline timeline, string path)
+        {
+            if (!CloseCurrentTimeline()) return;
+            var workspace = ATEditorWorkspaceDatabase.Instance.GetWorkspaceByAssetPath(path);
+            if (workspace != null) state.ActiveWorkspaceId = workspace.Id;
+            if (AssetDatabase.Contains(timeline))
+            {
+                string name = timeline.name;
+                timeline = Instantiate(timeline);
+                timeline.name = name;
+            }
+            SetCurrentTimeline(timeline);
+            state.currentFilePath = path;
+            state.isStopped = true;
+            state.timeIndicator = 0f;
+            RefreshWorkspacePreview();
+            Stop();
+            events.OnRepaintRequest?.Invoke();
+            Repaint();
+        }
+
+        internal void RefreshWorkspacePreview()
+        {
+            if (!string.IsNullOrEmpty(state.currentFilePath) &&
+                ATEditorWorkspaceDatabase.Instance.GetWorkspaceByAssetPath(state.currentFilePath) == null)
+                DestroyAllPreviewTargets();
+            else
+                EnsureWorkspacePreviewTarget(forceRecreate: true);
+            InitPreview();
+            Repaint();
+        }
+
         public void SetCurrentTimeline(ActionTimeline timeline)
         {
             if(state == null) return;
@@ -600,60 +622,12 @@ namespace ATEditor.Editor
                 return true;
             }
 
-            // 情况 1：未保存在磁盘的新建资产 (currentFilePath 为空)
-            if (string.IsNullOrEmpty(state.currentFilePath))
+            if (HasUnsavedChanges())
             {
-                // 提示动作资产未保存是否保存，可选项-保存/不保存/取消
-                int option = EditorUtility.DisplayDialogComplex(
-                    "动作资产未保存",
-                    "动作资产未保存，是否保存？",
-                    "保存",   // 0: 对应 [文件]-[导出]
-                    "取消",   // 1: 取消关闭
-                    "不保存"  // 2: 放弃并关闭
-                );
-
-                if (option == 1) // 取消
-                {
+                int option = EditorUtility.DisplayDialogComplex("未保存的修改", "动作资产有未保存修改，是否保存？",
+                    "保存", "取消", "不保存");
+                if (option == 1 || (option == 0 && (toolbarView == null || !toolbarView.SaveCurrentTimeline())))
                     return false;
-                }
-                else if (option == 0) // 保存 (对应[文件]-[导出])
-                {
-                    if (toolbarView != null && toolbarView.ExportDualDirect(out _, out _, out _))
-                    {
-                        // 导出成功，执行关闭
-                    }
-                    else
-                    {
-                        // 用户在保存文件面板中点击了取消，放弃关闭
-                        return false;
-                    }
-                }
-                // option == 2 -> 不保存，直接往下走关闭
-            }
-            // 情况 2：已有的资产 (!string.IsNullOrEmpty(state.currentFilePath))
-            else
-            {
-                // 检测是否有修改（是否与磁盘资产有区别）
-                if (HasUnsavedChanges())
-                {
-                    int option = EditorUtility.DisplayDialogComplex(
-                        "未保存的修改",
-                        "动作资产有未保存修改，是否保存？",
-                        "保存",   // 0: 对应 [文件]-[保存]
-                        "取消",   // 1: 取消关闭
-                        "不保存"  // 2: 放弃并关闭
-                    );
-
-                    if (option == 1) // 取消
-                    {
-                        return false;
-                    }
-                    else if (option == 0) // 保存 (对应[文件]-[保存])
-                    {
-                        toolbarView?.SaveCurrentTimeline();
-                    }
-                    // option == 2 -> 不保存，直接往下走关闭
-                }
             }
 
             // 执行实际关闭逻辑
@@ -691,19 +665,10 @@ namespace ATEditor.Editor
             string jsonPath = state.currentFilePath;
             if (jsonPath.EndsWith(".asset", System.StringComparison.OrdinalIgnoreCase))
             {
-                var db = ATEditorWorkspaceDatabase.Instance;
-                var matchedWs = db.GetWorkspaceByAssetPath(jsonPath) ?? state.ActiveWorkspace;
-                string jsonDir;
-                if (matchedWs != null && !string.IsNullOrEmpty(matchedWs.FolderName))
-                {
-                    jsonDir = System.IO.Path.Combine(state.DefaultJsonDirectory, matchedWs.FolderName).Replace("\\", "/");
-                }
-                else
-                {
-                    jsonDir = state.GetActiveWorkspaceJsonDirectory();
-                }
-                string fileName = System.IO.Path.GetFileNameWithoutExtension(jsonPath);
-                jsonPath = System.IO.Path.Combine(jsonDir, fileName + ".json").Replace("\\", "/");
+                var saved = AssetDatabase.LoadAssetAtPath<ActionTimeline>(jsonPath);
+                if (saved == null) return true;
+                if (saved == state.currentTimeline) return EditorUtility.IsDirty(saved);
+                return JsonUtility.ToJson(saved) != JsonUtility.ToJson(state.currentTimeline);
             }
 
             if (!System.IO.File.Exists(jsonPath))

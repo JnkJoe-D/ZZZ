@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青衣 · 闪络电压 | 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1118;color:#ecf2f6;font:14px/1.5 'Segoe UI','Microsoft YaHei',sans-serif}
+main{width:min(1060px,96%);margin:22px auto}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:15px}small,p{font-size:13px;color:#b1becd}
+header,.row,nav,.samples,label,.presets{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,.samples{justify-content:space-between}
+section{padding:18px 20px;background:#19212d;border:1px solid #303d4b;border-radius:14px;margin-top:14px}
+button{cursor:pointer;color:#d6deeb;background:#232f41;border:1px solid #405168;border-radius:7px;padding:6px 13px;font:inherit}
+button:hover,button.on{color:#ffe18e;border-color:#ffce5a}output,b{font:bold 16px Consolas,monospace;color:#85dafa}
+input{accent-color:#71cee9;flex:1;min-width:80px}.grid{display:grid;grid-template-columns:55% 1fr;gap:24px;margin-top:16px}.well{border-radius:9px;background:#303e4b;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#big{width:min(96%,504px);height:auto}.large{height:136px}.samples{margin-top:10px;padding:0 10px;height:35px;color:#acbccc;font-size:12px}
+label{margin-bottom:8px}label output{width:48px;text-align:right}.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.part .well{height:72px;background:repeating-conic-gradient(#2c3948 0% 25%,#354355 0% 50%) 0/18px 18px}
+.part p{margin-top:8px;display:flex;justify-content:space-between;font-size:13px}
+.part span{color:#8597ad}.strip{width:88%;height:auto}.ref{display:flex;gap:20px;align-items:center;margin-top:12px}
+.ref img{width:min(48%,512px);border-radius:5px}.ref p{max-width:440px}a{color:#8edcf5}
+footer{color:#90a5bc;font-size:12px;margin:14px 0}.tip{color:#ffcb73}#fallback{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,1fr)}.ref{flex-wrap:wrap}.ref img{width:100%}}
+</style>
+<main>
+<header><h1>青衣　/　闪络电压</h1><small>02　 ·　四层独立素材　 /　WebGL 着色器试排</small></header>
+<section>
+<div class="row"><h2>电压 &nbsp; <output id="value"></output></h2><nav id="presets"></nav></div>
+<div class="grid">
+<div><div class="large well"><canvas id="big" width="504" height="96"></canvas></div>
+<div class="samples"><span>主位 126 × 24</span><canvas id="lead" width="126" height="24"></canvas><span>副位 63 × 12</span><canvas id="sub" width="63" height="12"></canvas></div></div>
+<div>
+<label>电压进度<input type="range" min="0" max="100" value="86" id="amount"><output id="a"></output></label>
+<label>荧光起伏<input type="range" min="0" max="100" value="20" id="pulse"><output id="p"></output></label>
+<label>柔光强度<input type="range" min="0" max="100" value="30" id="glow"><output id="g"></output></label>
+<label>扫光强度<input type="range" min="0" max="100" value="50" id="flow"><output id="f"></output></label>
+<label>边缘频率<input type="range" min="0" max="10" value="2.1" step="0.1" id="wave"><output id="w"></output></label>
+<div class="presets"><button id="burst">重播转金</button><button id="pause">暂停</button><button id="reset">复位</button></div>
+</div></div>
+<p id="fallback" class="tip">浏览器未启用 WebGL，当前只有静态图层和进度裁切。可在 Unity 试排工具查看着色器。</p>
+</section>
+<section>
+<div class="row"><h2>独立图层</h2><p>蓝色与金色共用满量程坐标　·　三角标记独立置顶</p></div>
+<div class="parts" id="parts"></div>
+</section>
+<section>
+<div class="row"><h2>原片位置参考</h2><p id="stamp"></p></div>
+<div class="ref"><img id="reference" alt="原片左上角"><p>电压达到 75% 时，蓝条整体换为同进度的金条，之后可继续增长。背景层保留空槽，角标固定在有效槽宽的四分之三处。<br><br>边缘波形沿用项目能量条。频率 2.1 对应 MP，6.6 对应 HP。</p></div>
+</section>
+<footer>浏览器预览用于美术对照。Unity 实际效果请看 Tools / UGUI / 青衣闪络电压试排。</footer>
+</main>
+<script id="data" type="application/json">{}</script>
+<script>
+const $=k=>document.getElementById(k);
+const art=JSON.parse($('data').textContent);
+const imgs={}, ids=['Background','FillBlue','FillGold','Threshold'];
+const ref='../QingYi-Voltage-v01/Reference/';
+for(const [i,k] of ids.entries()){
+ let div=document.createElement('div');div.className='part';
+ div.innerHTML='<div class="well"><img class="'+(i===3?'':'strip')+'" '+(i===3?'height="54"':'')+' alt="'+k+'"></div><p>'+['背景','蓝色 Fill','金色 Fill','上下角标'][i]+'<span>'+['504 × 96','360 × 24','360 × 24','64 × 88'][i]+'</span></p>';
+ $('parts').append(div);imgs[k]=div.querySelector('img');imgs[k].src=art[k];
+}
+let clock=0, fired=-10, playing=true, voltage=86;
+const initial=Number(location.hash.slice(1));
+if(location.hash && Number.isFinite(initial)){$('amount').value=Math.min(100,Math.max(0,initial));voltage=+$('amount').value}
+const v=key=>+$(key).value/100;
+const big=$('big').getContext('2d');
+const layer=document.createElement('canvas');layer.width=360;layer.height=96;
+let gl=layer.getContext('webgl',{alpha:true,premultipliedAlpha:false});
+let program, textures={};
+function init(){
+ const shader=(type,code)=>{
+  const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program,s);
+ };
+ program=gl.createProgram();
+ shader(gl.VERTEX_SHADER,'attribute vec2 a; varying vec2 uv; void main(){uv=a*0.5+0.5;gl_Position=vec4(a,0.,1.);}');
+ shader(gl.FRAGMENT_SHADER,`precision highp float;
+ varying vec2 uv;
+ uniform sampler2D source;
+ uniform float amount,time,hz,depth,glow,flow,flashStart,wave;
+ void main(){
+   float x=uv.x,y=(uv.y-.5)*4.;
+   float damp=smoothstep(0.,.01,amount)*(1.-smoothstep(.99,1.,amount));
+   float waveY=clamp(y+.5,0.,1.);
+   float endX=mix(-.0115,1.0115,amount)+sin(waveY*wave+time*1.8)*.0115*damp;
+   float dist=min(x,endX-x);
+   float cover=amount<=0.?0.:clamp(dist*360.+.5,0.,1.);
+   vec4 texel=texture2D(source,vec2(x,clamp(y+.5,0.,1.)));
+   float core=clamp((.5-abs(y))*24.+.5,0.,1.);
+   float blink=.5+.5*sin(time*hz*6.2831853);
+   float elapsed=time-flashStart;
+   float flash=step(0.,elapsed)*(1.-smoothstep(0.,.18,elapsed));
+   float sx=fract(time*.6)*1.6-.3;
+   float gain=blink*depth+flow*(1.-smoothstep(0.,.22,abs(x-sx)));
+   float f=1.-smoothstep(.35,2.,abs(y));
+   float halo=clamp((glow*(.55+gain)+flash*.42)*f*f,0.,1.);
+   vec3 rgb=texel.rgb*(1.+gain*.5);
+   rgb=mix(rgb,vec3(1.),clamp(core*(gain*.32+flash*.68),0.,1.));
+   float fade=smoothstep(-.045,.045,dist)*smoothstep(0.,.045,min(x,1.-x));
+   float alpha=amount<=0.?0.:max(halo*fade,cover*core);
+   gl_FragColor=vec4(rgb,texel.a*alpha);
+ }`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ for(const k of ['FillBlue','FillGold']){
+   textures[k]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,textures[k]);
+   for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,imgs[k]);
+ }
+}
+function render(){
+ const ready=voltage>=75,k=ready?'FillGold':'FillBlue';
+ big.clearRect(0,0,504,96);big.drawImage(imgs.Background,0,0);
+ if(gl){
+  const args={amount:voltage/100,time:clock,hz:ready?1.8:.9,depth:v('pulse'),glow:v('glow'),wave:+$('wave').value,flow:v('flow'),flashStart:fired};
+  for(const key in args)gl.uniform1f(gl.getUniformLocation(program,key),args[key]);
+  gl.bindTexture(gl.TEXTURE_2D,textures[k]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);big.drawImage(layer,72,0);
+ }else if(voltage>0){
+  const w=3.6*voltage;big.drawImage(imgs[k],0,0,w,24,72,36,w,24);
+ }
+ big.drawImage(imgs.Threshold,310,4);
+ for(const id of ['lead','sub']){
+   const c=$(id),ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.clearRect(0,0,c.width,c.height);ctx.drawImage($('big'),0,0,c.width,c.height);
+ }
+}
+function sync(){
+ const next=+$('amount').value;
+ if(next<75)fired=-10;else if(voltage<75)fired=clock;
+ voltage=next;
+ for(const k of ['amount','pulse','glow','flow'])$(k[0]).value=$(k).value+'%';
+ $('w').value=(+$('wave').value).toFixed(1);
+ $('value').value=voltage>=75?'闪络就绪':'积累中';$('value').style.color=voltage>=75?'#ffda60':'#6ddfff';
+ for(const b of $('presets').children)b.classList.toggle('on',+b.value===voltage);
+ const [name,stamp]=voltage===0?['Spent','01:20.62']:voltage<50?['Blue','00:38.00']:voltage<75?['Rising','02:11.80']:voltage<84?['Ready','02:12.18']:['Over','02:15.57'];
+ $('reference').src=ref+name+'.png';$('stamp').textContent=stamp+'　·　相近状态';render();
+}
+Promise.all(Object.values(imgs).map(i=>i.decode())).then(()=>{
+ if(gl)try{init()}catch(e){gl=null;console.error(e)}
+ if(!gl)$('fallback').style.display='block';
+ for(const n of [0,25,74,75,86,100]){
+  const b=document.createElement('button');b.textContent=n+'%';b.value=n;b.onclick=()=>{$('amount').value=n;sync()};$('presets').append(b)
+ }
+ for(const input of document.querySelectorAll('input'))input.oninput=sync;
+ $('burst').onclick=()=>{fired=clock;$('amount').value=Math.max(voltage,75);sync()};
+ $('pause').onclick=()=>{playing=!playing;$('pause').textContent=playing?'暂停':'播放'};
+ $('reset').onclick=()=>{for(const el of document.querySelectorAll('input'))el.value=el.defaultValue;sync();fired=-10;render()};
+ sync();let last=performance.now();function tick(now){if(playing&&gl){clock+=Math.min((now-last)*.001,.1);render()}last=now;requestAnimationFrame(tick)}requestAnimationFrame(tick)
+});
+</script></html>

@@ -224,78 +224,11 @@ namespace ATEditor.Editor
 
             if (timeline == null) return false;
 
-            var db = ATEditorWorkspaceDatabase.Instance;
-            string defaultJsonRoot = db != null ? db.JsonRootDirectory : "Assets/Content/Unity/Serializations/JSON/ActionTimelines";
-            string defaultAssetRoot = db != null ? db.SoRootDirectory : "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines";
-
-            string fileName = !string.IsNullOrEmpty(timeline.name) ? timeline.name : "NewTimeline";
-            string jsonDir = defaultJsonRoot;
-            string assetDir = defaultAssetRoot;
-
-            if (!string.IsNullOrEmpty(knownAssetOrJsonPath))
-            {
-                string normalizedKnown = knownAssetOrJsonPath.Trim().Replace('\\', '/');
-                fileName = Path.GetFileNameWithoutExtension(normalizedKnown);
-                string currentDir = Path.GetDirectoryName(normalizedKnown)?.Replace('\\', '/');
-                string ext = Path.GetExtension(normalizedKnown);
-
-                // 尝试从路径推导工作区
-                if (workspace == null && db != null)
-                {
-                    workspace = db.GetWorkspaceByAssetPath(normalizedKnown);
-                }
-
-                if (workspace != null && !string.IsNullOrEmpty(workspace.FolderName))
-                {
-                    jsonDir = db.GetWorkspaceJsonDirectory(workspace);
-                    assetDir = db.GetWorkspaceAssetDirectory(workspace);
-                }
-                else if (string.Equals(ext, ".json", StringComparison.OrdinalIgnoreCase))
-                {
-                    jsonDir = currentDir;
-                    // 若已知路径在 JSON 前缀下，推导对应的 SO 目录
-                    if (!string.IsNullOrEmpty(currentDir) && currentDir.StartsWith(defaultJsonRoot, StringComparison.OrdinalIgnoreCase))
-                    {
-                        string sub = currentDir.Substring(defaultJsonRoot.Length).TrimStart('/');
-                        assetDir = string.IsNullOrEmpty(sub) ? defaultAssetRoot : $"{defaultAssetRoot}/{sub}";
-                    }
-                    else
-                    {
-                        assetDir = defaultAssetRoot;
-                    }
-                }
-                else
-                {
-                    assetDir = currentDir;
-                    // 若已知路径在 SO 前缀下，推导对应的 JSON 目录
-                    if (!string.IsNullOrEmpty(currentDir) && currentDir.StartsWith(defaultAssetRoot, StringComparison.OrdinalIgnoreCase))
-                    {
-                        string sub = currentDir.Substring(defaultAssetRoot.Length).TrimStart('/');
-                        jsonDir = string.IsNullOrEmpty(sub) ? defaultJsonRoot : $"{defaultJsonRoot}/{sub}";
-                    }
-                    else
-                    {
-                        jsonDir = defaultJsonRoot;
-                    }
-                }
-            }
-            else if (workspace != null)
-            {
-                jsonDir = db != null ? db.GetWorkspaceJsonDirectory(workspace) : $"{defaultJsonRoot}/{workspace.FolderName}";
-                assetDir = db != null ? db.GetWorkspaceAssetDirectory(workspace) : $"{defaultAssetRoot}/{workspace.FolderName}";
-            }
-
-            // 确保物理目录存在
-            if (!Directory.Exists(jsonDir)) Directory.CreateDirectory(jsonDir);
-            if (!Directory.Exists(assetDir)) Directory.CreateDirectory(assetDir);
-
-            // 调用 ATEditor 统一的 SerializationUtility.SaveDual
-            SerializationUtility.SaveDual(timeline, jsonDir, assetDir, fileName);
-
-            savedJsonPath = Path.Combine(jsonDir, fileName + ".json").Replace('\\', '/');
-            savedAssetPath = Path.Combine(assetDir, fileName + ".asset").Replace('\\', '/');
-
-            AssetDatabase.Refresh();
+            var database = ATEditorWorkspaceDatabase.Instance;
+            workspace = database.GetWorkspaceByAssetPath(knownAssetOrJsonPath) ?? workspace;
+            var saved = TimelineAuthoring.Save(timeline, workspace, knownAssetOrJsonPath, true);
+            savedJsonPath = saved.Json;
+            savedAssetPath = saved.So;
             return true;
         }
     }

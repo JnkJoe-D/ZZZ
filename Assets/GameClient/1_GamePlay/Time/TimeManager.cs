@@ -223,6 +223,25 @@ namespace Game.GamePlay
             clock.LocalScale = scale;
         }
 
+#if UNITY_EDITOR
+        internal (int Count, float Remaining) GetHitStopTrace(TimeClock clock)
+        {
+            int count = 0;
+            float remaining = 0;
+            foreach (var session in _activeHitStops)
+            {
+                for (var affected = clock; affected != null; affected = affected.Parent)
+                {
+                    if (session.AttackerClock != affected && session.VictimClock != affected) continue;
+                    count++;
+                    remaining = Mathf.Max(remaining, session.RemainingTime);
+                    break;
+                }
+            }
+            return (count, remaining);
+        }
+#endif
+
         public void ClearAllHitStops()
         {
             _activeHitStops.Clear();

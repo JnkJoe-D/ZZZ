@@ -261,8 +261,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Editor
 
         private static void CheckWorkspaces(List<string> errors)
         {
-            WorkspaceStore.FilePath = FormalWorkspaces.CatalogPath;
-            var catalog = WorkspaceStore.Load();
+            var catalog = WorkspaceStore.Load(FormalWorkspaces.CatalogPath);
             foreach (string id in new[] { "Role_Ellen", "Role_QingYi", "Monster_TyrfingInfested" })
             {
                 var workspaces = catalog.Workspaces.Where(item => item.Id == id).ToArray();

@@ -16,9 +16,11 @@ namespace Game.UI
         private readonly Image _statusPanel;
         private readonly TMP_Text _status;
         private readonly TMP_Text _rosterLabel;
+        private readonly OnlineEnemyGauge _enemy;
+        private readonly bool _hasParty;
         private (bool InWorld, bool Connecting, int OnlineCount, string Failure, float Hp, float MaxHp, float Damage) _lastStatus;
 
-        public OnlineWorldHud(Transform parent, TMP_FontAsset font, Action toggleRoster)
+        public OnlineWorldHud(Transform parent, TMP_FontAsset font, Action toggleRoster, bool hasParty = false)
         {
             _root = new GameObject("Online World HUD", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
             _root.SetActive(false);
@@ -26,6 +28,9 @@ namespace Game.UI
             var canvas = _root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = (int)UILayer.Main;
+            _hasParty = hasParty;
+            // 世界浮标与屏幕 HUD 同级，避免继承 Overlay Canvas 的深度测试。
+            if (hasParty) _enemy = OnlineEnemyGauge.Create(parent, font);
 
             _statusPanel = CreateBlock(_root.transform, "World Status", new Vector2(12, -12), new Vector2(420, 36));
             _statusPanel.raycastTarget = false;
@@ -33,6 +38,16 @@ namespace Game.UI
             _status = CreateLabel(_statusPanel.transform, font);
 
             var rosterPanel = CreateBlock(_root.transform, "Roster Button", new Vector2(12, -54), new Vector2(144, 30));
+            if (hasParty)
+            {
+                // 左上留给既有队伍状态面板，右下留给技能栏。
+                var statusRect = _statusPanel.rectTransform;
+                statusRect.anchorMin = statusRect.anchorMax = statusRect.pivot = Vector2.zero;
+                statusRect.anchoredPosition = new Vector2(12, 12);
+                var rosterRect = rosterPanel.rectTransform;
+                rosterRect.anchorMin = rosterRect.anchorMax = rosterRect.pivot = Vector2.one;
+                rosterRect.anchoredPosition = new Vector2(-12, -12);
+            }
             var rosterButton = rosterPanel.gameObject.AddComponent<Button>();
             rosterButton.targetGraphic = rosterPanel;
             rosterButton.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -41,10 +56,16 @@ namespace Game.UI
             SetRosterVisible(false);
         }
 
+        public void ShowEnemy(Camera camera, Vector3 feet, float halfHeight, float hp, float daze, bool stunned, bool locked) =>
+            _enemy?.Present(camera, feet, halfHeight, hp, daze, stunned, locked);
+
+        public void HideEnemy() => _enemy?.Hide();
+
         public void SetVisible(bool visible)
         {
             if (!visible)
             {
+                HideEnemy();
                 _lastStatus = default;
                 _statusPanel.gameObject.SetActive(false);
             }
@@ -63,9 +84,17 @@ namespace Game.UI
             _lastStatus = status;
 
             var showFailure = !status.InWorld && !status.Connecting && status.Failure != null;
-            _statusPanel.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, status.MaxHp > 0 ? 620 : showFailure ? 520 : 420);
+            _statusPanel.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, showFailure ? 520 : _hasParty ? 332 : status.MaxHp > 0 ? 620 : 420);
             _statusPanel.gameObject.SetActive(status.InWorld || status.Connecting || showFailure);
-            if (status.InWorld && status.MaxHp > 0)
+            if (status.InWorld && _hasParty)
+            {
+                if (status.Damage > 0)
+                    _status.SetText("在线 {0}  |  敌人 {1}/{2}  |  命中 -{3}",
+                        status.OnlineCount, status.Hp, status.MaxHp, status.Damage);
+                else
+                    _status.SetText("在线 {0}  |  WASD 移动  |  左键攻击", status.OnlineCount);
+            }
+            else if (status.InWorld && status.MaxHp > 0)
             {
                 if (status.Damage > 0)
                     _status.SetText("在线 {0}  |  WASD 移动  |  左键攻击  |  靶标 {1}/{2}  |  命中 -{3}",
@@ -84,6 +113,11 @@ namespace Game.UI
 
         public void Dispose()
         {
+            if (_enemy != null)
+            {
+                _enemy.Hide();
+                Object.Destroy(_enemy.gameObject);
+            }
             if (_root == null) return;
             _root.SetActive(false);
             Object.Destroy(_root);

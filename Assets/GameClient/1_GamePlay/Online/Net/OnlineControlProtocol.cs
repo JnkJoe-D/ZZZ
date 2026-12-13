@@ -12,7 +12,7 @@ namespace Game.GamePlay.Online
     /// <summary>正式控制协议的请求、响应及数据转换边界。</summary>
     internal sealed class OnlineControlProtocol
     {
-        private const uint Version = 1;
+        private const uint Version = 3;
         private readonly TlsTcpChannel _channel;
 
         public OnlineControlProtocol(TlsTcpChannel channel) => _channel = channel;

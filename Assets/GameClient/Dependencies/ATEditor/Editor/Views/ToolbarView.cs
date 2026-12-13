@@ -267,43 +267,7 @@ namespace ATEditor.Editor
 
         private void OnImport()
         {
-            ImportTimelineWindow.Show(state.DefaultAssetDirectory, state.DefaultJsonDirectory, (newTimeline, path) => 
-            {
-                if (newTimeline != null)
-                {
-                    // 1. 检查并对齐资产所属工作区
-                    var db = ATEditorWorkspaceDatabase.Instance;
-                    var matchedWs = db.GetWorkspaceByAssetPath(path);
-                    if (matchedWs != null && matchedWs.Id != state.ActiveWorkspaceId)
-                    {
-                        state.ActiveWorkspaceId = matchedWs.Id;
-                    }
-
-                    // 2. 只要导入的是 Asset，立马克隆一份切断与底层 AssetDatabase 的联系，用克隆体作为编辑器上下文
-                    // 这样所有的修改都只在内存里，直到保存时才覆盖目标文件
-                    if (AssetDatabase.Contains(newTimeline))
-                    {
-                        var clone = Object.Instantiate(newTimeline);
-                        clone.name = newTimeline.name;
-                        newTimeline = clone;
-                    }
-
-                    window.SetCurrentTimeline(newTimeline);
-                    state.RebuildTrackCache();
-                    state.currentFilePath = path; // 记录路径
-
-                    // 3. 确保当前工作区预览对象生成并预热
-                    window.EnsureWorkspacePreviewTarget();
-                    window.InitPreview();
-
-                    // 4. 重置先前的播放状态
-                    state.isStopped = true;
-                    state.timeIndicator = 0f;
-                    window.Stop(); // 确保触发窗口级的停止逻辑
-                    events.OnRepaintRequest?.Invoke();
-                    window.Repaint();
-                }
-            }, state.currentFilePath);
+            ImportTimelineWindow.Show(window.OpenTimeline, state.currentFilePath);
         }
 
         private void OnClose()
@@ -321,6 +285,23 @@ namespace ATEditor.Editor
         /// </summary>
         private void OnExportDual()
         {
+            var database = ATEditorWorkspaceDatabase.Instance;
+            var workspace = string.IsNullOrEmpty(state.currentFilePath) ? state.ActiveWorkspace :
+                database.GetWorkspaceByAssetPath(state.currentFilePath);
+            if (workspace?.SaveSoOnly == true)
+            {
+                if (!SelectDestination("导出 JSON 副本", false, out var path)) return;
+                try
+                {
+                    TimelineAuthoring.ExportJson(state.currentTimeline, path);
+                    EditorUtility.DisplayDialog("导出完成", path, "确定");
+                }
+                catch (System.Exception error)
+                {
+                    EditorUtility.DisplayDialog("导出失败", error.Message, "确定");
+                }
+                return;
+            }
             if (ExportDualDirect(out string selectedJsonDir, out string targetAssetDir, out string fileName))
             {
                 EditorUtility.DisplayDialog("导出完成", $"动作已成功导出副本：\nJSON: {selectedJsonDir}/{fileName}.json\nSO: {targetAssetDir}/{fileName}.asset\n\n当前编辑器继续保持编辑原有动作。", "确定");
@@ -338,143 +319,57 @@ namespace ATEditor.Editor
 
             if (state.currentTimeline == null) return false;
             
-            string targetJsonDir = state.GetActiveWorkspaceJsonDirectory();
-            if (!System.IO.Directory.Exists(targetJsonDir)) System.IO.Directory.CreateDirectory(targetJsonDir);
+            if (!SelectDestination("导出动作副本", false, out var path)) return false;
+            var database = ATEditorWorkspaceDatabase.Instance;
+            var workspace = database.GetWorkspaceByAssetPath(path) ?? state.ActiveWorkspace;
+            if (!TrySave(workspace, path, true, out var result)) return false;
+            selectedJsonDir = System.IO.Path.GetDirectoryName(result.Json);
+            targetAssetDir = System.IO.Path.GetDirectoryName(result.So);
+            fileName = System.IO.Path.GetFileNameWithoutExtension(result.So);
+            return true;
+        }
 
-            string defaultName = string.IsNullOrEmpty(state.currentTimeline.name) ? "未命名" : state.currentTimeline.name;
-            string path = EditorUtility.SaveFilePanel("导出动作副本", targetJsonDir, defaultName, "json");
-            
-            if (!string.IsNullOrEmpty(path))
+        public bool SaveCurrentTimeline()
+        {
+            if (state.currentTimeline == null) return false;
+            string path = state.currentFilePath;
+            var database = ATEditorWorkspaceDatabase.Instance;
+            var workspace = string.IsNullOrEmpty(path) ? state.ActiveWorkspace : database.GetWorkspaceByAssetPath(path);
+            if (string.IsNullOrEmpty(path) && !SelectDestination("保存动作", workspace?.SaveSoOnly == true, out path))
+                return false;
+            workspace = database.GetWorkspaceByAssetPath(path) ?? workspace;
+            // 未归属 SO 原地保存，避免按上一次工作区生成错误的 JSON 副本。
+            bool? exportJson = workspace == null && path.EndsWith(".asset", System.StringComparison.OrdinalIgnoreCase)
+                ? false : (bool?)null;
+            if (!TrySave(workspace, path, exportJson, out var result)) return false;
+            state.currentTimeline.name = System.IO.Path.GetFileNameWithoutExtension(result.So);
+            state.currentFilePath = result.So;
+            return true;
+        }
+
+        private void OnSaveDual() => SaveCurrentTimeline();
+
+        private bool SelectDestination(string title, bool soOnly, out string path)
+        {
+            string directory = soOnly ? state.GetActiveWorkspaceAssetDirectory() : state.GetActiveWorkspaceJsonDirectory();
+            string name = string.IsNullOrEmpty(state.currentTimeline.name) ? "未命名" : state.currentTimeline.name;
+            string start = System.IO.Directory.Exists(directory) ? System.IO.Path.GetFullPath(directory) : Application.dataPath;
+            path = EditorUtility.SaveFilePanel(title, start, name, soOnly ? "asset" : "json");
+            return !string.IsNullOrEmpty(path);
+        }
+
+        private bool TrySave(ATWorkspaceDefinition workspace, string path, bool? exportJson, out (string So, string Json) result)
+        {
+            result = default;
+            try
             {
-                fileName = System.IO.Path.GetFileNameWithoutExtension(path);
-                selectedJsonDir = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
-
-                // 根据导出的目标路径推导其对应的 SO 目录
-                var db = ATEditorWorkspaceDatabase.Instance;
-                var matchedWs = db.GetWorkspaceByAssetPath(path);
-
-                if (matchedWs != null && !string.IsNullOrEmpty(matchedWs.FolderName))
-                {
-                    targetAssetDir = System.IO.Path.Combine(state.DefaultAssetDirectory, matchedWs.FolderName).Replace("\\", "/");
-                }
-                else
-                {
-                    targetAssetDir = state.GetActiveWorkspaceAssetDirectory();
-                }
-
-                if (!System.IO.Directory.Exists(selectedJsonDir)) System.IO.Directory.CreateDirectory(selectedJsonDir);
-                if (!System.IO.Directory.Exists(targetAssetDir)) System.IO.Directory.CreateDirectory(targetAssetDir);
-
-                // 纯副本导出：使用当前 timeline 数据写出文件，但不修改当前正在编辑的文件引用与工作区
-                SerializationUtility.SaveDual(state.currentTimeline, selectedJsonDir, targetAssetDir, fileName);
-                AssetDatabase.Refresh();
+                result = TimelineAuthoring.Save(state.currentTimeline, workspace, path, exportJson);
                 return true;
             }
-            return false;
-        }
-
-        public void SaveCurrentTimeline()
-        {
-            OnSaveDual();
-        }
-
-        private void OnSaveDual()
-        {
-            if (state.currentTimeline == null) return;
-
-            // 如果有记录的文件路径，直接基于这个名字覆盖双轨
-            if (!string.IsNullOrEmpty(state.currentFilePath))
+            catch (System.Exception error)
             {
-                string fileName = System.IO.Path.GetFileNameWithoutExtension(state.currentFilePath);
-                string ext = System.IO.Path.GetExtension(state.currentFilePath);
-
-                // 优先根据文件路径推导所属工作区，若匹配不到则使用当前激活工作区
-                var db = ATEditorWorkspaceDatabase.Instance;
-                var matchedWs = db.GetWorkspaceByAssetPath(state.currentFilePath) ?? state.ActiveWorkspace;
-
-                string jsonDir;
-                string assetDir;
-
-                if (matchedWs != null && !string.IsNullOrEmpty(matchedWs.FolderName))
-                {
-                    jsonDir = System.IO.Path.Combine(state.DefaultJsonDirectory, matchedWs.FolderName).Replace("\\", "/");
-                    assetDir = System.IO.Path.Combine(state.DefaultAssetDirectory, matchedWs.FolderName).Replace("\\", "/");
-                }
-                else
-                {
-                    jsonDir = state.GetActiveWorkspaceJsonDirectory();
-                    assetDir = state.GetActiveWorkspaceAssetDirectory();
-                }
-
-                // 若本身记录的是合法的 .json 路径，且不在 SO 目录下，允许使用其真实目录作为 jsonDir
-                if (string.Equals(ext, ".json", System.StringComparison.OrdinalIgnoreCase))
-                {
-                    string currentDir = System.IO.Path.GetDirectoryName(state.currentFilePath).Replace("\\", "/");
-                    string defaultSoDir = state.DefaultAssetDirectory.Replace("\\", "/");
-                    if (!currentDir.StartsWith(defaultSoDir, System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        jsonDir = currentDir;
-                    }
-                }
-                else if (string.Equals(ext, ".asset", System.StringComparison.OrdinalIgnoreCase))
-                {
-                    string currentDir = System.IO.Path.GetDirectoryName(state.currentFilePath).Replace("\\", "/");
-                    string defaultJsonDir = state.DefaultJsonDirectory.Replace("\\", "/");
-                    if (!currentDir.StartsWith(defaultJsonDir, System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        assetDir = currentDir;
-                    }
-                }
-
-                SerializationUtility.SaveDual(state.currentTimeline, jsonDir, assetDir, fileName);
-                AssetDatabase.Refresh();
-            }
-            else
-            {
-                // 尚未保存过的动作，执行初次保存并绑定
-                SaveAs();
-            }
-        }
-
-        /// <summary>
-        /// 初次保存（未命名的动作第一次保存，绑定到目标路径）
-        /// </summary>
-        private void SaveAs()
-        {
-            if (state.currentTimeline == null) return;
-
-            string targetJsonDir = state.GetActiveWorkspaceJsonDirectory();
-            if (!System.IO.Directory.Exists(targetJsonDir)) System.IO.Directory.CreateDirectory(targetJsonDir);
-
-            string defaultName = string.IsNullOrEmpty(state.currentTimeline.name) ? "未命名" : state.currentTimeline.name;
-            string path = EditorUtility.SaveFilePanel("保存动作", targetJsonDir, defaultName, "json");
-
-            if (!string.IsNullOrEmpty(path))
-            {
-                string fileName = System.IO.Path.GetFileNameWithoutExtension(path);
-                string selectedJsonDir = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
-
-                var db = ATEditorWorkspaceDatabase.Instance;
-                var matchedWs = db.GetWorkspaceByAssetPath(path) ?? state.ActiveWorkspace;
-
-                string targetAssetDir;
-                if (matchedWs != null && !string.IsNullOrEmpty(matchedWs.FolderName))
-                {
-                    targetAssetDir = System.IO.Path.Combine(state.DefaultAssetDirectory, matchedWs.FolderName).Replace("\\", "/");
-                    if (state.ActiveWorkspaceId != matchedWs.Id)
-                    {
-                        state.ActiveWorkspaceId = matchedWs.Id;
-                    }
-                }
-                else
-                {
-                    targetAssetDir = state.GetActiveWorkspaceAssetDirectory();
-                }
-
-                state.currentTimeline.name = fileName;
-                SerializationUtility.SaveDual(state.currentTimeline, selectedJsonDir, targetAssetDir, fileName);
-                state.currentFilePath = path; // 绑定路径
-                AssetDatabase.Refresh();
+                EditorUtility.DisplayDialog("保存时间轴失败", error.Message, "确定");
+                return false;
             }
         }
 

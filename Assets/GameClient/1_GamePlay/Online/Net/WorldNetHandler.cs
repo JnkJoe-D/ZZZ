@@ -40,7 +40,7 @@ namespace Game.GamePlay.Online
             _channel.Closed += reason => Closed?.Invoke(reason);
         }
 
-        public static async Task<OnlineWorldEndpoint> RequestTicketAsync(
+        public static async Task<(OnlineWorldEndpoint Endpoint, OnlineRoster Roster)> RequestTicketAsync(
             OnlineControlProtocol protocol, OnlineWorldCompatibility compatibility, CancellationToken token)
         {
             var request = new GetWorldTicketRequest
@@ -60,8 +60,13 @@ namespace Game.GamePlay.Online
                 ticket.ValidForSeconds == 0 || ticket.Mtu != 1200 || !IsFinite(ticket.ArenaHalfSize) || ticket.ArenaHalfSize <= 0)
                 throw new OnlineRequestException("世界票据与当前本机地图不兼容。", false);
 
-            return new OnlineWorldEndpoint(ticket.Host, (ushort)ticket.Port, ticket.Ticket,
+            if (compatibility.UsesParty && reply.Roster == null)
+                throw new OnlineRequestException("服务端缺少队伍入场档案，请使用匹配的服务端版本。", false);
+
+            var endpoint = new OnlineWorldEndpoint(ticket.Host, (ushort)ticket.Port, ticket.Ticket,
                 ticket.TickRate, ticket.ArenaHalfSize, (int)ticket.Mtu, compatibility);
+            var roster = compatibility.UsesParty ? OnlineControlProtocol.ReadRoster(reply.Roster) : null;
+            return (endpoint, roster);
         }
 
         public uint RoundTripMilliseconds => _channel.RoundTripMilliseconds;

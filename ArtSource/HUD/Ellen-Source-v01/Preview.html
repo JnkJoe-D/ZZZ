@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>艾莲 · 急冻充能 | 原素材试排</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101319;color:#eff5fa;font:14px/1.55 "Microsoft YaHei UI",sans-serif}
+main{width:min(1000px,94%);margin:30px auto}
+header,.row,.controls,.options{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.row,.controls{justify-content:space-between}
+.options{gap:6px}
+h1{font-size:28px;margin:3px 0 0}
+small,output,.mono{font:600 13px/1.5 Consolas,monospace;letter-spacing:1px;color:#76f1ee}
+output{font-size:24px}p,footer{color:#aab7c8;margin:5px 0 14px}
+section{background:#191e27;border:1px solid #323b47;border-radius:14px;margin:16px 0;overflow:hidden}
+.row,.controls{padding:15px 20px}
+.controls{border-top:1px solid #303947;color:#bdc6d4;font-size:13px}
+button{font:inherit;padding:5px 12px;background:#252f3e;color:#e9edf2;border-radius:6px;border:1px solid #394654;cursor:pointer}
+button[aria-pressed=true]{background:#7aefef;color:#102238;font-weight:700;border-color:#7aefef}
+button:hover{border-color:#7aefef}
+.stage{display:grid;grid-template-columns:1.65fr 1fr;background:#303947}
+.reference{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px;border-bottom:1px solid #303947;overflow-x:auto}
+.reference>div:last-child{min-width:240px}
+#shot{width:588px;height:96px;position:relative;flex-shrink:0}
+#shot>img{display:block}#shot .group{outline:1.5px dashed #ffc857;outline-offset:2px}
+input{accent-color:#60e1dd;vertical-align:middle;width:140px}
+label{white-space:nowrap}
+#notes{color:#c9d7e4;font-size:13px;line-height:1.8}
+#notes strong{font-size:16px;color:#fff}
+@media(max-width:940px){.reference{flex-wrap:wrap}}
+.stage article{min-height:163px;padding:21px;display:grid;align-content:center;justify-content:center;gap:18px}
+.stage article+article{border-left:1px solid #7e879555}
+.tag{color:white;background:#151c27cf;padding:3px 9px;border-radius:5px;font-size:12px;justify-self:start}
+.hud,.group{position:relative}.hud img,.group img,.group{position:absolute;display:block}
+.zoom{display:grid;place-items:center;min-height:166px;background:#272f3c;overflow:auto}
+.zoom img,.asset img{image-rendering:pixelated}
+body[data-bg=light] .stage,body[data-bg=light] .zoom{background:#dad8ce}
+body[data-bg=grid] .stage,body[data-bg=grid] .zoom{background:repeating-conic-gradient(#697584 0 25%,#97a5b6 0 50%) 0/16px 16px}
+.assets{display:grid;grid-template-columns:1.25fr 1fr 1fr}
+.asset{padding:18px 10px;text-align:center}
+.asset+.asset{border-left:1px solid #303947}
+.asset div{display:grid;place-items:center;height:64px}
+.asset b{color:#a8bacc;display:block;font-size:12px;margin:2px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+footer{font-size:13px}
+@media(max-width:840px){.stage{grid-template-columns:1fr}.stage article+article{border:0}.stage article{min-height:133px}.zoom{justify-content:start}.assets{grid-template-columns:1fr}.stage article{overflow-x:auto;justify-content:start}.row,.controls{padding:12px}button{padding:5px 10px}}
+</style>
+<main>
+<header><div><small>ELLEN　/　HUD　·　02</small><h1>艾莲 · 急冻充能</h1></div><output id="value" aria-live="polite"></output></header>
+<p>原图对照　/　主位计数条放在头像下方。可微调位置并查看原始截图上的叠图效果。</p>
+<section>
+<div class="reference"><div id="shot"><img src="Reference.png" width="588" height="96" alt="用户提供的原版 HUD 截图"></div>
+<div><b>位置参考　<span class="mono">588 × 96</span></b><p style="margin:4px 0 8px">估算比例约 0.59，黄框标出试排区。</p>
+<div class="options" id="overlay"><button value="ref">只看原图</button><button value="box">标出位置</button><button value="both">叠加素材</button></div></div></div>
+<div class="row"><div class="options" id="count"><b>层数　</b></div>
+<div class="options" id="background"><button value="dark">暗底</button><button value="light">亮底</button><button value="grid">透明检查</button></div></div>
+<div class="stage">
+<article><span class="tag">主位　·　计数条 104 × 28</span><div class="hud" id="lead"></div></article>
+<article><div id="notes"><strong>头像左下角为原点</strong><br>向右 <span id="dx" class="mono"></span>　向下 <span id="dy" class="mono"></span>　·　面板单位<br>预估首格中心　<span id="first" class="mono"></span><br>副位与高光用途待补充画面确认</div></article>
+</div>
+<div class="controls">
+<label>水平偏移　<input id="x" type="range" min="0" max="60" value="20"></label>
+<label>头像下间距　<input id="y" type="range" min="0" max="24" value="8"></label>
+<button id="reset">恢复估算值</button>
+</div>
+</section>
+<section>
+<div class="row"><b>单行叠图　<span class="mono">5×</span></b>
+<div class="options" id="mask"><button value="off">常态</button><button value="one">单格白图</button><button value="all">六格白图</button></div></div>
+<div class="zoom"><div class="hud" id="detail"></div></div>
+<div class="assets" id="assets"></div>
+</section>
+<footer>白图只在放大区试叠，未绑定满层。试排使用项目内头像与条形图，未模拟原版边框、斜切、数字或材质。点击素材名可查看原图。</footer>
+</main>
+<script>
+const root='../../../Assets/Content/Source/RawArtAssets/UI/Sprite/Icon/';
+const folder=root+'RoleStatus/Ellen/EllenBullet';
+const get=id=>document.getElementById(id);
+const state={count:'1',overlay:'box',mask:'off',background:'dark'};
+function image(host,src,x,y,width,height){
+    const pic=new Image(width,height);
+    pic.src=src+'.png';
+    pic.alt='';
+    pic.style.left=x+'px';
+    pic.style.top=y+'px';
+    host.append(pic);
+}
+function counter(host,x,y,scale,mask='off'){
+    const layer=document.createElement('div');
+    layer.className='group';
+    layer.style.cssText='width:104px;height:28px;transform-origin:0 0;left:'+x+'px;top:'+y+'px;transform:scale('+scale+')';
+    image(layer,folder+'Bg',0,0,104,28);
+    for(let k=0;k<+state.count;k++)image(layer,folder+'Point',7+15*k,6,16,16);
+    for(let k=0;k<6;k++)if(mask==='all'||(mask==='one'&&k===Math.max(0,+state.count-1)))
+        image(layer,folder+'PointLight',1+15*k,0,28,28);
+    host.append(layer);
+}
+function panel(){
+    const box=get('lead'),x=+get('x').value,gap=+get('y').value;
+    box.replaceChildren();
+    box.style.width='478px';
+    box.style.height='116px';
+    image(box,root+'RoleGeneral/IconRoleGeneral21',0,0,180,64);
+    image(box,root+'Bar/RoleHPFill01',176,0,302,36);
+    image(box,root+'Bar/RoleSPFill01',326,18,144,14);
+    counter(box,x,64+gap,1);
+    const scale=0.59;
+    const left=151+(x-176)*scale,top=20+(64+gap)*scale;
+    get('dx').textContent=x;
+    get('dy').textContent=gap;
+    get('first').textContent='('+(left+15*scale).toFixed(1)+', '+(top+14*scale).toFixed(1)+') px';
+    const shot=get('shot');
+    shot.querySelector('.group')?.remove();
+    if(state.overlay!=='ref'){
+        counter(shot,left,top,scale);
+        if(state.overlay==='box')for(const child of shot.lastChild.children)child.style.visibility='hidden';
+    }
+}
+function render(){
+    document.body.dataset.bg=state.background;
+    get('value').textContent=state.count+' / 6';
+    for(const [key,value] of Object.entries(state))
+        for(const b of get(key).querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===value);
+    panel();
+    const detail=get('detail');
+    detail.style.cssText='width:520px;height:140px';
+    detail.replaceChildren();
+    counter(detail,0,0,5,state.mask);
+}
+for(let i=0;i<=6;i++){
+    const b=document.createElement('button');
+    b.value=b.textContent=i;
+    get('count').append(b);
+}
+for(const key of Object.keys(state))get(key).onclick=e=>{
+    if(e.target.tagName==='BUTTON'){state[key]=e.target.value;render()}
+};
+for(const [name,w,h,caption] of [['Bg',104,28,'六格底板'],['Point',16,16,'槽内亮点'],['PointLight',28,28,'单格白色轮廓']]){
+    const el=document.createElement('a');
+    el.className='asset';
+    el.href=folder+name+'.png';
+    const pic=new Image(2*w,2*h);
+    pic.src=el.href;
+    pic.alt=caption;
+    el.innerHTML='<div></div><b>'+caption+'　'+w+' × '+h+'</b>EllenBullet'+name;
+    el.firstChild.append(pic);
+    get('assets').append(el);
+}
+get('x').oninput=get('y').oninput=panel;
+get('reset').onclick=()=>{get('x').value=20;get('y').value=8;panel()};
+render();
+</script>
+</html>

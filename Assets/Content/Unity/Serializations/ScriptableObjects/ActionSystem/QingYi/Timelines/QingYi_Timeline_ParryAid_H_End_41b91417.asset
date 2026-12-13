@@ -69,6 +69,13 @@ MonoBehaviour:
     isEnabled: 1
     isLocked: 0
     tracks: []
+  - groupId: 50b29700-fd59-46fd-b758-9083b8910873
+    groupName: "\u53D7\u51FB\u8BF7\u6C42"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 7295979910221267125
   references:
     version: 2
     RefIds:
@@ -323,3 +330,32 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: SwitchExecute
+    - rid: 7295979910221267125
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: acf4c674-cd50-4cb5-9fbe-abb155397eeb
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295979910221267126
+    - rid: 7295979910221267126
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 318a2b84-89cf-472f-a3b3-0e375ceac783
+        clipName: Route Window
+        isEnabled: 1
+        startTime: 0
+        duration: 4.65
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 7295979910221267127
+    - rid: 7295979910221267127
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit

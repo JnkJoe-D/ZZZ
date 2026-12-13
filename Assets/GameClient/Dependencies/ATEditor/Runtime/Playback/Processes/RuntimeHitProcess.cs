@@ -243,6 +243,8 @@ namespace ATEditor
 
                 HitData hitData = LegacyHitDataFactory.Create(context.Owner, center, _cachedValidHits.ToArray(),
                     detectConfig, clip.hitDirectionMode, clip.customHitDirection, onEnterCustomDirection);
+                hitData.sourceClipId = clip.clipId;
+                hitData.detectionRound = timesChecked;
                 damageHandler.OnHitDetect(hitData);
             }
         }

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using ActionSystem;
 using ATEditor;
 using Game.GamePlay.ActionSystemIntegration.Role;
+using EvadeRuntimeData = Game.GamePlay.EvadeRuntimeData;
+using SkillCostOperation = Game.GamePlay.ActionSystemIntegration.SkillCostOperation;
 using Game.Online.Protocol;
 using UnityEngine;
 using AS = global::ActionSystem;
@@ -17,6 +19,8 @@ namespace Game.App
             public OnlinePartyMemberLink Member;
             public WorldPartyInput Input;
             public WorldPartyInput OriginatingInput;
+            public OnlinePartyThreats.Observation ObservedThreat;
+            public string SwitchInput;
             public WorldPartyPoseSample SourcePose;
             public ActionSession Source;
             public ActionSession Target;
@@ -28,7 +32,8 @@ namespace Game.App
             public string WindowTag;
             public long DecisionTimeUs;
             public bool Committed;
-            public bool CommitsResources;
+            public cfg.ZZZ.Skill CostSkill;
+            public bool EvadeStarted;
         }
 
         private readonly OnlinePartyCatalog _catalog;
@@ -38,24 +43,40 @@ namespace Game.App
         private readonly Dictionary<ActionSession, Transition> _starts = new();
         private readonly AS.ActionController _controller;
         private readonly Queue<(AS.InputSignal Signal, WorldPartyInput Input)> _inputHistory = new();
+        private readonly Func<OnlinePartyThreats.Observation> _observeSwitchThreat;
+        private readonly Func<bool> _predictingSwitch;
         private AS.ActionInputRuntime _input;
+        private AS.InputDefinition _switchNext, _switchPrevious;
+        private Func<AS.InputSignal, bool> _previousInputFilter;
+        private Func<AS.InputSignal, bool> _inputFilter;
         private ActionSession _last;
         private float _lastPhase;
         private bool _reconciling;
+        private readonly EvadeRuntimeData _evade;
+        private uint _evadeSequence;
         public readonly int Definition;
         public readonly ActionRoleEntity Role;
         public ulong Instance { get; set; }
+        public ulong ConfirmedInstance { get; set; }
         public uint PlacementGeneration { get; private set; }
         public bool Visible { get; set; }
-        public uint LastCostSequence { get; set; }
+        public bool ExitPlaying { get; set; }
         public bool Ready => _controller.CurrentSession != null;
+#if UNITY_EDITOR
+        internal OnlinePartyMotionTrace MotionTrace { get; set; }
+#endif
 
-        public OnlinePartyMemberLink(int definition, ActionRoleEntity role, OnlinePartyCatalog catalog, List<Transition> ordered)
+        public OnlinePartyMemberLink(int definition, ActionRoleEntity role, OnlinePartyCatalog catalog, List<Transition> ordered,
+            Func<OnlinePartyThreats.Observation> observeSwitchThreat, Func<bool> predictingSwitch, Func<long> worldTimeMs)
         {
             Definition = definition;
             Role = role;
+            _evade = role.DataModule.Get<EvadeRuntimeData>();
+            _evade.BindWorldClock(worldTimeMs);
             _catalog = catalog;
             _ordered = ordered;
+            _observeSwitchThreat = observeSwitchThreat;
+            _predictingSwitch = predictingSwitch;
             _controller = role.Player.Controller;
             _director = role.GetComponent<ActionDirector>();
             _last = _controller.CurrentSession;
@@ -72,16 +93,35 @@ namespace Game.App
             {
                 _input.Receiving -= OnInput;
                 _input.StateChanged -= OnPhysical;
+                if (_input.SubmissionFilter == _inputFilter)
+                    _input.SubmissionFilter = _previousInputFilter;
             }
             _input = input;
             if (input == null) return;
             input.Receiving += OnInput;
             input.StateChanged += OnPhysical;
+            var access = new Game.GamePlay.ActionSystemIntegration.Generated.InputAccess(input);
+            access.TryGetSwitchNext(out _switchNext);
+            access.TryGetSwitchPre(out _switchPrevious);
+            _previousInputFilter = input.SubmissionFilter;
+            _inputFilter = FilterRouteInput;
+            input.SubmissionFilter = _inputFilter;
+        }
+
+        private bool FilterRouteInput(AS.InputSignal signal)
+        {
+            if (_previousInputFilter?.Invoke(signal) == false) return false;
+            if (signal.Definition != _switchNext && signal.Definition != _switchPrevious) return true;
+            // 队伍输入进入联机入口，不再同时触发角色动作里的切人路由。
+            OnInput(signal);
+            return false;
         }
 
         private void OnInput(AS.InputSignal signal)
         {
-            var sample = RecordInput(signal.Definition, (uint)signal.Phase, signal.IsPressed, signal.Value, signal.Timestamp);
+            string switchInput = signal.Phase != AS.InputPhase.Started ? null :
+                signal.Definition == _switchPrevious ? "SwitchPre" : signal.Definition == _switchNext ? "SwitchNext" : null;
+            var sample = RecordInput(signal.Definition, (uint)signal.Phase, signal.IsPressed, signal.Value, signal.Timestamp, switchInput);
             if (sample == null) return;
             sample.SampledPose = CapturePose();
             if (_inputHistory.Count == 128) _inputHistory.Dequeue();
@@ -90,7 +130,8 @@ namespace Game.App
         private void OnPhysical(AS.InputPhysicalState state) =>
             RecordInput(state.Definition, state.IsBaseline ? 5u : 4u, state.IsPressed, state.Value, state.Timestamp);
 
-        private WorldPartyInput RecordInput(AS.InputDefinition definition, uint phase, bool pressed, Vector2 raw, double timestamp)
+        private WorldPartyInput RecordInput(AS.InputDefinition definition, uint phase, bool pressed, Vector2 raw, double timestamp,
+            string switchInput = null)
         {
             if (Instance == 0 || _reconciling || !_catalog.TryId(definition, out var id)) return null;
             var sample = new WorldPartyInput
@@ -98,13 +139,18 @@ namespace Game.App
                 Role = Definition, DefinitionGuid = id, Phase = phase,
                 Pressed = pressed, RawX = raw.x, RawY = raw.y, SampledTimeUs = (long)(timestamp * 1000000d), SampledPhaseUs = Micros(_controller.CurrentTime)
             };
-            _ordered.Add(new Transition { Member = this, Committed = true, Input = sample });
+            _ordered.Add(new Transition
+            {
+                Member = this, Committed = true, Input = sample, SwitchInput = switchInput,
+                ObservedThreat = switchInput == null ? null : _observeSwitchThreat()
+            });
             return sample;
         }
 
         private void OnExecuting(ActionRequest request, RouteCandidate candidate, float phase)
         {
-            if (_reconciling) return;
+            if (_reconciling || _predictingSwitch()) return;
+
             string trigger = request.Kind switch
             {
                 RouteRequestKind.Input => "input:" + _catalog.Id(request.Input.Definition),
@@ -121,12 +167,16 @@ namespace Game.App
                 WindowTag = candidate.RequiredWindow?.Tag,
                 Trigger = trigger, RouteKey = _catalog.RouteKey(candidate.SourceRoute),
                 Phase = (uint)request.Input.Phase, SourceUs = Micros(phase),
-                CommitsResources = candidate.CommitOperations.Count > 0
+                CostSkill = OnlinePartyResources.CostOf(candidate)
             };
             if (request.Kind == RouteRequestKind.Input)
                 foreach (var recorded in _inputHistory)
                     if (recorded.Signal.Definition == request.Input.Definition && recorded.Signal.Phase == request.Input.Phase &&
-                        recorded.Signal.Timestamp == request.Input.Timestamp) transition.OriginatingInput = recorded.Input;
+                        recorded.Signal.Timestamp == request.Input.Timestamp)
+                    {
+                        transition.OriginatingInput = recorded.Input;
+
+                    }
             _executing.Add(request, transition);
             _ordered.Add(transition);
         }
@@ -137,6 +187,8 @@ namespace Game.App
             _executing.Remove(result.Request);
             transition.Committed = result.Status == ActionExecutionStatus.Executed || result.Status == ActionExecutionStatus.Started;
             transition.Target = result.Session;
+            transition.EvadeStarted = result.Status == ActionExecutionStatus.Started &&
+                SkillCostOperation.IsEvadePress(result.Request.Kind, result.Request.Input);
             if (result.Session != null && _starts.TryGetValue(result.Session, out var duplicate))
             {
                 duplicate.Committed = false;
@@ -148,7 +200,7 @@ namespace Game.App
         {
             var source = _last;
             _last = session;
-            if (_reconciling || source == null) return;
+            if (_reconciling || _predictingSwitch() || source == null) return;
             bool completed = session.CompletionSourceTime.HasValue;
             int sourceUs = Micros(session.CompletionSourceTime ?? _lastPhase);
             // 交接位姿在新动作第一次 Animator 采样前记录，仍属于来源实例。
@@ -176,10 +228,23 @@ namespace Game.App
             };
         }
 
-        public void ApplyPlacement(WorldPartyPlacement placement)
+        internal void EvadeSent(uint sequence) => _evadeSequence = sequence;
+
+        internal void ApplyEvade(WorldPartyActionState state)
+        {
+            // 每份权威回执都包含该角色的完整计数。旧回执不能覆盖下一次已起手的本机预测。
+            if (!state.HasEvadeResetWorldMs || state.Sequence < _evadeSequence) return;
+            foreach (var edge in _ordered)
+                if (edge.Member == this && edge.Committed && edge.EvadeStarted) return;
+            _evadeSequence = state.Sequence;
+            _evade.ApplyAuthority(state.EvadeCount, state.EvadeResetWorldMs);
+        }
+
+        public void ApplyPlacement(WorldPartyPlacement placement, bool keepPredictedPosition = false)
         {
             if (placement == null || placement.Generation <= PlacementGeneration) return;
             PlacementGeneration = placement.Generation;
+            if (keepPredictedPosition) return;
             Role.MovementComponent?.ResetAnimationSample();
             var origin = Role.transform;
             origin.rotation = Quaternion.Euler(0f, placement.Yaw, 0f);
@@ -191,7 +256,8 @@ namespace Game.App
 
         public void Flushed() => _starts.Clear();
 
-        public void RestoreAction(WorldPartyActionState state, AS.ActionConfigAsset asset, long worldUs)
+        public void RestoreAction(WorldPartyActionState state, AS.ActionConfigAsset asset, long worldUs,
+            AS.ActionTransitionItem transition = null)
         {
             Instance = state.Instance;
             Visible = state.Visible;
@@ -202,7 +268,12 @@ namespace Game.App
                 float duration = asset.Timeline.Duration;
                 float phase = asset.Timeline.isLoop && duration > 0f ? age % duration : Mathf.Min(age, Mathf.Max(0f, duration - 0.00001f));
                 if (phase > 0f) Role.MovementComponent?.ResetAnimationSample();
-                _controller.ForcePlay(asset, time: new TimelineTimeParameters(phase));
+                var blend = transition != null && transition.BlendDuration >= 0f
+                    ? new TimelineTransitionParameters(transition.BlendDuration) : null;
+                var restored = _controller.ForcePlay(asset, blend, new TimelineTimeParameters(phase));
+#if UNITY_EDITOR
+                MotionTrace?.Record($"restore seq={state.Sequence} rejected={state.Rejected} target={asset.name} start={phase:F3} result={restored?.State} playback={restored?.PlaybackId} error={restored?.Error?.Message}");
+#endif
                 _lastPhase = phase;
             }
             finally { _reconciling = false; }
@@ -212,6 +283,11 @@ namespace Game.App
 
         public void Dispose()
         {
+#if UNITY_EDITOR
+            MotionTrace?.Dispose();
+            MotionTrace = null;
+#endif
+            _evade.BindWorldClock(null);
             Role.Player.InputRuntimeChanged -= BindInput;
             BindInput(null);
             _controller.RequestExecuting -= OnExecuting;

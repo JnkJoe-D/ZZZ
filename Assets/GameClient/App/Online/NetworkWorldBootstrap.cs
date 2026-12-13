@@ -50,6 +50,7 @@ namespace Game.App
         private OnlineWorldCompatibility _worldCompatibility;
         private bool _loggedIn;
         private bool _showingRoster;
+        private bool _cursorCaptured;
         private bool _ownsResources;
         private bool _stopping;
         private string _startupError;
@@ -149,7 +150,7 @@ namespace Game.App
             if (_partySettings == null)
                 _worldView = new OnlineWorldView(camera, _worldMaterial, characters, _actionPilot,
                     _enableActionPilot ? _followCameraPrefab : null, _authorityActions, _characterPilot?.Actions, _characterPilot?.AimRange);
-            _hud = new OnlineWorldHud(transform, font, () => ShowRoster(!_showingRoster));
+            _hud = new OnlineWorldHud(transform, font, () => ShowRoster(!_showingRoster), _partySettings != null);
             UIManager.Instance.Initialize(this);
             _session = new OnlineSession(_tlsHostName, _controlPort, ReadDevelopmentPin(args, editorConnection.CertificatePin));
             bool enablePrediction = Array.IndexOf(args, "-online-no-move-prediction") < 0;
@@ -158,6 +159,7 @@ namespace Game.App
             if (_partySettings != null)
             {
                 _party = new OnlinePartyRuntime(gameObject, _partySettings, _world);
+                Canvas.preWillRenderCanvases += RefreshEnemyHud;
                 var preparation = _party.PrepareAsync();
                 while (!preparation.IsCompleted) yield return null;
                 if (!preparation.IsCompletedSuccessfully)
@@ -251,7 +253,9 @@ namespace Game.App
             }
 
             float deltaTime = Time.unscaledDeltaTime;
-            bool canMove = _world.IsInWorld && !_showingRoster && canReadInput;
+            bool canMove = _world.IsInWorld && !_showingRoster && canReadInput &&
+                           !UIManager.Instance.IsOpen<MessageBoxModule>();
+            SetGameplayCursor(canMove);
             var movement = Vector2.zero;
             if (_authorityInput != null)
             {
@@ -274,6 +278,21 @@ namespace Game.App
             if (_loggedIn)
                 _hud.Refresh(_world);
         }
+
+        private void SetGameplayCursor(bool capture)
+        {
+            if (_cursorCaptured == capture) return;
+            _cursorCaptured = capture;
+            Cursor.lockState = capture ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !capture;
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) SetGameplayCursor(false);
+        }
+
+        private void OnDisable() => SetGameplayCursor(false);
 
         private void RefreshCharacterPilotInput()
         {
@@ -437,12 +456,27 @@ namespace Game.App
 
         // 退出时先关闭使用包资源的对象，避免等到 Unity 销毁对象后才清理。
         private void OnApplicationQuit() => Shutdown();
+#if UNITY_EDITOR
+        private void LateUpdate() => _party?.SampleMotionTrace();
+#endif
+
+        // 等 Cinemachine 完成本帧相机更新，再确定世界浮标的朝向和位置。
+        private void RefreshEnemyHud()
+        {
+            if (_loggedIn && !_showingRoster && _sceneCamera != null)
+                _party.RefreshEnemyHud(_hud, _sceneCamera);
+            else
+                _hud.HideEnemy();
+        }
+
         private void OnDestroy() => Shutdown();
 
         private void Shutdown()
         {
             if (_stopping) return;
             _stopping = true;
+            Canvas.preWillRenderCanvases -= RefreshEnemyHud;
+            SetGameplayCursor(false);
             StopAllCoroutines();
             if (_session != null)
             {

@@ -15,13 +15,16 @@ namespace Game.App
     {
         private readonly OnlinePartyCatalog _catalog;
         private readonly ActionSystemHost _host;
+        private readonly Func<long, ulong, CrossFlashParameters, CrossFlashParameters?> _enemyFlash;
         private readonly Dictionary<(long, int), Replica> _members = new();
         private readonly Dictionary<ActionConfigAsset, ActionTimeline> _timelines = new();
 
-        public OnlinePartyReplicas(OnlinePartyCatalog catalog, ActionSystemHost host)
+        public OnlinePartyReplicas(OnlinePartyCatalog catalog, ActionSystemHost host,
+            Func<long, ulong, CrossFlashParameters, CrossFlashParameters?> enemyFlash)
         {
             _catalog = catalog;
             _host = host;
+            _enemyFlash = enemyFlash;
         }
 
         public void Apply(WorldPartyActionState state, long worldUs)
@@ -31,7 +34,7 @@ namespace Game.App
             {
                 if (!state.Visible) return;
                 var enemy = _catalog.IsEnemy(state.Role) ? _catalog.Settings.Enemy.Config : null;
-                member = new Replica(_catalog.Model(state.Role), state.EntityId, state.Role, enemy);
+                member = new Replica(_catalog.Model(state.Role), state.EntityId, state.Role, enemy, _enemyFlash);
                 _members.Add(key, member);
             }
             if (state.Instance < member.LatestInstance) return;
@@ -93,6 +96,20 @@ namespace Game.App
             _timelines.Clear();
         }
 
+        private sealed class EnemyFlashHandler : ICrossFlashHandler
+        {
+            private readonly ATCrossFlashHandler _effect = new(null);
+            private readonly Func<CrossFlashParameters, CrossFlashParameters?> _filter;
+
+            public EnemyFlashHandler(Func<CrossFlashParameters, CrossFlashParameters?> filter) => _filter = filter;
+
+            public void TriggerCrossFlash(Vector3 worldPosition, Transform target, Vector3 offset, in CrossFlashParameters parameters)
+            {
+                if (_filter(parameters) is { } visible)
+                    _effect.TriggerCrossFlash(worldPosition, target, offset, visible);
+            }
+        }
+
         private sealed class Replica : IDisposable
         {
             public ulong LatestInstance { get; private set; }
@@ -104,7 +121,7 @@ namespace Game.App
             private ActionConfigAsset _action;
             private const int StepUs = Game.Online.Motion.WorldActionMotor.StepUs;
             private const int BufferSize = 8;
-            private const int RenderDelayUs = StepUs * 2;
+            private const int RenderDelayUs = OnlinePartyThreats.RenderDelayUs;
             private readonly List<PoseFrame> _poses = new(BufferSize);
             private readonly Queue<(WorldPartyActionState State, ActionConfigAsset Action, ActionTimeline Timeline)> _actions = new();
             private uint _placementGeneration;
@@ -129,7 +146,8 @@ namespace Game.App
                 }
             }
 
-            public Replica(GameObject prefab, long entity, int role, MonsterConfigAsset enemy)
+            public Replica(GameObject prefab, long entity, int role, MonsterConfigAsset enemy,
+                Func<long, ulong, CrossFlashParameters, CrossFlashParameters?> enemyFlash)
             {
                 _root = new GameObject($"Remote {entity} / {role}");
                 if (enemy != null && enemy.Prefab.TryGetComponent<CharacterController>(out var body))
@@ -143,6 +161,13 @@ namespace Game.App
                 }
                 var model = Object.Instantiate(prefab, _root.transform, false);
                 model.tag = "Untagged";
+                if (enemy != null)
+                {
+                    // 只标记模型渲染节点。远端角色和怪物根节点的碰撞层保持不变。
+                    int layer = LayerMask.NameToLayer("EnemyVisual");
+                    foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))
+                        renderer.gameObject.layer = layer;
+                }
                 foreach (var c in model.GetComponentsInChildren<Collider>(true)) c.enabled = false;
                 var animator = model.GetComponentInChildren<Animator>(true);
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -159,7 +184,8 @@ namespace Game.App
                 _director.PlayOnEnable = false;
                 _director.ApplyRootMotion = false;
                 _director.UpdateAutomatically = false;
-                var flash = new ATCrossFlashHandler(null);
+                ICrossFlashHandler flash = enemy == null ? new ATCrossFlashHandler(null) :
+                    new EnemyFlashHandler(parameters => enemyFlash(entity, _instance, parameters));
                 _director.ServiceProvider = (type, owner) => type == typeof(IAnimationHandler) ? _animation :
                     type == typeof(ITransformHandler) ? motor : type == typeof(ICrossFlashHandler) ? flash : null;
             }
@@ -193,12 +219,12 @@ namespace Game.App
                 long age = Math.Max(0L, renderUs - startUs);
                 float phase = PlaybackPhase(timeline, state.EntryUs + state.SkippedUs + age);
                 float? blend = _instance == 0 ? 0f : edge != null && edge.BlendDuration >= 0f ? edge.BlendDuration : (float?)null;
+                _instance = state.Instance;
                 if (!_director.PlayRequest(new TimelinePlaybackRequest(timeline,
                         new TimelineTransitionParameters(blend), new TimelineTimeParameters(phase))))
                     throw new InvalidOperationException("远端动作启动失败：" + next.name);
                 _timelineUs = Math.Max(startUs, renderUs);
                 _skippedUs = state.SkippedUs;
-                _instance = state.Instance;
                 _action = next;
             }
 

@@ -26,6 +26,9 @@ namespace ATEditor
 
         // 命中效果配置 ID（查表用）
         public int hitEffectId;
+        // 同一片段可以重复检测，每轮又可能派生多次打击。
+        public string sourceClipId;
+        public int detectionRound;
 
         // 受击方向控制
         public HitDirectionMode hitDirectionMode;

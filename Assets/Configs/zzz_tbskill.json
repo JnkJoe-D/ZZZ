@@ -335,8 +335,20 @@
     "id": 140270,
     "name": "Ellen_Attack_Rush_Ex",
     "desc": "",
-    "condition": [],
-    "cost": [],
+    "condition": [
+      {
+        "attr_id": 2000,
+        "op": 0,
+        "value": 1
+      }
+    ],
+    "cost": [
+      {
+        "attr_id": 2000,
+        "cost_type": 0,
+        "amount": 1
+      }
+    ],
     "resilience": {
       "resilience_bonus": 2
     }
@@ -781,7 +793,13 @@
     "id": 141160,
     "name": "QingYi_Attack_Branch_01",
     "desc": "",
-    "condition": [],
+    "condition": [
+      {
+        "attr_id": 2020,
+        "op": 3,
+        "value": 75
+      }
+    ],
     "cost": [],
     "resilience": {
       "resilience_bonus": 5
@@ -790,6 +808,28 @@
   {
     "id": 141170,
     "name": "QingYi_Attack_Branch_02",
+    "desc": "",
+    "condition": [
+      {
+        "attr_id": 2020,
+        "op": 0,
+        "value": 75
+      }
+    ],
+    "cost": [
+      {
+        "attr_id": 2020,
+        "cost_type": 2,
+        "amount": 100
+      }
+    ],
+    "resilience": {
+      "resilience_bonus": 5
+    }
+  },
+  {
+    "id": 141171,
+    "name": "QingYi_Attack_Branch_02_End",
     "desc": "",
     "condition": [],
     "cost": [],
@@ -1072,7 +1112,7 @@
     "condition": [],
     "cost": [],
     "resilience": {
-      "resilience_bonus": 2
+      "resilience_bonus": 0
     }
   },
   {
@@ -1082,7 +1122,7 @@
     "condition": [],
     "cost": [],
     "resilience": {
-      "resilience_bonus": 2
+      "resilience_bonus": 0
     }
   },
   {
@@ -1173,6 +1213,28 @@
     "cost": [],
     "resilience": {
       "resilience_bonus": 2
+    }
+  },
+  {
+    "id": 140410,
+    "name": "Ellen_Ultimate",
+    "desc": "",
+    "condition": [
+      {
+        "attr_id": 150,
+        "op": 0,
+        "value": 3000
+      }
+    ],
+    "cost": [
+      {
+        "attr_id": 150,
+        "cost_type": 0,
+        "amount": 3000
+      }
+    ],
+    "resilience": {
+      "resilience_bonus": 99
     }
   }
 ]

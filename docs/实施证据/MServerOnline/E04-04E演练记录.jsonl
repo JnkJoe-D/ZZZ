@@ -1,0 +1,18 @@
+{"event": "cold-backup", "name": "previous", "files": 187}
+{"event": "cold-backup", "name": "progression", "files": 189}
+{"event": "matched", "name": "formal", "manifestHashes": 7, "bundles": 63, "version": "20261212083019733"}
+{"event": "matched", "name": "fixture", "manifestHashes": 7, "bundles": 63, "version": "20261212084137956"}
+{"event": "historic-copy", "source": "run-vjz9n4dk/events.jsonl", "status": "started; historical administrator credentials required; original not changed"}
+{"event": "state", "stage": "before", "version": 1, "rows": ["101\t11", "102\t12", "101\tfirst-realm\t201\t5", "102\tfirst-realm\t203\t2", "201\t101\tfirst-realm\t1\t200", "202\t101\tfirst-realm\t2\t0", "203\t102\tfirst-realm\t1\t0", "101\t201\t1\t100\t6", "101\t201\t1\t200\t5"], "levels": []}
+{"event": "tls", "stage": "before", "kind": "M06", "tcp": 54903, "response": "login verified player=101 front=1 level=3 count=2"}
+{"event": "saved", "file": "controlled-v1.zip", "sha256": "16c4beccc9157e857a0c73aec9b61f0a2c5930530c20aed2162797eeb6e2461e"}
+{"event": "state", "stage": "backup-readback", "version": 1, "rows": ["101\t11", "102\t12", "101\tfirst-realm\t201\t5", "102\tfirst-realm\t203\t2", "201\t101\tfirst-realm\t1\t200", "202\t101\tfirst-realm\t2\t0", "203\t102\tfirst-realm\t1\t0", "101\t201\t1\t100\t6", "101\t201\t1\t200\t5"], "levels": []}
+{"event": "state", "stage": "migrated", "version": 2, "rows": ["101\t11", "102\t12", "101\tfirst-realm\t201\t5", "102\tfirst-realm\t203\t2", "201\t101\tfirst-realm\t1\t200", "202\t101\tfirst-realm\t2\t0", "203\t102\tfirst-realm\t1\t0", "101\t201\t1\t100\t6", "101\t201\t1\t200\t5"], "levels": ["201\t3", "202\t1", "203\t1"]}
+{"event": "tls", "stage": "formal", "kind": "formal", "tcp": 54920, "response": "upgrade: 2 independent roles; old and new receipts exact; conflict and foreign owner rejected; balance 4"}
+{"event": "state", "stage": "trained", "version": 2, "rows": ["101\t11", "102\t12", "101\tfirst-realm\t201\t4", "102\tfirst-realm\t203\t2", "201\t101\tfirst-realm\t1\t200", "202\t101\tfirst-realm\t2\t100", "203\t102\tfirst-realm\t1\t0", "101\t201\t1\t100\t6", "101\t201\t1\t200\t5", "101\t202\t2\t100\t4"], "levels": ["201\t3", "202\t2", "203\t1"]}
+{"event": "saved", "file": "controlled-v2.zip", "sha256": "a8412d6ac0b964ec930db9f13774a0ca564023d8eb97c1018bb2a02cce5f15d3"}
+{"event": "tls", "stage": "rollback", "kind": "M06", "tcp": 54938, "response": "login verified player=101 front=1 level=3 count=2"}
+{"event": "state", "stage": "rolled-back", "version": 1, "rows": ["101\t11", "102\t12", "101\tfirst-realm\t201\t5", "102\tfirst-realm\t203\t2", "201\t101\tfirst-realm\t1\t200", "202\t101\tfirst-realm\t2\t0", "203\t102\tfirst-realm\t1\t0", "101\t201\t1\t100\t6", "101\t201\t1\t200\t5"], "levels": []}
+{"event": "tls", "stage": "restart", "kind": "fixture", "tcp": 54954, "response": "restart: 2 independent roles; old and new receipts exact; conflict and foreign owner rejected; balance 4"}
+{"event": "state", "stage": "recovered-v2", "version": 2, "rows": ["101\t11", "102\t12", "101\tfirst-realm\t201\t4", "102\tfirst-realm\t203\t2", "201\t101\tfirst-realm\t1\t200", "202\t101\tfirst-realm\t2\t100", "203\t102\tfirst-realm\t1\t0", "101\t201\t1\t100\t6", "101\t201\t1\t200\t5", "101\t202\t2\t100\t4"], "levels": ["201\t3", "202\t2", "203\t1"]}
+{"event": "complete", "result": "PASS", "source": "controlled-v1", "liveDatabaseTouched": false, "windowsPlayersStarted": 0}

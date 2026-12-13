@@ -32,6 +32,8 @@ namespace ActionSystem.Editor.Workbench
     [Serializable]
     public sealed class WorkspaceCatalog
     {
+        internal string SourcePath;
+        internal string SourceText;
         public int SchemaVersion = 1;
         public List<string> Categories = new();
         public List<WorkspaceDefinition> Workspaces = new();

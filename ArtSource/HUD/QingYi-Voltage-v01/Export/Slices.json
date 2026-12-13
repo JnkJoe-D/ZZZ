@@ -1,0 +1,89 @@
+{
+  "referenceSize": [
+    1280,
+    720
+  ],
+  "hudCrop": [
+    0,
+    0,
+    512,
+    104
+  ],
+  "meterCrop": [
+    76,
+    72,
+    84,
+    16
+  ],
+  "track": [
+    12,
+    5,
+    60,
+    6
+  ],
+  "threshold": 75,
+  "shots": {
+    "Blue": 38,
+    "Charged": 80.02,
+    "Spent": 80.62,
+    "Idle": 86.5,
+    "Rising": 131.8,
+    "Flash": 131.89,
+    "Ready": 132.18,
+    "Over": 135.57,
+    "Fading": 135.97,
+    "Empty": 137.8
+  },
+  "layers": [
+    {
+      "name": "EmptyTrack",
+      "shot": "Spent",
+      "rect": [
+        0,
+        0,
+        84,
+        16
+      ]
+    },
+    {
+      "name": "ChargeBlue",
+      "shot": "Rising",
+      "rect": [
+        12,
+        5,
+        41,
+        6
+      ]
+    },
+    {
+      "name": "ReadyTrack",
+      "shot": "Ready",
+      "rect": [
+        0,
+        0,
+        84,
+        16
+      ]
+    },
+    {
+      "name": "OverGold",
+      "shot": "Over",
+      "rect": [
+        58,
+        3,
+        12,
+        10
+      ]
+    },
+    {
+      "name": "ReadyFlash",
+      "shot": "Flash",
+      "rect": [
+        0,
+        0,
+        84,
+        16
+      ]
+    }
+  ]
+}

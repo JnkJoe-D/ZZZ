@@ -28,7 +28,9 @@ namespace Game.GamePlay.ActionSystemIntegration
             {
                 if (Mathf.Abs(cost.Amount) <= 0.0001f) continue;
                 // 不按 Cost 另外推导释放条件；仅检查当前提交实现是否支持该费用和属性。
-                if (cost.CostType != cfg.ZZZ.CostType.FixedValue || !resolver.HasAttribute((AttributeId)cost.AttrId))
+                if (!resolver.HasAttribute((AttributeId)cost.AttrId)) return false;
+                if (cost.CostType != cfg.ZZZ.CostType.FixedValue &&
+                    (cost.CostType != cfg.ZZZ.CostType.PercentCurrent || cost.Amount < 0f || cost.Amount > 100f))
                     return false;
             }
             return true;

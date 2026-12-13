@@ -129,7 +129,9 @@ namespace ATEditor.Editor
         {
             if (state == null) return;
 
-            var ws = state.ActiveWorkspace;
+            var ws = string.IsNullOrEmpty(state.currentFilePath) ? state.ActiveWorkspace :
+                ATEditorWorkspaceDatabase.Instance.GetWorkspaceByAssetPath(state.currentFilePath);
+            if (ws != null && state.ActiveWorkspaceId != ws.Id) state.ActiveWorkspaceId = ws.Id;
             if (ws == null)
             {
                 DestroyAllPreviewTargets();
@@ -216,25 +218,7 @@ namespace ATEditor.Editor
             var targetWs = db.GetWorkspaceById(newWorkspaceId);
             if (targetWs == null) return;
 
-            // 1. 未保存修改提示与校验
-            if (promptSave && state.currentTimeline != null && EditorUtility.IsDirty(state.currentTimeline))
-            {
-                int choice = EditorUtility.DisplayDialogComplex(
-                    "保存当前动作",
-                    $"动作 '{state.currentTimeline.name}' 存在未保存的修改，是否在切换工作区前保存？",
-                    "保存",
-                    "不保存",
-                    "取消切换");
-
-                if (choice == 0) // 保存
-                {
-                    toolbarView?.SaveCurrentTimeline();
-                }
-                else if (choice == 2) // 取消切换
-                {
-                    return;
-                }
-            }
+            if (promptSave && !CloseCurrentTimeline()) return;
 
             // 2. 彻底停止播放并关闭/卸载当前动作资产
             Stop();

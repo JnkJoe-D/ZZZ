@@ -1,0 +1,172 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: QingYiHitRequestRoutes
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 7295979910221267025
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979910221267026
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979910221267027
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979910221267028
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979910221267029
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979910221267030
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979910221267031
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979910221267032
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979910221267033
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979910221267034
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979910221267035
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979910221267036
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  - Targets:
+    - rid: 7295979910221267037
+    Priority: 10000
+    ArbitrationTiming: 10
+    TriggerStrategy:
+      rid: 7295979910221267038
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7295979910221267025
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 7e0b74b5bd06495429856ad5a566d7c2, type: 2}
+    - rid: 7295979910221267026
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979910221267039
+    - rid: 7295979910221267027
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: ca81accc6c18a0c4da06ec059df49218, type: 2}
+    - rid: 7295979910221267028
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979910221267040
+    - rid: 7295979910221267029
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 381b3978268c62241b9aad65525c1e1c, type: 2}
+    - rid: 7295979910221267030
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979910221267041
+    - rid: 7295979910221267031
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: ef1fa4c5ae9c1a041a1e8d53de42ba1d, type: 2}
+    - rid: 7295979910221267032
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979910221267042
+    - rid: 7295979910221267033
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 87854cc87df4e4e459ceebcf6136bd2d, type: 2}
+    - rid: 7295979910221267034
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979910221267043
+    - rid: 7295979910221267035
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 6c89b4333ce6180448d3e3f0556d236e, type: 2}
+    - rid: 7295979910221267036
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979910221267044
+    - rid: 7295979910221267037
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 2c8f7b5cda69ee749871b156841ffd9e, type: 2}
+    - rid: 7295979910221267038
+      type: {class: DirectAssetTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredWindow:
+          rid: 7295979910221267045
+    - rid: 7295979910221267039
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979910221267040
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979910221267041
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979910221267042
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979910221267043
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979910221267044
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 7295979910221267045
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit

@@ -356,6 +356,17 @@
         "chance": 1,
         "hit_reaction": 0,
         "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 4,
+        "attr_id": 2000,
+        "value": 1,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
       }
     ]
   },
@@ -392,6 +403,17 @@
         "trigger_policy": 1,
         "attr_id": 310,
         "value": 1,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 4,
+        "attr_id": 2000,
+        "value": 3,
         "buff_id": 0,
         "chance": 1,
         "hit_reaction": 0,
@@ -458,7 +480,7 @@
       {
         "effect_type": 2,
         "effect_target": 2,
-        "trigger_policy": 2,
+        "trigger_policy": 4,
         "attr_id": 2000,
         "value": 1,
         "buff_id": 0,
@@ -516,7 +538,7 @@
       {
         "effect_type": 2,
         "effect_target": 2,
-        "trigger_policy": 2,
+        "trigger_policy": 4,
         "attr_id": 2000,
         "value": 1,
         "buff_id": 0,
@@ -759,6 +781,17 @@
         "chance": 1,
         "hit_reaction": 0,
         "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 2.5,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
       }
     ]
   },
@@ -795,6 +828,17 @@
         "trigger_policy": 1,
         "attr_id": 310,
         "value": 1,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 2.375,
         "buff_id": 0,
         "chance": 1,
         "hit_reaction": 0,
@@ -839,6 +883,17 @@
         "chance": 1,
         "hit_reaction": 0,
         "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 2.125,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
       }
     ]
   },
@@ -875,6 +930,17 @@
         "trigger_policy": 1,
         "attr_id": 310,
         "value": 1,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 3.3,
         "buff_id": 0,
         "chance": 1,
         "hit_reaction": 0,
@@ -919,6 +985,17 @@
         "chance": 1,
         "hit_reaction": 0,
         "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 1.85,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
       }
     ]
   },
@@ -959,12 +1036,63 @@
         "chance": 1,
         "hit_reaction": 0,
         "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 1.9,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
       }
     ]
   },
   {
     "id": 1050080,
     "name": "QingYi_Attack_Branch_02",
+    "desc": "",
+    "effects": [
+      {
+        "effect_type": 1,
+        "effect_target": 1,
+        "trigger_policy": 1,
+        "attr_id": 0,
+        "value": 1,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 10,
+        "interrupt_level": 5
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 1,
+        "attr_id": 110,
+        "value": 5,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 1,
+        "trigger_policy": 1,
+        "attr_id": 310,
+        "value": 1,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
+      }
+    ]
+  },
+  {
+    "id": 1050081,
+    "name": "QingYi_Attack_Branch_02_End",
     "desc": "",
     "effects": [
       {
@@ -1028,6 +1156,17 @@
         "chance": 1,
         "hit_reaction": 0,
         "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 5,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
       }
     ]
   },
@@ -1053,6 +1192,17 @@
         "trigger_policy": 1,
         "attr_id": 310,
         "value": 1,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 3.2,
         "buff_id": 0,
         "chance": 1,
         "hit_reaction": 0,
@@ -1140,6 +1290,17 @@
         "chance": 1,
         "hit_reaction": 20,
         "interrupt_level": 5
+      },
+      {
+        "effect_type": 2,
+        "effect_target": 2,
+        "trigger_policy": 5,
+        "attr_id": 2020,
+        "value": 1.67,
+        "buff_id": 0,
+        "chance": 1,
+        "hit_reaction": 0,
+        "interrupt_level": 0
       }
     ]
   },

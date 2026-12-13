@@ -22,7 +22,9 @@ namespace Game.GamePlay
             _playbackIdentity = playbackIdentity;
         }
 
-        public void OnHitDetect(HitData hitData)
+        public void OnHitDetect(HitData hitData) => OnHitDetect(hitData, _playbackIdentity?.Invoke() ?? 0);
+
+        internal void OnHitDetect(HitData hitData, long playbackId)
         {
             if (hitData.targetsCollilders == null || hitData.targetsCollilders.Length == 0) return;
             if (hitData.hitEffectId <= 0)
@@ -101,6 +103,7 @@ namespace Game.GamePlay
                 ctx.HitCollider = collider;
                 ctx.RawHitData = hitData;
                 ctx.HitEffectConfig = hitEffectConfig;
+                ctx.PlaybackId = playbackId;
                 ctx.ThreatSession = threatSession;
 
                 ctx.HitPoint = hitPoint;
@@ -124,7 +127,6 @@ namespace Game.GamePlay
                     MonoBehaviour runner = attacker != null && attacker.gameObject.activeInHierarchy
                         ? (MonoBehaviour)attacker
                         : null;
-                    long playbackId = _playbackIdentity?.Invoke() ?? 0;
                     MultiHitDriver.RunMultiHit(runner, pipeline, ctx, hitData.multiHitDuration, hitData.multiHitCount,
                         _playbackIdentity == null ? null : () => playbackId != 0 && _playbackIdentity() == playbackId);
                 }

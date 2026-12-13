@@ -19,6 +19,42 @@ namespace GameClient.Tests.Editor
             Assert.That(advanced, Is.EqualTo(gameplayScale * 0.25f).Within(0.005f));
             Assert.AreEqual(advanced, leaf.Time);
         }
+        [TestCase(30, 0.5f)]
+        [TestCase(60, 1f)]
+        [TestCase(120, 0.1f)]
+        [TestCase(120, 0f)]
+        public void EntityClockAndStatusUseTheSameGameplayStep(int fps, float scale)
+        {
+            _manager = new TimeManager { GameplayTimeScale = scale, RoleTimeScale = 0.5f };
+            var go = new UnityEngine.GameObject("EntityStep");
+            try
+            {
+                var entity = go.AddComponent<RoleEntity>();
+                if (entity.Clock == null)
+                    typeof(CharacterEntity).GetProperty(nameof(CharacterEntity.Clock)).SetValue(entity, new TimeClock(go.name));
+                _manager.RegisterRoleClock(entity.Clock);
+                entity.Clock.LocalScale = 0.5f;
+                var status = new StatusModule();
+                status.Init(entity, null);
+                status.Attributes.Register(new AttributeInstance(AttributeId.Energy, 0, 0, 120, 1));
+                typeof(CharacterEntity).GetProperty(nameof(CharacterEntity.StatusModule)).SetValue(entity, status);
+                float expected = 0;
+                _manager.OnGameplayLogicTick += dt =>
+                {
+                    expected += dt * 0.25f;
+                    entity.OnLogicTick(dt);
+                };
+                for (int i = 0; i < fps; ++i) _manager.TickFrame(1f / fps);
+                _manager.TickFrame(0.3f);
+                Assert.That(entity.Clock.Time, Is.EqualTo(expected).Within(0.00001f));
+                Assert.That(status.Attributes.GetCurrent(AttributeId.Energy), Is.EqualTo(expected).Within(0.00001f));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
         [Test]
         public void RealTimeOriginIncludesAllAncestorsAndRejectsUnrelatedOrigin()
         {

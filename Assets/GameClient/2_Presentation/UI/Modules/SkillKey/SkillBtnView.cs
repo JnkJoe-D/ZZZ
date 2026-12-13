@@ -34,6 +34,7 @@ namespace Game.UI
 
         // ── 数据模型引用 (MVC - Model) ──────────────────────
         public SkillKeyModel Model { get; private set; }
+        private TMP_Text _quickAidPrompt;
 
         private void BindUIComponents()
         {
@@ -58,6 +59,21 @@ namespace Game.UI
         {
             base.OnInit();
             BindUIComponents();
+            if (SwitchKeyTMP == null) return;
+            var prompt = new GameObject("QuickAidPrompt", typeof(RectTransform));
+            var rect = (RectTransform)prompt.transform;
+            rect.SetParent(transform.Find("View/Bg/Switch"), false);
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
+            rect.pivot = new Vector2(.5f, 0f);
+            rect.anchoredPosition = new Vector2(0f, 8f);
+            rect.sizeDelta = new Vector2(180f, 32f);
+            _quickAidPrompt = prompt.AddComponent<TextMeshProUGUI>();
+            _quickAidPrompt.font = SwitchKeyTMP.font;
+            _quickAidPrompt.fontSize = 20f;
+            _quickAidPrompt.alignment = TextAlignmentOptions.Center;
+            _quickAidPrompt.raycastTarget = false;
+            _quickAidPrompt.text = "快速支援";
+            prompt.SetActive(false);
         }
 
         /// <summary>
@@ -93,6 +109,8 @@ namespace Game.UI
             if (SpecialKeyTMP != null) SpecialKeyTMP.text = Model.EvadeKeyText;
             if (SpeecialKeyTMP != null) SpeecialKeyTMP.text = Model.SpecialKeyText;
             if (SwitchKeyTMP != null) SwitchKeyTMP.text = Model.SwitchKeyText;
+            if (_quickAidPrompt != null && _quickAidPrompt.gameObject.activeSelf != Model.QuickAidAvailable)
+                _quickAidPrompt.gameObject.SetActive(Model.QuickAidAvailable);
             if (UltraKeyTMP != null) UltraKeyTMP.text = Model.QteKeyText;
 
             if (NormalBg != null && Model.NormalKeyIcon != null) NormalBg.sprite = Model.NormalKeyIcon;

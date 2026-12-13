@@ -212,6 +212,7 @@ namespace Game.App
             SceneManager.Instance?.Shutdown();
             AudioManager.Instance?.Shutdown();
             FSMManager.Instance?.Shutdown();
+            SpawnObjectManager.EndSession();
             GlobalPoolManager.DisposeAll();
             ResourceManager.Instance?.Shutdown();
             if (_current == this) _current = null;

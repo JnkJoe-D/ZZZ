@@ -24,6 +24,14 @@ namespace cfg.ZZZ
         /// 仅首次命中触发
         /// </summary>
         FirstHitOnly = 2,
+        /// <summary>
+        /// 同一动作实例的攻击者属性收益仅结算一次
+        /// </summary>
+        OncePerAction = 4,
+        /// <summary>
+        /// 同一攻击段的攻击者属性收益跨目标仅结算一次
+        /// </summary>
+        OncePerStrike = 5,
     }
 
 } 

@@ -58,9 +58,8 @@ namespace GameClient.Tests.Editor
             var db = ATEditorWorkspaceDatabase.Instance;
             Assert.IsNotNull(db);
 
-            // 验证分类已固定为 Role, Monster, Common
+            // 既有分类仍存在，也允许工作台添加分类。
             var cats = db.GetCategories();
-            Assert.AreEqual(3, cats.Count);
             Assert.Contains("Role", cats);
             Assert.Contains("Monster", cats);
             Assert.Contains("Common", cats);
@@ -108,18 +107,18 @@ namespace GameClient.Tests.Editor
             // 1. 验证全局目录前缀默认值
             Assert.AreEqual("Assets/Content/Unity/Serializations/JSON/ActionTimelines", db.JsonRootDirectory);
             Assert.AreEqual("Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines", db.SoRootDirectory);
-            Assert.AreEqual("Assets/Editor/Settings/Workspace/SharedWorkspaces.json", db.SharedWorkspaceJsonPath);
 
-            // 2. 验证实际合成目录：前缀 + FolderName
+            // 2. 验证正式 SO 覆盖已有目录，JSON 仍使用默认目录。
             var ellen = db.GetWorkspaceById("Role_Ellen");
             Assert.IsNotNull(ellen);
             Assert.AreEqual("Role/Ellen", ellen.FolderName);
 
             string expectedJson = "Assets/Content/Unity/Serializations/JSON/ActionTimelines/Role/Ellen";
-            string expectedSo = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines/Role/Ellen";
+            string expectedSo = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/Ellen/Timelines";
 
             Assert.AreEqual(expectedJson, db.GetWorkspaceJsonDirectory(ellen));
             Assert.AreEqual(expectedSo, db.GetWorkspaceAssetDirectory(ellen));
+            Assert.AreEqual(ellen.Id, db.GetWorkspaceByAssetPath(expectedSo + "/子目录/Example.asset")?.Id);
 
             // 3. 验证 ATEditorState 状态机已与 WorkspaceDatabase 统一绑定，消灭孤立硬编码
             var state = new ATEditorState();

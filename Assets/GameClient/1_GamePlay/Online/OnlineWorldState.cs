@@ -143,6 +143,9 @@ namespace Game.GamePlay.Online
         public float MaxHp { get; }
         public ulong Revision { get; private set; }
         public OnlineCombatHit? LastHit { get; private set; }
+        // 以入场快照为下界，乱序到达的伤害可独立通知，但不能回滚生命值。
+        private ulong _delivered;
+        private readonly HashSet<ulong> _outOfOrder = new();
 
         public OnlineCombatTarget(long entityId, float x, float y, float z, float radius, float halfHeight,
             float hp, float maxHp, ulong revision)
@@ -155,15 +158,23 @@ namespace Game.GamePlay.Online
             HalfHeight = halfHeight;
             Hp = hp;
             MaxHp = maxHp;
-            Revision = revision;
+            _delivered = Revision = revision;
         }
 
-        public void Apply(OnlineCombatHit hit)
+        public bool Apply(OnlineCombatHit hit)
         {
-            if (hit.Target != EntityId || hit.Revision <= Revision || hit.RemainingHp > Hp) return;
-            Hp = hit.RemainingHp;
-            Revision = hit.Revision;
-            LastHit = hit;
+            if (hit.Target != EntityId || hit.Revision <= _delivered) return false;
+            if (hit.Revision > Revision)
+            {
+                if (hit.RemainingHp > Hp) return false;
+                Hp = hit.RemainingHp;
+                Revision = hit.Revision;
+                LastHit = hit;
+            }
+            if (hit.Revision != _delivered + 1) return _outOfOrder.Add(hit.Revision);
+            ++_delivered;
+            while (_outOfOrder.Remove(_delivered + 1)) ++_delivered;
+            return true;
         }
     }
 

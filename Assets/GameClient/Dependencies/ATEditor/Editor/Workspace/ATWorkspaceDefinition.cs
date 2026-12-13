@@ -17,6 +17,10 @@ namespace ATEditor.Editor
         public string DisplayName;         // UI 显示名称，如 "艾莲 (Ellen)"
         public string FolderName;          // 相对子目录名，如 "Role/Ellen", "Monster/TyrfingInfested"
         
+        public string SoDirectory;
+        public string JsonDirectory;
+        public bool SaveSoOnly;
+
         [Header("预览设置")]
         public GameObject PreviewPrefab;   // 绑定的角色预制体（唯一模型源）
         public Vector3 SpawnPosition = Vector3.zero;      // 生成原点坐标
@@ -72,6 +76,9 @@ namespace ATEditor.Editor
                 Category = this.Category,
                 DisplayName = this.DisplayName,
                 FolderName = this.FolderName,
+                SoDirectory = SoDirectory,
+                JsonDirectory = JsonDirectory,
+                SaveSoOnly = SaveSoOnly,
                 PreviewPrefab = this.PreviewPrefab,
                 SpawnPosition = this.SpawnPosition,
                 SpawnRotationEuler = this.SpawnRotationEuler

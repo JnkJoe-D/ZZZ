@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-using Game.Editor.Workspace;
 
 namespace ATEditor.Editor
 {
@@ -38,6 +37,13 @@ namespace ATEditor.Editor
             window.Show();
         }
 
+        public static void OpenForWorkspace(string id)
+        {
+            OpenWindow();
+            var window = GetWindow<ATWorkspaceManagerWindow>();
+            window.SelectWorkspace(window.database.GetWorkspaceById(id));
+        }
+
         public static void OpenForNewWorkspace()
         {
             var window = GetWindow<ATWorkspaceManagerWindow>("工作区管理器");
@@ -49,11 +55,14 @@ namespace ATEditor.Editor
         private void OnEnable()
         {
             database = ATEditorWorkspaceDatabase.Instance;
+            ATEditorWorkspaceDatabase.WorkspacesChanged += Repaint;
             if (database != null && database.Workspaces.Count > 0 && selectedWorkspace == null)
             {
                 SelectWorkspace(database.Workspaces[0]);
             }
         }
+
+        private void OnDisable() => ATEditorWorkspaceDatabase.WorkspacesChanged -= Repaint;
 
         private void SelectWorkspace(ATWorkspaceDefinition ws)
         {
@@ -229,9 +238,10 @@ namespace ATEditor.Editor
             editingBuffer.DisplayName = EditorGUILayout.TextField("显示名称 (DisplayName)", editingBuffer.DisplayName);
 
             // 文件夹
-            editingBuffer.FolderName = EditorGUILayout.TextField("物理子目录 (FolderName)", editingBuffer.FolderName);
+            editingBuffer.FolderName = EditorGUILayout.TextField("公共目录分组 (FolderName)", editingBuffer.FolderName);
 
             EditorGUILayout.Space(8);
+            DrawTimelineDirectories(editingBuffer);
             EditorGUILayout.LabelField("预览设置", EditorStyles.boldLabel);
 
             // 预览预制体（支持直接替换新模型）
@@ -248,6 +258,12 @@ namespace ATEditor.Editor
             if (GUILayout.Button("保存修改", GUILayout.Height(28), GUILayout.Width(100)))
             {
                 SaveWorkspaceChanges();
+            }
+
+            if (GUILayout.Button("创建已配置目录", GUILayout.Height(28)))
+            {
+                var selected = database.GetWorkspaceById(selectedWorkspace.Id);
+                if (selected != null) EnsureWorkspaceDirectories(selected);
             }
 
             GUILayout.Space(10);
@@ -281,9 +297,10 @@ namespace ATEditor.Editor
 
             newBuffer.Id = EditorGUILayout.TextField("唯一标识 (ID)", newBuffer.Id);
             newBuffer.DisplayName = EditorGUILayout.TextField("显示名称 (DisplayName)", newBuffer.DisplayName);
-            newBuffer.FolderName = EditorGUILayout.TextField("物理子目录 (FolderName)", newBuffer.FolderName);
+            newBuffer.FolderName = EditorGUILayout.TextField("公共目录分组 (FolderName)", newBuffer.FolderName);
 
             EditorGUILayout.Space(8);
+            DrawTimelineDirectories(newBuffer);
             EditorGUILayout.LabelField("预览设置", EditorStyles.boldLabel);
 
             newBuffer.PreviewPrefab = (GameObject)EditorGUILayout.ObjectField("绑定预览 Prefab", newBuffer.PreviewPrefab, typeof(GameObject), false);
@@ -315,9 +332,9 @@ namespace ATEditor.Editor
         {
             EditorGUILayout.LabelField("工作区设置", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "• 配置全局工作区目录前缀与公共数据源。实际角色目录 = 前缀 + 角色的物理子目录 (FolderName)。\n" +
+                "• 配置全局工作区目录前缀与公共数据源。实际角色目录 = 前缀 + 角色的公共目录分组 (FolderName)。\n" +
                 "• 修改前缀后，所有角色的实际时间轴读写路径将自动基于新前缀推导，灵活支持不同项目布局。\n" +
-                "• 公共工作区配置文件 (SharedWorkspaces.json) 用于跨工具共享角色定义并双向感知增删。",
+                "• 工作区身份由项目公共目录提供，路径覆盖和预览设置仅用于 ATEditor。",
                 MessageType.Info);
             EditorGUILayout.Space(6);
 
@@ -396,59 +413,12 @@ namespace ATEditor.Editor
 
             EditorGUILayout.Space(10);
 
-            // 2. 公共配置数据源
-            EditorGUILayout.LabelField("公共工作区数据源配置", EditorStyles.boldLabel);
-            EditorGUILayout.BeginHorizontal();
-            string newSharedPath = EditorGUILayout.TextField("公共配置路径", database.SharedWorkspaceJsonPath);
-            if (newSharedPath != database.SharedWorkspaceJsonPath)
-            {
-                database.SharedWorkspaceJsonPath = newSharedPath;
-            }
-            if (GUILayout.Button("选择...", GUILayout.Width(60)))
-            {
-                string defaultDir = Path.GetDirectoryName(database.SharedWorkspaceJsonPath);
-                string selected = EditorUtility.OpenFilePanel("选择公共工作区配置文件 (SharedWorkspaces.json)", defaultDir, "json");
-                if (!string.IsNullOrEmpty(selected))
-                {
-                    database.SharedWorkspaceJsonPath = MakeProjectRelativePath(selected);
-                }
-            }
-            EditorGUILayout.EndHorizontal();
-
-            // 文件状态检测
-            string fullJsonPath = SharedWorkspaceFileIO.GetFullPath(database.SharedWorkspaceJsonPath);
-            bool fileExists = File.Exists(fullJsonPath);
-            EditorGUILayout.BeginHorizontal("box");
-            if (fileExists)
-            {
-                EditorGUILayout.LabelField($"✓ 配置文件有效 (当前已加载 {database.Workspaces.Count} 个角色工作区)", EditorStyles.miniBoldLabel);
-            }
-            else
-            {
-                EditorGUILayout.LabelField($"⚠ 文件不存在 (保存时将自动创建并初始化)", EditorStyles.miniLabel);
-            }
-            EditorGUILayout.EndHorizontal();
-
-            // 重新同步按钮行
-            EditorGUILayout.BeginHorizontal();
-            if (GUILayout.Button("从公共文件重新加载", GUILayout.Height(24)))
-            {
-                database.SyncFromSharedJson(true);
-                statusMessage = "已从公共配置文件刷新工作区列表！";
-                statusMessageType = MessageType.Info;
-            }
-            if (GUILayout.Button("强制写回公共文件", GUILayout.Height(24)))
-            {
-                database.SaveToSharedJson();
-                statusMessage = "已将当前工作区配置强制写回公共文件！";
-                statusMessageType = MessageType.Info;
-            }
-            EditorGUILayout.EndHorizontal();
+            if (GUILayout.Button("刷新公共工作区列表", GUILayout.Height(24)))
+                database.RefreshCatalog();
 
             EditorGUILayout.Space(10);
-
             // 3. 系统角色分类
-            EditorGUILayout.LabelField("系统角色分类规范 (固定)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("公共工作区分类", EditorStyles.boldLabel);
             var categories = database.GetCategories();
             for (int i = 0; i < categories.Count; i++)
             {
@@ -512,8 +482,8 @@ namespace ATEditor.Editor
             {
                 string soDir = database.GetWorkspaceAssetDirectory(ws);
                 string jsonDir = database.GetWorkspaceJsonDirectory(ws);
-                if (!Directory.Exists(soDir)) { Directory.CreateDirectory(soDir); created++; }
-                if (!Directory.Exists(jsonDir)) { Directory.CreateDirectory(jsonDir); created++; }
+                if (!Directory.Exists(soDir)) { TimelineAssetPaths.EnsureAssetFolder(soDir); created++; }
+                if (!ws.SaveSoOnly && !Directory.Exists(jsonDir)) { TimelineAssetPaths.EnsureAssetFolder(jsonDir); created++; }
             }
             if (created > 0)
             {
@@ -527,118 +497,50 @@ namespace ATEditor.Editor
             statusMessageType = MessageType.Info;
         }
 
+        private void DrawTimelineDirectories(ATWorkspaceDefinition workspace)
+        {
+            EditorGUILayout.LabelField("时间轴目录", EditorStyles.boldLabel);
+            workspace.SoDirectory = DrawDirectoryOverride("SO 目录覆盖", workspace.SoDirectory,
+                database.GetWorkspaceAssetDirectory(workspace));
+            workspace.JsonDirectory = DrawDirectoryOverride("JSON 目录覆盖", workspace.JsonDirectory,
+                database.GetWorkspaceJsonDirectory(workspace));
+            workspace.SaveSoOnly = EditorGUILayout.Toggle("常规保存仅写 SO", workspace.SaveSoOnly);
+        }
+
+        private static string DrawDirectoryOverride(string label, string value, string effectivePath)
+        {
+            EditorGUILayout.BeginHorizontal();
+            value = EditorGUILayout.TextField(label, value ?? string.Empty);
+            if (GUILayout.Button("选择…", GUILayout.Width(64)))
+            {
+                string start = Directory.Exists(effectivePath) ? Path.GetFullPath(effectivePath) : Application.dataPath;
+                string chosen = EditorUtility.OpenFolderPanel(label, start, "");
+                if (TimelineAssetPaths.TryProjectPath(chosen, out var path)) value = path;
+                else if (!string.IsNullOrEmpty(chosen)) EditorUtility.DisplayDialog("路径无效", "请选择项目 Assets 下的文件夹。", "确定");
+            }
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.LabelField("实际目录", string.IsNullOrWhiteSpace(value) ? effectivePath : value, EditorStyles.miniLabel);
+            return value;
+        }
+
         private void SaveWorkspaceChanges()
         {
             if (selectedWorkspace == null || editingBuffer == null) return;
-
-            string oldFolder = selectedWorkspace.FolderName?.Trim('/');
-            string newFolder = editingBuffer.FolderName?.Trim('/');
-
-            // 1. 检查物理子目录是否发生变更
-            if (!string.Equals(oldFolder, newFolder, StringComparison.OrdinalIgnoreCase))
-            {
-                string soRoot = database.SoRootDirectory;
-                string jsonRoot = database.JsonRootDirectory;
-
-                string oldSoDir = Path.Combine(soRoot, oldFolder).Replace("\\", "/");
-                string oldJsonDir = Path.Combine(jsonRoot, oldFolder).Replace("\\", "/");
-
-                bool oldSoExists = Directory.Exists(oldSoDir);
-                bool oldJsonExists = Directory.Exists(oldJsonDir);
-
-                if (oldSoExists || oldJsonExists)
-                {
-                    int choice = EditorUtility.DisplayDialogComplex(
-                        "物理子目录变更",
-                        $"检测到工作区物理子目录从:\n'{oldFolder}'\n变更为:\n'{newFolder}'\n\n是否同步重命名实际文件夹并将已有的动作资产移动到新目录？",
-                        "同步重命名",
-                        "仅更新配置",
-                        "取消");
-
-                    if (choice == 2) // 取消
-                    {
-                        return;
-                    }
-
-                    if (choice == 0) // 同步重命名
-                    {
-                        string newSoDir = Path.Combine(soRoot, newFolder).Replace("\\", "/");
-                        string newJsonDir = Path.Combine(jsonRoot, newFolder).Replace("\\", "/");
-
-                        RenameDirectoryWithMeta(oldSoDir, newSoDir);
-                        RenameDirectoryWithMeta(oldJsonDir, newJsonDir);
-
-                        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-                    }
-                    else if (choice == 1) // 仅更新配置
-                    {
-                        EnsureWorkspaceDirectories(editingBuffer);
-                    }
-                }
-                else
-                {
-                    EnsureWorkspaceDirectories(editingBuffer);
-                }
-            }
-
-            if (database.UpdateWorkspace(editingBuffer, out string error))
-            {
-                statusMessage = $"工作区 '{editingBuffer.DisplayName}' 修改已保存！";
-                statusMessageType = MessageType.Info;
-
-                selectedWorkspace = database.GetWorkspaceById(editingBuffer.Id);
-                editingBuffer = selectedWorkspace != null ? selectedWorkspace.Clone() : null;
-
-                // 如果当前编辑器打开且正在使用此工作区，立即触发热替换更新
-                if (HasOpenInstances<ATEditorWindow>())
-                {
-                    var window = GetWindow<ATEditorWindow>();
-                    if (window != null && window.State != null && window.State.ActiveWorkspaceId == editingBuffer.Id)
-                    {
-                        window.EnsureWorkspacePreviewTarget(forceRecreate: true);
-                        window.InitPreview();
-                        window.Repaint();
-                        SceneView.RepaintAll();
-                    }
-                }
-            }
-            else
+            if (!database.UpdateWorkspace(editingBuffer, selectedWorkspace, out string error))
             {
                 statusMessage = $"保存失败: {error}";
                 statusMessageType = MessageType.Error;
-            }
-        }
-
-        private void RenameDirectoryWithMeta(string oldDir, string newDir)
-        {
-            if (!Directory.Exists(oldDir)) return;
-
-            string parentDir = Path.GetDirectoryName(newDir);
-            if (!Directory.Exists(parentDir))
-            {
-                Directory.CreateDirectory(parentDir);
+                return;
             }
 
-            // 优先使用 AssetDatabase.MoveAsset 保持 Unity 内部关联
-            string moveResult = AssetDatabase.MoveAsset(oldDir, newDir);
-            if (!string.IsNullOrEmpty(moveResult))
-            {
-                // 如果 MoveAsset 失败，回退到文件系统重命名并迁移 .meta
-                try
-                {
-                    Directory.Move(oldDir, newDir);
-                    string oldMeta = oldDir + ".meta";
-                    string newMeta = newDir + ".meta";
-                    if (File.Exists(oldMeta))
-                    {
-                        File.Move(oldMeta, newMeta);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogWarning($"[WorkspaceManager] 重命名文件夹失败: {ex.Message}");
-                }
-            }
+            string id = editingBuffer.Id;
+            SelectWorkspace(database.GetWorkspaceById(id));
+            statusMessage = "工作区已保存。";
+            statusMessageType = MessageType.Info;
+            if (!HasOpenInstances<ATEditorWindow>()) return;
+            var window = GetWindow<ATEditorWindow>();
+            if (window.State.ActiveWorkspaceId == id)
+                window.RefreshWorkspacePreview();
         }
 
         private void CreateNewWorkspace()
@@ -682,7 +584,7 @@ namespace ATEditor.Editor
             if (!confirm) return;
 
             string id = selectedWorkspace.Id;
-            if (database.RemoveWorkspace(id))
+            if (database.RemoveWorkspace(id, out string error))
             {
                 statusMessage = $"工作区 '{id}' 已注销。";
                 statusMessageType = MessageType.Info;
@@ -706,7 +608,8 @@ namespace ATEditor.Editor
                         string fallbackId = database.Workspaces.Count > 0 ? database.Workspaces[0].Id : null;
                         if (!string.IsNullOrEmpty(fallbackId))
                         {
-                            window.SwitchWorkspace(fallbackId, false);
+                            window.State.ActiveWorkspaceId = fallbackId;
+                            window.RefreshWorkspacePreview();
                         }
                         else
                         {
@@ -714,6 +617,11 @@ namespace ATEditor.Editor
                         }
                     }
                 }
+            }
+            else if (!string.IsNullOrEmpty(error))
+            {
+                statusMessage = error;
+                statusMessageType = MessageType.Error;
             }
         }
 
@@ -724,8 +632,8 @@ namespace ATEditor.Editor
                 string soDir = database.GetWorkspaceAssetDirectory(ws);
                 string jsonDir = database.GetWorkspaceJsonDirectory(ws);
 
-                if (!Directory.Exists(soDir)) Directory.CreateDirectory(soDir);
-                if (!Directory.Exists(jsonDir)) Directory.CreateDirectory(jsonDir);
+                TimelineAssetPaths.EnsureAssetFolder(soDir);
+                if (!ws.SaveSoOnly) TimelineAssetPaths.EnsureAssetFolder(jsonDir);
 
                 AssetDatabase.Refresh();
             }

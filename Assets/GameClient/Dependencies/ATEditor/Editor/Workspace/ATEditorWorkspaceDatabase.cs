@@ -1,15 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using Game.Editor.Workspace;
 
 namespace ATEditor.Editor
 {
+    public interface IATWorkspaceCatalog
+    {
+        event Action Changed;
+        SharedWorkspaceData Read();
+        void SaveIdentity(SharedWorkspaceDefinition workspace, string id, bool creating);
+    }
+
     /// <summary>
     /// ATEditor 工作区中央数据库 (ScriptableObject)
-    /// 承载 ATEditor 专属扩展数据（PreviewPrefab、场景站位），并与公共 SharedWorkspaces.json 双向联动。
+    /// 承载 ATEditor 专属扩展数据（PreviewPrefab、场景站位），项目可通过目录提供者共享工作区身份。
     /// 分类固定为：Role, Monster, Common
     /// 命名示例：Role_Ellen, Monster_TyrfingInfested, Common_Shared
     /// </summary>
@@ -37,9 +45,6 @@ namespace ATEditor.Editor
 
         [SerializeField]
         private string soRootDirectory = "Assets/Content/Unity/Serializations/ScriptableObjects/ActionTimelines";
-
-        [SerializeField]
-        private string sharedWorkspaceJsonPath = "Assets/Editor/Settings/Workspace/SharedWorkspaces.json";
 
         public string JsonRootDirectory
         {
@@ -73,45 +78,55 @@ namespace ATEditor.Editor
             }
         }
 
-        public string SharedWorkspaceJsonPath
-        {
-            get => string.IsNullOrEmpty(sharedWorkspaceJsonPath) ? "Assets/Editor/Settings/Workspace/SharedWorkspaces.json" : sharedWorkspaceJsonPath;
-            set
-            {
-                string normalized = value?.Trim().Replace('\\', '/');
-                if (string.IsNullOrEmpty(normalized)) normalized = "Assets/Editor/Settings/Workspace/SharedWorkspaces.json";
-                if (sharedWorkspaceJsonPath != normalized)
-                {
-                    sharedWorkspaceJsonPath = normalized;
-                    SharedWorkspaceFileIO.CustomRelativePath = normalized;
-                    EditorUtility.SetDirty(this);
-                    AssetDatabase.SaveAssets();
-                }
-            }
-        }
+        public string GetWorkspaceJsonDirectory(ATWorkspaceDefinition ws) =>
+            TimelineAssetPaths.DirectoryFor(JsonRootDirectory, WorkspaceFolder(ws), ws?.JsonDirectory);
 
-        /// <summary>
-        /// 根据角色物理子目录推导实际 JSON 完整目录：前缀 + FolderName
-        /// </summary>
-        public string GetWorkspaceJsonDirectory(ATWorkspaceDefinition ws)
-        {
-            if (ws == null || string.IsNullOrEmpty(ws.FolderName)) return JsonRootDirectory;
-            string subFolder = ws.FolderName.Trim().Replace('\\', '/').Trim('/');
-            return $"{JsonRootDirectory}/{subFolder}";
-        }
+        public string GetWorkspaceAssetDirectory(ATWorkspaceDefinition ws) =>
+            TimelineAssetPaths.DirectoryFor(SoRootDirectory, WorkspaceFolder(ws), ws?.SoDirectory);
 
-        /// <summary>
-        /// 根据角色物理子目录推导实际 SO 完整目录：前缀 + FolderName
-        /// </summary>
-        public string GetWorkspaceAssetDirectory(ATWorkspaceDefinition ws)
-        {
-            if (ws == null || string.IsNullOrEmpty(ws.FolderName)) return SoRootDirectory;
-            string subFolder = ws.FolderName.Trim().Replace('\\', '/').Trim('/');
-            return $"{SoRootDirectory}/{subFolder}";
-        }
+        private static string WorkspaceFolder(ATWorkspaceDefinition workspace) =>
+            string.IsNullOrWhiteSpace(workspace?.FolderName) ? workspace?.Id : workspace.FolderName;
 
         private static ATEditorWorkspaceDatabase _instance;
-        private static bool _isSyncing = false;
+        private static IATWorkspaceCatalog _catalog;
+        private SharedWorkspaceData _shared;
+        private List<ATWorkspaceDefinition> _sharedView;
+        public static event Action WorkspacesChanged;
+
+        public static void UseCatalog(IATWorkspaceCatalog catalog)
+        {
+            if (_catalog != null) _catalog.Changed -= RefreshOpenDatabase;
+            _catalog = catalog;
+            if (_catalog != null) _catalog.Changed += RefreshOpenDatabase;
+            RefreshOpenDatabase();
+        }
+
+        private static void RefreshOpenDatabase()
+        {
+            if (_instance != null) _instance.RefreshCatalog();
+        }
+
+        public void RefreshCatalog()
+        {
+            try
+            {
+                _shared = _catalog?.Read();
+                _sharedView = _shared?.Workspaces.Select(identity =>
+                {
+                    var local = FindLocal(identity.Id)?.Clone() ?? new ATWorkspaceDefinition();
+                    local.ApplySharedDefinition(identity);
+                    return local;
+                }).ToList();
+            }
+            catch (Exception error)
+            {
+                Debug.LogError($"读取公共工作区失败：{error.Message}");
+            }
+            WorkspacesChanged?.Invoke();
+        }
+
+        private ATWorkspaceDefinition FindLocal(string id) =>
+            workspaces.Find(ws => string.Equals(ws.Id, id, StringComparison.OrdinalIgnoreCase));
 
         public static ATEditorWorkspaceDatabase Instance
         {
@@ -120,37 +135,14 @@ namespace ATEditor.Editor
                 if (_instance == null)
                 {
                     _instance = GetOrCreateDatabase();
+                    _instance.RefreshCatalog();
                 }
                 return _instance;
             }
         }
 
-        public IReadOnlyList<string> Categories
-        {
-            get
-            {
-                EnsureDefaultCategories();
-                return categories;
-            }
-        }
-
-        public IReadOnlyList<ATWorkspaceDefinition> Workspaces => workspaces;
-
-        [InitializeOnLoadMethod]
-        private static void InitWatcher()
-        {
-            SharedWorkspaceWatcher.OnWorkspacesFileChanged -= OnSharedFileChanged;
-            SharedWorkspaceWatcher.OnWorkspacesFileChanged += OnSharedFileChanged;
-        }
-
-        private static void OnSharedFileChanged()
-        {
-            if (_isSyncing) return;
-            if (_instance != null)
-            {
-                _instance.SyncFromSharedJson(true);
-            }
-        }
+        public IReadOnlyList<string> Categories => _shared?.Categories ?? categories;
+        public IReadOnlyList<ATWorkspaceDefinition> Workspaces => _sharedView ?? workspaces;
 
         public static ATEditorWorkspaceDatabase GetOrCreateDatabase()
         {
@@ -170,144 +162,8 @@ namespace ATEditor.Editor
                 AssetDatabase.SaveAssets();
             }
 
-            // 同步公共 JSON 数据
             db.EnsureDefaultCategories();
-            db.SyncFromSharedJson(false);
             return db;
-        }
-
-        /// <summary>
-        /// 从公共 SharedWorkspaces.json 同步角色定义，并保留本地已配置的 PreviewPrefab 等扩展参数
-        /// </summary>
-        public void SyncFromSharedJson(bool saveAsset = true)
-        {
-            if (_isSyncing) return;
-            _isSyncing = true;
-
-            try
-            {
-                SharedWorkspaceFileIO.CustomRelativePath = SharedWorkspaceJsonPath;
-                var sharedData = SharedWorkspaceFileIO.Load(SharedWorkspaceJsonPath);
-                if (sharedData == null || sharedData.Workspaces == null)
-                {
-                    return;
-                }
-
-                if (workspaces == null) workspaces = new List<ATWorkspaceDefinition>();
-
-                // 暂存现有扩展数据（以 Id 索引）
-                var existingMap = new Dictionary<string, ATWorkspaceDefinition>(StringComparer.OrdinalIgnoreCase);
-                foreach (var ws in workspaces)
-                {
-                    if (!string.IsNullOrEmpty(ws.Id))
-                    {
-                        existingMap[ws.Id] = ws;
-                    }
-                }
-
-                var updatedList = new List<ATWorkspaceDefinition>();
-                bool isDirty = false;
-
-                foreach (var sharedDef in sharedData.Workspaces)
-                {
-                    // 查找是否有匹配的现有定义
-                    ATWorkspaceDefinition matched = null;
-                    if (existingMap.TryGetValue(sharedDef.Id, out var direct))
-                    {
-                        matched = direct;
-                    }
-
-                    if (matched != null)
-                    {
-                        // 保留已配置的 Prefab 与 Transform，更新公共元数据
-                        matched.Id = sharedDef.Id;
-                        matched.Category = sharedDef.Category;
-                        matched.DisplayName = sharedDef.DisplayName;
-                        matched.FolderName = sharedDef.FolderName;
-                        updatedList.Add(matched);
-                    }
-                    else
-                    {
-                        // 尝试自动查找匹配的 Prefab
-                        GameObject defaultPrefab = TryFindDefaultPrefab(sharedDef.Id, sharedDef.FolderName);
-                        var newWs = new ATWorkspaceDefinition(sharedDef, defaultPrefab);
-                        updatedList.Add(newWs);
-                        isDirty = true;
-                    }
-                }
-
-                workspaces = updatedList;
-                EnsureDefaultCategories();
-
-                if (isDirty && saveAsset)
-                {
-                    EditorUtility.SetDirty(this);
-                    AssetDatabase.SaveAssets();
-                }
-            }
-            finally
-            {
-                _isSyncing = false;
-            }
-        }
-
-        private GameObject TryFindDefaultPrefab(string id, string folderName)
-        {
-            string charName = Path.GetFileName(folderName?.Trim('/'));
-            if (string.IsNullOrEmpty(charName)) return null;
-
-            string[] candidatePaths = new[]
-            {
-                $"Assets/Content/Unity/Prefab/Role/{charName}/Avatar_Female_Size02_{charName}.prefab",
-                $"Assets/Content/Unity/Prefab/Role/{charName}/{charName}.prefab",
-                $"Assets/Content/Unity/Prefab/Role/{charName}/Unagi.prefab",
-                $"Assets/Content/Unity/Prefab/Role/Anbi/Anbi.prefab",
-                $"Assets/Content/Unity/Prefab/Monster/Monster_{charName}.prefab",
-                $"Assets/Content/Unity/Prefab/Monster/{charName}.prefab"
-            };
-
-            foreach (var p in candidatePaths)
-            {
-                var go = AssetDatabase.LoadAssetAtPath<GameObject>(p);
-                if (go != null) return go;
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// 将当前工作区基础数据写回公共 SharedWorkspaces.json
-        /// </summary>
-        public bool SaveToSharedJson()
-        {
-            if (_isSyncing) return false;
-            _isSyncing = true;
-
-            try
-            {
-                var sharedData = new SharedWorkspaceData();
-                sharedData.Categories = new List<string>(FixedCategories);
-
-                int order = 10;
-                foreach (var ws in workspaces)
-                {
-                    var sharedDef = ws.ToSharedDefinition();
-                    sharedDef.Order = order;
-                    sharedData.Workspaces.Add(sharedDef);
-                    order += 10;
-                }
-
-                SharedWorkspaceFileIO.CustomRelativePath = SharedWorkspaceJsonPath;
-                bool success = SharedWorkspaceFileIO.Save(sharedData, SharedWorkspaceJsonPath);
-                if (success)
-                {
-                    SharedWorkspaceWatcher.NotifyChanged();
-                }
-                return success;
-            }
-            finally
-            {
-                _isSyncing = false;
-            }
         }
 
         /// <summary>
@@ -315,85 +171,12 @@ namespace ATEditor.Editor
         /// </summary>
         public ATWorkspaceDefinition GetWorkspaceById(string id)
         {
-            if (string.IsNullOrEmpty(id) || workspaces == null) return null;
-            return workspaces.Find(w => string.Equals(w.Id, id, StringComparison.OrdinalIgnoreCase));
+            return string.IsNullOrEmpty(id) ? null : Workspaces.FirstOrDefault(w =>
+                string.Equals(w.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>
-        /// 根据动作资产路径自动推导所属的角色工作区
-        /// 兼容 Role/{Char} 与历史 Player/{Char} 物理路径
-        /// </summary>
-        public ATWorkspaceDefinition GetWorkspaceByAssetPath(string assetPath)
-        {
-            if (string.IsNullOrEmpty(assetPath) || workspaces == null) return null;
-            string normalized = assetPath.Replace('\\', '/');
-
-            // 提取相对于 ActionTimelines 根目录的相对路径
-            string marker = "/ActionTimelines/";
-            int markerIndex = normalized.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
-            if (markerIndex >= 0)
-            {
-                string relative = normalized.Substring(markerIndex + marker.Length);
-                string dir = Path.GetDirectoryName(relative)?.Replace('\\', '/');
-                if (!string.IsNullOrEmpty(dir))
-                {
-                    // 1. 优先完全一致匹配 FolderName (如 "Role/Ellen")
-                    var matched = workspaces.Find(w => string.Equals(w.FolderName?.Trim('/'), dir.Trim('/'), StringComparison.OrdinalIgnoreCase));
-                    if (matched != null) return matched;
-
-                    // 兼容历史 Player/ 路径匹配
-                    if (dir.StartsWith("Player/", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string modernDir = "Role/" + dir.Substring(7);
-                        matched = workspaces.Find(w => string.Equals(w.FolderName?.Trim('/'), modernDir, StringComparison.OrdinalIgnoreCase));
-                        if (matched != null) return matched;
-                    }
-                    else if (dir.StartsWith("Role/", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string legacyDir = "Player/" + dir.Substring(5);
-                        matched = workspaces.Find(w => string.Equals(w.FolderName?.Trim('/'), legacyDir, StringComparison.OrdinalIgnoreCase));
-                        if (matched != null) return matched;
-                    }
-
-                    // 2. 尝试末尾角色名匹配（如 "Ellen"）
-                    string charToken = Path.GetFileName(dir);
-                    if (!string.IsNullOrEmpty(charToken))
-                    {
-                        matched = workspaces.Find(w =>
-                        {
-                            string wsChar = Path.GetFileName(w.FolderName?.Trim('/'));
-                            return string.Equals(wsChar, charToken, StringComparison.OrdinalIgnoreCase);
-                        });
-                        if (matched != null) return matched;
-                    }
-                }
-            }
-
-            // 3. 尝试直接在路径中包含 FolderName 或角色名
-            foreach (var ws in workspaces)
-            {
-                if (!string.IsNullOrEmpty(ws.FolderName))
-                {
-                    string folder = ws.FolderName.Trim('/');
-                    if (normalized.IndexOf("/" + folder + "/", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        return ws;
-                    }
-
-                    // 兼容历史 Player/ 包含
-                    if (folder.StartsWith("Role/", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string legacyFolder = "Player/" + folder.Substring(5);
-                        if (normalized.IndexOf("/" + legacyFolder + "/", StringComparison.OrdinalIgnoreCase) >= 0)
-                        {
-                            return ws;
-                        }
-                    }
-                }
-            }
-
-            return null;
-        }
+        public ATWorkspaceDefinition GetWorkspaceByAssetPath(string assetPath) =>
+            TimelineAssetPaths.FindWorkspace(this, assetPath);
 
         public void EnsureDefaultCategories()
         {
@@ -404,8 +187,7 @@ namespace ATEditor.Editor
 
         public List<string> GetCategories()
         {
-            EnsureDefaultCategories();
-            return new List<string>(categories);
+            return new List<string>(Categories);
         }
 
         public bool AddCategory(string name, out string errorMessage)
@@ -431,7 +213,7 @@ namespace ATEditor.Editor
             var list = new List<ATWorkspaceDefinition>();
             if (workspaces == null) return list;
 
-            foreach (var ws in workspaces)
+            foreach (var ws in Workspaces)
             {
                 if (string.Equals(ws.Category, category, StringComparison.OrdinalIgnoreCase))
                 {
@@ -454,21 +236,13 @@ namespace ATEditor.Editor
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(folderName))
+            if (!TimelineAssetPaths.IsValidRelativeFolder(folderName))
             {
-                errorMessage = "工作区目录 (FolderName) 不能为空。";
+                errorMessage = "工作区目录分组必须为有效的相对目录。";
                 return false;
             }
 
-            // 检查非法路径字符
-            char[] invalidChars = Path.GetInvalidPathChars();
-            if (folderName.IndexOfAny(invalidChars) >= 0 || folderName.Contains(":") || folderName.Contains("*") || folderName.Contains("?"))
-            {
-                errorMessage = "工作区目录包含非法字符。";
-                return false;
-            }
-
-            foreach (var ws in workspaces)
+            foreach (var ws in Workspaces)
             {
                 if (!string.IsNullOrEmpty(currentId) && string.Equals(ws.Id, currentId, StringComparison.OrdinalIgnoreCase))
                 {
@@ -491,65 +265,76 @@ namespace ATEditor.Editor
             return true;
         }
 
-        /// <summary>
-        /// 添加新工作区，并同步写回公共 JSON
-        /// </summary>
-        public bool AddWorkspace(ATWorkspaceDefinition def, out string errorMessage)
+        public bool AddWorkspace(ATWorkspaceDefinition definition, out string error) =>
+            SaveWorkspace(definition, null, out error);
+
+        public bool UpdateWorkspace(ATWorkspaceDefinition definition, ATWorkspaceDefinition baseline, out string error) =>
+            SaveWorkspace(definition, baseline, out error);
+
+        private bool SaveWorkspace(ATWorkspaceDefinition definition, ATWorkspaceDefinition baseline, out string error)
         {
-            if (!ValidateWorkspace(def.Id, def.FolderName, null, out errorMessage))
+            bool creating = baseline == null;
+            var current = GetWorkspaceById(definition.Id);
+            if (!creating && (current == null || !SameIdentity(current, baseline)))
             {
+                error = "工作区已在其他面板修改，请重新选择该工作区后保存。";
                 return false;
             }
-
-            workspaces.Add(def);
-            EditorUtility.SetDirty(this);
-            AssetDatabase.SaveAssets();
-
-            SaveToSharedJson();
-            return true;
-        }
-
-        /// <summary>
-        /// 更新已有工作区，并同步写回公共 JSON
-        /// </summary>
-        public bool UpdateWorkspace(ATWorkspaceDefinition def, out string errorMessage)
-        {
-            int index = workspaces.FindIndex(w => string.Equals(w.Id, def.Id, StringComparison.OrdinalIgnoreCase));
-            if (index < 0)
+            if (string.IsNullOrWhiteSpace(definition.DisplayName) || !Categories.Contains(definition.Category))
             {
-                errorMessage = $"未找到 ID 为 '{def.Id}' 的工作区。";
+                error = "工作区名称和分类不能为空，分类须已登记。";
                 return false;
             }
-
-            if (!ValidateWorkspace(def.Id, def.FolderName, def.Id, out errorMessage))
-            {
+            if (!ValidateWorkspace(definition.Id, definition.FolderName, creating ? null : definition.Id, out error) ||
+                !TimelineAssetPaths.ValidateDirectories(this, definition, out error))
                 return false;
-            }
 
-            workspaces[index] = def;
-            EditorUtility.SetDirty(this);
-            AssetDatabase.SaveAssets();
-
-            SaveToSharedJson();
-            return true;
-        }
-
-        /// <summary>
-        /// 删除工作区，并同步写回公共 JSON
-        /// </summary>
-        public bool RemoveWorkspace(string id)
-        {
-            int count = workspaces.RemoveAll(w => string.Equals(w.Id, id, StringComparison.OrdinalIgnoreCase));
-            if (count > 0)
+            try
             {
+                if (creating || !SameIdentity(definition, baseline))
+                    _catalog?.SaveIdentity(definition.ToSharedDefinition(), definition.Id, creating);
+                var stored = FindLocal(definition.Id);
+                if (stored != null) workspaces.Remove(stored);
+                workspaces.Add(definition.Clone());
                 EditorUtility.SetDirty(this);
-                AssetDatabase.SaveAssets();
-
-                SaveToSharedJson();
+                AssetDatabase.SaveAssetIfDirty(this);
+                RefreshCatalog();
                 return true;
             }
-            return false;
+            catch (Exception exception)
+            {
+                error = exception.Message;
+                return false;
+            }
         }
+
+        public bool RemoveWorkspace(string id, out string error)
+        {
+            error = null;
+            if (GetWorkspaceById(id) == null) return false;
+            try
+            {
+                if (_catalog != null)
+                    _catalog.SaveIdentity(null, id, false);
+                else
+                {
+                    workspaces.RemoveAll(ws => string.Equals(ws.Id, id, StringComparison.OrdinalIgnoreCase));
+                    EditorUtility.SetDirty(this);
+                    AssetDatabase.SaveAssetIfDirty(this);
+                    RefreshCatalog();
+                }
+                return true;
+            }
+            catch (Exception exception)
+            {
+                error = exception.Message;
+                return false;
+            }
+        }
+
+        private static bool SameIdentity(ATWorkspaceDefinition left, ATWorkspaceDefinition right) =>
+            right != null && left.Category == right.Category && left.DisplayName == right.DisplayName &&
+            left.FolderName == right.FolderName;
 
         /// <summary>
         /// 初始化默认工作区（包含项目现有的艾莲、安比、提尔锋、通用）

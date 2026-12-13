@@ -25,8 +25,14 @@ namespace Game.GamePlay
         // ── 预分配遍历缓冲区（避免 GC Alloc） ──
         private readonly List<ISpawnObject> _recycleBuffer = new List<ISpawnObject>();
 
+        private static SpawnObjectManager _current;
+
+        internal static void ReleaseOwner(CharacterEntity owner) => _current?.RecycleByOwner(owner);
+        internal static void EndSession() => _current?.RecycleAll();
+
         public SpawnObjectManager()
         {
+            _current = this;
             EventCenter.Subscribe<EntityDiedEvent>(OnEntityDied);
         }
 
@@ -54,37 +60,27 @@ namespace Game.GamePlay
 
             Transform targetParent = (!data.detach && data.parent != null) ? data.parent : null;
 
-            // 1. 通过框架对象池 GlobalPoolManager 统一获取实例
-            GameObject instance = GlobalPoolManager.Spawn(data.configPrefab, data.position, data.rotation, targetParent);
-            if (instance == null)
+            ISpawnObject spawned = null;
+            try
             {
-                GLog.Error(LogTags.Combat, $"[SpawnObjectManager] GlobalPoolManager.Spawn 失败：{data.configPrefab.name}");
-                return null;
+                var result = GlobalPoolManager.SpawnConfigured(data.configPrefab, data.position,
+                    data.rotation, targetParent, instance =>
+                    {
+                        spawned = instance.GetComponent<ISpawnObject>() ?? instance.AddComponent<SpawnObjectEntity>();
+                        _activeObjects.Add(spawned);
+                        RegisterOwner(spawned, owner);
+                        if (spawned is SpawnObjectEntity entity)
+                            entity.Initialize(data, null, owner?.Clock);
+                        else
+                            spawned.Initialize(data, null);
+                    });
+                return result != null ? spawned : null;
             }
-
-            instance.SetActive(true);
-
-            // 2. 识别或装配 ISpawnObject 业务组件
-            ISpawnObject sp = instance.GetComponent<ISpawnObject>() ?? instance.AddComponent<SpawnObjectEntity>();
-
-            // 3. 初始化并注入所有者私有时钟流速
-            if (sp is SpawnObjectEntity spawnEntity)
+            catch
             {
-                spawnEntity.Initialize(data, null, owner?.Clock);
+                if (spawned != null && _activeObjects.Remove(spawned)) UnregisterOwner(spawned);
+                throw;
             }
-            else
-            {
-                sp.Initialize(data, null);
-            }
-
-            // 4. 登记至大盘管理与所有者映射
-            if (!_activeObjects.Contains(sp))
-            {
-                _activeObjects.Add(sp);
-            }
-            RegisterOwner(sp, owner);
-
-            return sp;
         }
 
         /// <summary>
@@ -95,10 +91,6 @@ namespace Game.GamePlay
             if (prefab == null) return null;
             Transform targetParent = (!detach && parent != null) ? parent : null;
             var instance = GlobalPoolManager.Spawn(prefab, position, rotation, targetParent);
-            if (instance != null)
-            {
-                instance.SetActive(true);
-            }
             return instance;
         }
 
@@ -110,7 +102,7 @@ namespace Game.GamePlay
             if (spawnObject == null) return;
 
             // 1. 从大盘列表中剔除
-            _activeObjects.Remove(spawnObject);
+            if (!_activeObjects.Remove(spawnObject)) return;
             UnregisterOwner(spawnObject);
 
             // 2. 表现层逻辑终止（粒子停止发射、拖尾清理、碰撞失活）
@@ -229,7 +221,7 @@ namespace Game.GamePlay
             if (_objectToOwner.TryGetValue(obj, out var owner))
             {
                 _objectToOwner.Remove(obj);
-                if (owner != null && _ownerObjects.TryGetValue(owner, out var list))
+                if (!ReferenceEquals(owner, null) && _ownerObjects.TryGetValue(owner, out var list))
                 {
                     list.Remove(obj);
                     if (list.Count == 0)
