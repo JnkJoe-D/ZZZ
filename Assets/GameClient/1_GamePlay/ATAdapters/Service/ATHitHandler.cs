@@ -27,16 +27,9 @@ namespace Game.GamePlay
         internal void OnHitDetect(HitData hitData, long playbackId)
         {
             if (hitData.targetsCollilders == null || hitData.targetsCollilders.Length == 0) return;
-            if (hitData.hitEffectId <= 0)
-            {
-                return;
-            }
-
-            var hitEffectConfig = _resolveEffect(hitData.hitEffectId);
-            if (hitEffectConfig == null || hitEffectConfig.Effects == null)
-            {
-                return;
-            }
+            bool scheduled = hitData.strikes != null && (hitData.strikes.Length > 1 || hitData.strikeOffsets[0] > 0f);
+            var hitEffectConfig = hitData.hitEffectId > 0 ? _resolveEffect(hitData.hitEffectId) : null;
+            if (!scheduled && (hitEffectConfig == null || hitEffectConfig.Effects == null)) return;
 
             // 获取攻击者实体
             CharacterEntity attacker = null;
@@ -101,8 +94,7 @@ namespace Game.GamePlay
                 ctx.Attacker = attacker;
                 ctx.Victim = victim;
                 ctx.HitCollider = collider;
-                ctx.RawHitData = hitData;
-                ctx.HitEffectConfig = hitEffectConfig;
+                ctx.SetStrike(hitData, hitEffectConfig);
                 ctx.PlaybackId = playbackId;
                 ctx.ThreatSession = threatSession;
 
@@ -110,25 +102,15 @@ namespace Game.GamePlay
                 ctx.HitDirection = hitDirection;
                 ctx.ReactionAxis = -hitDirection;
 
-                ctx.InterruptLevel = ActionResilienceHelper.GetInterruptLevel(hitEffectConfig);
-                ctx.EnableHitStop = hitData.enableHitStop;
-                ctx.HitStopDuration = hitData.hitStopDuration;
-                ctx.HitStopScale = hitData.hitStopScale;
-                ctx.HitVFXPrefab = hitData.hitVFXPrefab;
-                ctx.HitVFXScale = hitData.hitVFXScale;
-                ctx.HitVFXHeight = hitData.hitVFXHeight;
-                ctx.HitVFXFollowTarget = hitData.followTarget;
-                ctx.HitAudioClip = hitData.hitAudioClip;
-                ctx.HitStunDuration = hitData.hitStunDuration;
-
                 // 多段打击分派驱动（由攻击端驱动；若无有效攻击者宿主则降级单次同步结算）
-                if (hitData.hitMode == HitMode.Times && hitData.multiHitCount > 1)
+                if (scheduled || (hitData.hitMode == HitMode.Times && hitData.multiHitCount > 1))
                 {
                     MonoBehaviour runner = attacker != null && attacker.gameObject.activeInHierarchy
                         ? (MonoBehaviour)attacker
                         : null;
                     MultiHitDriver.RunMultiHit(runner, pipeline, ctx, hitData.multiHitDuration, hitData.multiHitCount,
-                        _playbackIdentity == null ? null : () => playbackId != 0 && _playbackIdentity() == playbackId);
+                        _playbackIdentity == null ? null : () => playbackId != 0 && _playbackIdentity() == playbackId,
+                        _resolveEffect);
                 }
                 else
                 {

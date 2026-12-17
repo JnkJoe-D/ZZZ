@@ -11,6 +11,7 @@ namespace ATEditor
         TargetThenInput,           
         TargetThenInputWithCamera,
         Camera,                    // 相机方向
+        CurrentFacing,             // 当前水平朝向，配合局部偏角进行一次相对转向
     }
 
     public enum RotationMode

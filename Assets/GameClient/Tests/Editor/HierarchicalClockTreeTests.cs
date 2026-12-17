@@ -133,9 +133,10 @@ namespace Game.Tests.TimeSystem
             var victimClock = new TimeClock("VictimClock");
             tm.RegisterMonsterClock(victimClock);
 
-            // 1. 广播极限闪避事实事件 -> TimeManager 自发响应进入子弹时间
-            EventCenter.Publish(new Game.GamePlay.PerfectEvadeTriggeredEvent(
-                null, null, 0.1f, 5.0f, false));
+            // 极限闪避不会触发怪物减速。单独进入极限视界后才改变时钟。
+            EventCenter.Publish(new Game.GamePlay.PerfectEvadeTriggeredEvent(null, null));
+            Assert.AreEqual(1f, victimClock.EffectiveScale, 0.0001f);
+            tm.TriggerBulletTime(0.1f, 5.0f, null, false);
 
             Assert.AreEqual(0.1f, tm.MonsterClock.LocalScale, 0.0001f);
             Assert.AreEqual(0.1f, victimClock.EffectiveScale, 0.0001f);

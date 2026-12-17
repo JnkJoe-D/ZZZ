@@ -67,7 +67,7 @@ namespace Game.Presentation.VFX.CrossFlash
         {
             // 如果本帧已由 URP Renderer Feature 渲染，则无需兜底，避免重复绘制
             if (CrossFlashRenderPass.LastRenderedFrame == Time.frameCount) return;
-            if (!CrossFlashController.HasActiveFlashes) return;
+            if (!CrossFlashController.ShouldRender) return;
             if (_material == null) return;
             if (cam != _camera && cam != Camera.main) return;
 

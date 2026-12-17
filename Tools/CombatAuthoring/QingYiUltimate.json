@@ -1,0 +1,140 @@
+{
+  "workspace": "Role_QingYi",
+  "action": "Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/QingYi/Actions/QingYi_Action_Ultimate.asset",
+  "skill": {
+    "id": 141410,
+    "name": "QingYi_Ultimate",
+    "condition": "Decibel,GreaterEqual,3000",
+    "cost": "Decibel,FixedValue,3000;AssistPoint,FixedValue,-1",
+    "resilience": 99,
+    "create": true
+  },
+  "hitEffects": [
+    {
+      "id": 1050141,
+      "name": "青衣_终结技_疾扫",
+      "create": true,
+      "effects": [
+        {
+          "type": "Damage", "element": "Electric", "canCrit": true, "anomalyBuildup": 8,
+          "target": "Victim",
+          "value": 1,
+          "reaction": "Light",
+          "interrupt": 5
+        },
+        {
+          "type": "ModifyAttribute",
+          "target": "Victim",
+          "attribute": "Daze",
+          "value": 3
+        },
+        {
+          "type": "ModifyAttribute",
+          "target": "Attacker",
+          "attribute": "QingYi_Voltage",
+          "value": 8,
+          "trigger": "OncePerStrike"
+        }
+      ]
+    },
+    {
+      "id": 1050142,
+      "name": "青衣_终结技_雷落",
+      "create": true,
+      "effects": [
+        {
+          "type": "Damage", "element": "Electric", "canCrit": true, "anomalyBuildup": 40,
+          "target": "Victim",
+          "value": 5,
+          "reaction": "Heavy",
+          "interrupt": 5
+        },
+        {
+          "type": "ModifyAttribute",
+          "target": "Victim",
+          "attribute": "Daze",
+          "value": 16
+        },
+        {
+          "type": "ModifyAttribute",
+          "target": "Attacker",
+          "attribute": "QingYi_Voltage",
+          "value": 31.5,
+          "trigger": "OncePerStrike"
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "trackId": "ce77491c-e631-4bab-b46b-66607be8e776",
+      "clipId": "55b57eb6-9ffe-4f3a-b8af-5b2a3eeb0d2b",
+      "create": true,
+      "layerMask": 192,
+      "frame": 155,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1050141
+    },
+    {
+      "trackId": "ce77491c-e631-4bab-b46b-66607be8e776",
+      "clipId": "031af3bb-3265-4da7-a577-23927c07afda",
+      "create": true,
+      "layerMask": 192,
+      "frame": 163,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1050141
+    },
+    {
+      "trackId": "ce77491c-e631-4bab-b46b-66607be8e776",
+      "clipId": "84be2e54-d495-4ce0-bfc0-10e82d579958",
+      "create": true,
+      "layerMask": 192,
+      "frame": 171,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1050141
+    },
+    {
+      "trackId": "ce77491c-e631-4bab-b46b-66607be8e776",
+      "clipId": "84e811e1-ebc4-4b48-96c8-51e44b12a624",
+      "create": true,
+      "layerMask": 192,
+      "frame": 179,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1050141
+    },
+    {
+      "trackId": "ce77491c-e631-4bab-b46b-66607be8e776",
+      "clipId": "e0c3c8b8-7f3c-4fc2-8351-0e147205fd5a",
+      "create": true,
+      "layerMask": 192,
+      "frame": 187,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1050141
+    },
+    {
+      "trackId": "ce77491c-e631-4bab-b46b-66607be8e776",
+      "clipId": "93ea2f89-834e-491d-9400-e79da1fbff79",
+      "create": true,
+      "layerMask": 192,
+      "frame": 195,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1050141
+    },
+    {
+      "trackId": "ce77491c-e631-4bab-b46b-66607be8e776",
+      "clipId": "65b69912-0348-442c-9b8f-069458876d15",
+      "create": true,
+      "layerMask": 192,
+      "frame": 222,
+      "durationFrames": 9,
+      "radius": 5,
+      "hitEffectId": 1050142
+    }
+  ]
+}

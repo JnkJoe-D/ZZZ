@@ -23,7 +23,7 @@ namespace Game.Presentation.VFX.CrossFlash
 
         public override void Execute(ScriptableRenderContext context, ref RenderingData renderingData)
         {
-            if (_passMaterial == null) return;
+            if (_passMaterial == null || !CrossFlashController.ShouldRender) return;
 
             LastRenderedFrame = Time.frameCount;
 

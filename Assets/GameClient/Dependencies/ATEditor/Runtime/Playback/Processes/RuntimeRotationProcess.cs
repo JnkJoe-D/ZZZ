@@ -79,6 +79,14 @@ namespace ATEditor
                         RotateToDirection(_transformHandler.GetInputDirection(true), immediate, offset, speed);
                     }
                     break;
+                case RotationReference.CurrentFacing:
+                    // 相对偏角只应用一次，持续模式逐帧累加会造成自旋。
+                    if (clip.updateFrequency != UpdateFrequency.Continuous)
+                    {
+                        var forward = Vector3.ProjectOnPlane(_transformHandler.GetRotation() * Vector3.forward, Vector3.up);
+                        RotateToDirection(forward, immediate, offset, speed);
+                    }
+                    break;
                 case RotationReference.Camera:
                     RotateToDirection(_transformHandler.GetCameraDirection(), immediate, offset, speed);
                     break;

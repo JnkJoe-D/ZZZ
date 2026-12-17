@@ -10,13 +10,12 @@ namespace ATEditor.Editor
     [ProcessBinding(typeof(HitClip), PlayMode.EditorPreview)]
     public class EditorHitProcess : ProcessBase<HitClip>
     {
-        private float lastCheckTime;
+        private GameObject _previewPrefab;
+        private Pose[] _initial;
         private int timesChecked = 0;
         private GameObject vfxInstance;
         public GameObject Instance => vfxInstance;
         
-        public Vector3 fixedHitBoxPosition;
-        public Quaternion fixedHitBoxRotation;
 
         private Vector3 spawnTargetPosition;
         private Quaternion spawnTargetRotation;
@@ -28,15 +27,15 @@ namespace ATEditor.Editor
 
         public override void OnEnter()
         {
-            if (clip.detectFrequency == Frequency.Once)
-            {
-                var detect = clip.SelectedDetect;
-                ATLog.Info($"<color=orange>Damage Triggered!</color> HitEffectId: {detect?.hitEffectId ?? 0}, Time: OnEnter");
-            }
-            lastCheckTime = -1f;
             timesChecked = 0;
-
-            GetMatrix(out fixedHitBoxPosition, out fixedHitBoxRotation);
+            var plan = clip.ReadSequence();
+            _initial = new Pose[plan.rounds.Length];
+            for (int i = 0; i < plan.rounds.Length; i++)
+            {
+                plan.rounds[i].Scope(clip).CaptureMatrix(context.OwnerTransform, context.GetService<IBoneGetter>(),
+                    out var pos, out var rot);
+                _initial[i] = new Pose(pos, rot);
+            }
 
             if (context.OwnerTransform != null)
             {
@@ -49,40 +48,50 @@ namespace ATEditor.Editor
                 spawnTargetRotation = Quaternion.identity;
             }
 
-            var selectedDetect = clip.SelectedDetect;
-            if (selectedDetect != null && selectedDetect.hitVFXPrefab != null)
+            RefreshPreview();
+            LogDue(clip.StartTime);
+        }
+
+        private void RefreshPreview()
+        {
+            var prefab = clip.SelectedVisual?.hitVFXPrefab;
+            if (_previewPrefab == prefab && vfxInstance != null)
             {
-                Vector3 spawnPos = GetPreviewPosition();
-                Quaternion spawnRot = GetPreviewRotation();
-                vfxInstance = EditorVFXManager.Instance.Spawn(selectedDetect.hitVFXPrefab, spawnPos, spawnRot);
-                if (vfxInstance != null)
-                {
-                    vfxInstance.transform.localScale = selectedDetect.hitVFXScale;
-                }
+                UpdateTransform();
+                return;
             }
+            if (vfxInstance != null) EditorVFXManager.Instance.Return(vfxInstance);
+            _previewPrefab = prefab;
+            vfxInstance = prefab == null ? null : EditorVFXManager.Instance.Spawn(prefab, GetPreviewPosition(), GetPreviewRotation());
+            UpdateTransform();
         }
 
         public override void OnUpdate(float currentTime, float deltaTime)
         {
-            if (clip.detectFrequency == Frequency.Times)
-            {
-                if (clip.times <= 0 || timesChecked >= clip.times) return;
-                
-                float dynamicInterval = clip.times > 1 ? clip.Duration / clip.times : clip.Duration; 
+            LogDue(currentTime);
+            RefreshPreview();
+            if (vfxInstance == null) return;
+            var plan = clip.ReadSequence();
+            int i = Mathf.Clamp(clip.selectedDetectIndex, 0, plan.rounds.Length - 1);
+            var row = plan.rounds[i];
+            int j = Mathf.Clamp(clip.selectedStrikeIndex, 0, row.strikes.Length - 1);
+            float age = currentTime - clip.StartTime - plan.RoundTime(i, clip.Duration) - row.StrikeTime(j);
+            vfxInstance.SetActive(age >= 0);
+            if (age >= 0) EditorVFXManager.Instance.Sample(vfxInstance, age);
+        }
 
-                if (lastCheckTime < 0 || currentTime - lastCheckTime >= dynamicInterval)
-                {
-                    var detect = clip.SelectedDetect;
-                    ATLog.Info($"<color=orange>Damage Triggered (Times)!</color> HitEffectId: {detect?.hitEffectId ?? 0}, Time: {currentTime:F2}, Checks: {timesChecked + 1}/{clip.times}");
-                    lastCheckTime = currentTime;
-                    timesChecked++;
-                }
-            }
-
-            if (vfxInstance != null)
+        private void LogDue(float time)
+        {
+            var plan = clip.ReadSequence();
+            while (timesChecked < plan.rounds.Length &&
+                   clip.StartTime + plan.RoundTime(timesChecked, clip.Duration) <= time + 0.000001f)
             {
-                float clipTime = currentTime - clip.StartTime;
-                EditorVFXManager.Instance.Sample(vfxInstance, clipTime);
+                int i = timesChecked++;
+                var row = plan.rounds[i];
+                var labels = new string[row.strikes.Length];
+                for (int j = 0; j < labels.Length; j++)
+                    labels[j] = $"+{row.StrikeTime(j):0.###}s {plan.Resolve(i, j).hitEffectId}";
+                ATLog.Info($"打击预览 {clip.clipName} 第 {i + 1} 轮 {string.Join(" / ", labels)}");
             }
         }
 
@@ -106,7 +115,7 @@ namespace ATEditor.Editor
 
         private Vector3 GetPreviewPosition()
         {
-            var detect = clip.SelectedDetect;
+            var detect = clip.SelectedVisual;
             if (detect == null) return spawnTargetPosition;
             Vector3 localOffset = new Vector3(detect.hitVFXPreviewOffsetXZ.x, detect.hitVFXHeight, detect.hitVFXPreviewOffsetXZ.y);
             return spawnTargetPosition + spawnTargetRotation * localOffset;
@@ -119,16 +128,13 @@ namespace ATEditor.Editor
 
         public void ForceUpdateTransform()
         {
-            if (vfxInstance != null)
-            {
-                UpdateTransform();
-            }
+            RefreshPreview();
         }
 
         private void UpdateTransform()
         {
             if (vfxInstance == null) return;
-            var detect = clip.SelectedDetect;
+            var detect = clip.SelectedVisual;
             if (detect != null)
             {
                 vfxInstance.transform.localScale = detect.hitVFXScale;
@@ -138,7 +144,7 @@ namespace ATEditor.Editor
 
         public void GetCurrentRelativeOffset(out float height, out Vector2 offsetXZ)
         {
-            var detect = clip.SelectedDetect;
+            var detect = clip.SelectedVisual;
             height = detect != null ? detect.hitVFXHeight : 1.0f;
             offsetXZ = detect != null ? detect.hitVFXPreviewOffsetXZ : Vector2.zero;
 
@@ -149,85 +155,24 @@ namespace ATEditor.Editor
             offsetXZ = new Vector2(localPos.x, localPos.z);
         }
 
-        public void GetHitBoxMatrix(out Vector3 pos, out Quaternion rot)
+        public bool TryGetDetectionStart(int index, out Vector3 start)
         {
-            GetMatrix(out Vector3 currentPos, out Quaternion currentRot);
-            switch (clip.hitBoxFollowMode)
-            {
-                case HitBoxFollowMode.None:
-                    pos = fixedHitBoxPosition;
-                    rot = fixedHitBoxRotation;
-                    break;
-                case HitBoxFollowMode.PositionOnly:
-                    pos = currentPos;
-                    rot = fixedHitBoxRotation;
-                    break;
-                case HitBoxFollowMode.RotationOnly:
-                    pos = fixedHitBoxPosition;
-                    rot = currentRot;
-                    break;
-                case HitBoxFollowMode.Both:
-                default:
-                    pos = currentPos;
-                    rot = currentRot;
-                    break;
-            }
+            bool found = _initial != null && index >= 0 && index < _initial.Length;
+            start = found ? _initial[index].position : Vector3.zero;
+            return found;
         }
 
-        public void GetMatrix(out Vector3 pos, out Quaternion rot)
+        public void GetHitBoxMatrix(out Vector3 pos, out Quaternion rot)
         {
-            Transform rootTrans = context != null ? context.OwnerTransform : null;
-            Quaternion rootRot = rootTrans != null ? rootTrans.rotation : Quaternion.identity;
-            Vector3 rootPos = rootTrans != null ? rootTrans.position : Vector3.zero;
-
-            Transform bindTrans = null;
-            if (context != null && context.Owner != null)
+            var scope = clip.SelectedRound.Scope(clip);
+            int i = clip.selectedDetectIndex;
+            if (_initial != null && i >= 0 && i < _initial.Length)
             {
-                var boneGetter = new ATBoneGetter(context.Owner);
-                bindTrans = boneGetter.GetBone(clip.bindPoint, clip.customBoneName);
+                var start = _initial[i];
+                scope.CalculateMatrix(context.OwnerTransform, context.GetService<IBoneGetter>(), start.position,
+                    start.rotation, out pos, out rot);
             }
-            if (bindTrans == null) bindTrans = rootTrans;
-
-            switch (clip.hitBoxFollowMode)
-            {
-                case HitBoxFollowMode.PositionOnly:
-                    if (bindTrans != null)
-                        pos = bindTrans.position + rootRot * clip.positionOffset;
-                    else
-                        pos = rootPos + rootRot * clip.positionOffset;
-                    rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    break;
-
-                case HitBoxFollowMode.RotationOnly:
-                    pos = rootPos + rootRot * clip.positionOffset;
-                    if (bindTrans != null)
-                        rot = bindTrans.rotation * Quaternion.Euler(clip.rotationOffset);
-                    else
-                        rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    break;
-
-                case HitBoxFollowMode.None:
-                    if (bindTrans != null && clip.bindPoint != BindPoint.LogicRoot)
-                        pos = bindTrans.position + rootRot * clip.positionOffset;
-                    else
-                        pos = rootPos + rootRot * clip.positionOffset;
-                    rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    break;
-
-                case HitBoxFollowMode.Both:
-                default:
-                    if (bindTrans != null)
-                    {
-                        pos = bindTrans.position + bindTrans.rotation * clip.positionOffset;
-                        rot = bindTrans.rotation * Quaternion.Euler(clip.rotationOffset);
-                    }
-                    else
-                    {
-                        pos = rootPos + rootRot * clip.positionOffset;
-                        rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    }
-                    break;
-            }
+            else scope.CaptureMatrix(context.OwnerTransform, context.GetService<IBoneGetter>(), out pos, out rot);
         }
     }
 }

@@ -24,6 +24,7 @@ namespace Game.App
         private bool _ownsServices;
         private bool _stopping;
         private WaveManager _waveManager;
+        private readonly BattleHudMask _cinematicMask = new();
         public bool IsReady { get; private set; }
 
         [Header("Demo 内容")]
@@ -107,6 +108,7 @@ namespace Game.App
             {
                 UIManager.Instance.Open<StatusPanelModule>();
                 UIManager.Instance.Open<SkillBtnModule>();
+                Canvas.preWillRenderCanvases += RefreshBattleHud;
                 // 成员真正就绪后才开放 F1；沿用原波次管理器。
                 _waveManager = GetComponent<WaveManager>() ?? gameObject.AddComponent<WaveManager>();
                 _waveManager.TestMonsterConfig = _monsterConfig;
@@ -170,6 +172,8 @@ namespace Game.App
             GameCameraManager.Instance.Initialize();
             Game.Presentation.TeamCameraPresenter.Instance.Initialize();
             Game.Presentation.VFX.CrossFlash.CrossFlashManager.Instance.Initialize();
+            PerfectEvadeFeedback.Prepare();
+            EventCenter.Subscribe<PerfectEvadeTriggeredEvent>(PerfectEvadeFeedback.Confirm);
 
             Game.GamePlay.TeamManager.Instance.Initialize();
             _ownsTeam = true;
@@ -193,10 +197,23 @@ namespace Game.App
             }
         }
 
+        private void RefreshBattleHud()
+        {
+            bool cinematic = Game.Presentation.BattleCinematic.OwnsViewport;
+            _cinematicMask.Refresh(cinematic);
+            if (!cinematic) return;
+            foreach (var panel in MonsterStatusUIManager.Instance.ActiveModules.Values)
+                _cinematicMask.MaskPanel(panel);
+        }
+
         private void Shutdown()
         {
             if (!_ownsServices || _stopping) return;
             _stopping = true;
+            EventCenter.Unsubscribe<PerfectEvadeTriggeredEvent>(PerfectEvadeFeedback.Confirm);
+            Game.Presentation.CombatFeedbackLens.Cancel();
+            Canvas.preWillRenderCanvases -= RefreshBattleHud;
+            _cinematicMask.Refresh(false);
             IsReady = false;
             StopAllCoroutines();
             if (_waveManager != null) { _waveManager.StopAllCoroutines(); _waveManager.enabled = false; }

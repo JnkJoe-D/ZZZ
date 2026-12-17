@@ -35,6 +35,8 @@ namespace Game.GamePlay
 
             // 只有打断等级 > 0 且大于等于受击方总韧性时，才产生动作打断
             bool isInterrupted = interruptLevel > 0 && interruptLevel >= totalResilience;
+            if (ctx.Victim is MonsterEntity monster && monster.StateMachine?.CurrentState is MonsterStunState stun)
+                isInterrupted &= stun.AllowsHitReaction;
             if (isInterrupted)
             {
                 ctx.ResultFlags |= HitResultFlags.Interrupted;

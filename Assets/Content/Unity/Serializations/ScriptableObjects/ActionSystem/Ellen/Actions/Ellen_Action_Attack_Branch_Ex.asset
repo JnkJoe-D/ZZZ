@@ -18,7 +18,7 @@ MonoBehaviour:
   Routes:
   - Targets:
     - rid: 6379258146697248827
-    Priority: 20
+    Priority: 30
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 4681868330708500814
@@ -28,7 +28,7 @@ MonoBehaviour:
     - rid: 8500000000000000000
   - Targets:
     - rid: 6379258146697248828
-    Priority: 20
+    Priority: 30
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 4681868330708500815
@@ -58,7 +58,7 @@ MonoBehaviour:
     - rid: 8500000000000000005
   - Targets:
     - rid: 6379258146697248831
-    Priority: 20
+    Priority: 30
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 6379258146697248822
@@ -68,7 +68,7 @@ MonoBehaviour:
     - rid: 8500000000000000002
   - Targets:
     - rid: 6379258146697248832
-    Priority: 20
+    Priority: 30
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 6379258146697248825
@@ -80,6 +80,7 @@ MonoBehaviour:
     _items: []
   RouteSets:
   - {fileID: 11400000, guid: 6dd881877e25d6d4a93fb5a207dec613, type: 2}
+  - {fileID: 11400000, guid: 84f97ca9fe515cc45b1f3c69800fe1f7, type: 2}
   - {fileID: 11400000, guid: e52eeb06fa831284e9452883a54e0603, type: 2}
   - {fileID: 11400000, guid: 9309a593395eb984bbf6a7d221219d37, type: 2}
   - {fileID: 11400000, guid: 2ebdbeb6fb660fc4197c2a0b6fec7f45, type: 2}
@@ -214,12 +215,12 @@ MonoBehaviour:
     - rid: 8500000000000000003
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
-      data:
+      data: 
     - rid: 8500000000000000004
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
-      data:
+      data: 
     - rid: 8500000000000000005
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
-      data:
+      data: 

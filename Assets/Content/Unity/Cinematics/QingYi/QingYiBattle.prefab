@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400000}
+  - component: {fileID: 11400000}
+  m_Layer: 0
+  m_Name: QingYiBattle
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &400000
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 210743201e7d450ab437c7489cca169d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _rig: {fileID: 3241161041901876448, guid: 65cb2a1d1a358fa439d7a1a7ec8d6beb, type: 3}
+  _stageTrack: {fileID: -5780396070023413370, guid: bfc4e27ff338483448fa260a62fa59d4, type: 2}
+  _screen: {fileID: 4300000, guid: 65cdb44460193354786fac98d8c1687b, type: 2}
+  _backdrop: {fileID: 2100000, guid: c4886caaf287a804fb6f17cb8e29dcb1, type: 2}
+  _flash: {fileID: 2100000, guid: a4dfe61750c99ed4f93ee25a27fff128, type: 2}
+  _actorTrack: {fileID: -1938038669660190998, guid: bfc4e27ff338483448fa260a62fa59d4, type: 2}
+  _visualRoot: Avatar_Female_Size01_QingYi

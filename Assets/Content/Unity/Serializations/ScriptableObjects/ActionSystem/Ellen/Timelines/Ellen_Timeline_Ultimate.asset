@@ -12,83 +12,90 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fe87118cc86f5f46a23aece4a2ad962, type: 3}
   m_Name: Ellen_Timeline_Ultimate
   m_EditorClassIdentifier: 
-  duration: 9.183333333333334
+  duration: 9.200001
   isLoop: 0
   beforePlayEvents: []
   onCompleteEvents: []
   groups:
   - groupId: c733ce3f-e80e-4781-9323-7251c601db14
-    groupName: "动作"
+    groupName: "\u52A8\u4F5C"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 100
   - groupId: a187bfed-3889-47f3-8301-4a4417daf1c6
-    groupName: "镜头"
+    groupName: "\u955C\u5934"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 101
   - groupId: c800050e-1fed-413c-b745-f047566c0f25
-    groupName: "位移"
+    groupName: "\u4F4D\u79FB"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 102
+  - groupId: b2066e2c-17a3-42d3-9a0a-884a599055c4
+    groupName: "\u65CB\u8F6C"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 7295980154283098178
   - groupId: 19df4b33-b33d-4e37-b315-55481b1ae9a5
-    groupName: "保护"
+    groupName: "\u4FDD\u62A4"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 103
   - groupId: 74d63bee-13d9-4c08-845b-9b4f9e44c028
-    groupName: "落地"
+    groupName: "\u843D\u5730"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 104
   - groupId: ea513dec-dfe9-4c03-8a5f-0dae98c2c2c4
-    groupName: "后摇"
+    groupName: "\u540E\u6447"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 105
   - groupId: fc875653-5172-4cc8-8e43-022ce72101ca
-    groupName: "基础输入"
+    groupName: "\u57FA\u7840\u8F93\u5165"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 106
   - groupId: d7813dc9-9555-4e16-a233-f8499cfca180
-    groupName: "闪避"
+    groupName: "\u95EA\u907F"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 107
   - groupId: 3ab06d5b-a729-4d7d-99d5-2578c77ae144
-    groupName: "切出捕获"
+    groupName: "\u5207\u51FA\u6355\u83B7"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 108
   - groupId: 6c80f7ad-6839-4672-9a36-306915731fb6
-    groupName: "切出执行"
+    groupName: "\u5207\u51FA\u6267\u884C"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
     tracks:
     - rid: 109
   - groupId: fd2b9cd3-8f59-4b17-8695-d1cdc7823d86
-    groupName: "受击"
+    groupName: "\u53D7\u51FB"
     isCollapsed: 0
     isEnabled: 1
     isLocked: 0
@@ -97,6 +104,186 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 11
+      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: e9d8a2f7-bd9a-423b-89be-8446aed5a608
+        clipName: "\u52A8\u753B\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 2.95
+        blendInDuration: 0.05
+        blendOutDuration: 0.049999952
+        animationClip: {fileID: 5132265885023215140, guid: 769312a99595bf44f83906711cfb6784,
+          type: 3}
+        playbackSpeed: 1
+        layer: 0
+        overrideMask: {fileID: 0}
+        clipRef:
+          guid: 769312a99595bf44f83906711cfb6784
+          assetName: Avatar_Female_Size02_Ellen_Ani_SwitchIn_Attack_Ex_Start
+          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
+        maskRef:
+          guid: 
+          assetName: 
+          assetPath: 
+        animStartOffsetMode: 0
+        animStartOffsetSeconds: 0
+        animStartOffsetNormalized: 0
+    - rid: 12
+      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: fb22082e-853f-4a07-8ea2-59df78d10aee
+        clipName: "\u52A8\u753B\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 2.9
+        duration: 3.0166667
+        blendInDuration: 0.049999952
+        blendOutDuration: 0.0666666
+        animationClip: {fileID: 7059607575270080007, guid: 769312a99595bf44f83906711cfb6784,
+          type: 3}
+        playbackSpeed: 1
+        layer: 0
+        overrideMask: {fileID: 0}
+        clipRef:
+          guid: 769312a99595bf44f83906711cfb6784
+          assetName: Avatar_Female_Size02_Ellen_Ani_SwitchIn_Attack_Ex
+          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
+        maskRef:
+          guid: 
+          assetName: 
+          assetPath: 
+        animStartOffsetMode: 0
+        animStartOffsetSeconds: 0
+        animStartOffsetNormalized: 0
+    - rid: 13
+      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 66f97796-ccef-4fa0-a1e3-e7292388196b
+        clipName: "\u52A8\u753B\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 5.8500004
+        duration: 3.35
+        blendInDuration: 0.0666666
+        blendOutDuration: 0
+        animationClip: {fileID: 2112242415201208413, guid: 769312a99595bf44f83906711cfb6784,
+          type: 3}
+        playbackSpeed: 1
+        layer: 0
+        overrideMask: {fileID: 0}
+        clipRef:
+          guid: 769312a99595bf44f83906711cfb6784
+          assetName: Avatar_Female_Size02_Ellen_Ani_SwitchIn_Attack_Ex_End
+          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
+        maskRef:
+          guid: 
+          assetName: 
+          assetPath: 
+        animStartOffsetMode: 0
+        animStartOffsetSeconds: 0
+        animStartOffsetNormalized: 0
+    - rid: 20
+      type: {class: CameraAnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 4076b259-2d88-46ae-891d-18c74519d1e1
+        clipName: Ellen Ultimate
+        isEnabled: 1
+        startTime: 0
+        duration: 2.8833334
+        blendInDuration: 0
+        blendOutDuration: 0
+        cameraPrefab: {fileID: 100000, guid: 35f70dfecd4042158392af00c5ba9706, type: 3}
+        cameraRef:
+          guid: 35f70dfecd4042158392af00c5ba9706
+          assetName: EllenBattle
+          assetPath: Assets/Content/Unity/Cinematics/Ellen/EllenBattle.prefab
+    - rid: 30
+      type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 374b6ebc-07a8-45fc-8347-5100be90d7fd
+        clipName: "\u4F4D\u79FB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 9.200001
+        blendInDuration: 0
+        blendOutDuration: 0
+        localDeltaFilterMode: 3
+        collisionMode: 1
+        obstacleMask:
+          serializedVersion: 2
+          m_Bits: 1152
+    - rid: 40
+      type: {class: BuffClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 78aef630-f99c-46b5-9829-162817775a93
+        clipName: "\u589E\u76CA\u72B6\u6001 (Buff)\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 4.3
+        blendInDuration: 0
+        blendOutDuration: 0
+        buffId: 9000
+        lifetimeMode: 0
+    - rid: 50
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: b9e7a3d0-7631-4b2c-a1ba-bd2f8599e5fc
+        clipName: "\u6253\u51FB\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 3.0666666
+        duration: 0.15
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 5
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 1
+            multiHitCount: 1
+            multiHitDuration: 0.5
+            enableHitStop: 0
+            hitStopDuration: 0.1
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1040018
+        heavyFinisher: 1
     - rid: 60
       type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -104,15 +291,11 @@ MonoBehaviour:
         clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
         isEnabled: 1
         startTime: 4.3
-        duration: 4.883333333333334
+        duration: 4.9000006
         blendInDuration: 0
         blendOutDuration: 0
         routewindow:
           rid: 80
-    - rid: 80
-      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        Tag: BackSwing1
     - rid: 61
       type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -120,15 +303,11 @@ MonoBehaviour:
         clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
         isEnabled: 1
         startTime: 4.3
-        duration: 4.883333333333334
+        duration: 4.9000006
         blendInDuration: 0
         blendOutDuration: 0
         routewindow:
           rid: 81
-    - rid: 81
-      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        Tag: Execute1
     - rid: 62
       type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -136,15 +315,11 @@ MonoBehaviour:
         clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
         isEnabled: 1
         startTime: 4.3
-        duration: 4.883333333333334
+        duration: 4.9000006
         blendInDuration: 0
         blendOutDuration: 0
         routewindow:
           rid: 82
-    - rid: 82
-      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        Tag: Evade
     - rid: 63
       type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -152,15 +327,11 @@ MonoBehaviour:
         clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
         isEnabled: 1
         startTime: 4.3
-        duration: 4.883333333333334
+        duration: 4.9000006
         blendInDuration: 0
         blendOutDuration: 0
         routewindow:
           rid: 83
-    - rid: 83
-      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        Tag: SwitchCapture
     - rid: 64
       type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -168,15 +339,11 @@ MonoBehaviour:
         clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
         isEnabled: 1
         startTime: 4.3
-        duration: 4.883333333333334
+        duration: 4.9000006
         blendInDuration: 0
         blendOutDuration: 0
         routewindow:
           rid: 84
-    - rid: 84
-      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        Tag: SwitchExecute
     - rid: 65
       type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -184,11 +351,31 @@ MonoBehaviour:
         clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
         isEnabled: 1
         startTime: 4.3
-        duration: 4.883333333333334
+        duration: 4.9000006
         blendInDuration: 0
         blendOutDuration: 0
         routewindow:
           rid: 85
+    - rid: 80
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: BackSwing1
+    - rid: 81
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 82
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Evade
+    - rid: 83
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchCapture
+    - rid: 84
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchExecute
     - rid: 85
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -341,188 +528,30 @@ MonoBehaviour:
         isEnabled: 1
         clips:
         - rid: 65
-    - rid: 11
-      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+    - rid: 7295980154283098178
+      type: {class: TransformTrack, ns: ATEditor, asm: Assembly-CSharp}
       data:
-        clipId: e9d8a2f7-bd9a-423b-89be-8446aed5a608
-        clipName: "\u52A8\u753B\u7247\u6BB5"
+        trackId: d3839ea6-b544-4a83-abf2-517d31b9803d
+        trackType: TransformTrack
+        trackName: "\u53D8\u6362\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
         isEnabled: 1
-        startTime: 0.0
-        duration: 2.95
-        blendInDuration: 0.0
-        blendOutDuration: 0.03333333333333333
-        animationClip: {fileID: 5132265885023215140, guid: 769312a99595bf44f83906711cfb6784,
-          type: 3}
-        playbackSpeed: 1
-        layer: 0
-        overrideMask: {fileID: 0}
-        clipRef:
-          guid: 769312a99595bf44f83906711cfb6784
-          assetName: Avatar_Female_Size02_Ellen_Ani_SwitchIn_Attack_Ex_Start
-          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
-        maskRef:
-          guid: 
-          assetName: 
-          assetPath: 
-        animStartOffsetMode: 0
-        animStartOffsetSeconds: 0
-        animStartOffsetNormalized: 0
-    - rid: 12
-      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+        clips:
+        - rid: 7295980154283098179
+    - rid: 7295980154283098179
+      type: {class: RotationClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
-        clipId: fb22082e-853f-4a07-8ea2-59df78d10aee
-        clipName: "\u52A8\u753B\u7247\u6BB5"
-        isEnabled: 1
-        startTime: 2.9166666666666665
-        duration: 3.0166666666666666
-        blendInDuration: 0.03333333333333333
-        blendOutDuration: 0.1
-        animationClip: {fileID: 7059607575270080007, guid: 769312a99595bf44f83906711cfb6784,
-          type: 3}
-        playbackSpeed: 1
-        layer: 0
-        overrideMask: {fileID: 0}
-        clipRef:
-          guid: 769312a99595bf44f83906711cfb6784
-          assetName: Avatar_Female_Size02_Ellen_Ani_SwitchIn_Attack_Ex
-          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
-        maskRef:
-          guid: 
-          assetName: 
-          assetPath: 
-        animStartOffsetMode: 0
-        animStartOffsetSeconds: 0
-        animStartOffsetNormalized: 0
-    - rid: 13
-      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        clipId: 66f97796-ccef-4fa0-a1e3-e7292388196b
-        clipName: "\u52A8\u753B\u7247\u6BB5"
-        isEnabled: 1
-        startTime: 5.833333333333333
-        duration: 3.35
-        blendInDuration: 0.1
-        blendOutDuration: 0.0
-        animationClip: {fileID: 2112242415201208413, guid: 769312a99595bf44f83906711cfb6784,
-          type: 3}
-        playbackSpeed: 1
-        layer: 0
-        overrideMask: {fileID: 0}
-        clipRef:
-          guid: 769312a99595bf44f83906711cfb6784
-          assetName: Avatar_Female_Size02_Ellen_Ani_SwitchIn_Attack_Ex_End
-          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/Ellen/Avatar_Female_Size02_Ellen_Ani.fbx
-        maskRef:
-          guid: 
-          assetName: 
-          assetPath: 
-        animStartOffsetMode: 0
-        animStartOffsetSeconds: 0
-        animStartOffsetNormalized: 0
-    - rid: 30
-      type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        clipId: 374b6ebc-07a8-45fc-8347-5100be90d7fd
-        clipName: "\u4F4D\u79FB\u7A97\u53E3\u7247\u6BB5"
-        isEnabled: 1
-        startTime: 0.0
-        duration: 9.183333333333334
-        blendInDuration: 0
-        blendOutDuration: 0
-        localDeltaFilterMode: 3
-        collisionMode: 1
-        obstacleMask:
-          serializedVersion: 2
-          m_Bits: 1152
-    - rid: 40
-      type: {class: BuffClip, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        clipId: 78aef630-f99c-46b5-9829-162817775a93
-        clipName: "\u589E\u76CA\u72B6\u6001 (Buff)\u7247\u6BB5"
-        isEnabled: 1
-        startTime: 0.0
-        duration: 4.3
-        blendInDuration: 0
-        blendOutDuration: 0
-        buffId: 9000
-        lifetimeMode: 0
-    - rid: 50
-      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        clipId: b9e7a3d0-7631-4b2c-a1ba-bd2f8599e5fc
-        clipName: "\u6253\u51FB\u7247\u6BB5"
-        isEnabled: 1
-        startTime: 3.066666666666667
-        duration: 0.15
-        blendInDuration: 0
-        blendOutDuration: 0
-        hitBoxScope:
-          shape:
-            shapeType: 3
-            size: {x: 1, y: 1, z: 1}
-            radius: 5
-            height: 2
-            angle: 360
-            innerRadius: 1
-          bindPoint: 0
-          customBoneName: 
-          hitBoxFollowMode: 1
-          positionOffset: {x: 0, y: 1, z: 0}
-          rotationOffset: {x: 0, y: 0, z: 0}
-          showHitBoxGizmos: 1
-        attackPolicy:
-          detectFrequency: 0
-          times: 1
-          maxHitTargets: 0
-          targetSortMode: 1
-          hitDirectionMode: 2
-          customHitDirection: {x: 0, y: 1}
-          hitLayerMask:
-            serializedVersion: 2
-            m_Bits: 192
-          serializedHitLayerMask: 192
-          isSelfImpacted: 0
-          detects:
-          - hitMode: 1
-            multiHitCount: 1
-            multiHitDuration: 0.5
-            enableHitStop: 0
-            hitStopDuration: 0.1
-            hitStopScale: 0
-            hitStunDuration: 0.3
-            hitVFXPrefab: {fileID: 0}
-            hitVFXRef:
-              guid: 
-              assetName: 
-              assetPath: 
-            hitVFXHeight: 1
-            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
-            hitVFXScale: {x: 1, y: 1, z: 1}
-            followTarget: 1
-            hitAudioClip: {fileID: 0}
-            hitAudioRef:
-              guid: 
-              assetName: 
-              assetPath: 
-            hitEffectId: 1040018
-    - rid: 20
-      type: {class: CameraAnimationClip, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        clipId: 4076b259-2d88-46ae-891d-18c74519d1e1
-        clipName: Ellen Ultimate
+        clipId: 130988cc-25e9-4bb8-8c78-e6aab6c3c41b
+        clipName: "\u65CB\u8F6C\u7247\u6BB5"
         isEnabled: 1
         startTime: 0
-        duration: 2.9
+        duration: 1
         blendInDuration: 0
         blendOutDuration: 0
-        cameraPrefab: {fileID: 100000, guid: 35f70dfecd4042158392af00c5ba9706, type: 3}
-        cameraRef:
-          guid: 35f70dfecd4042158392af00c5ba9706
-          assetName: EllenBattle
-          assetPath: Assets/Content/Unity/Cinematics/Ellen/EllenBattle.prefab
-        timelineAsset: {fileID: 0}
-        timelineRef:
-          guid: 
-          assetName: 
-          assetPath: 
-        overrideSettings: 0
+        referenceDirection: 4
+        rotationMode: 1
+        updateFrequency: 0
+        localRotationOffset: {x: 0, y: 0, z: 0}

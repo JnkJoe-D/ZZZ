@@ -32,7 +32,6 @@ public partial class Tables
     public ZZZ.TbCharacterSpecial TbCharacterSpecial {get; }
     public demo.Tbitem Tbitem {get; }
     public ZZZ.TbBuff TbBuff {get; }
-    public ZZZ.TbHitEffect TbHitEffect {get; }
     public ZZZ.TbSkill TbSkill {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
@@ -43,7 +42,6 @@ public partial class Tables
         TbCharacterSpecial = new ZZZ.TbCharacterSpecial(loader("zzz_tbcharacterspecial"));
         Tbitem = new demo.Tbitem(loader("demo_tbitem"));
         TbBuff = new ZZZ.TbBuff(loader("zzz_tbbuff"));
-        TbHitEffect = new ZZZ.TbHitEffect(loader("zzz_tbhiteffect"));
         TbSkill = new ZZZ.TbSkill(loader("zzz_tbskill"));
         ResolveRef();
     }
@@ -56,7 +54,6 @@ public partial class Tables
         TbCharacterSpecial.ResolveRef(this);
         Tbitem.ResolveRef(this);
         TbBuff.ResolveRef(this);
-        TbHitEffect.ResolveRef(this);
         TbSkill.ResolveRef(this);
     }
 }

@@ -12,6 +12,8 @@ namespace Game.GamePlay
 
         // ── 切人类型与成员 ────────────────────────
         public SwitchType Type { get; set; }
+        public bool UsesTargetSide => Type == SwitchType.ChainAttack || Type == SwitchType.QuickAid;
+        public bool ResumePending => IsIncomingPendingSwitchOut && Type != SwitchType.ParryAid && !UsesTargetSide;
         public PartyMember OutgoingMember { get; set; }
         public PartyMember IncomingMember { get; set; }
         public RoleEntity OutgoingEntity => OutgoingMember?.Entity;

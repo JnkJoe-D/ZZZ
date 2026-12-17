@@ -516,7 +516,9 @@ namespace Game.Editor.ActionConfig
             if (hitStopProp != null)
             {
                 Rect rowRect = EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight);
-                EditorGUI.Slider(rowRect, hitStopProp, 0.01f, 0.5f, new GUIContent("顿帧时长", "招架成功时双方同时顿帧定格的时长 单位秒 推荐零点二秒"));
+                EditorGUI.PropertyField(rowRect, hitStopProp, new GUIContent("顿帧时长（秒）", "0 表示关闭招架顿帧"));
+                EditorGUILayout.PropertyField(parryEntryProp.FindPropertyRelative("HitStopScale"),
+                    new GUIContent("顿帧倍率", "0 为完全定格，1 为正常速度，双方共用"));
             }
         }
 

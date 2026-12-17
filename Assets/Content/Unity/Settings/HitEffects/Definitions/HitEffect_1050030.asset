@@ -19,6 +19,10 @@ MonoBehaviour:
   _effects:
   - EffectType: 1
     EffectTarget: 1
+    DamageElement: 4
+    CanCrit: 1
+    DamageBonus: 0
+    AnomalyBuildup: 4
     TriggerPolicy: 1
     AttrId: 0
     Value: 1
@@ -49,6 +53,15 @@ MonoBehaviour:
     TriggerPolicy: 5
     AttrId: 2020
     Value: 2.375
+    BuffId: 0
+    Chance: 1
+    HitReaction: 0
+    InterruptLevel: 0
+  - EffectType: 2
+    EffectTarget: 2
+    TriggerPolicy: 4
+    AttrId: 150
+    Value: 300
     BuffId: 0
     Chance: 1
     HitReaction: 0

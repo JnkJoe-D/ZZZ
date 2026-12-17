@@ -28,11 +28,18 @@ namespace Game.App
         private AudioManager _audio;
         private FSMManager _fsm;
         private OnlinePartyReplicas _replicas;
+        private OnlineChainSelection _selection;
+        private readonly DamageNumberGraphic _damage;
+        private readonly Camera _sceneCamera;
+        private TimeClock _chainClock;
+        private TimeClock _slowedClock;
         private readonly OnlinePartyThreats _threats;
         private TeamConfigAsset _team;
         private readonly Dictionary<int, OnlinePartyMemberLink> _members = new();
         private readonly Dictionary<int, WorldPartyActionState> _latest = new();
         private readonly List<OnlinePartyMemberLink.Transition> _ordered = new();
+        // 同一枚选人按键可能在旧角色按下、新角色松开。
+        private readonly HashSet<ActionSystem.InputDefinition> _chainHeld = new();
         private Task _spawning;
         private GameObject _target;
         private GameObject _arenaWalls;
@@ -58,9 +65,12 @@ namespace Game.App
         private double _parryTraceUntil;
 #endif
 
-        public OnlinePartyRuntime(GameObject owner, OnlinePartySettings settings, OnlineWorldSession world)
+        public OnlinePartyRuntime(GameObject owner, OnlinePartySettings settings, OnlineWorldSession world,
+            Camera sceneCamera = null, DamageNumberGraphic damage = null)
         {
             _owner = owner;
+            _sceneCamera = sceneCamera;
+            _damage = damage;
             _world = world;
             _catalog = new OnlinePartyCatalog(settings);
             _threats = new OnlinePartyThreats(EnemyView);
@@ -110,7 +120,9 @@ namespace Game.App
             _replicas = new OnlinePartyReplicas(_catalog, _host,
                 (entity, instance, parameters) => _threats.FilterFlash(entity, instance, _world.PartyTimeUs, parameters));
             _world.PartyRoster += BeginParty;
+            PerfectEvadeFeedback.Prepare();
             _world.PartyAction += OnAction;
+            _world.ChainChanged += OnChainChanged;
             _world.PartyPose += OnPose;
             _world.PartyLeft += RemoveReplica;
         }
@@ -139,6 +151,7 @@ namespace Game.App
         private void BeginParty(int[] allowed, OnlineRoster roster)
         {
             EndParty();
+            _world.CombatHit += OnCombatHit;
             _spawning = SpawnAsync(allowed, roster, _generation);
         }
 
@@ -182,7 +195,8 @@ namespace Game.App
                 int id = _catalog.Definition(member.Config);
                 var link = new OnlinePartyMemberLink(id, (ActionRoleEntity)member.Entity, _catalog, _ordered,
                     () => _threats.Capture(member.Entity, _world.PartyTimeUs),
-                    () => _predictingSwitch || _pendingSwitch != 0, () => _world.PartyTimeUs / 1000);
+                    () => _predictingSwitch || _pendingSwitch != 0, () => _world.PartyTimeUs / 1000, _chainHeld);
+                link.SetChoosingChain(_world.HasChainWindow);
                 _members.Add(id, link);
 #if UNITY_EDITOR
                 if (_parryTrace != null) link.MotionTrace = new OnlinePartyMotionTrace(link, TraceMotion);
@@ -192,6 +206,9 @@ namespace Game.App
             _host.InputSource.SynchronizeState();
             UIManager.Instance.Open<StatusPanelModule>();
             UIManager.Instance.Open<SkillBtnModule>();
+            if (_catalog.Settings.ChainSelection)
+                _selection = new OnlineChainSelection(_world, _catalog.Settings, _sceneCamera);
+            SetChainClock(_world.HasChainWindow);
         }
 
         private Transform FindWorldTarget(CharacterEntity actor)
@@ -232,7 +249,8 @@ namespace Game.App
             }
             _acceptsInput = inputEnabled && _members.Count != 0;
             var active = TeamManager.Instance.LocalCharacter;
-            bool showQuickAid = _acceptsInput && _pendingSwitch == 0 && active != null &&
+            _selection?.Tick(_acceptsInput);
+            bool showQuickAid = _acceptsInput && !_world.HasChainWindow && _pendingSwitch == 0 && active != null &&
                 HasQuickAid(_catalog.Definition(active.Config));
             UIManager.Instance.Get<SkillBtnModule>()?.SetQuickAidAvailable(showQuickAid);
             if (active is ActionRoleEntity role && role.Player != null && role.Player.InputEnabled != _acceptsInput)
@@ -246,12 +264,6 @@ namespace Game.App
             _effectiveTarget = TeamManager.Instance.TargetFinder?.GetEffectiveTarget();
             GameCameraManager.Instance.Update(Time.unscaledDeltaTime * TimeManager.Instance.FinalUIScale);
             FlushTransitions();
-            if (_cinematic != null)
-            {
-                var owner = TeamManager.Instance.LocalCharacter as ActionRoleEntity;
-                var controller = owner?.Player?.Controller;
-                _cinematic.Refresh(owner?.transform, controller?.CurrentSession, controller?.CurrentTime ?? 0f);
-            }
             if (Time.unscaledTimeAsDouble < _nextSample) return;
             _nextSample = Time.unscaledTimeAsDouble + 1d / 20d;
             foreach (var member in _members.Values)
@@ -329,7 +341,7 @@ namespace Game.App
                 _world.Submit(intent);
                 if (edge.EvadeStarted) member.EvadeSent(_sequence);
                 _resources.Sent(member.Definition, edge.CostSkill, _sequence);
-                if (edge.Target != null) member.Instance++;
+                if (edge.Target != null) member.AdvancePrediction(edge.Target);
             }
             _ordered.Clear();
             foreach (var member in _members.Values) member.Flushed();
@@ -345,6 +357,16 @@ namespace Game.App
             if (next?.Entity == null) return;
 
             var observation = edge.ObservedThreat;
+            _pendingSwitch = ++_sequence;
+            var intent = new WorldPartyActionIntent
+            {
+                Role = edge.Member.Definition, Sequence = _pendingSwitch, SourceInstance = edge.Input.Instance,
+                SourcePhaseUs = edge.Input.SampledPhaseUs, Trigger = "party-switch", InputSequence = edge.Input.Sequence,
+                DecisionTimeUs = edge.Input.SampledTimeUs, SwitchThreat = observation?.Key,
+                SwitchPressTick = observation?.PressTick ?? 0
+            };
+            _world.Submit(intent);
+
             var marker = observation?.Marker;
             bool canParry = marker != null && marker.SignalType == ATEditor.WarningSignalType.Yellow_Parryable &&
                 Game.GamePlay.ActionSystemIntegration.Timeline.TimelineAttackWarningHandler.CanPayParry(next.Entity, marker.ParryWeight);
@@ -353,7 +375,11 @@ namespace Game.App
                 canParry ? PartySwitchOutcome.Parry : PartySwitchOutcome.Evasion;
             _predictedIncoming = _catalog.Definition(next.Entity.Config);
             bool quickAid = edge.SwitchInput == "SwitchNext" && HasQuickAid(edge.Member.Definition);
-            if (quickAid)
+            // 首次激活后台角色时，动画与表现资源的初始化可能跨过接刀结算点。
+            // 仍在场的队员也等服务器区分合轴续播和重新切入，避免先改写原动作和位置。
+            var incoming = _members[_predictedIncoming];
+            bool firstDefense = marker != null && next.ActivationVersion == 0;
+            if (quickAid || firstDefense || (marker == null && incoming.Visible))
             {
                 _predictedOutcome = PartySwitchOutcome.None;
             }
@@ -368,18 +394,9 @@ namespace Game.App
                 finally { _predictingSwitch = false; }
             }
 
-            _pendingSwitch = ++_sequence;
-            var intent = new WorldPartyActionIntent
-            {
-                Role = edge.Member.Definition, Sequence = _pendingSwitch, SourceInstance = edge.Input.Instance,
-                SourcePhaseUs = edge.Input.SampledPhaseUs, Trigger = "party-switch", InputSequence = edge.Input.Sequence,
-                DecisionTimeUs = edge.Input.SampledTimeUs, SwitchThreat = observation?.Key,
-                SwitchPressTick = observation?.PressTick ?? 0
-            };
 #if UNITY_EDITOR
             TraceParry($"switch-intent seq={intent.Sequence} input={intent.InputSequence} role={intent.Role} predicted={_predictedOutcome} pressTick={intent.SwitchPressTick} enemy={intent.SwitchThreat?.SourceEntityId}/{intent.SwitchThreat?.SourceInstance}");
 #endif
-            _world.Submit(intent);
         }
 
         private bool HasQuickAid(int role) =>
@@ -387,20 +404,81 @@ namespace Game.App
             _members.TryGetValue(role, out var member) && state.Instance == member.Instance &&
             (long)state.QuickAidUntilTick * WorldActionMotor.StepUs > _world.PartyTimeUs;
 
+        private void OnChainChanged(WorldChainState state)
+        {
+            foreach (var link in _members.Values) link.SetChoosingChain(_world.HasChainWindow);
+            SetChainClock(_world.HasChainWindow);
+            _selection?.Refresh();
+        }
+
+        // 独立父节点与角色自身顿帧叠乘，不覆盖角色时钟或全队时钟。
+        private void SetChainClock(bool enabled)
+        {
+            var clock = enabled && _members.Count != 0 ? TeamManager.Instance.LocalCharacter?.Clock : null;
+            if (clock == _slowedClock) return;
+            if (_chainClock != null)
+            {
+                if (_slowedClock.Parent == _chainClock)
+                {
+                    if (_chainClock.Parent != null) _chainClock.Parent.AddChild(_slowedClock);
+                    else _chainClock.RemoveChild(_slowedClock);
+                }
+                _chainClock.Detach();
+                _chainClock = null;
+            }
+            _slowedClock = clock;
+            if (clock == null) return;
+            _chainClock = new TimeClock("ChainSelection", clock.Parent)
+            {
+                LocalScale = _catalog.Settings.ChainEnemyScalePermille / 1000f
+            };
+            _chainClock.AddChild(clock);
+        }
+
+        private readonly Dictionary<int, ulong> _evadeInstances = new();
+
         private void OnAction(WorldPartyActionState state)
         {
             bool own = state.EntityId == _world.LocalEntityId;
+            if (state.PerfectEvade)
+            {
+                if (!own) _replicas?.QueueEvade(state);
+                else if (_members.TryGetValue(state.Role, out var evader) && evader.Role &&
+                         (!_evadeInstances.TryGetValue(state.Role, out ulong last) || last < state.Instance))
+                {
+                    _evadeInstances[state.Role] = state.Instance;
+                    if (state.Instance == evader.ConfirmedInstance)
+                        evader.Role.DataModule.Get<EvadeRuntimeData>().ConfirmPerfectEvade(
+                            ((long)state.Tick * WorldActionMotor.StepUs / 1000) / 1000d);
+                    PerfectEvadeFeedback.Confirm(new PerfectEvadeTriggeredEvent(evader.Role, null));
+                }
+                return;
+            }
+            // 队员延迟已经写入远端位姿。仅本机走角色时钟，通知不参与预测确认和资源回写。
+            if (state.HitStop is { } stop)
+            {
+                if (own && stop.DurationUs > 0 && _members.TryGetValue(state.Role, out var target) &&
+                    target.Role != null && target.Role.Clock != null)
+                {
+                    TimeManager.Instance.RegisterNetworkHitStop(target.Role.Clock, stop.DurationUs / 1_000_000f, stop.Scale);
+#if UNITY_EDITOR
+                    target.MotionTrace?.Record($"hit-stop role={state.Role} instance={state.Instance} durationUs={stop.DurationUs} scale={stop.Scale:F3} effective={target.Role.Clock.EffectiveScale:F3}");
+#endif
+                }
+                return;
+            }
+            bool chain = own && state.SwitchIncoming?.SwitchOutcome == PartySwitchOutcome.ChainAttack;
             bool completesSwitch = own && _pendingSwitch != 0 && state.Sequence == _pendingSwitch &&
                 (state.SwitchIncoming != null || state.Rejected);
             bool matched = completesSwitch && state.SwitchIncoming is { } accepted &&
                 accepted.Role == _predictedIncoming && accepted.SwitchOutcome == _predictedOutcome;
-            if (completesSwitch)
+            if (chain || completesSwitch)
             {
                 _pendingSwitch = 0;
                 TeamManager.Instance.SwitchExecutor.Reset();
             }
-            ApplyActionState(state, matched, completesSwitch);
-            if (state.SwitchIncoming is { } incoming) ApplyActionState(incoming, matched, completesSwitch);
+            ApplyActionState(state, matched, chain || completesSwitch);
+            if (state.SwitchIncoming is { } incoming) ApplyActionState(incoming, matched, chain || completesSwitch);
             else if (completesSwitch && state.Rejected)
             {
                 if (_members.TryGetValue(_predictedIncoming, out var predicted) && _latest.TryGetValue(_predictedIncoming, out var confirmed))
@@ -418,6 +496,7 @@ namespace Game.App
                 if (_catalog.IsEnemy(state.Role))
                 {
                     bool joining = _enemyEntity != state.EntityId;
+                    if (joining && _damage) _damage.Clear();
                     _enemyEntity = state.EntityId;
                     UpdateEnemyDaze(state, joining);
                     if (_world.CombatTarget?.EntityId != _enemyEntity && state.Resources.TryGetValue((int)AttributeId.HP, out double hp))
@@ -486,18 +565,28 @@ namespace Game.App
             bool newPlacement = state.Placement != null && state.Placement.Generation > member.PlacementGeneration;
             member.ApplyPlacement(state.Placement, keepPrediction);
             bool switchConfirmed = state.SwitchOutcome != PartySwitchOutcome.None && state.Role == state.ActiveRole;
-            if (switchConfirmed && _threats.Attacker(state.SwitchThreat) is { } attacker)
+            if (switchConfirmed && state.SwitchOutcome is PartySwitchOutcome.ChainAttack or PartySwitchOutcome.QuickAid)
+            {
+                // 先交接索敌主体，首帧 Target 转向才能从切入点计算，且不继承上次招架目标。
+                RestoreControlledMember(state.ActiveRole, confirmedPlacement: true);
+                member.Role.TargetFinder?.ClearCombatContextTarget();
+            }
+            else if (switchConfirmed && _threats.Attacker(state.SwitchThreat) is { } attacker)
                 member.Role.TargetFinder?.SetCombatContextTarget(attacker);
             if (member.Visible != state.Visible || state.Rejected || switchConfirmed || switchReconciled)
                 member.Role.Presentation?.SetPresentationVisible(state.Visible);
             if (member.Visible != state.Visible || member.ExitPlaying != state.ExitPlaying || joining ||
                 state.Rejected || switchConfirmed || switchReconciled)
                 member.Role.Presentation?.SetColliderActive(state.Visible && !state.ExitPlaying);
+            // 联机切出由世界调度，不创建第二份本地退场任务。后台尚未进入退场的成员仍需评估合轴自动路由。
+            var switchData = member.Role.DataModule?[typeof(SwitchRuntimeData)] as SwitchRuntimeData;
+            bool pending = state.Visible && state.Role != state.ActiveRole && !state.ExitPlaying;
+            switchData?.SetPending(pending, state.SwitchOutcome == PartySwitchOutcome.ChainAttack);
             member.Visible = state.Visible;
             member.ExitPlaying = state.ExitPlaying;
             if (applyResources) ApplyResources(member, state, joining);
             if (state.Rejected)
-                GLog.Warning(LogTags.Network, $"动作请求被世界拒绝，序号 {state.Sequence}，角色 {state.Role}，确认实例 {state.Instance}，动作 {state.ActionGuid}。");
+                GLog.Warning(LogTags.Network, $"动作请求被世界拒绝，序号 {state.Sequence}，角色 {state.Role}，确认实例 {state.Instance}，动作 {state.ActionGuid}。{state.RejectionDetail}");
             var confirmed = _catalog.Action(state.Role, state.ActionGuid);
             var current = member.Role.Player.Controller.CurrentSession?.Action;
             var parryStart = member.Role.Config?.AssistConfig?.ParryStartAction;
@@ -506,26 +595,39 @@ namespace Game.App
             else if (joining || state.Instance > member.Instance || (switchConfirmed && newPlacement) ||
                 ((state.Rejected || state.Instance == member.Instance) && (state.Instance != member.Instance || confirmed != current)))
             {
-                var transition = current != confirmed && (switchConfirmed || state.ExitPlaying || current == parryStart)
+                // 连携结束时同步释放模型补偿，权威打断也要遵守来源动作的过渡配置。
+                var transition = current != confirmed && (switchConfirmed || state.ExitPlaying || current == parryStart ||
+                    _catalog.IsChainAttack(state.Role, current))
                     ? current?.GetTransition(confirmed) : null;
                 member.RestoreAction(state, confirmed, _world.PartyTimeUs, transition);
             }
             if ((switchConfirmed || state.Rejected) && state.Role == state.ActiveRole)
                 RestoreControlledMember(state.ActiveRole, confirmedPlacement: true);
 
-            // 只响应本机新确认实例，不用重连基线、资源同步或拒绝回执启动演出。
-            if (member.Role != TeamManager.Instance.LocalCharacter || state.Instance != member.Instance) return;
-            if (!member.Visible || state.Role != state.ActiveRole ||
+            // 切入交接完成后再通知，以免副标被换位快照清掉。普通切人和招架起手不算支援攻击。
+            if (!joining && firstConfirmation && switchConfirmed && member.Visible &&
+                member.Role == TeamManager.Instance.LocalCharacter &&
+                state.SwitchOutcome is PartySwitchOutcome.ChainAttack or PartySwitchOutcome.QuickAid)
+            {
+                EventCenter.Publish(new DecibelFeedbackEvent
+                {
+                    PlayerId = member.Role.GetInstanceID(),
+                    Kind = state.SwitchOutcome == PartySwitchOutcome.ChainAttack ? DecibelFeedback.Chain : DecibelFeedback.Assist,
+                    Count = 1
+                });
+            }
+
+            // 只放行本机前台的新确认实例。时间轴负责片段起止与采样，重连基线和拒绝不触发。
+            if (state.Instance != member.Instance) return;
+            if (member.Role != TeamManager.Instance.LocalCharacter || !member.Visible || state.Role != state.ActiveRole ||
                 (state.Resources.TryGetValue((int)AttributeId.HP, out var hp) && hp <= 0))
             {
-                StopCinematic();
+                member.SetCinematicAllowed(false);
                 return;
             }
-            if (joining || !firstConfirmation) return;
-            StopCinematic();
-            var controller = member.Role.Player.Controller;
-            if (controller.CurrentSession?.Action == confirmed)
-                _cinematic = BattleCinematic.Begin(member.Role.transform, controller.CurrentSession, controller.CurrentTime);
+            if (!joining && firstConfirmation && confirmed != null &&
+                member.Role.Player.Controller.CurrentSession?.Action == confirmed)
+                member.SetCinematicAllowed(true);
         }
 
         private void RestoreControlledMember(int activeRole, bool confirmedPlacement)
@@ -562,6 +664,15 @@ namespace Game.App
             var enemy = _catalog.Settings.Enemy;
             state.Resources.TryGetValue((int)AttributeId.Daze, out double daze);
             _enemyDaze = Mathf.Clamp01((float)daze / enemy.MaxDaze);
+            // 失衡期间也会播放普通受击动作，不能由当前动作推断失衡是否已结束。
+            var clock = state.Pose?.EnemyClock;
+            if (clock != null)
+            {
+                _stunEndUs = clock.StunEndUs > 0
+                    ? (long)clock.ObservedTick * WorldActionMotor.StepUs + clock.StunEndUs - clock.ClockUs
+                    : 0;
+                return;
+            }
             var stun = enemy.Config.stunConfig;
             var action = _catalog.Action(state.Role, state.ActionGuid);
             if (stun == null || (action != stun.StunStart && action != stun.StunLoop))
@@ -578,8 +689,55 @@ namespace Game.App
             }
         }
 
+        private bool DamageVisible => _world.IsInWorld && _catalog.Settings.ShowDamageNumbers &&
+            !_world.HasChainWindow && !BattleCinematic.OwnsViewport;
+
+        private void OnCombatHit(OnlineCombatHit hit)
+        {
+            // 会话已按目标和修订去重。每条正伤害独立投递，致死一击不能被零血过滤。
+            bool local = hit.Attacker == _world.LocalEntityId;
+            if (local && hit.AppliedAnomaly && _members.TryGetValue(hit.SourceRoleId, out var owner) &&
+                owner.Role != null && owner.Role == TeamManager.Instance.LocalCharacter)
+                EventCenter.Publish(new DecibelFeedbackEvent
+                {
+                    PlayerId = owner.Role.GetInstanceID(), Kind = DecibelFeedback.Anomaly, Count = 1
+                });
+            if (!_damage || !DamageVisible) return;
+            if (!local && !_catalog.Settings.ShowRemoteDamageNumbers) return;
+            var target = _world.CombatTarget;
+            if (target == null || target.EntityId != hit.Target) return;
+
+            // 记录命中当下的世界位置，不持有敌人对象，避免数字跟随击退或复用后的模型。
+            Vector3 anchor;
+            if (_catalog.Settings.Enemy?.Config == null)
+                anchor = new Vector3(target.X, target.Y, target.Z);
+            else
+            {
+                if (hit.Target != _enemyEntity) return;
+                var view = EnemyView(hit.Target);
+                if (!view) return;
+                anchor = OnlineEnemyGauge.LockPoint(view.transform.position, target.HalfHeight);
+            }
+            var title = hit.AnomalyKind switch
+            {
+                AnomalyDamageKind.Shatter => DamageTitle.Shatter,
+                AnomalyDamageKind.Disorder => DamageTitle.Disorder,
+                _ when hit.AppliedAnomaly => hit.DamageElement == cfg.ZZZ.ElementType.Ice
+                    ? DamageTitle.Freeze : DamageTitle.Shock,
+                _ => DamageTitle.None
+            };
+            _damage.Show(anchor, hit.Damage, local, Time.unscaledTime, hit.DamageElement, hit.Critical, title);
+        }
+
         public void RefreshEnemyHud(OnlineWorldHud hud, Camera camera)
         {
+            _selection?.Draw(camera, _members, _replicas);
+            // 敌人血条关闭后仍要让已提交的飘字完成退场。
+            if (_damage)
+            {
+                if (DamageVisible) _damage.Present(camera, Time.unscaledTime, _catalog.Settings.ShowRemoteDamageNumbers);
+                else _damage.Clear();
+            }
             var target = _world.CombatTarget;
             var view = EnemyView(_enemyEntity);
             if (!_world.IsInWorld || view == null || !view.activeInHierarchy || target == null ||
@@ -592,14 +750,22 @@ namespace Game.App
             bool locked = _effectiveTarget != null &&
                           (_effectiveTarget == view.transform || _threats.IsSource(_enemyEntity, _effectiveTarget));
             float daze = _enemyDaze;
-            if (_stunEndUs > 0)
+            bool stunned = _stunEndUs > 0;
+            if (_replicas.TryReadDaze(_enemyEntity, _catalog.Settings.Enemy.Config.ID, out var ratio, out var sampledStun, out var clock))
+            {
+                daze = ratio;
+                stunned = sampledStun;
+            }
+            else if (stunned)
             {
                 float duration = _catalog.Settings.Enemy.Config.stunConfig.DefaultStunDuration;
                 long remaining = _stunEndUs - (_world.PartyTimeUs - OnlinePartyThreats.RenderDelayUs);
                 daze = duration > 0 ? Mathf.Clamp01(remaining / (duration * 1_000_000f)) : 0;
             }
             hud.ShowEnemy(camera, view.transform.position, target.HalfHeight,
-                target.Hp / target.MaxHp, daze, _stunEndUs > 0, locked);
+                target.Hp / target.MaxHp, daze, stunned, locked, clock?.IceBuildup ?? 0, clock?.ElectricBuildup ?? 0,
+                clock?.ActiveAnomaly ?? 0,
+                (cfg.ZZZ.ElementType)(clock?.LastDamageElement ?? 0));
         }
 
         private void OnPose(ulong tick, WorldPose pose)
@@ -621,6 +787,28 @@ namespace Game.App
         }
 
 #if UNITY_EDITOR
+        internal void DrawChainDiagnostics()
+        {
+            if (_members.Count == 0 || !_sceneCamera) return;
+            var role = TeamManager.Instance.LocalCharacter;
+            if (!role) return;
+            var root = role.transform;
+            var animator = role.GetComponentInChildren<Animator>();
+            Vector3 p = root.position + Vector3.up;
+            Debug.DrawRay(p, root.forward * 2f, Color.blue);
+            if (_effectiveTarget) Debug.DrawRay(p, Vector3.ProjectOnPlane(_effectiveTarget.position - root.position, Vector3.up).normalized * 1.9f, Color.green);
+            if (animator)
+            {
+                var visual = animator.transform;
+                while (visual.parent && visual.parent != root && visual != root) visual = visual.parent;
+                Debug.DrawRay(p + Vector3.up * .1f, visual.forward * 1.8f, Color.yellow);
+                if (animator.transform.Find("Bip001") is { } bone)
+                    Debug.DrawRay(bone.position, bone.forward, Color.red);
+            }
+            var angles = _sceneCamera.transform.eulerAngles;
+            UnityEditor.Handles.Label(p + Vector3.up, $"相机 {angles.y:F1}° / {angles.x:F1}°  FOV {_sceneCamera.fieldOfView:F1}°\n{_selection?.FocusDiagnostics}");
+        }
+
         internal void SampleMotionTrace()
         {
             if (_parryTrace == null || !_world.IsInWorld || _members.Count == 0) return;
@@ -644,18 +832,16 @@ namespace Game.App
         }
 #endif
 
-        private BattleCinematic _cinematic;
-
-        private void StopCinematic()
-        {
-            if (_cinematic != null) _cinematic.Release();
-            _cinematic = null;
-        }
-
         private void EndParty()
         {
-            StopCinematic();
+            _evadeInstances.Clear();
+            CombatFeedbackLens.Cancel();
             ++_generation;
+            _world.CombatHit -= OnCombatHit;
+            if (_damage) _damage.Clear();
+            SetChainClock(false);
+            _selection?.Dispose();
+            _selection = null;
             UIManager.Instance.Close<SkillBtnModule>();
             UIManager.Instance.Close<StatusPanelModule>();
             _threats.Dispose();
@@ -665,8 +851,13 @@ namespace Game.App
             _targetLocked = false;
             _acceptsInput = false;
             if (_team != null) SpawnObjectManager.EndSession();
-            foreach (var member in _members.Values) member.Dispose();
+            foreach (var member in _members.Values)
+            {
+                if (member.Role != null) TimeManager.Instance.ClearNetworkHitStops(member.Role.Clock);
+                member.Dispose();
+            }
             _members.Clear();
+            _chainHeld.Clear();
             _latest.Clear();
             _ordered.Clear();
             _sequence = _sample = _inputSequence = _pendingSwitch = 0;
@@ -687,6 +878,7 @@ namespace Game.App
             _closed = true;
             _world.PartyRoster -= BeginParty;
             _world.PartyAction -= OnAction;
+            _world.ChainChanged -= OnChainChanged;
             _world.PartyPose -= OnPose;
             if (_replicas != null) _world.PartyLeft -= RemoveReplica;
             EndParty();

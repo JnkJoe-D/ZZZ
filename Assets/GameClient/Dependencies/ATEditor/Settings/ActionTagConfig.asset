@@ -30,6 +30,7 @@ MonoBehaviour:
   - rid: 6379258143149917007
   - rid: 6379258143149916921
   - rid: 8012
+  - rid: 7295980223289884685
   references:
     version: 2
     RefIds:
@@ -61,6 +62,10 @@ MonoBehaviour:
       type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: TimelineRewind
+    - rid: 8012
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
     - rid: 6379258143149916917
       type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -89,7 +94,7 @@ MonoBehaviour:
       type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: SwitchAuto
-    - rid: 8012
+    - rid: 7295980223289884685
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
-        Tag: ReceiveHit
+        Tag: PerfectEvadeCounter

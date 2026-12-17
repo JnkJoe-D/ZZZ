@@ -64,6 +64,21 @@ namespace Game.App
                 if (routes[i] != null) _routes[routes[i]] = owner + ":" + i.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
 
+        public bool IsChainAttack(int role, ActionConfigAsset action) =>
+            action != null && _roles.TryGetValue(role, out var entry) && entry.ChainAttackAction == action;
+
+        public float ChainEntryYaw(int role, ActionConfigAsset action, float phase)
+        {
+            var entry = _roles[role];
+            var samples = entry.ChainEntryTurns;
+            if (action != entry.ChainAttackAction || samples == null || samples.Length < 2 || phase <= 0f) return 0f;
+            int i = 1;
+            while (i + 1 < samples.Length && phase > samples[i].x) i++;
+            var a = samples[i - 1];
+            var b = samples[i];
+            return Mathf.Lerp(a.y, b.y, Mathf.InverseLerp(a.x, b.x, phase));
+        }
+
         public bool IsEnemy(int id) => Settings.Enemy?.Config != null && id == Settings.Enemy.Config.ID;
         public GameObject Model(int id) => IsEnemy(id) ? Settings.Enemy.Model : _roles[id].Model;
         public int Definition(CharacterConfigAsset asset) => _definitions[asset];

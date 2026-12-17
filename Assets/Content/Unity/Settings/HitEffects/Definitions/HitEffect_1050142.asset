@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a838bb0f5e444123b97ea617eaa99216, type: 3}
+  m_Name: HitEffect_1050142
+  m_EditorClassIdentifier: 
+  _id: 1050142
+  _displayName: "\u9752\u8863_\u7EC8\u7ED3\u6280_\u96F7\u843D"
+  _workspaceId: Role_QingYi
+  _description: 
+  _effects:
+  - EffectType: 1
+    EffectTarget: 1
+    DamageElement: 4
+    CanCrit: 1
+    DamageBonus: 0
+    AnomalyBuildup: 40
+    TriggerPolicy: 1
+    AttrId: 0
+    Value: 5
+    BuffId: 0
+    Chance: 1
+    HitReaction: 30
+    InterruptLevel: 5
+  - EffectType: 2
+    EffectTarget: 1
+    TriggerPolicy: 1
+    AttrId: 310
+    Value: 16
+    BuffId: 0
+    Chance: 1
+    HitReaction: 0
+    InterruptLevel: 0
+  - EffectType: 2
+    EffectTarget: 2
+    TriggerPolicy: 5
+    AttrId: 2020
+    Value: 31.5
+    BuffId: 0
+    Chance: 1
+    HitReaction: 0
+    InterruptLevel: 0

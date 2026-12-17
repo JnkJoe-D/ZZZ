@@ -8,6 +8,18 @@ using AS = global::ActionSystem;
 
 namespace Game.GamePlay.ActionSystemIntegration.Conditions
 {
+    [Serializable, AS.SubclassDisplayName("极限闪避后反击窗口"), AS.SelectionCategory("角色状态")]
+    public sealed class PerfectEvadeCounterCondition : AS.IRouteCondition
+    {
+        [Tooltip("成功规避后的有效秒数")] public float Seconds = .5f;
+        public bool Evaluate(in AS.RouteEvaluationContext context)
+        {
+            var services = context.Services?.GetService(typeof(ActionServices)) as ActionServices;
+            return services?.RuntimeData?[typeof(EvadeRuntimeData)] is EvadeRuntimeData evade &&
+                   evade.CanCounter(Seconds, context.Input.Timestamp);
+        }
+    }
+
     [Serializable, AS.SubclassDisplayName("是否处于极限视界"), AS.SelectionCategory("角色状态")]
     [MovedFrom(true, sourceNamespace: "Game.GamePlay.ActionSystemIntegration", sourceAssembly: "Assembly-CSharp", sourceClassName: "ZZZBulletTimeCondition")]
     public sealed class BulletTimeCondition : AS.IRouteCondition
@@ -93,7 +105,9 @@ namespace Game.GamePlay.ActionSystemIntegration.Conditions
             var services = context.Services?.GetService(typeof(ActionServices)) as ActionServices;
             if (services?.Actor is not RoleEntity) return false;
             var state = services.RuntimeData[typeof(SwitchRuntimeData)] as SwitchRuntimeData;
-            return state != null && state.IsSwitchOutPending;
+            // 连携合轴仍需要 Auto2 等攻击续段，只有普通切出动作的自动窗口失效。
+            return state != null && state.IsSwitchOutPending &&
+                !(state.HideOnSwitchExecute && context.ActiveWindow?.Tag == "SwitchAuto");
         }
     }
 

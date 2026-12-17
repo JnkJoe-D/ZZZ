@@ -27,8 +27,8 @@ namespace ATEditor.Editor
             {
                 EditorGUILayout.BeginVertical("box");
 
-                // Buff 下拉选择 (读取 Luban 生成的 zzz_tbbuff.json)
-                buffClip.buffId = DrawBuffIdSelector("选择 Buff", buffClip.buffId);
+                buffClip.buffId = DrawBuffIdSelector("完整 Buff 配置", buffClip.buffId);
+                BuffPreview?.Invoke(buffClip.buffId);
 
                 EditorGUILayout.Space(4);
 

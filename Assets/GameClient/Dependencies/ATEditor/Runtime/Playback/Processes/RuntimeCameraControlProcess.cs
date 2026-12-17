@@ -26,7 +26,8 @@ namespace ATEditor
                     break;
 
                 case CameraControlMode.Recenter:
-                    _handler.StartRecenter(clip.recenterTarget, clip.smoothTime, clip.targetPitch, clip.disableInputDuringRecenter, clip.framingBiasAngle, clip.deadzoneAngle, clip.allowSoftInputInterrupt);
+                    _handler.StartRecenter(clip.recenterTarget, clip.smoothTime, clip.targetPitch, clip.disableInputDuringRecenter, clip.framingBiasAngle, clip.deadzoneAngle, clip.allowSoftInputInterrupt,
+                        clip.framingSide, Mathf.Max(0f, clip.framingHoldSeconds - (context.CurrentTime - clip.StartTime)));
                     if (clip.enableDistanceAndFovOverride)
                     {
                         _handler.SetCameraFOVAndDistance(clip.recenterFOV, clip.recenterDistance, clip.recenterFovBlendSpeed, clip.instantDistanceOnEnter);
@@ -38,7 +39,7 @@ namespace ATEditor
                     break;
 
                 case CameraControlMode.FovTransition:
-                    _handler.SetCameraFOVAndDistance(clip.targetFOV, clip.targetDistance, clip.blendInSpeed);
+                    _handler.SetCameraCloseup(clip.CreateCloseupParams());
                     break;
             }
         }
@@ -88,10 +89,7 @@ namespace ATEditor
                     break;
 
                 case CameraControlMode.FovTransition:
-                    if (clip.restoreOnExit)
-                    {
-                        _handler.ResetCameraFOVAndDistance(clip.blendOutSpeed);
-                    }
+                    _handler.ResetCameraCloseup(clip.blendOutSpeed, clip.restoreOnExit);
                     break;
             }
         }
@@ -116,9 +114,9 @@ namespace ATEditor
             {
                 _handler.StopLookAtTarget(true);
             }
-            else if (clip.controlMode == CameraControlMode.FovTransition && clip.restoreOnExit)
+            else if (clip.controlMode == CameraControlMode.FovTransition)
             {
-                _handler.ResetCameraFOVAndDistance(clip.blendOutSpeed);
+                _handler.ResetCameraCloseup(clip.blendOutSpeed, clip.restoreOnExit);
             }
         }
     }

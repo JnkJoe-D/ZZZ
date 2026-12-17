@@ -72,10 +72,25 @@ namespace Game.GamePlay
     {
         public int PlayerId;
         public StatType StatType;
+        // 入场回填、拒绝后返还直接对齐，不重播资源获取表现。
+        public bool IsCorrection;
         public float OldValue;
         public float NewValue;
         /// <summary>最大值（用于计算百分比）</summary>
         public float MaxValue;
+    }
+
+    public enum DecibelFeedback
+    {
+        None, Chain, Assist, Break, Anomaly
+    }
+
+    // 仅表示已确认的战斗事件，次数由事件来源提供，不从资源增量推断。
+    public struct DecibelFeedbackEvent : IGameEvent
+    {
+        public int PlayerId;
+        public DecibelFeedback Kind;
+        public int Count;
     }
 
     public enum StatType

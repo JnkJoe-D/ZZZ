@@ -218,6 +218,7 @@ namespace Game.GamePlay
                 {
                     PlayerId = _owner.GetInstanceID(),
                     StatType = stat,
+                    IsCorrection = isCorrection,
                     OldValue = oldValue,
                     NewValue = newValue,
                     MaxValue = maxValue

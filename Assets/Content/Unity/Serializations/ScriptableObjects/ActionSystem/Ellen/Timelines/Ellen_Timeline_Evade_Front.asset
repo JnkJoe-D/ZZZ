@@ -46,6 +46,7 @@ MonoBehaviour:
     isLocked: 0
     tracks:
     - rid: 4681868069782421719
+    - rid: 6379258164158660700
     - rid: 4681868069782421720
     - rid: 4681868069782421721
     - rid: 4681868069782421722
@@ -78,6 +79,7 @@ MonoBehaviour:
     isEnabled: 1
     isLocked: 0
     tracks:
+    - rid: 6379258164158660698
     - rid: 6379257891250765829
   - groupId: c3fd4c9d-6a45-402b-ae44-17d12c3dc5c3
     groupName: "\u9694\u79BB\u53D7\u51FB\u8BF7\u6C42"
@@ -401,12 +403,25 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: ReceiveHit
+    - rid: 6379258164158660698
+      type: {class: StatusTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 7621830b-b230-49a5-8677-fb8aa2161357
+        trackType: StatusTrack
+        trackName: 闪避无敌
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 6379258164158660699
     - rid: 6379257891250765829
       type: {class: StatusTrack, ns: ATEditor, asm: Assembly-CSharp}
       data:
         trackId: fcd2c095-c3c6-478d-9742-4952bb28088e
         trackType: StatusTrack
-        trackName: "\u72B6\u6001\u589E\u76CA\u8F68\u9053"
+        trackName: 极限闪避判定
         isMuted: 0
         isLocked: 0
         isHidden: 0
@@ -414,11 +429,23 @@ MonoBehaviour:
         isEnabled: 1
         clips:
         - rid: 6379257891250765830
+    - rid: 6379258164158660699
+      type: {class: BuffClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 79cc4727-dca2-46b1-bed6-98fe18715ec2
+        clipName: 普通无敌
+        isEnabled: 1
+        startTime: 0
+        duration: 0.46666664
+        blendInDuration: 0
+        blendOutDuration: 0
+        buffId: 9004
+        lifetimeMode: 0
     - rid: 6379257891250765830
       type: {class: BuffClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
         clipId: 616aeff3-d273-40c5-a6ef-8fc7d66cd3b6
-        clipName: "\u589E\u76CA\u72B6\u6001 (Buff)\u7247\u6BB5"
+        clipName: 极限闪避判定
         isEnabled: 1
         startTime: 0
         duration: 0.46666664
@@ -479,3 +506,26 @@ MonoBehaviour:
       type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: SwitchAuto
+    - rid: 6379258164158660700
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: c5999d80-0c61-45c0-a5b6-b5a359750094
+        trackType: RouteWindowTrack
+        trackName: 极限闪避反击
+        isEnabled: 1
+        clips:
+        - rid: 6379258164158660701
+    - rid: 6379258164158660701
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 5eade7b5-de84-4f72-a9e6-ff8f9bee3164
+        clipName: 极限闪避反击
+        isEnabled: 1
+        startTime: 0
+        duration: 3.8500001
+        routewindow:
+          rid: 6379258164158660702
+    - rid: 6379258164158660702
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: PerfectEvadeCounter

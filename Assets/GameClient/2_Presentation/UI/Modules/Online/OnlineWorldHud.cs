@@ -17,6 +17,7 @@ namespace Game.UI
         private readonly TMP_Text _status;
         private readonly TMP_Text _rosterLabel;
         private readonly OnlineEnemyGauge _enemy;
+        private DamageNumberGraphic _damage;
         private readonly bool _hasParty;
         private (bool InWorld, bool Connecting, int OnlineCount, string Failure, float Hp, float MaxHp, float Damage) _lastStatus;
 
@@ -56,10 +57,15 @@ namespace Game.UI
             SetRosterVisible(false);
         }
 
-        public void ShowEnemy(Camera camera, Vector3 feet, float halfHeight, float hp, float daze, bool stunned, bool locked) =>
-            _enemy?.Present(camera, feet, halfHeight, hp, daze, stunned, locked);
+        public void ShowEnemy(Camera camera, Vector3 feet, float halfHeight, float hp, float daze, bool stunned, bool locked,
+            float ice, float electric, int active, cfg.ZZZ.ElementType lastElement) =>
+            _enemy?.Present(camera, feet, halfHeight, hp, daze, stunned, locked, ice, electric, active, lastElement);
 
         public void HideEnemy() => _enemy?.Hide();
+
+        private readonly BattleHudMask _cinematicMask = new();
+
+        internal void SetCinematic(bool active) => _cinematicMask.Refresh(active, _root);
 
         public void SetVisible(bool visible)
         {
@@ -72,8 +78,18 @@ namespace Game.UI
             _root.SetActive(visible);
         }
 
-        public void SetRosterVisible(bool visible) =>
+        internal DamageNumberGraphic AttachDamageNumbers(Texture2D texture, TextAsset metrics)
+        {
+            _damage = DamageNumberGraphic.Create(_root.transform, texture, metrics);
+            if (_damage && _enemy) _enemy.AttachBuildup(_damage.Atlas);
+            return _damage;
+        }
+
+        public void SetRosterVisible(bool visible)
+        {
             _rosterLabel.text = visible ? "关闭档案 (Tab)" : "角色档案 (Tab)";
+            if (_damage) _damage.gameObject.SetActive(!visible);
+        }
 
         public void Refresh(OnlineWorldSession world)
         {
@@ -118,6 +134,7 @@ namespace Game.UI
                 _enemy.Hide();
                 Object.Destroy(_enemy.gameObject);
             }
+            SetCinematic(false);
             if (_root == null) return;
             _root.SetActive(false);
             Object.Destroy(_root);

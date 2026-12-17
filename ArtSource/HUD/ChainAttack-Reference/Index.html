@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连携选择 · 视频量测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#ecf3fa;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}main{width:min(98%,1440px);margin:18px auto;padding:0 12px}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:22px;margin:0 auto 0 0}header,footer{color:#acbdcf}header b,strong,a{color:#91eada}article{display:grid;grid-template-columns:minmax(0,1fr) 254px;gap:18px;margin:14px auto}
+figure{margin:0;position:relative;overflow:hidden;border-radius:8px;background:#060b10;aspect-ratio:8/5}#surface{position:relative}img,svg{display:block;width:100%}svg{position:absolute;inset:0;pointer-events:none;fill:none;stroke:#70fff4;stroke-width:1.5}#fill{stroke:#ffe076;stroke-width:3}svg .axis{stroke-dasharray:5 6;opacity:.6}figure.zoom{aspect-ratio:640/200}figure.zoom #surface{width:180%;transform:translate(-22.22222%,-70.83333%)}[hidden]{display:none!important}
+aside{display:flex;flex-direction:column;gap:10px}#steps{display:grid;grid-template-columns:1fr 1fr;gap:5px}button{color:inherit;background:#202b39;border:1px solid #354356;border-radius:5px;font:inherit;font-size:14px;padding:7px;cursor:pointer}button:hover,button:focus-visible{border-color:#91eada}button[aria-current=true]{background:#91eada;color:#0a2028;font-weight:bold}button small{margin-right:6px;font-variant-numeric:tabular-nums;opacity:.78}nav{margin-top:12px}label{cursor:pointer}input{accent-color:#8aead9}#range{flex:1;min-width:90px}h2{font-size:17px;margin:0}p{margin:6px 0}output{font:600 20px Consolas,monospace;color:#ffe076}#facts{padding:14px;background:#1a2330;border-radius:8px}footer{border-top:1px solid #354356;padding:12px 0;font-size:13px}a{margin-left:auto}#reading{color:#ffe076}
+@media(max-width:820px){article{display:block}aside{margin-top:14px}#steps{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}header{font-size:12px}}
+</style>
+<main>
+<header><h1><b>E05-03</b>　连携选择 · 视频量测</h1><span>连携.mp4　1152 × 720　30 fps</span></header>
+<article><section>
+<figure id="screen"><div id="surface">
+<img id="photo" src="frames/744.jpg" alt="连携选择参考帧">
+<svg id="marks" viewBox="0 0 1152 720" aria-hidden="true">
+<path class="axis" d="M576 0V720 M0 594H1152"/>
+<rect x="65" y="236" width="1035" height="212" stroke-dasharray="7 6"/>
+<circle cx="323" cy="594" r="36"/><circle cx="829" cy="594" r="36"/>
+<rect x="364" y="585" width="424" height="18" rx="9"/>
+<rect x="513" y="611" width="131" height="34"/><rect x="533" y="656" width="86" height="20"/>
+<rect x="314" y="632" width="18" height="22"/><rect x="820" y="632" width="18" height="22"/>
+<path id="fill"/>
+</svg></div></figure>
+<nav><button id="prev" aria-label="上一张">←</button><input id="range" type="range" min="0" value="8" aria-label="关键帧序号"><button id="next" aria-label="下一张">→</button>
+<label><input type="checkbox" id="guide" checked>布局线</label><label><input type="checkbox" id="zoom">放大底栏</label></nav>
+<p id="detail" aria-live="polite"></p>
+<p>青线为稳定布局，虚框为大字大致范围。金线标出采样帧的实测色条宽度。</p>
+</section>
+<aside><div id="facts"><output id="clock"></output><p id="reading"></p><h2 id="phase"></h2></div><div id="steps"></div></aside></article>
+<footer>方向键切换所选关键帧，采样间隔不等。帧号从 0 计，读数来自画面。仅供内部分析。<a href="../../../docs/玩法设计/失衡连携.md">策划文档 ↗</a></footer>
+</main>
+<script>
+const frames=[[730,"触发前","攻击命中前后，常规 HUD 仍在。"],
+[731,"字样闪入","SWITCH 首次可见彩色分区，中心短条向外展开。"],
+[732,"暗闪","大字转暗，头像底与按键提示已出现。"],
+[734,"大环","两个橙色环从画面外向各自头像中心收拢。"],
+[735,"收环","彩色字样再次出现，进度槽就位。"],
+[736,"金色闪光","外环直径约 158 px，头像叠加金色高光。"],
+[737,"亮相","头像金光最亮，计时数字已清晰。","00:02:25",394],
+[738,"转银灰","字样变成低对比度半透明灰色。","00:02:21",388],
+[744,"稳定布局","看两侧同一候选、固定字距、居中收缩。","00:02:01",352],
+[747,"暗环","圆环退暗，头像本身仍然可读。","00:01:91"],
+[750,"亮环","外缘再次变亮，条内字距不变。","00:01:82",320],
+[754,"取消提示","底部提示清晰，检查鼠标中键图标。","00:01:69",296],
+[758,"最后读数","最后一个非零读数，选择动作发生在随后一帧附近。","00:01:55",270],
+[759,"确认归零","彩色填充立即消失，底槽与字样短暂保留。","00:00:00",0],
+[762,"退场","头像与倒计时淡出，镜头已切换。","00:00:00",0],
+[768,"青衣切入","选择界面退出，青衣入场，原前台仍在画面里。"],
+[790,"突进","常规 HUD 回来，追踪攻击表现。"],
+[816,"范围打击","电光覆盖目标。实际判定点仍需对齐动画。"],
+[850,"收招","角色回到常规战斗镜头。"]]
+const el=id=>document.getElementById(id)
+const slider=el('range')
+slider.max=frames.length-1
+const buttons=frames.map(([f,title],i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<small>'+f+'</small>'+title
+ btn.onclick=()=>show(i)
+ el('steps').append(btn)
+ return btn
+})
+function show(i){
+ slider.value=i
+ const n=Number(slider.value)
+ const [frame,title,info,timer,width]=frames[n]
+ el('photo').src='frames/'+frame+'.jpg'
+ el('photo').alt=title+'，第 '+frame+' 帧'
+ el('phase').textContent=title
+ el('clock').textContent='F'+frame+' · '+(frame/30).toFixed(3)+' s'
+ el('reading').textContent=(timer||'')+(width!=null?'　'+width+' px':'')
+ el('detail').textContent=info
+ el('prev').disabled=n===0
+ el('next').disabled=n===frames.length-1
+ el('marks').toggleAttribute('hidden',!el('guide').checked || frame<731 || frame>762)
+ el('fill').setAttribute('d',width?'M'+(576-width/2)+' 581h'+width:'')
+ buttons.forEach((b,k)=>b.setAttribute('aria-current',k===n))
+}
+slider.oninput=el('guide').onchange=()=>show(slider.value)
+el('zoom').onchange=()=>el('screen').classList.toggle('zoom',el('zoom').checked)
+el('prev').onclick=()=>show(+slider.value-1)
+el('next').onclick=()=>show(+slider.value+1)
+document.addEventListener('keydown',e=>{
+ if(e.target===slider||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  show(+slider.value+(e.key==='ArrowLeft'?-1:1))
+ }
+})
+show(8)
+</script>
+</html>

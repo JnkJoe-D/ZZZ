@@ -27,6 +27,9 @@ namespace Game.GamePlay.Online
 
         public OnlineRoster Roster { get; private set; }
         public bool Busy { get; private set; }
+        // 快捷账号仅供受信任的本机联调端点使用，不能随连接配置发往其他服务。
+        internal bool IsLocalTestServer => _port == 33373 && _certificatePin.Length == 64 &&
+            string.Equals(_hostName, "localhost", StringComparison.OrdinalIgnoreCase);
         public string ConnectionFailure { get; private set; }
         public bool CanTrain => Roster != null && (Roster.TrainingCredits > 0 ||
             _pendingTraining.ContainsKey((Roster.PlayerId, Roster.ActiveCharacterId)));

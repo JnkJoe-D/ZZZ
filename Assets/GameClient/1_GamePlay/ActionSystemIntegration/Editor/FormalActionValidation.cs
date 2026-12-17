@@ -160,7 +160,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Editor
                 while (property.Next(true))
                 {
                     if (property.propertyType != SerializedPropertyType.Integer ||
-                        (property.name != "hitEffectId" && property.name != "HitEffectId")) continue;
+                        (property.name != "hitEffectId" && property.name != "lastHitEffectId" && property.name != "HitEffectId")) continue;
                     if (property.intValue != 0 && !index.ContainsKey(property.intValue))
                         result.errors.Add($"命中效果ID未登记：{AssetDatabase.GetAssetPath(asset)}/{property.propertyPath} = {property.intValue}");
                 }

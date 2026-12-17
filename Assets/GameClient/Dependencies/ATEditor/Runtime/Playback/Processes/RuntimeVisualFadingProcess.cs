@@ -1,177 +1,119 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ATEditor
 {
     [ProcessBinding(typeof(VisualFadingClip), PlayMode.Runtime | PlayMode.EditorPreview)]
     public class RuntimeVisualFadingProcess : ProcessBase<VisualFadingClip>
     {
-        private Renderer[] _renderers;
-        private MaterialPropertyBlock _mpb;
-
-        public override void OnEnable()
-        {
-            if (context.Owner == null) return;
-            
-            // _mpb = new MaterialPropertyBlock();
-            
-            // 查找表现层渲染根节点
-            Transform visualRoot = null;
-            Transform[] allChildren = context.Owner.GetComponentsInChildren<Transform>(true);
-            foreach (Transform child in allChildren)
-            {
-                if (child.CompareTag("CharacterVisual"))
-                {
-                    visualRoot = child;
-                    break;
-                }
-            }
-            
-            if (visualRoot == null)
-            {
-                visualRoot = context.OwnerTransform.Find("Visual");
-            }
-            
-            // 如果实在找不到，就用自身的根节点作为起点
-            if (visualRoot == null)
-            {
-                visualRoot = context.OwnerTransform;
-            }
-
-            if (visualRoot != null)
-            {
-                if (clip.TargetType == RendererTargetType.SkinnedMeshRenderer)
-                {
-                    _renderers = visualRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-                }
-                else if (clip.TargetType == RendererTargetType.MeshRenderer)
-                {
-                    _renderers = visualRoot.GetComponentsInChildren<MeshRenderer>(true);
-                }
-                else
-                {
-                    _renderers = visualRoot.GetComponentsInChildren<Renderer>(true);
-                }
-                
-                // Debug 输出以便验证获取到了多少个组件
-                            }
-        }
+        private readonly List<(Renderer Renderer, bool Hidden)> _original = new();
+        private readonly List<Mesh> _snapshots = new();
+        private GameObject _effect;
+        private LineRenderer _line;
+        private Material _ribbon, _ghost;
+        private Vector3 _origin;
+        private static readonly int Progress = Shader.PropertyToID("_Progress");
 
         public override void OnEnter()
         {
-            ApplyVisibility(clip.Inverse); // 正常是进入隐藏
+            Restore();
+            if (context.Owner == null) return;
+            Transform root = null;
+            foreach (var child in context.Owner.GetComponentsInChildren<Transform>(true))
+                if (child.CompareTag("CharacterVisual")) { root = child; break; }
+            if (!root) root = context.OwnerTransform.Find("Visual") ?? context.OwnerTransform;
+            _origin = context.OwnerTransform.position + Vector3.up * .95f;
+            if (!clip.Inverse && clip.travelShader && clip.travelShader.isSupported)
+            {
+                _effect = new GameObject("穿越轨迹") { hideFlags = HideFlags.HideAndDontSave, layer = root.gameObject.layer };
+                _ribbon = new Material(clip.travelShader) { hideFlags = HideFlags.HideAndDontSave };
+                _ghost = new Material(_ribbon) { hideFlags = HideFlags.HideAndDontSave };
+                _ghost.SetFloat("_Ghost", 1);
+                _line = _effect.AddComponent<LineRenderer>();
+                _line.sharedMaterial = _ribbon;
+                _line.shadowCastingMode = ShadowCastingMode.Off;
+                _line.receiveShadows = false;
+                _line.useWorldSpace = true;
+                _line.positionCount = 2;
+                _line.startWidth = 1.15f;
+                _line.endWidth = 1.65f;
+                _line.SetPosition(0, _origin);
+                _line.SetPosition(1, _origin);
+            }
+            foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+            {
+                if (clip.TargetType == RendererTargetType.SkinnedMeshRenderer && !(r is SkinnedMeshRenderer) ||
+                    clip.TargetType == RendererTargetType.MeshRenderer && !(r is MeshRenderer)) continue;
+                _original.Add((r, r.forceRenderingOff));
+                if (_ghost && !context.IsSeeking && !r.forceRenderingOff && r.enabled && r.gameObject.activeInHierarchy &&
+                    r is SkinnedMeshRenderer skin && skin.sharedMesh) Snapshot(skin);
+                r.forceRenderingOff = !clip.Inverse;
+            }
+        }
+
+        // 仅在起点冻结一次姿势，原模型骨骼和挂点仍由 Animator 推进。
+        private void Snapshot(SkinnedMeshRenderer skin)
+        {
+            var mesh = new Mesh { hideFlags = HideFlags.HideAndDontSave };
+            _snapshots.Add(mesh);
+            skin.BakeMesh(mesh);
+            var copy = new GameObject("起点残影") { hideFlags = HideFlags.HideAndDontSave, layer = skin.gameObject.layer };
+            copy.transform.SetParent(_effect.transform, false);
+            copy.transform.SetPositionAndRotation(skin.transform.position, skin.transform.rotation);
+            copy.transform.localScale = skin.transform.lossyScale;
+            copy.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = copy.AddComponent<MeshRenderer>();
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            var materials = new Material[mesh.subMeshCount];
+            for (int i = 0; i < materials.Length; ++i) materials[i] = _ghost;
+            renderer.sharedMaterials = materials;
         }
 
         public override void OnUpdate(float currentTime, float deltaTime)
         {
-            // 旧逻辑注释掉
-            // if (_renderers == null || _renderers.Length == 0) return;
-            // float timeInClip = currentTime - clip.StartTime;
-            // float alpha = GetAlphaAtTime(timeInClip);
-            // ApplyAlpha(alpha);
+            if (!_line || context.OwnerTransform == null) return;
+            float t = Mathf.InverseLerp(clip.StartTime, clip.EndTime, currentTime);
+            var tip = context.OwnerTransform.position + Vector3.up * .95f;
+            _line.SetPosition(0, Vector3.Lerp(_origin, tip, Mathf.SmoothStep(0, .92f, Mathf.InverseLerp(.55f, 1, t))));
+            _line.SetPosition(1, tip);
+            _ghost.SetFloat(Progress, t);
+            _ribbon.SetFloat(Progress, t);
         }
 
         public override void OnSeek(float targetTime)
         {
-            // 只要在片段内，就保持应用状态
-            ApplyVisibility(clip.Inverse);
+            if (_original.Count == 0) OnEnter();
+            OnUpdate(targetTime, 0);
         }
 
-        private void ApplyVisibility(bool visible)
+        private static void Release(Object obj)
         {
-            if (_renderers == null) return;
-            foreach (var renderer in _renderers)
-            {
-                if (renderer != null)
-                {
-                    renderer.gameObject.SetActive(visible);
-                }
-            }
+            if (!obj) return;
+            if (Application.isPlaying) Object.Destroy(obj);
+            else Object.DestroyImmediate(obj);
         }
 
-        /*
-        private void ApplyAlpha(float alpha)
+        private void Restore()
         {
-            foreach (var renderer in _renderers)
-            {
-                if (renderer != null)
-                {
-                    renderer.GetPropertyBlock(_mpb);
-                    
-                    bool changed = false;
-                    for (int i = 0; i < renderer.sharedMaterials.Length; i++)
-                    {
-                        var mat = renderer.sharedMaterials[i];
-                        if (mat == null) continue;
-                        
-                        if (mat.HasProperty("_BaseColor"))
-                        {
-                            Color c = mat.GetColor("_BaseColor");
-                            c.a = alpha;
-                            _mpb.SetColor("_BaseColor", c);
-                            changed = true;
-                        }
-                        else if (mat.HasProperty("_Color"))
-                        {
-                            Color c = mat.GetColor("_Color");
-                            c.a = alpha;
-                            _mpb.SetColor("_Color", c);
-                            changed = true;
-                        }
-                    }
-                    
-                    if (changed)
-                    {
-                        renderer.SetPropertyBlock(_mpb);
-                    }
-                }
-            }
+            foreach (var item in _original)
+                if (item.Renderer) item.Renderer.forceRenderingOff = item.Hidden;
+            _original.Clear();
+            if (_effect) _effect.SetActive(false);
+            Release(_effect);
+            Release(_ghost);
+            Release(_ribbon);
+            foreach (var mesh in _snapshots) Release(mesh);
+            _snapshots.Clear();
+            _effect = null;
+            _line = null;
+            _ghost = _ribbon = null;
         }
 
-        private float GetAlphaAtTime(float t)
-        {
-            float alpha = 1f;
-            
-            if (t <= clip.BlendInDuration && clip.BlendInDuration > 0)
-            {
-                float normalizedTime = t / clip.BlendInDuration;
-                alpha = clip.BlendInCurve.Evaluate(normalizedTime);
-            }
-            else if (t >= clip.Duration - clip.BlendOutDuration && clip.BlendOutDuration > 0)
-            {
-                float normalizedTime = (t - (clip.Duration - clip.BlendOutDuration)) / clip.BlendOutDuration;
-                alpha = clip.BlendOutCurve.Evaluate(normalizedTime);
-            }
-            else
-            {
-                // Middle section
-                if (clip.BlendInDuration > 0)
-                    alpha = clip.BlendInCurve.Evaluate(1f);
-                else if (clip.BlendOutDuration > 0)
-                    alpha = clip.BlendOutCurve.Evaluate(0f);
-                else
-                    alpha = 0f; // Default hide
-            }
-            
-            if (clip.Inverse)
-            {
-                alpha = 1f - alpha;
-            }
-            
-            // Clamp to avoid visual artifacts with over-evaluated curves
-            return Mathf.Clamp01(alpha);
-        }
-        */
-
-        public override void OnExit()
-        {
-            // 退出片段时恢复原本的显示状态
-            ApplyVisibility(!clip.Inverse);
-        }
-
-        public override void OnStop()
-        {
-            // 防止播放打断时没有恢复
-            ApplyVisibility(true);
-        }
+        public override void OnExit() => Restore();
+        public override void OnStop() => Restore();
+        public override void OnDisable() => Restore();
+        public override void Reset() { Restore(); base.Reset(); }
     }
 }

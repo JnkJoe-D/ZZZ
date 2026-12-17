@@ -8,7 +8,8 @@ namespace ATEditor
         Box, 
         Capsule, 
         Sector, 
-        Ring 
+        Ring,
+        [UnityEngine.InspectorName("穿越路径")] TravelPath = 5
     }
 
 

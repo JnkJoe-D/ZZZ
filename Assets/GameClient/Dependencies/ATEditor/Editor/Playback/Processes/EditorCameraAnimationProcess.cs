@@ -1,3 +1,5 @@
+using ATEditor.Editor;
+
 namespace ATEditor
 {
     [ProcessBinding(typeof(CameraAnimationClip), PlayMode.EditorPreview)]
@@ -5,7 +7,8 @@ namespace ATEditor
     {
         public override void OnUpdate(float currentTime, float deltaTime)
         {
-            // 编辑器预览暂不实现复杂逻辑
+            if (currentTime >= clip.StartTime && currentTime < clip.EndTime)
+                CameraAnimationPreviewWindow.Follow(clip, context.OwnerTransform, currentTime - clip.StartTime);
         }
     }
 }

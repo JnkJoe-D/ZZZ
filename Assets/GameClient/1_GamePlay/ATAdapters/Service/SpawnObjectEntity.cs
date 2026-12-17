@@ -326,29 +326,8 @@ namespace Game.GamePlay
                 ? policy.detects[configIndex]
                 : new DetectConfig();
 
-            HitData hitData = new HitData
-            {
-                deployer = _spawnData.deployer,
-                hitBoxCenter = center,
-                targetsCollilders = _cachedValidHits.ToArray(),
-                hitEffectId = detectConfig.hitEffectId,
-                hitDirectionMode = policy.hitDirectionMode,
-                customHitDirection = policy.customHitDirection,
-                customWorldDirection = transform.forward,
-                hitMode = detectConfig.hitMode,
-                multiHitCount = detectConfig.multiHitCount,
-                multiHitDuration = detectConfig.multiHitDuration,
-                enableHitStop = detectConfig.enableHitStop,
-                hitStopDuration = detectConfig.hitStopDuration,
-                hitStopScale = detectConfig.hitStopScale,
-                hitVFXPrefab = detectConfig.hitVFXPrefab,
-                hitVFXHeight = detectConfig.hitVFXHeight,
-                hitVFXScale = detectConfig.hitVFXScale,
-                hitAudioClip = detectConfig.hitAudioClip,
-                hitStunDuration = detectConfig.hitStunDuration,
-                followTarget = detectConfig.followTarget
-            };
-
+            var hitData = LegacyHitDataFactory.Create(_spawnData.deployer, center, _cachedValidHits.ToArray(),
+                detectConfig, policy.hitDirectionMode, policy.customHitDirection, transform.forward);
             _spawnData.hitHandler.OnHitDetect(hitData);
 
             // 若达到最大目标数上限，直接触发回收

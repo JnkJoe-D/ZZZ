@@ -121,7 +121,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
                 return;
             }
             int effectId = parryEntry.HitEffectId;
-            float stopDur = parryEntry.HitStopDuration;
+            float stopDur = parryEntry.HitStopScale < 1f ? parryEntry.HitStopDuration : 0f;
 
             if(effectId <=0 )
             {
@@ -156,7 +156,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
             // 4. 攻守双方同时进入顿帧，并在顿帧结束时触发打断回调
             if (TimeManager.Instance != null && (ctx.Attacker?.Clock != null || _entity?.Clock != null))
             {
-                TimeManager.Instance.RegisterHitStop(ctx.Attacker?.Clock, _entity?.Clock, stopDur, 0f, onHitStopComplete);
+                TimeManager.Instance.RegisterHitStop(ctx.Attacker?.Clock, _entity?.Clock, stopDur, parryEntry.HitStopScale, onHitStopComplete);
             }
             else
             {
@@ -232,7 +232,9 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
             pipeCtx.EnableHitStop = hitStopDuration > 0f;
             pipeCtx.HitStopDuration = hitStopDuration;
             pipeCtx.HitStunDuration = hitStopDuration;
-            pipeCtx.HitStopScale = 0f;
+            var weight = ctx.Marker != null ? ctx.Marker.ParryWeight : ParryWeight.Heavy;
+            pipeCtx.HitStopScale = (_entity as RoleEntity)?.Config?.AssistConfig?.GetParryEntry(weight)?.HitStopScale
+                ?? ctx.PrecomputedData?.HitStopScale ?? 1f;
             pipeCtx.ResultFlags |= HitResultFlags.Parried;
 
             try { pipeline.Execute(pipeCtx); }

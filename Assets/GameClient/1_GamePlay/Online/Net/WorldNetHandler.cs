@@ -29,6 +29,7 @@ namespace Game.GamePlay.Online
         public event Action<string> Closed;
         public event Action<int[]> PartyRoster;
         public event Action<WorldPartyActionState> PartyAction;
+        public event Action<WorldChainState> ChainState;
         public event Action<ulong, WorldPose> PartyPose;
 
         public WorldNetHandler(OnlineWorldEndpoint endpoint)
@@ -109,8 +110,14 @@ namespace Game.GamePlay.Online
                 InputSequence = sequence, Pressed = pressed, StartsAction = startsAction
             }, true);
 
-        public void SendPartyAction(WorldPartyActionIntent action) =>
+        public void SendPartyAction(WorldPartyActionIntent action)
+        {
             Send(MessageId.WorldPartyActionIntent, 0, action, true);
+            // 只推进发包，避免预测切人时重入收包回调。按键与意图仍走同一可靠队列。
+            if (action.SwitchThreat != null) _channel.TickOutgoing();
+        }
+        public void SendChainChoice(WorldChainChoice choice) =>
+            Send(MessageId.WorldChainChoice, 0, choice, true);
         public void SendPartyInput(WorldPartyInput input) =>
             Send(MessageId.WorldPartyInput, 0, input, true);
         public void SendPartyPose(WorldPartyPoseSample pose) =>
@@ -147,6 +154,7 @@ namespace Game.GamePlay.Online
                                 PartyRoster?.Invoke(reply.PartyRoles.ToArray());
                                 foreach (var member in reply.Actors.SelectMany(actor => actor.PartyMembers))
                                     PartyAction?.Invoke(member);
+                                if (reply.Chain != null) ChainState?.Invoke(reply.Chain);
                             }
                         }
                         else
@@ -171,6 +179,9 @@ namespace Game.GamePlay.Online
                         var action = WorldActorAction.Parser.ParseFrom(payload.Array, payload.Offset, payload.Count);
                         if (action.EntityId > 0 && action.ActionId > 0)
                             ActorAction?.Invoke(action.EntityId, action.ActionId);
+                        break;
+                    case MessageId.WorldChainState when reliable && sequence == 0 && _endpoint.Compatibility.UsesParty:
+                        ChainState?.Invoke(WorldChainState.Parser.ParseFrom(payload.Array, payload.Offset, payload.Count));
                         break;
                     case MessageId.WorldPartyActionState when reliable && sequence == 0 && _endpoint.Compatibility.UsesParty:
                         PartyAction?.Invoke(WorldPartyActionState.Parser.ParseFrom(payload.Array, payload.Offset, payload.Count));
@@ -225,11 +236,14 @@ namespace Game.GamePlay.Online
             if (hit.AttackerEntityId <= 0 || hit.TargetEntityId <= 0 || hit.ActionInstance == 0 ||
                 hit.ActionId <= 0 || !Guid.TryParse(hit.ClipId, out _) || hit.HitEffectId <= 0 ||
                 !IsFinite(hit.Damage) || hit.Damage <= 0 || !IsFinite(hit.RemainingHp) || hit.RemainingHp < 0 ||
-                hit.TargetRevision == 0 || hit.OffsetUs > 1_000_000 / _endpoint.TickRate)
+                (hit.AppliedAnomaly && hit.DamageElement is not (3 or 4)) ||
+                (hit.AnomalyKind != AnomalyDamageKind.None && (hit.Critical || hit.AppliedAnomaly)) ||
+                hit.SourceRoleId < 0 || hit.TargetRevision == 0 || hit.OffsetUs > 1_000_000 / _endpoint.TickRate)
                 throw new InvalidDataException("世界服务器返回了无效的权威命中。");
 
             return new OnlineCombatHit(hit.AttackerEntityId, hit.ActionInstance, hit.ActionId, hit.ClipId,
-                hit.TargetEntityId, hit.HitEffectId, hit.Damage, hit.RemainingHp, hit.TargetRevision, hit.Tick, hit.OffsetUs);
+                hit.TargetEntityId, hit.HitEffectId, hit.Damage, hit.RemainingHp, hit.TargetRevision, hit.Tick, hit.OffsetUs,
+                hit.SourceRoleId, (cfg.ZZZ.ElementType)hit.DamageElement, hit.Critical, hit.AppliedAnomaly, hit.AnomalyKind);
         }
 
         private OnlineWorldActor ReadActor(WorldActorInfo info) => new(info.PlayerId, info.CharacterDefinitionId,

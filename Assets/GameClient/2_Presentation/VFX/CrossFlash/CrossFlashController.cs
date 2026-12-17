@@ -16,6 +16,8 @@ namespace Game.Presentation.VFX.CrossFlash
         public const int MaxFlashes = 8;
 
         public static bool HasActiveFlashes { get; private set; }
+        // 全屏预警绕过相机图层遮罩，URP 和兜底绘制必须遵守同一视口状态。
+        internal static bool ShouldRender => HasActiveFlashes && !BattleCinematic.OwnsViewport;
         public static Material ActiveMaterial { get; set; }
 
         public class FlashInstance
@@ -137,6 +139,9 @@ namespace Game.Presentation.VFX.CrossFlash
                     continue;
                 }
 
+                // 演出中继续计时和回收，避免向材质写入特写机位下的预警坐标。
+                if (BattleCinematic.OwnsViewport) continue;
+
                 // 实时跟踪骨骼位移（核心约束：仅同步绑定点的世界坐标，不同步旋转）
                 Vector3 currentWorldPos = (instance.TargetTransform != null && instance.Params.FollowTarget)
                     ? instance.TargetTransform.position + instance.PositionOffset
@@ -160,7 +165,7 @@ namespace Game.Presentation.VFX.CrossFlash
                     instance.Params.LineSoftness,
                     instance.Params.NearFadeDistance,
                     aspect,
-                    0f
+                    instance.Params.VerticalReach
                 );
                 _colors[activeCount] = instance.Params.FlashColor;
 

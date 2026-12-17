@@ -27,6 +27,56 @@ namespace Game.GamePlay
             GetInvalidPosSwitchIn(originTransform, switchInEntity, teamConfig, out targetPos, out targetRot);
         }
 
+        // 从目标指向前台的半径开始，沿前台看向目标时的左右方向选点。
+        internal bool TryTargetSide(SwitchPipelineContext ctx)
+        {
+            var config = ctx.Manager.TeamConfig;
+            var outgoing = ctx.OutgoingEntity;
+            var incoming = ctx.IncomingEntity;
+            var target = ctx.TargetAttacker ? ctx.TargetAttacker.transform : outgoing.TargetFinder?.GetEffectiveTarget();
+            if (!config || !target || config.AssistEntryAngles == null || config.AssistEntryRadius <= 0f) return false;
+            var origin = outgoing.transform;
+            var center = target.position;
+            center.y = origin.position.y;
+            var forward = center - origin.position;
+            if (forward.sqrMagnitude < .0001f) forward = Vector3.ProjectOnPlane(origin.forward, Vector3.up);
+            if (forward.sqrMagnitude < .0001f) forward = Vector3.forward;
+            forward.Normalize();
+            var right = Vector3.Cross(Vector3.up, forward);
+            var enemy = target.GetComponentInParent<CharacterEntity>();
+            float radius = incoming.MovementComponent?.CharacterRadius ?? .5f;
+            float gap = radius + config.AssistEntryClearance;
+            float distance = Mathf.Max(config.AssistEntryRadius, gap + (enemy?.MovementComponent?.CharacterRadius ?? .5f));
+            int layers = config.blockLayer.value | LayerMask.GetMask("Character", "LocalRole", "Wall", "Obstacle");
+            float height = incoming.MovementComponent?.CharacterHeight ?? 2f;
+            foreach (float angle in config.AssistEntryAngles)
+            {
+                float radians = angle * Mathf.Deg2Rad;
+                float lateral = distance * Mathf.Sin(radians);
+                if (Mathf.Abs(lateral) < gap) continue;
+                var point = center - forward * (distance * Mathf.Cos(radians)) + right * lateral;
+                var separation = outgoing.MovementComponent?.CharacterRadius ?? .5f;
+                if ((point - origin.position).sqrMagnitude < (gap + separation) * (gap + separation)) continue;
+                int count = Physics.OverlapCapsuleNonAlloc(point + Vector3.up * radius,
+                    point + Vector3.up * Mathf.Max(radius, height - radius), gap, _assistBlockers, layers,
+                    QueryTriggerInteraction.Ignore);
+                bool blocked = count == _assistBlockers.Length;
+                for (int i = 0; i < count; i++)
+                {
+                    if (!_assistBlockers[i].transform.IsChildOf(incoming.transform)) blocked = true;
+                    _assistBlockers[i] = null;
+                }
+                if (blocked) continue;
+                ctx.SpawnPosition = point;
+                ctx.SpawnRotation = Quaternion.LookRotation(center - point);
+                ctx.TargetAttacker = enemy;
+                return true;
+            }
+            return false;
+        }
+
+        private readonly Collider[] _assistBlockers = new Collider[16];
+
         public void ResolvePlacementAtPosition(
             Vector3 position, 
             Quaternion rotation, 

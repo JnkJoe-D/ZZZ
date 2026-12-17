@@ -26,6 +26,15 @@ namespace Game.GamePlay
         public LayerMask blockLayer;
         public float blockRadiusMultipier = 1.5f;
 
+        [Header("连携与快速支援 · 目标圆周切入")]
+        [Min(.1f), Tooltip("与目标中心的水平距离。近身时至少留出双方碰撞半径。")]
+        public float AssistEntryRadius = 2.4f;
+        [Min(0f), Tooltip("与角色、怪物胶囊间的额外间距")]
+        public float AssistEntryClearance = .15f;
+        [Tooltip("按顺序尝试。沿前台到目标的方向看，正角在右，负角在左。排除正前、正后及占用点。")]
+        public List<float> AssistEntryAngles = new List<float>
+            { 45, -45, 60, -60, 30, -30, 75, -75, 90, -90, 105, -105, 120, -120, 135, -135 };
+
         [Header("Targeting")]
         public RoleTargetFinder.RoleTargetFinderCfg TargetSearchConfig = new RoleTargetFinder.RoleTargetFinderCfg();
         public TargetLockerConfig TargetLockerConfig = new TargetLockerConfig();

@@ -331,7 +331,7 @@ MonoBehaviour:
         clipId: 4842c7fd-5fab-42eb-866e-c9130fbe4e89
         clipName: "\u6253\u51FB\u7247\u6BB5"
         isEnabled: 1
-        startTime: 0.20000002
+        startTime: 0.25
         duration: 0.1
         blendInDuration: 0
         blendOutDuration: 0
@@ -340,6 +340,7 @@ MonoBehaviour:
             shapeType: 3
             size: {x: 1, y: 1, z: 1}
             radius: 3
+            pathTargetRadius: 0
             height: 2
             angle: 180
             innerRadius: 1
@@ -350,8 +351,6 @@ MonoBehaviour:
           rotationOffset: {x: 0, y: 0, z: 0}
           showHitBoxGizmos: 1
         attackPolicy:
-          detectFrequency: 0
-          times: 1
           maxHitTargets: 0
           targetSortMode: 1
           hitDirectionMode: 0
@@ -361,10 +360,10 @@ MonoBehaviour:
             m_Bits: 192
           serializedHitLayerMask: 192
           isSelfImpacted: 0
+          detectFrequency: 0
+          times: 1
           detects:
-          - hitMode: 0
-            multiHitCount: 3
-            multiHitDuration: 0.2
+          - hitEffectId: 1040003
             enableHitStop: 1
             hitStopDuration: 0.05
             hitStopScale: 0
@@ -383,7 +382,33 @@ MonoBehaviour:
               guid: 
               assetName: 
               assetPath: 
-            hitEffectId: 1040003
+            hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            lastHitEffectId: 0
+        sequence:
+          customTiming: 0
+          defaults:
+            hitEffectId: 0
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+          rounds: []
     - rid: 4681868069779800924
       type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
       data:

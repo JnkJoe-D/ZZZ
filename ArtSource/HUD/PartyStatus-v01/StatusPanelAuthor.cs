@@ -30,6 +30,7 @@ public static class StatusPanelAuthor
         {
             string path = png.Replace('\\', '/');
             string name = Path.GetFileNameWithoutExtension(path);
+            if (name == "Decibel") continue; // 多精灵喧响图集由 DecibelAuthor 维护。
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Sprite;
             importer.spritePixelsPerUnit = 100;
@@ -203,7 +204,8 @@ public static class StatusPanelAuthor
                 data.EnergyPercent = new[] {.62f,.47f,.71f}[member];
                 if (count == 1) data.EnergyPercent = .16f;
                 data.EnergyThresholdPercent = 1f/3;
-                data.DecibelPercent = new[] {.84f,.52f,.15f}[member];
+                data.MaxDecibel = 3000;
+                data.CurrentDecibel = new[] {2520,1560,450}[member];
                 view.UpdateRoleIcon(i);
                 view.UpdateHp(i);
                 view.UpdateEnergy(i);

@@ -50,8 +50,18 @@ namespace Game.App
                     Close(source);
                 return;
             }
-            if (source != null && (source.Instance > update.SourceInstance ||
-                source.Instance == update.SourceInstance && source.Clip == update.ClipId)) return;
+            if (source != null && source.Instance > update.SourceInstance) return;
+            if (source != null && source.Instance == update.SourceInstance && source.Clip == update.ClipId)
+            {
+                // 同一预警只校正时刻，不重发闪光、音效或注册第二份契约。
+                long expires = (long)update.ExpiresTick * StepUs;
+                if (source.Marker == null || expires <= source.ExpiresUs) return;
+                source.ExpiresUs = expires;
+                source.Marker.ExpectedHitTime = Time.time + Mathf.Max(0f,
+                    ((long)update.ImpactTick * StepUs - worldUs + RenderDelayUs) / 1000000f);
+                source.Marker.Duration = source.Marker.ExpectedHitTime - source.Marker.StartTime;
+                return;
+            }
             if (source == null)
             {
                 // CharacterEntity 会添加 AnimComponent，需避免给同一个模型再绑定动画图。

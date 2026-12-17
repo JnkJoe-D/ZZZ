@@ -3,19 +3,9 @@ using UnityEngine;
 
 namespace ATEditor
 {
-    /// <summary>
-    /// 攻击检测策略配置块 (判定规则与受击参数策略，与几何范围解耦)
-    /// </summary>
     [Serializable]
-    public class AttackDetectionPolicy : ISerializationCallbackReceiver
+    public class DetectionTargets : ISerializationCallbackReceiver
     {
-        [ActionProperty("检测频率")]
-        public Frequency detectFrequency = Frequency.Once;
-
-        [ActionProperty("检测次数")]
-        [ATShowIf("detectFrequency", Frequency.Times)]
-        public int times = 1;
-
         [ActionProperty("最大命中数")]
         public int maxHitTargets = 0;
 
@@ -37,6 +27,53 @@ namespace ATEditor
 
         [ActionProperty("是否影响自身")]
         public bool isSelfImpacted = false;
+
+        public DetectionTargets Copy()
+        {
+            var result = new DetectionTargets();
+            result.CopyFilter(this);
+            result.CopyDirection(this);
+            return result;
+        }
+
+        public void CopyFilter(DetectionTargets source)
+        {
+            maxHitTargets = source.maxHitTargets;
+            targetSortMode = source.targetSortMode;
+            hitLayerMask = source.hitLayerMask;
+            serializedHitLayerMask = hitLayerMask.value;
+            isSelfImpacted = source.isSelfImpacted;
+        }
+
+        public void CopyDirection(DetectionTargets source)
+        {
+            hitDirectionMode = source.hitDirectionMode;
+            customHitDirection = source.customHitDirection;
+        }
+
+        public void OnBeforeSerialize()
+        {
+            serializedHitLayerMask = hitLayerMask.value;
+        }
+
+        public void OnAfterDeserialize()
+        {
+            hitLayerMask.value = serializedHitLayerMask;
+        }
+    }
+
+    /// <summary>
+    /// 攻击检测策略配置块 (判定规则与受击参数策略，与几何范围解耦)
+    /// </summary>
+    [Serializable]
+    public class AttackDetectionPolicy : DetectionTargets
+    {
+        [ActionProperty("检测频率")]
+        public Frequency detectFrequency = Frequency.Once;
+
+        [ActionProperty("检测次数")]
+        [ATShowIf("detectFrequency", Frequency.Times)]
+        public int times = 1;
 
         [ActionProperty("检测配置")]
         public DetectConfig[] detects = new DetectConfig[] { new DetectConfig() };
@@ -60,7 +97,7 @@ namespace ATEditor
 
         public static DetectConfig[] CloneDetects(DetectConfig[] source)
         {
-            if (source == null || source.Length == 0) return new DetectConfig[] { new DetectConfig() };
+            if (source == null) return new DetectConfig[] { new DetectConfig() };
             var result = new DetectConfig[source.Length];
             for (int i = 0; i < source.Length; i++)
             {
@@ -69,14 +106,5 @@ namespace ATEditor
             return result;
         }
 
-        public void OnBeforeSerialize()
-        {
-            serializedHitLayerMask = hitLayerMask.value;
-        }
-
-        public void OnAfterDeserialize()
-        {
-            hitLayerMask.value = serializedHitLayerMask;
-        }
     }
 }

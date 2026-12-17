@@ -45,7 +45,10 @@ MonoBehaviour:
         RequiredWindow:
           rid: 6379258143149917024
         ConditionCombine: 0
-        InputConditions: []
+        InputConditions:
+        - InputCondition:
+            rid: 7295980154283098192
+          Inverse: 0
     - rid: 4681868330708500812
       type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
       data:
@@ -81,6 +84,12 @@ MonoBehaviour:
       type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
       data:
         Action: {fileID: 11400000, guid: 9d378abeb24e0304eb8a0df4ad82b491, type: 2}
+    - rid: 7295980154283098192
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1
     - rid: 8000000000000000001
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}

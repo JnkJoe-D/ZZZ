@@ -25,6 +25,9 @@ namespace Game.GamePlay
         [Tooltip("默认失衡虚弱持续时长 (秒)")]
         public float DefaultStunDuration = 5.0f;
 
+        [Tooltip("失衡期间按普通命中的韧性、打断等级和受击动作配置播放反馈，播完回到失衡循环。起身阶段不受影响。")]
+        public bool AllowHitReactions = true;
+
         /// <summary>
         /// 收集所有配置的动作资产，用于统一预热与资源依赖解析。
         /// </summary>

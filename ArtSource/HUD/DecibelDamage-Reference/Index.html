@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战斗 HUD · 录屏对照</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#101316;color:#e7ecee;margin:0 auto;max-width:1260px;padding:3vw}
+h1{font-size:clamp(25px,4vw,42px);margin:4px 0 16px;letter-spacing:-1px}h2{margin:0;font-size:21px}
+small,output{font:13px/1.7 Consolas,monospace;letter-spacing:.04em;color:#a7b7bf}
+header{border-bottom:1px solid #343b40;margin-bottom:20px}small{color:#79edd4}section{display:grid;grid-template-columns:210px 1fr;gap:26px}
+button,select,a{font:inherit;border:1px solid #384249;border-radius:8px;background:#1b2126;color:inherit;padding:7px 11px;text-decoration:none;cursor:pointer}
+button:hover,a:hover{border-color:#77e5d6}button[aria-pressed=true],#play{color:#14191a;background:#82ecd1;border-color:#82ecd1;font-weight:700}
+nav button{display:block;width:100%;text-align:left;margin:5px 0}nav strong{display:block;margin:0 0 6px;color:#b1c4ca}nav strong:not(:first-child){margin-top:20px}
+main{min-width:0}#display{height:clamp(280px,35vw,465px);background:#080b0d;display:grid;place-items:center;border-radius:12px;margin:12px 0;overflow:hidden}
+#shot,.thumb{background-size:400% 500%;background-repeat:no-repeat}#shot{transition:none;max-width:none}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#range{width:100%;accent-color:#82ecd1;margin:16px 0}#notes{min-height:50px;margin:12px 0 4px;color:#cfdbdf}
+#thumbs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.thumb{width:100%;padding:0;border:2px solid transparent;border-radius:3px;background-origin:border-box}.thumb[aria-current=true]{border-color:#86ffe0}
+summary{cursor:pointer;color:#90edda}details{margin-top:18px}details img{display:block;width:100%;margin:10px 0}
+@media(max-width:780px){section{display:block}nav{margin-bottom:12px}nav strong,nav button{display:inline-block;width:auto;margin:3px!important;font-size:12px}#thumbs{grid-template-columns:repeat(5,1fr)}}
+</style>
+<header><small>E05  /  04　·　2880 × 1800　·　2026.12.16</small><h1>喧响值与伤害跳字</h1></header>
+<section><nav id="nav"></nav><main>
+<div class="bar"><h2 id="title"></h2><output id="time"></output></div>
+<div id="display"><div id="shot" role="img"></div></div>
+<div class="bar"><div><button id="prev">←</button> <button id="play">播放</button> <button id="next">→</button></div>
+<select id="speed" aria-label="速度"><option value=".25">¼ 倍速</option><option value=".5" selected>½ 倍速</option><option value="1">原速</option></select>
+<select id="zoom" aria-label="缩放"><option value="fit">适应窗口</option><option value="1">原尺寸</option><option value="2">放大两倍</option></select>
+<a id="source" target="_blank">查看整组原图 ↗</a></div>
+<input id="range" aria-label="样本序号" type="range" min="0" max="19" value="0"><div id="thumbs"></div>
+<p id="notes"></p><output id="info"></output>
+<details><summary>查看状态栏与喧响值的相对位置</summary><img src="layout.jpg" alt="23.65 秒录屏左上区域"></details>
+<p><small>左右键逐格查看　·　空格播放或暂停</small><br>画面取自提供的录屏。时间按重采样区间中点估算，原片为可变帧率。局部裁切保留了场景和镜头移动。</p>
+</main></section>
+<script>
+const data=[["intro",0.25,10,800,206,98,244,"灰阶与切人"],["uproar",12.45,10,800,206,98,244,"喧 · UPROAR"],["blasting",28.55,10,800,206,98,244,"特 · BLASTING"],["maximum",52.4,10,800,242,98,220,"极 · MAXIMUM"],["feedback",22.55,10,800,206,98,244,"事件副标"],["physical",2.3,20,476,284,1046,652,"物理 · 218"],["critical",77,14,604,308,1008,676,"物理暴击 · 535!!"],["electric",80.43,14,550,392,1318,618,"电 · 179"],["shockcrit",85.42,14,514,428,1248,708,"电暴击 · 131!!"],["assault",24,8,956,642,858,294,"强击与多段"],["fade",6.22,20,432,316,1208,666,"物理 · 342 完整退场"]];
+const notes=[
+'切换前台时 0340 变成 0149。注意数字先保持同一基线，支援攻击出现在左下的小黑底上。',
+'0997 到 1002 附近，左边出现喧字。蓝青色沿标题和数字变化，四角星独立闪动。',
+'越过 2000 时短暂保留旧色与字标。下一格已经换为特，黄绿渐变循环。',
+'2999 附近先出现红色和大十字星，随后落到橙黄。连携×2 结束后恢复 MAXIMUM。',
+'先看连携×2，再看 UPROAR 和属性异常。三者复用同一行。',
+'先出 2，再出 1 和 8。后一位放大时前一位已经压扁，三位一起稳定后又出现下一次命中。',
+'535 后的双叹号也有弹跳。观察连续命中间的局部遮挡与逐位退场。',
+'多个电伤 179 同时保留，各自有独立寿命，消失时左边一位先缩小。',
+'蓝色 87 和 131!! 位于不同高度。红色 58 属于另一条反馈，不能把它并入蓝字。',
+'强击!! 在上，10076 在下。附近同时存在多个较小的数字，观察异常提示和直伤的分层。',
+'342 的首位在第 4 格出现。第 17 至 19 格由左至右收缩淡出，下一组已经入场。'];
+const $=id=>document.getElementById(id);
+let row=0,i=0,timer=0;
+const buttons=[],thumbs=[];
+function draw(el,k){
+ el.style.backgroundImage='url('+data[row][0]+'.jpg)';
+ el.style.backgroundPosition=(k%4)*100/3+'% '+Math.floor(k/4)*25+'%';
+}
+function resize(){
+ const [,,,w,h]=data[row],z=$('zoom').value;
+ const s=z==='fit'?Math.min($('display').clientWidth/w,$('display').clientHeight/h):Number(z);
+ $('shot').style.width=w*s+'px'; $('shot').style.height=h*s+'px';
+}
+function tick(k){
+ i=(k+20)%20;const [,s,f]=data[row];$('range').value=i;
+ $('time').textContent='≈ '+(s+(i+.5)/f).toFixed(3)+' s   /   '+String(i+1).padStart(2,'0')+' ⁄ 20';
+ draw($('shot'),i);thumbs.forEach((b,j)=>b.setAttribute('aria-current',i===j));
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='播放'}
+function play(){if(timer){stop();return}timer=setInterval(()=>tick(i+1),1000/data[row][2]/Number($('speed').value));$('play').textContent='暂停'}
+function choose(n){
+ stop();row=n;const [name,s,f,w,h,x,y,label]=data[n];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));
+ $('title').textContent=label;$('notes').textContent=notes[n];$('shot').setAttribute('aria-label',label);
+ $('source').href=name+'.jpg';$('info').textContent=w+' × '+h+' px　/　左上 ('+x+', '+y+')　/　每秒 '+f+' 格';
+ thumbs.forEach((b,j)=>{b.style.aspectRatio=w+'/'+h;draw(b,j)});
+ resize();tick([10,8,10,4,11,7,8,11,9,4,12][n]);
+}
+data.forEach((a,n)=>{
+ if(n===0||n===5){let h=document.createElement('strong');h.textContent=n?'伤害跳字':'喧响值';$('nav').append(h)}
+ let b=document.createElement('button');b.textContent=a[7];b.onclick=()=>choose(n);$('nav').append(b);buttons.push(b)
+});
+for(let j=0;j<20;j++){let b=document.createElement('button');b.className='thumb';b.setAttribute('aria-label','第 '+(j+1)+' 格');b.onclick=()=>{stop();tick(j)};$('thumbs').append(b);thumbs.push(b)}
+$('prev').onclick=()=>{stop();tick(i-1)};$('next').onclick=()=>{stop();tick(i+1)};$('play').onclick=play;
+$('speed').onchange=()=>{if(timer){stop();play()}};$('zoom').onchange=resize;
+$('range').oninput=e=>{stop();tick(+e.target.value)};
+window.onresize=resize;window.onkeydown=e=>{if(e.target.matches('select,input')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();tick(i+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'){e.preventDefault();play()}};
+choose(0);
+</script></html>

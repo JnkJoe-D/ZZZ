@@ -18,6 +18,9 @@ namespace Game.GamePlay
         private float _elapsedTime = 0f;
         private bool _isRecovering = false;
         private ActionConfigAsset _stunEndAction;
+        private bool _resumeLoop;
+        internal bool AllowsHitReaction => !_isRecovering &&
+            (Entity.Config as MonsterConfigAsset)?.stunConfig?.AllowHitReactions == true;
 
         public override void OnEnter()
         {
@@ -30,6 +33,7 @@ namespace Game.GamePlay
             _elapsedTime = 0f;
             _isRecovering = false;
             _stunEndAction = stunCfg?.StunEnd;
+            _resumeLoop = false;
 
             GLog.Info(LogTags.Combat, $"[MonsterStunState] 怪物 {Entity.name} 进入失衡瘫痪状态，时长: {_stunDuration:F2}s");
 
@@ -57,7 +61,20 @@ namespace Game.GamePlay
                 return;
             }
 
+            // 受击只替换播放动作，失衡状态继续计时，起身优先于恢复循环。
             _elapsedTime += deltaTime;
+            if (_elapsedTime < _stunDuration)
+            {
+                if (Entity.DataModule?.Get<HitReactionRuntimeData>()?.InHitReaction == true)
+                    _resumeLoop = true;
+                else if (_resumeLoop)
+                {
+                    _resumeLoop = false;
+                    var loop = (Entity.Config as MonsterConfigAsset)?.stunConfig?.StunLoop;
+                    if (loop != null && !IsConfiguredPlaying(loop) && !IsConfiguredPending(loop))
+                        SendConfiguredAction(loop);
+                }
+            }
 
             // 失衡值以 1/配置的失衡时间 速度线性衰减至 0
             var attrs = Entity.StatusModule?.Attributes;

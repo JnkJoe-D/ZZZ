@@ -277,6 +277,8 @@ MonoBehaviour:
         smoothTime: 0.1
         targetPitch: -12
         framingBiasAngle: -30
+        framingSide: 0
+        framingHoldSeconds: 0
         deadzoneAngle: 1.5
         allowSoftInputInterrupt: 1
         disableInputDuringRecenter: 0
@@ -292,11 +294,27 @@ MonoBehaviour:
         trackSmoothSpeed: 8
         fallbackToCharacter: 1
         restoreLookAtOnExit: 1
+        fullBody: 0
+        bodyCoverage: 0.78
+        returnSeconds: 0.18
         targetFOV: 45
         targetDistance: 3.5
+        instantOnEnter: 0
         blendInSpeed: 5
         blendOutSpeed: 5
         restoreOnExit: 1
+        overridePitch: 0
+        closeupPitch: 10
+        overrideYawOffset: 0
+        closeupYawOffset: 0
+        overrideDutch: 0
+        closeupDutch: 0
+        overrideScreenFraming: 0
+        closeupScreenPosition: {x: 0.5, y: 0.5}
+        closeupTrackedOffset: {x: 0, y: 0, z: 0}
+        overrideFollowDamping: 1
+        closeupFollowDamping: {x: 0, y: 0, z: 0}
+        lockRotationInput: 0
     - rid: 6293806958974861356
       type: {class: AudioClip, ns: ATEditor, asm: Assembly-CSharp}
       data:

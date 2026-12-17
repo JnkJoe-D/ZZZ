@@ -29,7 +29,7 @@ namespace Game.GamePlay
 
             // 3. 若切入角色正处于 Pending 待切出状态，且非紧急招架支援：
             //    角色仍在场上继续运行当前动作，直接保持其现存位置和朝向
-            if (isPendingSwitchOut && ctx.Type != SwitchType.ParryAid)
+            if (ctx.ResumePending)
             {
                 ctx.SpawnPosition = inEntity.transform.position;
                 ctx.SpawnRotation = inEntity.transform.rotation;
@@ -91,6 +91,11 @@ namespace Game.GamePlay
                 spawnPos = basePos - (spawnRot * Vector3.forward) * actualDisplacement;
 
                 GLog.Info(LogTags.Team, $"[ParryPlacement] {(alreadyInCoverage ? "就地格挡" : "远距切入")}: Base={basePos}, ActualSpawn={spawnPos}, RootMotionOffset={actualDisplacement:F2}m (Ratio={displacementRatio:P0}), CalculatedStartTime={calculatedStartTime:F3}s");
+            }
+            else if (ctx.UsesTargetSide)
+            {
+                spawnPos = ctx.SpawnPosition;
+                spawnRot = ctx.SpawnRotation;
             }
             else if (outEntity != null)
             {

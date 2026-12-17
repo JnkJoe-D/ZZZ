@@ -24,6 +24,8 @@ namespace ATEditor
 
         public override void OnUpdate(float currentTime, float deltaTime)
         {
+            if (_buffHandler is IBuffVisualSampler sampler && clip.lifetimeMode == BuffClipLifetimeMode.ManageByClip)
+                sampler.Sample(clip.clipId, currentTime - clip.StartTime, clip.Duration);
         }
 
         public override void OnExit()

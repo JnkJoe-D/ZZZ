@@ -3,24 +3,11 @@ using UnityEngine;
 
 namespace ATEditor
 {
-    /// <summary>
-    /// 单次检测的独立配置。每次碰撞检测成功后，按此配置决定打击模式和命中效果。
-    /// HitClip 持有 DetectConfig[]，支持按检测次数差异化配置。
-    /// </summary>
     [Serializable]
-    public class DetectConfig
+    public class StrikeSettings
     {
-        // ── 打击模式 ──
-        [ActionProperty("打击模式")]
-        public HitMode hitMode = HitMode.Once;
-
-        [ActionProperty("多段次数")]
-        [ATShowIf("hitMode", HitMode.Times)]
-        public int multiHitCount = 3;
-
-        [ActionProperty("多段总时长")]
-        [ATShowIf("hitMode", HitMode.Times)]
-        public float multiHitDuration = 0.2f;
+        [ActionProperty("命中效果 ID")]
+        public int hitEffectId = 0;
 
         // ── 打击反馈 ──
         [ActionProperty("启用顿帧")]
@@ -63,31 +50,61 @@ namespace ATEditor
         [ActionAssetReference("hitAudioClip")][HideInInspector]
         public ActionAssetReference hitAudioRef = new ActionAssetReference();
 
-        // ── 命中效果 ──
-        [ActionProperty("命中效果 ID")]
-        public int hitEffectId = 0;
+        public void CopyFrom(StrikeSettings source, StrikeGroup groups = StrikeGroup.All)
+        {
+            if ((groups & StrikeGroup.Effect) != 0) hitEffectId = source.hitEffectId;
+            if ((groups & StrikeGroup.Stop) != 0)
+            {
+                enableHitStop = source.enableHitStop;
+                hitStopDuration = source.hitStopDuration;
+                hitStopScale = source.hitStopScale;
+            }
+            if ((groups & StrikeGroup.Stun) != 0) hitStunDuration = source.hitStunDuration;
+            if ((groups & StrikeGroup.Visual) != 0)
+            {
+                hitVFXPrefab = source.hitVFXPrefab;
+                hitVFXRef = CopyReference(source.hitVFXRef);
+                hitVFXHeight = source.hitVFXHeight;
+                hitVFXPreviewOffsetXZ = source.hitVFXPreviewOffsetXZ;
+                hitVFXScale = source.hitVFXScale;
+                followTarget = source.followTarget;
+            }
+            if ((groups & StrikeGroup.Audio) != 0)
+            {
+                hitAudioClip = source.hitAudioClip;
+                hitAudioRef = CopyReference(source.hitAudioRef);
+            }
+        }
+
+        private static ActionAssetReference CopyReference(ActionAssetReference value) =>
+            value == null ? new ActionAssetReference() : new ActionAssetReference(value.guid, value.assetName, value.assetPath);
+    }
+
+    // 旧时间轴和生成物的兼容字段。新打击片段从 HitSequence 读取。
+    [Serializable]
+    public class DetectConfig : StrikeSettings
+    {
+        // ── 打击模式 ──
+        [ActionProperty("打击模式")]
+        public HitMode hitMode = HitMode.Once;
+
+        [ActionProperty("多段次数")]
+        [ATShowIf("hitMode", HitMode.Times)]
+        public int multiHitCount = 3;
+
+        [ActionProperty("多段总时长")]
+        [ATShowIf("hitMode", HitMode.Times)]
+        public float multiHitDuration = 0.2f;
+
+        [HideInInspector] public int lastHitEffectId;
+        public int EffectiveHitCount => hitMode == HitMode.Times && multiHitDuration > 0f && multiHitCount > 1
+            ? multiHitCount : 1;
 
         public DetectConfig Clone()
         {
-            return new DetectConfig
-            {
-                hitMode = this.hitMode,
-                multiHitCount = this.multiHitCount,
-                multiHitDuration = this.multiHitDuration,
-                enableHitStop = this.enableHitStop,
-                hitStopDuration = this.hitStopDuration,
-                hitStopScale = this.hitStopScale,
-                hitStunDuration = this.hitStunDuration,
-                hitVFXPrefab = this.hitVFXPrefab,
-                hitVFXRef = new ActionAssetReference(this.hitVFXRef.guid, this.hitVFXRef.assetName, this.hitVFXRef.assetPath),
-                hitVFXHeight = this.hitVFXHeight,
-                hitVFXPreviewOffsetXZ = this.hitVFXPreviewOffsetXZ,
-                hitVFXScale = this.hitVFXScale,
-                followTarget = this.followTarget,
-                hitAudioClip = this.hitAudioClip,
-                hitAudioRef = new ActionAssetReference(this.hitAudioRef.guid, this.hitAudioRef.assetName, this.hitAudioRef.assetPath),
-                hitEffectId = this.hitEffectId,
-            };
+            var copy = (DetectConfig)MemberwiseClone();
+            copy.CopyFrom(this);
+            return copy;
         }
     }
 }

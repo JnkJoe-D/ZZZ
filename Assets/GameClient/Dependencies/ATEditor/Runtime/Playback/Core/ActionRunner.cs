@@ -498,6 +498,8 @@ namespace ATEditor
             foreach (var track in Timeline.AllTracks)
             {
                 if (!track.isEnabled || !track.CanPlay) continue;
+                if (track is CameraTrack && (track.isMuted || Timeline.FindGroupContainingTrack(track)?.isEnabled != true))
+                    continue;
 
                 foreach (var clip in track.clips)
                 {

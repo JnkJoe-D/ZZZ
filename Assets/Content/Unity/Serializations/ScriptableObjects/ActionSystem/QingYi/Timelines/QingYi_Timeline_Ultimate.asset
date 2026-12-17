@@ -1,0 +1,1097 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fe87118cc86f5f46a23aece4a2ad962, type: 3}
+  m_Name: QingYi_Timeline_Ultimate
+  m_EditorClassIdentifier: 
+  duration: 9.816668
+  isLoop: 0
+  beforePlayEvents: []
+  onCompleteEvents: []
+  groups:
+  - groupId: 73b96dd2-c63e-42c6-9b2d-5a330e806a5a
+    groupName: "\u52A8\u4F5C"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 100
+  - groupId: 3343a68e-5a73-40dd-830b-b74baec2f206
+    groupName: "\u955C\u5934"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 101
+    - rid: 111
+  - groupId: c4684267-4716-4be5-815c-358f051aadc5
+    groupName: "\u4F4D\u79FB"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 102
+    - rid: 7295980154283098112
+    - rid: 7295980154283098115
+  - groupId: e938b1d2-0b8a-4cb3-a67e-ea42573c0774
+    groupName: "\u65CB\u8F6C"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 7295980154283098157
+  - groupId: 486aa894-708d-447e-a10f-10a66d528b9e
+    groupName: "\u4FDD\u62A4"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 103
+  - groupId: 1f3b0a6e-2715-4f3a-95ab-b53b0ba77f71
+    groupName: "\u8FDE\u51FB\u4E0E\u843D\u5730"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 104
+  - groupId: 45ced2b8-0422-47cf-a282-982e1c42f9b0
+    groupName: "\u540E\u6447"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 105
+  - groupId: 061839f6-eb6a-4e5b-b45c-622d35aa5040
+    groupName: "\u57FA\u7840\u8F93\u5165"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 106
+  - groupId: c532236e-3d01-4b6e-98a9-f2c1f9891f8a
+    groupName: "\u95EA\u907F"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 107
+  - groupId: e39af11f-3bb1-4f0c-a141-9107353ecfe0
+    groupName: "\u5207\u51FA\u6355\u83B7"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 108
+  - groupId: 04d95ece-bde3-4716-9f2a-b5f24c264edb
+    groupName: "\u5207\u51FA\u6267\u884C"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 109
+  - groupId: e15edd7e-50b8-47c0-a550-7c65d04ecfd6
+    groupName: "\u53D7\u51FB"
+    isCollapsed: 0
+    isEnabled: 1
+    isLocked: 0
+    tracks:
+    - rid: 110
+  references:
+    version: 2
+    RefIds:
+    - rid: 11
+      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 91b5d9e0-6ba6-4654-a2cb-38f668ea906a
+        clipName: "\u52A8\u753B\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 2.55
+        blendInDuration: 0.05
+        blendOutDuration: 0
+        animationClip: {fileID: 3857832461138540213, guid: edeaa8d47572b824888e18124223782d,
+          type: 3}
+        playbackSpeed: 1
+        layer: 0
+        overrideMask: {fileID: 0}
+        clipRef:
+          guid: edeaa8d47572b824888e18124223782d
+          assetName: Avatar_Female_Size01_QingYi_Ani_SwitchIn_Attack_Ex_Start1
+          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/QingYi/Avatar_Female_Size01_QingYi_Ani.fbx
+        maskRef:
+          guid: 
+          assetName: 
+          assetPath: 
+        animStartOffsetMode: 0
+        animStartOffsetSeconds: 0
+        animStartOffsetNormalized: 0
+    - rid: 12
+      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 500522d5-1a9c-4b4c-9c83-eda4c84aabd9
+        clipName: "\u52A8\u753B\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 2.5500002
+        duration: 1.8333334
+        blendInDuration: 0
+        blendOutDuration: 0.099999905
+        animationClip: {fileID: -6539334362771501057, guid: edeaa8d47572b824888e18124223782d,
+          type: 3}
+        playbackSpeed: 1
+        layer: 0
+        overrideMask: {fileID: 0}
+        clipRef:
+          guid: edeaa8d47572b824888e18124223782d
+          assetName: Avatar_Female_Size01_QingYi_Ani_SwitchIn_Attack_Ex
+          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/QingYi/Avatar_Female_Size01_QingYi_Ani.fbx
+        maskRef:
+          guid: 
+          assetName: 
+          assetPath: 
+        animStartOffsetMode: 0
+        animStartOffsetSeconds: 0
+        animStartOffsetNormalized: 0
+    - rid: 13
+      type: {class: AnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: f719d468-3405-433a-b7a5-473d13115299
+        clipName: "\u52A8\u753B\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 4.283334
+        duration: 5.5333333
+        blendInDuration: 0.099999905
+        blendOutDuration: 0
+        animationClip: {fileID: -5839161226195804887, guid: edeaa8d47572b824888e18124223782d,
+          type: 3}
+        playbackSpeed: 1
+        layer: 0
+        overrideMask: {fileID: 0}
+        clipRef:
+          guid: edeaa8d47572b824888e18124223782d
+          assetName: Avatar_Female_Size01_QingYi_Ani_SwitchIn_Attack_Ex_End
+          assetPath: Assets/Content/Source/RawArtAssets/Animation/Role/QingYi/Avatar_Female_Size01_QingYi_Ani.fbx
+        maskRef:
+          guid: 
+          assetName: 
+          assetPath: 
+        animStartOffsetMode: 0
+        animStartOffsetSeconds: 0
+        animStartOffsetNormalized: 0
+    - rid: 20
+      type: {class: CameraAnimationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 37351fd0-d574-41f0-9a37-5f754def2b38
+        clipName: QingYi Ultimate
+        isEnabled: 1
+        startTime: 0
+        duration: 2.55
+        blendInDuration: 0
+        blendOutDuration: 0
+        cameraPrefab: {fileID: 100000, guid: e8d26d1c197d4d8da43630eed38fd11c, type: 3}
+        cameraRef:
+          guid: e8d26d1c197d4d8da43630eed38fd11c
+          assetName: QingYiBattle
+          assetPath: Assets/Content/Unity/Cinematics/QingYi/QingYiBattle.prefab
+    - rid: 21
+      type: {class: CameraControlClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: fac8653e-a3be-4d48-b814-3df174ef93b3
+        clipName: "\u76F8\u673A\u63A7\u5236\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 2.55
+        duration: 0.71666664
+        blendInDuration: 0
+        blendOutDuration: 0
+        controlMode: 1
+        unlockOnExit: 1
+        lockYaw: 1
+        lockPitch: 1
+        recenterTarget: 0
+        smoothTime: 0.13
+        targetPitch: 16
+        framingBiasAngle: -8
+        framingSide: 0
+        framingHoldSeconds: 0
+        deadzoneAngle: 0.5
+        allowSoftInputInterrupt: 1
+        disableInputDuringRecenter: 1
+        unlockInputOnExit: 1
+        enableDistanceAndFovOverride: 1
+        instantDistanceOnEnter: 0
+        recenterDistance: 6.4
+        recenterFOV: 53
+        recenterFovBlendSpeed: 8
+        recenterRestoreFovOnExit: 1
+        recenterRestoreSpeed: 6
+        lookAtOffset: {x: 0, y: 1.2, z: 0}
+        trackSmoothSpeed: 8
+        fallbackToCharacter: 1
+        restoreLookAtOnExit: 1
+        targetFOV: 53
+        targetDistance: 6.4
+        blendInSpeed: 8
+        blendOutSpeed: 6
+        restoreOnExit: 1
+    - rid: 22
+      type: {class: CameraControlClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 788827aa-3894-4946-9521-83de64c9bdab
+        clipName: "\u76F8\u673A\u63A7\u5236\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 3.2666667
+        duration: 0.5833333
+        blendInDuration: 0
+        blendOutDuration: 0
+        controlMode: 3
+        unlockOnExit: 1
+        lockYaw: 1
+        lockPitch: 1
+        recenterTarget: 3
+        smoothTime: 0.25
+        targetPitch: 12
+        framingBiasAngle: -8
+        framingSide: 0
+        framingHoldSeconds: 0
+        deadzoneAngle: 1.5
+        allowSoftInputInterrupt: 1
+        disableInputDuringRecenter: 1
+        unlockInputOnExit: 1
+        enableDistanceAndFovOverride: 0
+        instantDistanceOnEnter: 1
+        recenterDistance: 1.8
+        recenterFOV: 45
+        recenterFovBlendSpeed: 6
+        recenterRestoreFovOnExit: 1
+        recenterRestoreSpeed: 2
+        lookAtOffset: {x: 0, y: 1.2, z: 0}
+        trackSmoothSpeed: 8
+        fallbackToCharacter: 1
+        restoreLookAtOnExit: 1
+        targetFOV: 41
+        targetDistance: 4.4
+        blendInSpeed: 8
+        blendOutSpeed: 6
+        restoreOnExit: 1
+    - rid: 23
+      type: {class: CameraImpluseClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 262cd89e-87eb-42fe-971d-c7767ea74665
+        clipName: "\u76F8\u673A\u8109\u51B2\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 3.7
+        duration: 0.1
+        blendInDuration: 0
+        blendOutDuration: 0
+        velocity: {x: 0, y: -1, z: 3}
+        force: 0.16
+    - rid: 30
+      type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 6be6baab-fe8b-4e6b-b44e-75cfdafc48ab
+        clipName: "\u4F4D\u79FB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 2.55
+        blendInDuration: 0
+        blendOutDuration: 0
+        localDeltaFilterMode: 3
+        collisionMode: 1
+        obstacleMask:
+          serializedVersion: 2
+          m_Bits: 1152
+    - rid: 40
+      type: {class: BuffClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 92a5de41-aba2-4f01-8a52-243b79294e07
+        clipName: "\u589E\u76CA\u72B6\u6001 (Buff)\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 4.1666665
+        blendInDuration: 0
+        blendOutDuration: 0
+        buffId: 9000
+        lifetimeMode: 0
+    - rid: 60
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 3cc0216f-01b9-4a62-b29f-52d045314ba8
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 4.1666665
+        duration: 5.650001
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 80
+    - rid: 61
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: c0442709-4c41-4bba-9d74-389f5f30bc4b
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 4.1666665
+        duration: 5.650001
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 81
+    - rid: 62
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: da2fb592-f9fe-4424-b2af-049bfe6a058f
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 4.1666665
+        duration: 5.650001
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 82
+    - rid: 63
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 1d97f4da-1e3f-4824-ac15-db4a4a5ca192
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 4.1666665
+        duration: 5.650001
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 83
+    - rid: 64
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 6859a52b-c37d-4bc4-a689-bdb157fe7fe8
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 4.1666665
+        duration: 5.650001
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 84
+    - rid: 65
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: b7d70ab8-0ff8-448d-8d85-e4808630170a
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 4.1666665
+        duration: 5.650001
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 85
+    - rid: 80
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: BackSwing1
+    - rid: 81
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 82
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Evade
+    - rid: 83
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchCapture
+    - rid: 84
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchExecute
+    - rid: 85
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: ReceiveHit
+    - rid: 100
+      type: {class: AnimationTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 57ea4601-74de-40d1-9ba7-6ddf1f53d490
+        trackType: AnimationTrack
+        trackName: "\u52A8\u753B\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 11
+        - rid: 12
+        - rid: 13
+        isMasterTrack: 1
+        offsetPos: {x: 0, y: 0, z: 0}
+        offsetRot: {x: 0, y: 0, z: 0}
+    - rid: 101
+      type: {class: CameraTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 247a2599-d2f4-47ae-96af-eb93ae227199
+        trackType: CameraTrack
+        trackName: "\u6444\u50CF\u673A\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 20
+        - rid: 21
+        - rid: 22
+    - rid: 102
+      type: {class: MotionWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: d8d67f8d-dc2d-4355-bd64-b13db33857b1
+        trackType: MotionWindowTrack
+        trackName: "\u4F4D\u79FB\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 30
+        - rid: 7295980154283098134
+    - rid: 103
+      type: {class: StatusTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: bd8650ba-910c-40da-98a8-0507f08acce5
+        trackType: StatusTrack
+        trackName: "\u72B6\u6001\u589E\u76CA\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 40
+    - rid: 104
+      type: {class: CombatTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: ce77491c-e631-4bab-b46b-66607be8e776
+        trackType: CombatTrack
+        trackName: "\u6218\u6597\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295980144611295232
+        - rid: 7295980144611295233
+        - rid: 7295980144611295234
+        - rid: 7295980144611295235
+        - rid: 7295980144611295236
+        - rid: 7295980144611295237
+        - rid: 7295980144611295238
+    - rid: 105
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 70cbc070-2ec2-4ec4-a5f4-da3666757bce
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 60
+    - rid: 106
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 755d82dd-71e6-4ca3-9b79-9a57ad3aa040
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 61
+    - rid: 107
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 48473ec1-295d-4d1a-bc52-11be1f54b3f1
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 62
+    - rid: 108
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: f46a4f09-336e-4103-92af-097b75b23584
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 63
+    - rid: 109
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 872525e6-43b3-4a5a-b047-ceb6889342d1
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 64
+    - rid: 110
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: e92a9d93-ee6b-45ec-ad72-3364b1cb7359
+        trackType: RouteWindowTrack
+        trackName: "\u8F93\u5165\u6D3E\u751F\u7A97\u53E3"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 65
+    - rid: 111
+      type: {class: CameraTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 0fd0d4bf-2894-4762-95d2-dbaedd8908e6
+        trackType: CameraTrack
+        trackName: "\u6444\u50CF\u673A\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 23
+    - rid: 7295980144611295232
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 55b57eb6-9ffe-4f3a-b8af-5b2a3eeb0d2b
+        clipName: Damage Clip
+        isEnabled: 1
+        startTime: 2.5833333
+        duration: 0.083333336
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 4
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1050141
+        heavyFinisher: 0
+    - rid: 7295980144611295233
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 031af3bb-3265-4da7-a577-23927c07afda
+        clipName: Damage Clip
+        isEnabled: 1
+        startTime: 2.7166667
+        duration: 0.083333336
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 4
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1050141
+        heavyFinisher: 0
+    - rid: 7295980144611295234
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 84be2e54-d495-4ce0-bfc0-10e82d579958
+        clipName: Damage Clip
+        isEnabled: 1
+        startTime: 2.85
+        duration: 0.083333336
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 4
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1050141
+        heavyFinisher: 0
+    - rid: 7295980144611295235
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 84e811e1-ebc4-4b48-96c8-51e44b12a624
+        clipName: Damage Clip
+        isEnabled: 1
+        startTime: 2.9833333
+        duration: 0.083333336
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 4
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1050141
+        heavyFinisher: 0
+    - rid: 7295980144611295236
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: e0c3c8b8-7f3c-4fc2-8351-0e147205fd5a
+        clipName: Damage Clip
+        isEnabled: 1
+        startTime: 3.1166666
+        duration: 0.083333336
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 4
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1050141
+        heavyFinisher: 0
+    - rid: 7295980144611295237
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 93ea2f89-834e-491d-9400-e79da1fbff79
+        clipName: Damage Clip
+        isEnabled: 1
+        startTime: 3.25
+        duration: 0.083333336
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 4
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1050141
+        heavyFinisher: 0
+    - rid: 7295980144611295238
+      type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 65b69912-0348-442c-9b8f-069458876d15
+        clipName: Damage Clip
+        isEnabled: 1
+        startTime: 3.7
+        duration: 0.15
+        blendInDuration: 0
+        blendOutDuration: 0
+        hitBoxScope:
+          shape:
+            shapeType: 3
+            size: {x: 1, y: 1, z: 1}
+            radius: 5
+            height: 2
+            angle: 360
+            innerRadius: 1
+          bindPoint: 0
+          customBoneName: 
+          hitBoxFollowMode: 1
+          positionOffset: {x: 0, y: 1, z: 0}
+          rotationOffset: {x: 0, y: 0, z: 0}
+          showHitBoxGizmos: 1
+        attackPolicy:
+          detectFrequency: 0
+          times: 1
+          maxHitTargets: 0
+          targetSortMode: 1
+          hitDirectionMode: 2
+          customHitDirection: {x: 0, y: 1}
+          hitLayerMask:
+            serializedVersion: 2
+            m_Bits: 192
+          serializedHitLayerMask: 192
+          isSelfImpacted: 0
+          detects:
+          - hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitEffectId: 1050142
+        heavyFinisher: 1
+    - rid: 7295980154283098112
+      type: {class: MotionWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 9509883e-d893-43de-b437-bee44e815c5a
+        trackType: MotionWindowTrack
+        trackName: "\u4F4D\u79FB\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295980154283098114
+    - rid: 7295980154283098114
+      type: {class: VisualOffsetClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 18ba03f4-800c-49fc-babb-3462fbb444ec
+        clipName: "\u89C6\u89C9\u504F\u79FB\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 2.55
+        duration: 1.0666666
+        blendInDuration: 0
+        blendOutDuration: 0
+        visualOffsetMode: 3
+    - rid: 7295980154283098115
+      type: {class: MotionWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 8a07576d-df80-470b-a1ba-31cf5791f913
+        trackType: MotionWindowTrack
+        trackName: "\u4F4D\u79FB\u7A97\u53E3\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295980154283098117
+    - rid: 7295980154283098117
+      type: {class: VisualOffsetRecoverClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 742053ab-73ca-429a-928d-7836a0f8b2f3
+        clipName: "\u89C6\u89C9\u504F\u79FB\u77EB\u6B63\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 3.6166666
+        duration: 0.23333359
+        blendInDuration: 0
+        blendOutDuration: 0
+        recoverySpeed: 2
+    - rid: 7295980154283098134
+      type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: ca82568c-1033-4d6b-b6aa-7c189d73a558
+        clipName: "\u4F4D\u79FB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 2.55
+        duration: 1.3000002
+        blendInDuration: 0
+        blendOutDuration: 0
+        localDeltaFilterMode: 3
+        collisionMode: 1
+        obstacleMask:
+          serializedVersion: 2
+          m_Bits: 1152
+    - rid: 7295980154283098157
+      type: {class: TransformTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 9c063625-e8e6-48da-8d4f-4fabd299b847
+        trackType: TransformTrack
+        trackName: "\u53D8\u6362\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295980154283098159
+    - rid: 7295980154283098159
+      type: {class: RotationClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 1b4abc72-aaf2-4de7-a023-8bea161df229
+        clipName: "\u65CB\u8F6C\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0
+        duration: 1
+        blendInDuration: 0
+        blendOutDuration: 0
+        referenceDirection: 4
+        rotationMode: 1
+        updateFrequency: 0
+        localRotationOffset: {x: 0, y: 0, z: 0}

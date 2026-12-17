@@ -170,7 +170,12 @@ namespace ATEditor.Editor
             {
                 GenericMenu menu = new GenericMenu();
                 menu.AddItem(new GUIContent("导入..."), false, OnImport);
-                menu.AddItem(new GUIContent("导出..."), false, OnExportDual);
+                menu.AddItem(new GUIContent("导出/导出本地"), false, OnExportDual);
+                var sync = new GUIContent("导出/同步到服务端");
+                if (state.currentTimeline != null && !string.IsNullOrEmpty(state.currentFilePath))
+                    menu.AddItem(sync, false, () => TimelineSyncWindow.SyncCurrent(window));
+                else menu.AddDisabledItem(sync);
+                menu.AddItem(new GUIContent("同步面板"), false, () => TimelineSyncWindow.Open(window));
                 menu.AddItem(new GUIContent(Lan.Save), false, OnSaveDual);
                 menu.AddSeparator("");
                 menu.AddItem(new GUIContent("关闭"), false, OnClose);

@@ -21,7 +21,7 @@ namespace cfg.ZZZ
         /// </summary>
         ModifyAttribute = 0,
         /// <summary>
-        /// 极限闪避（子弹时间、阻断受击）
+        /// 极限闪避判定（在无敌期间规避攻击）
         /// </summary>
         PerfectEvade = 10,
         /// <summary>

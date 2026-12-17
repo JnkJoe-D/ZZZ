@@ -209,15 +209,19 @@ namespace Game.Editor.Online
         private static WorldCombatExportHit ReadHit(AS.ActionConfigAsset attack, HitClip clip,
             Dictionary<int, HitEffectAsset> effects, HashSet<Object> sources)
         {
-            if (clip.detectFrequency != Frequency.Once || clip.detects?.Length != 1 ||
-                clip.detects[0].hitMode != HitMode.Once || clip.shape.shapeType != HitBoxType.Sector ||
-                clip.bindPoint != BindPoint.LogicRoot || clip.hitBoxFollowMode != HitBoxFollowMode.PositionOnly ||
-                clip.positionOffset.x != 0f || clip.positionOffset.z != 0f || clip.rotationOffset != Vector3.zero ||
-                clip.isSelfImpacted || clip.maxHitTargets != 0 || clip.shape.radius <= 0 || clip.shape.height <= 0 ||
-                clip.shape.angle <= 0 || clip.shape.angle > 360 || !Guid.TryParse(clip.clipId, out _))
+            var plan = clip.ReadSequence();
+            var row = plan.rounds[0];
+            var scope = row.Scope(clip);
+            var filter = row.Filter(clip);
+            if (plan.rounds.Length != 1 || row.strikes.Length != 1 ||
+                plan.RoundTime(0, clip.Duration) != 0 || row.StrikeTime(0) != 0 || scope.shape.shapeType != HitBoxType.Sector ||
+                scope.bindPoint != BindPoint.LogicRoot || scope.hitBoxFollowMode != HitBoxFollowMode.PositionOnly ||
+                scope.positionOffset.x != 0f || scope.positionOffset.z != 0f || scope.rotationOffset != Vector3.zero ||
+                filter.isSelfImpacted || filter.maxHitTargets != 0 || scope.shape.radius <= 0 || scope.shape.height <= 0 ||
+                scope.shape.angle <= 0 || scope.shape.angle > 360 || !Guid.TryParse(clip.clipId, out _))
                 throw Error(attack, "只支持根节点单次扇形检测。");
 
-            int effectId = clip.detects[0].hitEffectId;
+            int effectId = plan.Resolve(0, 0).hitEffectId;
             if (!effects.TryGetValue(effectId, out var effect))
                 throw Error(attack, $"命中效果 {effectId} 未登记。");
             var damage = effect.Effects.Where(item => item != null && item.EffectType == cfg.ZZZ.HitEffectType.Damage).ToArray();
@@ -229,8 +233,8 @@ namespace Game.Editor.Online
             return new WorldCombatExportHit
             {
                 clipId = clip.clipId, sampleUs = ToMicroseconds(clip.StartTime),
-                radius = clip.shape.radius, height = clip.shape.height, angle = clip.shape.angle,
-                offsetY = clip.positionOffset.y, hitEffectId = effectId, damageMultiplier = damage[0].Value
+                radius = scope.shape.radius, height = scope.shape.height, angle = scope.shape.angle,
+                offsetY = scope.positionOffset.y, hitEffectId = effectId, damageMultiplier = damage[0].Value
             };
         }
 

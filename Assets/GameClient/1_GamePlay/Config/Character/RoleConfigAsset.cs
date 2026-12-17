@@ -73,12 +73,16 @@ namespace Game.GamePlay
         public global::ActionSystem.ActionConfigAsset Action;
 
         [HitEffectId]
-        [Tooltip("招架反制命中效果 ID (配置失衡值、怪物 Parried 受击表现等，支持 Luban 查表)")]
+        [Tooltip("招架反制命中效果 ID (配置失衡值、怪物 Parried 受击表现等，来自命中效果目录)")]
         public int HitEffectId = 1050120;
 
         [Tooltip("招架成功双方顿帧时长 (秒)")]
-        [Range(0.01f, 0.5f)]
+        [Min(0f)]
         public float HitStopDuration = 0.2f;
+
+        [Tooltip("招架成功双方的时间倍率，0 为定格，1 为正常速度")]
+        [Range(0f, 1f)]
+        public float HitStopScale;
     }
 
     [System.Serializable]

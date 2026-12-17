@@ -34,6 +34,9 @@ namespace Game.GamePlay
 
         /// <summary> 动作自动托管模式：由路由根据实时条件切换动作 </summary>
         AutoByRoute = 10,
+
+        /// <summary> 保留合轴攻击，到切出执行窗口直接隐藏并关闭碰撞。 </summary>
+        HideOnExecute = 20,
     }
 
     /// <summary>

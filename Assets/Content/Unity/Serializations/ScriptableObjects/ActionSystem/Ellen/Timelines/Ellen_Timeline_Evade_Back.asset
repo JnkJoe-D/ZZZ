@@ -49,6 +49,7 @@ MonoBehaviour:
     - rid: 4681868069782421740
     - rid: 6379258143149916975
     - rid: 4681868069782421739
+    - rid: 6379258143149917082
     - rid: 4681868069782421742
     - rid: 4681868069782421743
   - groupId: c049ddd2-da2f-47c7-939b-5c2ab38fc517
@@ -77,6 +78,7 @@ MonoBehaviour:
     isEnabled: 1
     isLocked: 0
     tracks:
+    - rid: 6379258143149917080
     - rid: 6379257891250765825
   - groupId: 291a36bf-10f7-42d8-a9cf-1409a7d1ff73
     groupName: "\u9694\u79BB\u53D7\u51FB\u8BF7\u6C42"
@@ -378,7 +380,7 @@ MonoBehaviour:
       data:
         trackId: 33825b50-768b-4625-b93e-6ca53933f60b
         trackType: StatusTrack
-        trackName: "\u72B6\u6001\u589E\u76CA\u8F68\u9053"
+        trackName: "\u6781\u9650\u95EA\u907F\u5224\u5B9A"
         isMuted: 0
         isLocked: 0
         isHidden: 0
@@ -390,7 +392,7 @@ MonoBehaviour:
       type: {class: BuffClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
         clipId: a4cc9725-45f5-461c-b256-cf8146143cdb
-        clipName: "\u589E\u76CA\u72B6\u6001 (Buff)\u7247\u6BB5"
+        clipName: "\u6781\u9650\u95EA\u907F\u5224\u5B9A"
         isEnabled: 1
         startTime: 0
         duration: 0.4166668
@@ -451,3 +453,57 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: Evade
+    - rid: 6379258143149917080
+      type: {class: StatusTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: bb81bd5e-9a00-4e41-9740-e051bf54e440
+        trackType: StatusTrack
+        trackName: "\u95EA\u907F\u65E0\u654C"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 6379258143149917081
+    - rid: 6379258143149917081
+      type: {class: BuffClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 2ef24574-6cc6-41f4-8844-a1133689968e
+        clipName: "\u666E\u901A\u65E0\u654C"
+        isEnabled: 1
+        startTime: 0
+        duration: 0.4166668
+        blendInDuration: 0
+        blendOutDuration: 0
+        buffId: 9004
+        lifetimeMode: 0
+    - rid: 6379258143149917082
+      type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: 67724087-6f65-4046-af45-0b08820001f7
+        trackType: RouteWindowTrack
+        trackName: "\u6781\u9650\u95EA\u907F\u53CD\u51FB"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 6379258143149917083
+    - rid: 6379258143149917083
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 0ff995ff-f21d-4753-9a7a-81c272431713
+        clipName: "\u6781\u9650\u95EA\u907F\u53CD\u51FB"
+        isEnabled: 1
+        startTime: 0
+        duration: 5.6833334
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 6379258143149917084
+    - rid: 6379258143149917084
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: PerfectEvadeCounter

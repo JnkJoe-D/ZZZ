@@ -43,6 +43,16 @@ MonoBehaviour:
     ExtraConditions: []
     CommitOperations:
     - rid: 6293807376797270267
+  - Targets:
+    - rid: 8600000000000000001
+    Priority: 40
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 8600000000000000002
+    ExtraConditionCombine: 0
+    ExtraConditions: []
+    CommitOperations:
+    - rid: 8600000000000000003
   references:
     version: 2
     RefIds:
@@ -103,6 +113,25 @@ MonoBehaviour:
       data:
         Tag: SwitchExecute
     - rid: 6293807376797270270
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: SwitchExecute
+    - rid: 8600000000000000001
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 35046561d855440faf3cf2f5ef15e8ad, type: 2}
+    - rid: 8600000000000000002
+      type: {class: SystemEventTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        EventType: {fileID: 11400000, guid: f64e6ab50179467a807b8efebf1ab126, type: 2}
+        RequiredWindow:
+          rid: 8600000000000000004
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 8600000000000000003
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration, asm: Assembly-CSharp}
+      data:
+    - rid: 8600000000000000004
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: SwitchExecute

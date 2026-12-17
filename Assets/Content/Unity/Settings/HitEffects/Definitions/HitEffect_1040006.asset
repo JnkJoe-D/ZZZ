@@ -13,18 +13,21 @@ MonoBehaviour:
   m_Name: HitEffect_1040006
   m_EditorClassIdentifier: 
   _id: 1040006
-  _displayName: "艾莲乔_冲刺攻击"
+  _displayName: "\u827e\u83b2\u4e54_\u95ea\u907f\u53cd\u51fb"
   _workspaceId: "Role_Ellen"
   _description: ""
   _effects:
   - EffectType: 1
     EffectTarget: 1
+    DamageElement: 1
+    CanCrit: 1
+    DamageBonus: 0
     TriggerPolicy: 1
     AttrId: 0
     Value: 1
     BuffId: 0
     Chance: 1
-    HitReaction: 20
+    HitReaction: 30
     InterruptLevel: 5
   - EffectType: 2
     EffectTarget: 2

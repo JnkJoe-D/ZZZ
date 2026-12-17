@@ -8,6 +8,7 @@ using Cinemachine;
 using Game.Framework;
 using Game.GamePlay.Online;
 using Game.Online.Motion;
+using Game.Presentation;
 using Game.UI;
 using TMPro;
 using UnityEngine;
@@ -158,7 +159,8 @@ namespace Game.App
             _world = new OnlineWorldSession(_session, _worldCompatibility, _authorityActions?.Motion, enablePrediction, selectMotion);
             if (_partySettings != null)
             {
-                _party = new OnlinePartyRuntime(gameObject, _partySettings, _world);
+                var damage = _hud.AttachDamageNumbers(_partySettings.DamageAtlas, _partySettings.DamageMetrics);
+                _party = new OnlinePartyRuntime(gameObject, _partySettings, _world, _sceneCamera, damage);
                 Canvas.preWillRenderCanvases += RefreshEnemyHud;
                 var preparation = _party.PrepareAsync();
                 while (!preparation.IsCompleted) yield return null;
@@ -457,13 +459,23 @@ namespace Game.App
         // 退出时先关闭使用包资源的对象，避免等到 Unity 销毁对象后才清理。
         private void OnApplicationQuit() => Shutdown();
 #if UNITY_EDITOR
+        [SerializeField, Tooltip("Play Mode 选中本对象，显示前台角色朝向和连携镜头数据。")]
+        private bool _showChainDiagnostics;
+
+        private void OnDrawGizmosSelected()
+        {
+            if (_showChainDiagnostics && Application.isPlaying) _party?.DrawChainDiagnostics();
+        }
+
         private void LateUpdate() => _party?.SampleMotionTrace();
 #endif
 
         // 等 Cinemachine 完成本帧相机更新，再确定世界浮标的朝向和位置。
         private void RefreshEnemyHud()
         {
-            if (_loggedIn && !_showingRoster && _sceneCamera != null)
+            bool cinematic = BattleCinematic.OwnsViewport;
+            _hud.SetCinematic(cinematic);
+            if (!cinematic && _loggedIn && !_showingRoster && _sceneCamera != null)
                 _party.RefreshEnemyHud(_hud, _sceneCamera);
             else
                 _hud.HideEnemy();

@@ -44,7 +44,7 @@ namespace Game.Presentation.VFX.CrossFlash
             if (_renderPass == null || _passMaterial == null) return;
 
             // 零开销特性：无活跃闪光时直接不将 Pass 入队
-            if (!CrossFlashController.HasActiveFlashes)
+            if (!CrossFlashController.ShouldRender)
             {
                 return;
             }

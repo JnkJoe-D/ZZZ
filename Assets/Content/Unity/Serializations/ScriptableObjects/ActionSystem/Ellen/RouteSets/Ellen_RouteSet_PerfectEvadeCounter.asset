@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bdf12112284424ac2eceef1984d0aa, type: 3}
+  m_Name: Ellen_RouteSet_PerfectEvadeCounter
+  m_EditorClassIdentifier: 
+  Routes:
+  - Targets:
+    - rid: 8100000000000000010
+    Priority: 1000
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 8100000000000000011
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 8100000000000000012
+    CommitOperations:
+    - rid: 8100000000000000013
+  references:
+    version: 2
+    RefIds:
+    - rid: 8100000000000000010
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 13f781a7be944911864a6f0a8df7540f, type: 2}
+    - rid: 8100000000000000011
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28, type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 8100000000000000014
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 8100000000000000012
+      type: {class: PerfectEvadeCounterCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions, asm: Assembly-CSharp}
+      data:
+        Seconds: 0.5
+    - rid: 8100000000000000013
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration, asm: Assembly-CSharp}
+      data:
+    - rid: 8100000000000000014
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: PerfectEvadeCounter

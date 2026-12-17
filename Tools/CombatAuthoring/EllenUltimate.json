@@ -1,0 +1,31 @@
+{
+  "workspace": "Role_Ellen",
+  "action": "Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/Ellen/Actions/Ellen_Action_Ultimate.asset",
+  "skill": {
+    "id": 140410,
+    "name": "Ellen_Ultimate",
+    "condition": "Decibel,GreaterEqual,3000",
+    "cost": "Decibel,FixedValue,3000;AssistPoint,FixedValue,-1",
+    "resilience": 99
+  },
+  "hitEffects": [
+    {
+      "id": 1040018,
+      "name": "艾莲_终结技_落地",
+      "effects": [
+        { "type": "Damage", "element": "Ice", "canCrit": true, "anomalyBuildup": 80, "target": "Victim", "value": 8, "reaction": "Heavy", "interrupt": 5 },
+        { "type": "ModifyAttribute", "target": "Victim", "attribute": "Daze", "value": 20 }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "trackId": "26a7ca50-ac32-464e-991e-303a55ba77f1",
+      "clipId": "b9e7a3d0-7631-4b2c-a1ba-bd2f8599e5fc",
+      "frame": 184,
+      "durationFrames": 9,
+      "radius": 5,
+      "hitEffectId": 1040018
+    }
+  ]
+}

@@ -187,6 +187,7 @@ namespace ATEditor.Editor
             float yOffset = 0;
             int trackIndex = 0;
 
+            bool showLinked = VFXTrackDrawer.ShowBuffOutlines;
             float maxEndTime = 0;
             if (timeline.Groups != null)
             {
@@ -243,7 +244,14 @@ namespace ATEditor.Editor
                                     Rect trackRect = new Rect(0, drawY, rect.width, trackHeight);
                                     DrawTrackBackground(new Color(0.15f, 0.2f, 0.3f), new Color(0.18f, 0.23f, 0.33f),
                                         trackRect, trackIndex, track == clipInteraction.DragHoveredTrack, !group.isEnabled || !track.isEnabled);
-                                    DrawClipsOnTrack(track, trackRect);
+                                    if (showLinked && track is VFXTrack)
+                                    {
+                                        DrawBuffOutlines(timeline, trackRect, false);
+                                        DrawClipsOnTrack(track, trackRect);
+                                        DrawBuffOutlines(timeline, trackRect, true);
+                                        showLinked = false;
+                                    }
+                                    else DrawClipsOnTrack(track, trackRect);
                                 }
                                 yOffset += trackHeight;
                                 trackIndex++;
@@ -298,6 +306,45 @@ namespace ATEditor.Editor
         /// <summary>
         /// 绘制轨道上的片段
         /// </summary>
+        // 关联条由原片段实时投影，既不写入资产，也不注册第二次运行请求。
+        private void DrawBuffOutlines(ActionTimeline timeline, Rect row, bool paint)
+        {
+            if (ActionInspectorBase.BuffOutline == null ||
+                (paint ? Event.current.type != EventType.Repaint : Event.current.type != EventType.MouseDown)) return;
+            foreach (var group in timeline.Groups)
+            {
+                if (!group.isEnabled || group.tracks == null) continue;
+                foreach (var track in group.tracks)
+                {
+                    if (!(track is StatusTrack) || !track.isEnabled || track.clips == null) continue;
+                    foreach (var item in track.clips)
+                    {
+                        if (!(item is BuffClip buff) || !buff.isEnabled ||
+                            buff.lifetimeMode != BuffClipLifetimeMode.ManageByClip) continue;
+                        var profile = ActionInspectorBase.BuffOutline(buff.buffId);
+                        if (!profile) continue;
+                        var bar = new Rect(row.x + coords.TimeToPhysX(buff.StartTime), row.yMax - 13,
+                            buff.Duration * state.zoom, 12);
+                        if (paint)
+                        {
+                            var color = profile.color;
+                            color.a = .9f;
+                            EditorGUI.DrawRect(bar, color);
+                            GUI.Label(bar, new GUIContent("关联 · " + profile.name, "点击定位描边，时间跟随 Buff " + buff.buffId),
+                                EditorStyles.miniBoldLabel);
+                        }
+                        else if (Event.current.button == 0 && bar.Contains(Event.current.mousePosition))
+                        {
+                            Selection.activeObject = profile;
+                            EditorGUIUtility.PingObject(profile);
+                            Event.current.Use();
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
         private void DrawClipsOnTrack(TrackBase track, Rect trackRect)
         {
             if (track.clips == null || track.clips.Count == 0) return;

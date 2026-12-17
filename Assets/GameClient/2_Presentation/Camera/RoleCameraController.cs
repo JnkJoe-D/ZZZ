@@ -38,7 +38,12 @@ namespace Game.Presentation
 
         public void SetCameraActive(bool active)
         {
-            if (!active) EndTimeline();
+            if (!active)
+            {
+                if (_isRecenterActive) StopRecenter(true);
+                StopCinematic();
+                ReleaseLens();
+            }
             if (_virtualCamera == null)
             {
                 return;
@@ -75,6 +80,7 @@ namespace Game.Presentation
                 return;
             }
 
+            ReleaseLens();
             ReleaseOwnedVirtualCamera();
             _virtualCamera = virtualCamera;
             _impluseSource = ResolveImpulseSource(virtualCamera);
@@ -87,6 +93,7 @@ namespace Game.Presentation
 
         public void SetBindingSource(RoleEntity entity)
         {
+            if (_entity != entity) StopCinematic();
             _entity = entity;
             _pointBinder = entity != null ? entity.GetComponent<CameraPointBinder>() : null;
             RefreshVirtualCameraTargets();
@@ -129,7 +136,7 @@ namespace Game.Presentation
 
         public void GenerateImpulseWithVelocity(Vector3 velocity, float force, float duration)
         {
-            if (_impluseSource == null)
+            if (_impluseSource == null || !CanDriveLens)
             {
                 return;
             }
@@ -142,175 +149,34 @@ namespace Game.Presentation
             _impluseSource.GenerateImpulseWithVelocity(velocity * force);
         }
 
-        public GameObject CreateCamera(GameObject prefab)
+        private BattleCinematic _cinematic;
+
+        public ICinematicPlayback PlayCinematic(GameObject prefab, float localTime)
         {
-            if (prefab == null)
-            {
+            if (!isActiveAndEnabled || _entity == null || _entity != TeamManager.Instance.LocalCharacter)
                 return null;
-            }
 
-            Transform parent = GetBindingRoot();
-            return parent != null
-                ? UnityEngine.Object.Instantiate(prefab, parent)
-                : UnityEngine.Object.Instantiate(prefab, transform);
+            StopCinematic();
+            _cinematic = BattleCinematic.Begin(_entity.transform, prefab, localTime);
+            return _cinematic;
         }
 
-        // 本地视口仅允许一段角色镜头接管主相机。换人时先归还旧设置再捕获新设置。
-        private static RoleCameraController _timelineOwner;
-        private GameObject _timelineCamera;
-        private System.Action _finishTimeline;
-
-        private void EndTimeline()
+        private void StopCinematic()
         {
-            var finish = _finishTimeline;
-            _finishTimeline = null;
-            _timelineCamera = null;
-            if (_timelineOwner == this) _timelineOwner = null;
-            finish?.Invoke();
+            if (_cinematic != null) _cinematic.Release();
+            _cinematic = null;
         }
 
-        public void DestroyCamera(GameObject cameraInstance)
+        private void OnDisable()
         {
-            if (ReferenceEquals(cameraInstance, _timelineCamera)) EndTimeline();
-            else if (cameraInstance != null) UnityEngine.Object.Destroy(cameraInstance);
+            StopCinematic();
+            ReleaseLens();
         }
-
-        private void OnDisable() => EndTimeline();
 
         private void OnDestroy()
         {
-            EndTimeline();
+            StopCinematic();
             ReleaseOwnedVirtualCamera();
-        }
-
-        public void PlayCameraTimeline(GameObject cameraInstance, ATEditor.CameraControlParams paramsObj,
-            System.Action<GameObject> released = null)
-        {
-            if (cameraInstance == null || paramsObj == null || paramsObj.timelineAsset == null) return;
-            if (_timelineOwner != null) _timelineOwner.EndTimeline();
-
-            UnityEngine.Playables.PlayableDirector director = cameraInstance.GetComponent<UnityEngine.Playables.PlayableDirector>();
-            if (director == null)
-            {
-                director = cameraInstance.AddComponent<UnityEngine.Playables.PlayableDirector>();
-            }
-
-            director.playableAsset = paramsObj.timelineAsset;
-            // Hold 会在末帧保持，无法通过 stopped 触发自然结束的清理。
-            director.extrapolationMode = UnityEngine.Playables.DirectorWrapMode.None;
-
-            UnityEngine.Camera mainCam = UnityEngine.Camera.main;
-            CameraClearFlags originalClearFlags = 0;
-            Color originalBgColor = Color.black;
-            int originalMask = -1;
-            bool didOverride = false;
-
-            CinemachineVirtualCameraBase virtualCam = cameraInstance.GetComponentInChildren<CinemachineVirtualCameraBase>();
-            Animator animator = cameraInstance.GetComponentInChildren<Animator>();
-
-            if (virtualCam != null)
-            {
-                if (!string.IsNullOrEmpty(paramsObj.followBoneName))
-                {
-                    virtualCam.Follow = FindBindingBone(paramsObj.followBoneName);
-                }
-
-                if (!string.IsNullOrEmpty(paramsObj.lookAtBoneName))
-                {
-                    virtualCam.LookAt = FindBindingBone(paramsObj.lookAtBoneName);
-                }
-            }
-
-            if (paramsObj.timelineAsset is UnityEngine.Timeline.TimelineAsset timeline)
-            {
-                foreach (var output in timeline.outputs)
-                {
-                    if (output.sourceObject is UnityEngine.Timeline.AnimationTrack && animator != null)
-                    {
-                        director.SetGenericBinding(output.sourceObject, animator);
-                    }
-                    else if (output.sourceObject is UnityEngine.Timeline.ControlTrack && virtualCam != null)
-                    {
-                        director.SetGenericBinding(output.sourceObject, virtualCam.gameObject);
-                    }
-                }
-            }
-
-            if (paramsObj.overrideSettings && mainCam != null)
-            {
-                originalClearFlags = mainCam.clearFlags;
-                originalBgColor = mainCam.backgroundColor;
-                originalMask = mainCam.cullingMask;
-
-                mainCam.clearFlags = CameraClearFlags.SolidColor;
-                mainCam.backgroundColor = paramsObj.backgroundColor;
-                mainCam.cullingMask = paramsObj.cullingMask;
-                didOverride = true;
-            }
-
-            void Stopped(UnityEngine.Playables.PlayableDirector source)
-            {
-                if (ReferenceEquals(_timelineCamera, cameraInstance)) EndTimeline();
-            }
-
-            _timelineOwner = this;
-            _timelineCamera = cameraInstance;
-            _finishTimeline = () =>
-            {
-                if (director != null) director.stopped -= Stopped;
-                if (didOverride && mainCam != null)
-                {
-                    mainCam.clearFlags = originalClearFlags;
-                    mainCam.backgroundColor = originalBgColor;
-                    mainCam.cullingMask = originalMask;
-                }
-                released?.Invoke(cameraInstance);
-                if (cameraInstance != null)
-                {
-                    cameraInstance.SetActive(false);
-                    UnityEngine.Object.Destroy(cameraInstance);
-                }
-            };
-            director.stopped += Stopped;
-            try
-            {
-                director.Play();
-            }
-            catch
-            {
-                if (ReferenceEquals(_timelineCamera, cameraInstance)) EndTimeline();
-                throw;
-            }
-        }
-
-        private Transform FindBindingBone(string name)
-        {
-            Transform bindingRoot = GetBindingRoot();
-            if (bindingRoot == null || string.IsNullOrEmpty(name))
-            {
-                return null;
-            }
-
-            return FindChildRecursive(bindingRoot, name);
-        }
-
-        private static Transform FindChildRecursive(Transform parent, string name)
-        {
-            if (parent.name == name)
-            {
-                return parent;
-            }
-
-            for (int i = 0; i < parent.childCount; i++)
-            {
-                Transform found = FindChildRecursive(parent.GetChild(i), name);
-                if (found != null)
-                {
-                    return found;
-                }
-            }
-
-            return null;
         }
 
         private void RefreshVirtualCameraTargets()
@@ -392,6 +258,7 @@ namespace Game.Presentation
         private float _recenterYawVelocity;
         private float _recenterPitchVelocity;
         private float _softInputBlendWeight = 1.0f;
+        private float _framingHold;
 
         private bool _isLookAtActive;
         private Vector3 _lookAtOffset = new Vector3(0, 1.2f, 0);
@@ -405,6 +272,40 @@ namespace Game.Presentation
         private float _targetDistance = -1f;
         private float _fovBlendSpeed = 5f;
         private bool _isFovTransitionActive;
+        private bool _restoringLens;
+
+        private bool _hasCapturedDutch;
+        private bool _overrideDutchActive;
+        private float _originalDutch;
+        private float _targetDutch;
+
+        private bool _hasCapturedPitch;
+        private bool _overridePitchActive;
+        private float _originalPitch;
+        private float _targetPitchOverride;
+
+        private bool _hasCapturedYaw;
+        private bool _overrideYawActive;
+        private float _originalYaw;
+        private float _targetYawOverride;
+
+        private bool _hasCapturedFraming;
+        private bool _overrideFramingActive;
+        private Vector2 _originalScreenPos;
+        private Vector2 _targetScreenPos;
+        private Vector3 _originalTrackedOffset;
+        private Vector3 _targetTrackedOffset;
+        private Vector3 _originalDeadZone;
+
+        private bool _hasCapturedDamping;
+        private bool _overrideDampingActive;
+        private Vector3 _originalDamping;
+        private Vector3 _targetDamping;
+
+        private bool _isCloseupInputLocked;
+        private FullBodyCloseup.Subject _bodySubject;
+        private FullBodyCloseup _bodyShot;
+        private object _bodyOwner;
 
         private bool _isInputDisabled;
         private bool _isYawLocked;
@@ -418,8 +319,8 @@ namespace Game.Presentation
         {
             if (_virtualCamera == null) return;
 
-            bool shouldLockYaw = _isInputDisabled || _isYawLocked;
-            bool shouldLockPitch = _isInputDisabled || _isPitchLocked;
+            bool shouldLockYaw = _isInputDisabled || _isYawLocked || _framingHold > 0f || _isCloseupInputLocked || _bodyOwner != null;
+            bool shouldLockPitch = _isInputDisabled || _isPitchLocked || _framingHold > 0f || _isCloseupInputLocked || _bodyOwner != null;
 
             if (_virtualCamera is CinemachineVirtualCamera vcam)
             {
@@ -533,13 +434,16 @@ namespace Game.Presentation
             bool disableInput,
             float framingBiasAngle = -8.0f,
             float deadzoneAngle = 1.5f,
-            bool allowSoftInput = true)
+            bool allowSoftInput = true, ATEditor.CombatCameraSide side = ATEditor.CombatCameraSide.Authored, float holdSeconds = 0f)
         {
             _recenterTarget = target;
             _recenterSmoothTime = Mathf.Max(0.05f, smoothTime);
             _targetPitch = targetPitch;
             _disableInputDuringRecenter = disableInput;
-            _framingBiasAngle = framingBiasAngle;
+            bool framing = target == ATEditor.CameraRecenterTarget.CombatFraming;
+            _framingBiasAngle = framing ? ChooseFramingSide(side, framingBiasAngle) : framingBiasAngle;
+            _framingHold = framing ? Mathf.Max(0f, holdSeconds) : 0f;
+            if (CanDriveLens) ApplyAxisInputState();
             _deadzoneAngle = Mathf.Max(0.01f, deadzoneAngle);
             _allowSoftInputInterrupt = allowSoftInput;
             _recenterYawVelocity = 0f;
@@ -553,6 +457,39 @@ namespace Game.Presentation
             }
         }
 
+        // 只在片段进入时比较两侧机位，后续目标移动不重新选边。
+        private float ChooseFramingSide(ATEditor.CombatCameraSide side, float bias)
+        {
+            if (side == ATEditor.CombatCameraSide.Authored || bias == 0f) return bias;
+            float angle = Mathf.Abs(bias);
+            if (side == ATEditor.CombatCameraSide.Left) return angle;
+            if (side == ATEditor.CombatCameraSide.Right) return -angle;
+            var target = _entity?.TargetFinder?.GetEffectiveTarget();
+            var root = GetBindingRoot();
+            var camera = GameCameraManager.Instance.MainCamera;
+            if (!target || !root || !camera) return -angle;
+            var axis = Vector3.ProjectOnPlane(target.position - root.position, Vector3.up);
+            if (axis.sqrMagnitude < .01f) return -angle;
+            float heading = Quaternion.LookRotation(axis).eulerAngles.y;
+            var pivot = GetFollowTarget().position;
+            float distance = Mathf.Max(1f, Vector3.Distance(camera.transform.position, pivot));
+            float pitch = _targetPitch == -999f ? camera.transform.eulerAngles.x : _targetPitch;
+            int obstacles = LayerMask.GetMask("Ground", "Wall");
+            float Score(float yaw)
+            {
+                var direction = Quaternion.Euler(pitch, yaw, 0f) * Vector3.forward;
+                var eye = pivot - direction * distance;
+                float score = Mathf.Abs(Mathf.DeltaAngle(camera.transform.eulerAngles.y, yaw));
+                if (Physics.SphereCast(pivot, .15f, -direction, out _, distance, obstacles, QueryTriggerInteraction.Ignore))
+                    score += 360f;
+                var toTarget = target.position + Vector3.up - eye;
+                if (Physics.Linecast(eye, eye + toTarget, obstacles, QueryTriggerInteraction.Ignore))
+                    score += 240f;
+                return score + Vector3.Angle(direction, toTarget);
+            }
+            return Score(heading + angle) + 5f < Score(heading - angle) ? angle : -angle;
+        }
+
         private static float NormalizeAngle(float angle)
         {
             angle %= 360f;
@@ -563,13 +500,18 @@ namespace Game.Presentation
 
         public void UpdateRecenter(float deltaTime)
         {
-            if (!_isRecenterActive || _virtualCamera == null || deltaTime <= 0f) return;
+            if (!_isRecenterActive || _virtualCamera == null || deltaTime <= 0f || !CanDriveLens) return;
 
             Transform root = GetBindingRoot();
             if (root == null) return;
 
             // 4. 软输入融合与打断检测 (Soft Input Blending / Interruption)
-            if (!_disableInputDuringRecenter && _allowSoftInputInterrupt)
+            if (_framingHold > 0f)
+            {
+                _framingHold = Mathf.Max(0f, _framingHold - deltaTime);
+                if (_framingHold <= 0f) ApplyAxisInputState();
+            }
+            else if (!_disableInputDuringRecenter && _allowSoftInputInterrupt)
             {
                 float playerInputX = Mathf.Abs(UnityEngine.Input.GetAxis("Mouse X"));
                 float playerInputY = Mathf.Abs(UnityEngine.Input.GetAxis("Mouse Y"));
@@ -589,6 +531,7 @@ namespace Game.Presentation
                 }
             }
 
+            deltaTime *= _softInputBlendWeight;
             // 1. 智能构图逻辑：计算目标水平偏航角 (Yaw)
             float targetYaw = 0f;
 
@@ -744,6 +687,10 @@ namespace Game.Presentation
             _recenterPitchVelocity = 0f;
             _softInputBlendWeight = 1.0f;
 
+            bool held = _framingHold > 0f;
+            _framingHold = 0f;
+            if (!CanDriveLens) return;
+            if (held) ApplyAxisInputState();
             if (restoreInput || _disableInputDuringRecenter)
             {
                 EnableInput(true);
@@ -811,63 +758,444 @@ namespace Game.Presentation
             }
         }
 
+        // 每个队员持有同一台战斗虚拟相机。后台动作不能覆盖前台镜头。
+        internal void PlayFeedback(CombatFeedbackProfile profile)
+        {
+            if (!CanDriveLens || !_virtualCamera || _bodyOwner != null || BattleCinematic.OwnsViewport) return;
+            if (!_virtualCamera.TryGetComponent<CombatFeedbackLens>(out var lens))
+                lens = _virtualCamera.gameObject.AddComponent<CombatFeedbackLens>();
+            lens.Play(profile, _entity, MainCamTransform);
+        }
+
+        private bool CanDriveLens => _entity == null || _entity == TeamManager.Instance.LocalCharacter;
+
         public void SetCameraFOVAndDistance(float targetFOV, float targetDistance, float speed, bool instant = false)
         {
-            if (_virtualCamera == null) return;
+            if (_virtualCamera == null || !CanDriveLens) return;
 
-            if (_originalFov < 0f)
-            {
-                if (_virtualCamera is CinemachineVirtualCamera vcam)
-                {
-                    _originalFov = vcam.m_Lens.FieldOfView;
-                    var transposer = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
-                    if (transposer != null) _originalDistance = transposer.m_CameraDistance;
-                }
-                else if (_virtualCamera is CinemachineFreeLook freeLook)
-                {
-                    _originalFov = freeLook.m_Lens.FieldOfView;
-                }
-            }
+            CaptureLensBaseline();
 
             _targetFov = targetFOV;
             _targetDistance = targetDistance;
             _fovBlendSpeed = Mathf.Max(0.1f, speed);
             _isFovTransitionActive = true;
 
+            _restoringLens = false;
             if (instant)
             {
-                if (_virtualCamera is CinemachineVirtualCamera vcam)
+                ApplyLens(1f);
+                _virtualCamera.PreviousStateIsValid = false;
+            }
+        }
+
+        // 选人窗口与时间轴各自持有请求。旧窗口晚到的关闭通知不能取消切入角色的镜头。
+        internal bool CutToBody(object owner, float pitch, float fov, float coverage, float returnSeconds)
+        {
+            if (!_virtualCamera || !CanDriveLens) return false;
+            Transform root = _entity ? _entity.transform : transform;
+            if (_bodySubject == null || _bodySubject.Root != root)
+                _bodySubject = new FullBodyCloseup.Subject(root);
+            _bodyShot = _virtualCamera.GetComponent<FullBodyCloseup>();
+            if (!_bodyShot) _bodyShot = _virtualCamera.gameObject.AddComponent<FullBodyCloseup>();
+            CombatFeedbackLens.Cancel();
+            _bodyOwner = owner;
+            var output = MainCamTransform;
+            float yaw = output ? output.eulerAngles.y : _virtualCamera.State.FinalOrientation.eulerAngles.y;
+            _bodyShot.Cut(owner, _bodySubject, yaw, pitch, fov, coverage, returnSeconds);
+            ApplyAxisInputState();
+            return true;
+        }
+
+        internal void EndBodyShot(object owner, bool immediate = false)
+        {
+            if (_bodyOwner == null || _bodyOwner != owner) return;
+            if (_bodyShot) _bodyShot.Release(owner, immediate);
+            _bodyOwner = null;
+            if (CanDriveLens) ApplyAxisInputState();
+        }
+
+        public void SetCameraCloseup(ATEditor.CameraCloseupParams settings)
+        {
+            if (_virtualCamera == null || !CanDriveLens) return;
+
+            if (settings.FullBody)
+            {
+                CutToBody(this, settings.CloseupPitch, settings.TargetFOV, settings.BodyCoverage, settings.ReturnSeconds);
+                return;
+            }
+            CaptureLensBaseline();
+            CaptureCloseupOverrides(settings);
+
+            _targetFov = settings.TargetFOV;
+            _targetDistance = settings.TargetDistance;
+
+            _overrideDutchActive = settings.OverrideDutch;
+            if (settings.OverrideDutch)
+            {
+                _targetDutch = Mathf.Clamp(settings.CloseupDutch, -45f, 45f);
+            }
+            else if (_hasCapturedDutch)
+            {
+                _targetDutch = _originalDutch;
+            }
+
+            _overridePitchActive = settings.OverridePitch;
+            if (settings.OverridePitch)
+            {
+                _targetPitchOverride = ClampCameraPitch(settings.CloseupPitch);
+            }
+            else if (_hasCapturedPitch)
+            {
+                _targetPitchOverride = _originalPitch;
+            }
+
+            _overrideYawActive = settings.OverrideYawOffset;
+            if (settings.OverrideYawOffset)
+            {
+                _targetYawOverride = NormalizeAngle(_originalYaw + settings.CloseupYawOffset);
+            }
+            else if (_hasCapturedYaw)
+            {
+                _targetYawOverride = _originalYaw;
+            }
+
+            _overrideFramingActive = settings.OverrideScreenFraming;
+            if (settings.OverrideScreenFraming)
+            {
+                _targetScreenPos = new Vector2(
+                    Mathf.Clamp01(settings.CloseupScreenPosition.x),
+                    Mathf.Clamp01(settings.CloseupScreenPosition.y));
+                _targetTrackedOffset = settings.CloseupTrackedOffset;
+            }
+            else if (_hasCapturedFraming)
+            {
+                _targetScreenPos = _originalScreenPos;
+                _targetTrackedOffset = _originalTrackedOffset;
+            }
+
+            _overrideDampingActive = settings.OverrideScreenFraming && settings.OverrideFollowDamping;
+            if (_overrideDampingActive)
+            {
+                _targetDamping = new Vector3(
+                    Mathf.Max(0f, settings.CloseupFollowDamping.x),
+                    Mathf.Max(0f, settings.CloseupFollowDamping.y),
+                    Mathf.Max(0f, settings.CloseupFollowDamping.z));
+            }
+            else if (_hasCapturedDamping)
+            {
+                _targetDamping = _originalDamping;
+            }
+
+            if (_isCloseupInputLocked != settings.LockRotationInput)
+            {
+                _isCloseupInputLocked = settings.LockRotationInput;
+                ApplyAxisInputState();
+            }
+
+            _fovBlendSpeed = Mathf.Max(0.1f, settings.BlendInSpeed);
+            _isFovTransitionActive = true;
+            _restoringLens = false;
+
+            if (settings.InstantOnEnter)
+            {
+                ApplyLens(1f);
+                // 跳过 FramingTransposer 的历史帧插值，确保距离、俯仰与屏幕居中在首帧瞬间到位
+                _virtualCamera.PreviousStateIsValid = false;
+            }
+        }
+
+        private void CaptureLensBaseline()
+        {
+            if (_originalFov >= 0f) return;
+
+            if (_virtualCamera is CinemachineVirtualCamera vcam)
+            {
+                _originalFov = vcam.m_Lens.FieldOfView;
+                var transposer = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
+                if (transposer != null) _originalDistance = transposer.m_CameraDistance;
+            }
+            else if (_virtualCamera is CinemachineFreeLook freeLook)
+            {
+                _originalFov = freeLook.m_Lens.FieldOfView;
+            }
+        }
+
+        private void CaptureCloseupOverrides(ATEditor.CameraCloseupParams settings)
+        {
+            if (_virtualCamera is CinemachineVirtualCamera vcam)
+            {
+                if (settings.OverrideDutch && !_hasCapturedDutch)
                 {
-                    if (_targetFov > 0f)
+                    _originalDutch = vcam.m_Lens.Dutch;
+                    _hasCapturedDutch = true;
+                }
+
+                var pov = vcam.GetCinemachineComponent<CinemachinePOV>();
+                if (pov != null)
+                {
+                    if (settings.OverridePitch && !_hasCapturedPitch)
                     {
-                        vcam.m_Lens.FieldOfView = _targetFov;
+                        _originalPitch = pov.m_VerticalAxis.Value;
+                        _hasCapturedPitch = true;
                     }
-                    if (_targetDistance > 0f)
+                    if (settings.OverrideYawOffset && !_hasCapturedYaw)
                     {
-                        var transposer = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
-                        if (transposer != null)
+                        _originalYaw = pov.m_HorizontalAxis.Value;
+                        _hasCapturedYaw = true;
+                    }
+                }
+
+                var body = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
+                if (body != null)
+                {
+                    if (settings.OverrideScreenFraming && !_hasCapturedFraming)
+                    {
+                        _originalScreenPos = new Vector2(body.m_ScreenX, body.m_ScreenY);
+                        _originalTrackedOffset = body.m_TrackedObjectOffset;
+                        _originalDeadZone = new Vector3(body.m_DeadZoneWidth, body.m_DeadZoneHeight, body.m_DeadZoneDepth);
+                        _hasCapturedFraming = true;
+                    }
+                    if (settings.OverrideScreenFraming && settings.OverrideFollowDamping && !_hasCapturedDamping)
+                    {
+                        _originalDamping = new Vector3(body.m_XDamping, body.m_YDamping, body.m_ZDamping);
+                        _hasCapturedDamping = true;
+                    }
+                }
+            }
+            else if (_virtualCamera is CinemachineFreeLook freeLook)
+            {
+                if (settings.OverrideDutch && !_hasCapturedDutch)
+                {
+                    _originalDutch = freeLook.m_Lens.Dutch;
+                    _hasCapturedDutch = true;
+                }
+                if (settings.OverridePitch && !_hasCapturedPitch)
+                {
+                    _originalPitch = freeLook.m_YAxis.Value * 80f - 40f;
+                    _hasCapturedPitch = true;
+                }
+                if (settings.OverrideYawOffset && !_hasCapturedYaw)
+                {
+                    _originalYaw = freeLook.m_XAxis.Value;
+                    _hasCapturedYaw = true;
+                }
+            }
+        }
+
+        private float ClampCameraPitch(float pitch)
+        {
+            if (_virtualCamera is CinemachineVirtualCamera vcam)
+            {
+                var pov = vcam.GetCinemachineComponent<CinemachinePOV>();
+                if (pov != null)
+                {
+                    return Mathf.Clamp(pitch, pov.m_VerticalAxis.m_MinValue, pov.m_VerticalAxis.m_MaxValue);
+                }
+            }
+            return Mathf.Clamp(pitch, -70f, 70f);
+        }
+
+        private bool ApplyLens(float weight)
+        {
+            weight = Mathf.Clamp01(weight);
+            bool settled = true;
+
+            float BlendPositive(float current, float target)
+            {
+                if (target <= 0f) return current;
+                if (weight >= 1f || Mathf.Abs(current - target) < 0.001f) return target;
+                float value = Mathf.Lerp(current, target, weight);
+                if (Mathf.Abs(value - target) < 0.005f) return target;
+                settled = false;
+                return value;
+            }
+
+            float BlendValue(float current, float target, float epsilon = 0.005f)
+            {
+                if (weight >= 1f || Mathf.Abs(current - target) < epsilon) return target;
+                float value = Mathf.Lerp(current, target, weight);
+                if (Mathf.Abs(value - target) < epsilon) return target;
+                settled = false;
+                return value;
+            }
+
+            float BlendAngle(float current, float target)
+            {
+                float delta = Mathf.DeltaAngle(current, target);
+                if (weight >= 1f || Mathf.Abs(delta) < 0.01f) return target;
+                float next = NormalizeAngle(current + delta * weight);
+                if (Mathf.Abs(Mathf.DeltaAngle(next, target)) < 0.01f) return target;
+                settled = false;
+                return next;
+            }
+
+            Vector3 BlendVector3(Vector3 current, Vector3 target, float epsilon = 0.002f)
+            {
+                if (weight >= 1f || (current - target).sqrMagnitude <= epsilon * epsilon) return target;
+                Vector3 value = Vector3.Lerp(current, target, weight);
+                if ((value - target).sqrMagnitude <= epsilon * epsilon) return target;
+                settled = false;
+                return value;
+            }
+
+            if (_virtualCamera is CinemachineVirtualCamera vcam)
+            {
+                vcam.m_Lens.FieldOfView = BlendPositive(vcam.m_Lens.FieldOfView, _targetFov);
+                if (_overrideDutchActive || _hasCapturedDutch)
+                {
+                    vcam.m_Lens.Dutch = BlendValue(vcam.m_Lens.Dutch, _targetDutch, 0.01f);
+                }
+
+                var body = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
+                if (body != null)
+                {
+                    body.m_CameraDistance = BlendPositive(body.m_CameraDistance, _targetDistance);
+
+                    if (_overrideFramingActive || _hasCapturedFraming)
+                    {
+                        body.m_ScreenX = BlendValue(body.m_ScreenX, _targetScreenPos.x, 0.0005f);
+                        body.m_ScreenY = BlendValue(body.m_ScreenY, _targetScreenPos.y, 0.0005f);
+                        body.m_TrackedObjectOffset = BlendVector3(body.m_TrackedObjectOffset, _targetTrackedOffset);
+
+                        if (!_restoringLens && _overrideFramingActive)
                         {
-                            transposer.m_CameraDistance = _targetDistance;
+                            body.m_DeadZoneWidth = 0f;
+                            body.m_DeadZoneHeight = 0f;
+                            body.m_DeadZoneDepth = 0f;
+                        }
+                        else if (_hasCapturedFraming)
+                        {
+                            body.m_DeadZoneWidth = _originalDeadZone.x;
+                            body.m_DeadZoneHeight = _originalDeadZone.y;
+                            body.m_DeadZoneDepth = _originalDeadZone.z;
                         }
                     }
-                }
-                else if (_virtualCamera is CinemachineFreeLook freeLook)
-                {
-                    if (_targetFov > 0f)
+
+                    if (_overrideDampingActive || _hasCapturedDamping)
                     {
-                        freeLook.m_Lens.FieldOfView = _targetFov;
+                        body.m_XDamping = BlendValue(body.m_XDamping, _targetDamping.x);
+                        body.m_YDamping = BlendValue(body.m_YDamping, _targetDamping.y);
+                        body.m_ZDamping = BlendValue(body.m_ZDamping, _targetDamping.z);
                     }
                 }
+
+                var pov = vcam.GetCinemachineComponent<CinemachinePOV>();
+                if (pov != null)
+                {
+                    if (_overridePitchActive || _hasCapturedPitch)
+                    {
+                        float clampedTargetPitch = Mathf.Clamp(_targetPitchOverride, pov.m_VerticalAxis.m_MinValue, pov.m_VerticalAxis.m_MaxValue);
+                        pov.m_VerticalAxis.Value = BlendValue(pov.m_VerticalAxis.Value, clampedTargetPitch, 0.01f);
+                        if (_isPitchLocked) _lockedPitchValue = pov.m_VerticalAxis.Value;
+                    }
+                    if (_overrideYawActive || _hasCapturedYaw)
+                    {
+                        pov.m_HorizontalAxis.Value = BlendAngle(pov.m_HorizontalAxis.Value, _targetYawOverride);
+                        if (_isYawLocked) _lockedYawValue = pov.m_HorizontalAxis.Value;
+                    }
+                }
+            }
+            else if (_virtualCamera is CinemachineFreeLook freeLook)
+            {
+                freeLook.m_Lens.FieldOfView = BlendPositive(freeLook.m_Lens.FieldOfView, _targetFov);
+                if (_overrideDutchActive || _hasCapturedDutch)
+                {
+                    freeLook.m_Lens.Dutch = BlendValue(freeLook.m_Lens.Dutch, _targetDutch, 0.01f);
+                }
+                if (_overridePitchActive || _hasCapturedPitch)
+                {
+                    float normY = Mathf.Clamp01((_targetPitchOverride + 40f) / 80f);
+                    freeLook.m_YAxis.Value = BlendValue(freeLook.m_YAxis.Value, normY, 0.001f);
+                    if (_isPitchLocked) _lockedPitchValue = freeLook.m_YAxis.Value;
+                }
+                if (_overrideYawActive || _hasCapturedYaw)
+                {
+                    freeLook.m_XAxis.Value = BlendAngle(freeLook.m_XAxis.Value, _targetYawOverride);
+                    if (_isYawLocked) _lockedYawValue = freeLook.m_XAxis.Value;
+                }
+            }
+
+            return settled;
+        }
+
+        private void SetTargetsToCapturedBaseline()
+        {
+            _targetFov = _originalFov;
+            _targetDistance = _originalDistance;
+            if (_hasCapturedDutch) { _overrideDutchActive = true; _targetDutch = _originalDutch; }
+            if (_hasCapturedPitch) { _overridePitchActive = true; _targetPitchOverride = _originalPitch; }
+            if (_hasCapturedYaw) { _overrideYawActive = true; _targetYawOverride = _originalYaw; }
+            if (_hasCapturedFraming) { _overrideFramingActive = true; _targetScreenPos = _originalScreenPos; _targetTrackedOffset = _originalTrackedOffset; }
+            if (_hasCapturedDamping) { _overrideDampingActive = true; _targetDamping = _originalDamping; }
+            _restoringLens = true;
+        }
+
+        // 换人时立即交回初始值，不能让旧角色继续在 LateUpdate 拉回镜头。
+        private void ReleaseLens()
+        {
+            EndBodyShot(_bodyOwner, true);
+            if (_isFovTransitionActive && _virtualCamera != null)
+            {
+                SetTargetsToCapturedBaseline();
+                ApplyLens(1f);
+            }
+            ClearLensState();
+        }
+
+        private void ClearLensState()
+        {
+            _isFovTransitionActive = false;
+            _restoringLens = false;
+            _originalFov = -1f;
+            _originalDistance = -1f;
+            _hasCapturedDutch = false;
+            _overrideDutchActive = false;
+            _hasCapturedPitch = false;
+            _overridePitchActive = false;
+            _hasCapturedYaw = false;
+            _overrideYawActive = false;
+            _hasCapturedFraming = false;
+            _overrideFramingActive = false;
+            _hasCapturedDamping = false;
+            _overrideDampingActive = false;
+
+            if (_isCloseupInputLocked)
+            {
+                _isCloseupInputLocked = false;
+                if (CanDriveLens) ApplyAxisInputState();
             }
         }
 
         public void ResetCameraFOVAndDistance(float speed)
         {
-            if (_originalFov > 0f)
+            ResetCameraCloseup(speed, true);
+        }
+
+        public void ResetCameraCloseup(float speed, bool restoreState = true)
+        {
+            if (_bodyOwner == (object)this)
             {
-                _targetFov = _originalFov;
-                _targetDistance = _originalDistance;
+                EndBodyShot(this);
+                return;
+            }
+            if (_isCloseupInputLocked)
+            {
+                _isCloseupInputLocked = false;
+                if (CanDriveLens) ApplyAxisInputState();
+            }
+
+            if (!restoreState)
+            {
+                ClearLensState();
+                return;
+            }
+
+            bool hasCapturedAny = _originalFov > 0f || _hasCapturedDutch || _hasCapturedPitch || _hasCapturedYaw || _hasCapturedFraming || _hasCapturedDamping;
+            if (hasCapturedAny)
+            {
+                SetTargetsToCapturedBaseline();
                 _fovBlendSpeed = Mathf.Max(0.1f, speed);
+                _isFovTransitionActive = true;
             }
             else
             {
@@ -887,44 +1215,26 @@ namespace Game.Presentation
                     var pov = vcam.GetCinemachineComponent<CinemachinePOV>();
                     if (pov != null)
                     {
-                        if (_isYawLocked) pov.m_HorizontalAxis.Value = _lockedYawValue;
-                        if (_isPitchLocked) pov.m_VerticalAxis.Value = _lockedPitchValue;
+                        if (_isYawLocked && !_overrideYawActive) pov.m_HorizontalAxis.Value = _lockedYawValue;
+                        if (_isPitchLocked && !_overridePitchActive) pov.m_VerticalAxis.Value = _lockedPitchValue;
                     }
                 }
                 else if (_virtualCamera is CinemachineFreeLook freeLook)
                 {
-                    if (_isYawLocked) freeLook.m_XAxis.Value = _lockedYawValue;
-                    if (_isPitchLocked) freeLook.m_YAxis.Value = _lockedPitchValue;
+                    if (_isYawLocked && !_overrideYawActive) freeLook.m_XAxis.Value = _lockedYawValue;
+                    if (_isPitchLocked && !_overridePitchActive) freeLook.m_YAxis.Value = _lockedPitchValue;
                 }
             }
 
-            // 2. 处理 FOV 与 距离过渡
-            if (_isFovTransitionActive)
-            {
-                float dt = Time.deltaTime;
-                if (_virtualCamera is CinemachineVirtualCamera vcam)
-                {
-                    if (_targetFov > 0f)
-                    {
-                        vcam.m_Lens.FieldOfView = Mathf.Lerp(vcam.m_Lens.FieldOfView, _targetFov, dt * _fovBlendSpeed);
-                    }
-                    if (_targetDistance > 0f)
-                    {
-                        var transposer = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
-                        if (transposer != null)
-                        {
-                            transposer.m_CameraDistance = Mathf.Lerp(transposer.m_CameraDistance, _targetDistance, dt * _fovBlendSpeed);
-                        }
-                    }
-                }
-                else if (_virtualCamera is CinemachineFreeLook freeLook)
-                {
-                    if (_targetFov > 0f)
-                    {
-                        freeLook.m_Lens.FieldOfView = Mathf.Lerp(freeLook.m_Lens.FieldOfView, _targetFov, dt * _fovBlendSpeed);
-                    }
-                }
-            }
+            TickLensStep(Time.deltaTime);
+        }
+
+        private void TickLensStep(float deltaTime)
+        {
+            if (!_isFovTransitionActive || !CanDriveLens || deltaTime <= 0f) return;
+            float weight = 1f - Mathf.Exp(-_fovBlendSpeed * deltaTime);
+            bool settled = ApplyLens(weight);
+            if (settled && _restoringLens) ReleaseLens();
         }
         #endregion
 

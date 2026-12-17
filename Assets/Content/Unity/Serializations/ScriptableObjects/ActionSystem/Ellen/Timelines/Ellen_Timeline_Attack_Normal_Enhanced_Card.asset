@@ -155,6 +155,7 @@ MonoBehaviour:
         clips:
         - rid: 4681868080418914432
         - rid: 6293807214145045176
+        - rid: 6293807214145045181
     - rid: 4681868080418914422
       type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -389,6 +390,22 @@ MonoBehaviour:
       type: {class: BufferRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: Buffer1
+    - rid: 6293807214145045181
+      type: {class: RouteWindowClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: aeef726d-7d33-4c2e-bbe2-f049c3cc9f3d
+        clipName: "\u8FDE\u62DB\u7A97\u53E3\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 1
+        duration: 0.43333334
+        blendInDuration: 0
+        blendOutDuration: 0
+        routewindow:
+          rid: 6293807214145045182
+    - rid: 6293807214145045182
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
     - rid: 6293807354509262926
       type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
       data:

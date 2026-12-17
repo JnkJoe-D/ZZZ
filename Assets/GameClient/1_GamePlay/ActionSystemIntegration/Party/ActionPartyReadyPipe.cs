@@ -13,7 +13,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Party
                 context.Abort("新动作队伍成员尚未就绪或已死亡。");
                 return;
             }
-            if (context.IsIncomingPendingSwitchOut && context.Type != SwitchType.ParryAid) return;
+            if (context.ResumePending) return;
             // PlayingExit 切回先走原取消出口恢复根动作；Pending 切回保留当前动作。
             context.Manager.SwitchExecutor.TryCancelSwitchOut(context.IncomingMember);
             if (context.WarningMarker != null)

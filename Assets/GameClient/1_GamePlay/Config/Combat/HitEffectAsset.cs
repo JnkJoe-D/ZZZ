@@ -35,6 +35,15 @@ namespace Game.GamePlay
         [ShowIf(nameof(EffectType), HitEffectType.Damage, HitEffectType.ModifyAttribute)]
         public float Value = 1f;
 
+        [ShowIf(nameof(EffectType), HitEffectType.Damage)]
+        public ElementType DamageElement;
+        [ShowIf(nameof(EffectType), HitEffectType.Damage)]
+        public bool CanCrit;
+        [ShowIf(nameof(EffectType), HitEffectType.Damage), Min(-1f)]
+        public float DamageBonus;
+        [ShowIf(nameof(EffectType), HitEffectType.Damage), Min(0f)]
+        public float AnomalyBuildup;
+
         [ShowIf(nameof(EffectType), HitEffectType.ApplyBuff)]
         public int BuffId;
         [Range(0f, 1f)] public float Chance = 1f;

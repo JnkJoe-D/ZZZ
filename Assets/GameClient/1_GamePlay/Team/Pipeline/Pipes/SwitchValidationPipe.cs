@@ -141,6 +141,13 @@ namespace Game.GamePlay
             }
 
 
+            // 在转交输入、隐藏原角色之前完成占位检查。确认过的联机落点直接由快照同步。
+            if (ctx.UsesTargetSide && !ctx.Manager.TryResolveTargetSide(ctx))
+            {
+                ctx.Abort("目标周围没有可用的侧向切入位置。");
+                return;
+            }
+
             // 2. 校验完全通过，记录本次切换成功时间戳
             _lastSwitchTime = Time.time;
 

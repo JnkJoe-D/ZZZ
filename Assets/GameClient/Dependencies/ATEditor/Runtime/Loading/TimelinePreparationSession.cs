@@ -4,7 +4,6 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Playables;
 
 namespace ATEditor.Runtime
 {
@@ -96,13 +95,15 @@ namespace ATEditor.Runtime
                         animation.animationClip = await ResolveAsync(animation.animationClip, animation.clipRef);
                         animation.overrideMask = await ResolveAsync(animation.overrideMask, animation.maskRef);
                     }
+                    else if (clip is OutlineClip outline)
+                        outline.profile = await ResolveAsync(outline.profile, outline.profileRef);
                     else if (clip is VFXClip vfx)
                         vfx.effectPrefab = await ResolveAsync(vfx.effectPrefab, vfx.vfxRef);
                     else if (clip is SpawnClip spawn)
                         spawn.prefab = await ResolveAsync(spawn.prefab, spawn.prefabRef);
-                    else if (clip is HitClip hit && hit.detects != null)
+                    else if (clip is HitClip hit)
                     {
-                        foreach (var detect in hit.detects)
+                        foreach (var detect in hit.AuthoredSettings())
                         {
                             if (detect == null) continue;
                             detect.hitVFXPrefab = await ResolveAsync(detect.hitVFXPrefab, detect.hitVFXRef);
@@ -121,7 +122,6 @@ namespace ATEditor.Runtime
                     else if (clip is CameraAnimationClip camera)
                     {
                         camera.cameraPrefab = await ResolveAsync(camera.cameraPrefab, camera.cameraRef);
-                        camera.timelineAsset = await ResolveAsync<PlayableAsset>(camera.timelineAsset, camera.timelineRef);
                     }
                 }
             }

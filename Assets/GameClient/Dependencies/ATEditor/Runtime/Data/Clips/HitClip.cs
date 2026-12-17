@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ATEditor
@@ -16,6 +17,25 @@ namespace ATEditor
         [Header("判定规则与表现")]
         [ActionProperty("攻击检测策略")]
         public AttackDetectionPolicy attackPolicy = new AttackDetectionPolicy();
+
+        [HideInInspector] public HitSequence sequence = new HitSequence();
+        public bool HasSequence => sequence?.rounds?.Length > 0;
+        public HitSequence ReadSequence() => HasSequence ? sequence : HitSequence.FromLegacy(attackPolicy);
+
+        public IEnumerable<StrikeSettings> AuthoredSettings()
+        {
+            if (!HasSequence)
+            {
+                if (detects != null) foreach (var item in detects) yield return item;
+                yield break;
+            }
+            yield return sequence.defaults;
+            foreach (var row in sequence.rounds)
+            {
+                yield return row.defaults;
+                foreach (var item in row.strikes) yield return item;
+            }
+        }
 
         // --- 便捷代理属性 (方便快速访问，保持代码精炼并支持双向读写) ---
         public HitBoxShape shape
@@ -56,12 +76,12 @@ namespace ATEditor
 
         public Frequency detectFrequency
         {
-            get => attackPolicy != null ? attackPolicy.detectFrequency : Frequency.Once;
+            get => HasSequence ? (sequence.rounds.Length == 1 ? Frequency.Once : Frequency.Times) : attackPolicy?.detectFrequency ?? Frequency.Once;
             set { if (attackPolicy != null) attackPolicy.detectFrequency = value; }
         }
         public int times
         {
-            get => attackPolicy != null ? attackPolicy.times : 1;
+            get => HasSequence ? sequence.rounds.Length : attackPolicy != null ? attackPolicy.times : 1;
             set { if (attackPolicy != null) attackPolicy.times = value; }
         }
         public int maxHitTargets
@@ -106,7 +126,7 @@ namespace ATEditor
         [NonSerialized][HideInInspector]
         public HitVFXHandleType activeVFXHandleType = HitVFXHandleType.None;
 
-        /// <summary>当前在编辑器中选中的 DetectConfig 索引（用于 SceneGUI 预览）</summary>
+        /// <summary>当前在编辑器中选中的检测轮次（用于 SceneGUI 预览）</summary>
         [NonSerialized][HideInInspector]
         public int selectedDetectIndex = 0;
 
@@ -116,15 +136,49 @@ namespace ATEditor
             duration = 0.5f;
         }
 
-        /// <summary>获取当前选中的 DetectConfig（安全访问）</summary>
-        public DetectConfig SelectedDetect
+        [NonSerialized] public int selectedStrikeIndex;
+        [NonSerialized] public bool showOtherScopes;
+
+        // 手柄编辑只改本击，避免拖动继承的特效时连带修改整轮。
+        public StrikeConfig EditSelectedVisual()
+        {
+            var visual = SelectedVisual;
+            if (!HasSequence)
+            {
+                sequence = ReadSequence();
+                detects = Array.Empty<DetectConfig>();
+            }
+            var row = SelectedRound;
+            var item = row.strikes[Mathf.Clamp(selectedStrikeIndex, 0, row.strikes.Length - 1)];
+            if ((item.overrides & StrikeGroup.Visual) == 0 && visual != null)
+            {
+                item.CopyFrom(visual, StrikeGroup.Visual);
+                item.overrides |= StrikeGroup.Visual;
+            }
+            return item;
+        }
+
+        public DetectionRound SelectedRound
         {
             get
             {
-                var d = attackPolicy?.detects;
-                if (d == null || d.Length == 0) return null;
-                int idx = Mathf.Clamp(selectedDetectIndex, 0, d.Length - 1);
-                return d[idx];
+                var rows = ReadSequence().rounds;
+                return rows[Mathf.Clamp(selectedDetectIndex, 0, rows.Length - 1)];
+            }
+        }
+
+        public StrikeSettings SelectedVisual
+        {
+            get
+            {
+                if (!HasSequence)
+                    return detects?.Length > 0 ? detects[Mathf.Clamp(selectedDetectIndex, 0, detects.Length - 1)] : null;
+                var row = SelectedRound;
+                var strike = row.strikes[Mathf.Clamp(selectedStrikeIndex, 0, row.strikes.Length - 1)];
+                // 预览取当前提供特效的那一层。
+                if ((strike.overrides & StrikeGroup.Visual) != 0) return strike;
+                if ((row.defaults.overrides & StrikeGroup.Visual) != 0) return row.defaults;
+                return sequence.defaults;
             }
         }
 
@@ -137,6 +191,8 @@ namespace ATEditor
                 startTime = this.startTime,
                 duration = this.duration,
                 isEnabled = this.isEnabled,
+                sequence = sequence?.Clone() ?? new HitSequence(),
+                selectedStrikeIndex = this.selectedStrikeIndex,
 
                 hitBoxScope = this.hitBoxScope?.Clone() ?? new HitBoxScopeConfig(),
                 attackPolicy = this.attackPolicy?.Clone() ?? new AttackDetectionPolicy(),

@@ -211,7 +211,7 @@ namespace Game.Editor.Online
                 .Where(clip => clip != null && clip.isEnabled).ToArray();
             foreach (var clip in clips)
                 if (clip is not Clip && clip is not MotionFilterClip && clip is not RotationClip && clip is not RouteWindowClip &&
-                    clip is not VFXClip && clip is not ATEditor.AudioClip &&
+                    clip is not VFXClip && clip is not OutlineClip && clip is not ATEditor.AudioClip &&
                     !(includeCombat ? clip is HitClip : clip is BuffClip))
                     throw Error(action, $"尚未支持片段 {clip.GetType().Name}（{clip.clipId}）。");
             return clips;
@@ -251,20 +251,28 @@ namespace Game.Editor.Online
             IEnumerable<BuffClip> clips, cfg.ZZZ.TbBuff buffs)
         {
             var windows = new List<WorldActionExportInterval>();
+            var immunity = new List<WorldActionExportInterval>();
             foreach (var clip in clips)
             {
                 int start = ToMicroseconds(clip.StartTime), end = ToMicroseconds(clip.EndTime);
-                var buff = buffs?.GetOrDefault(clip.buffId);
+                var config = BuffConfigAsset.Find(clip.buffId);
+                var buff = config ? buffs?.GetOrDefault(config.logicBuffId) : null;
                 if (clip.lifetimeMode != BuffClipLifetimeMode.ManageByClip || buff?.Effects == null ||
                     buff.LifetimeType != cfg.ZZZ.BuffLifetimeType.ManualDriven || buff.Effects.Count != 1 ||
-                    buff.Effects[0].EffectType != cfg.ZZZ.BuffEffectType.PerfectEvade ||
+                    (buff.Effects[0].EffectType != cfg.ZZZ.BuffEffectType.PerfectEvade &&
+                     buff.Effects[0].EffectType != cfg.ZZZ.BuffEffectType.Invincible) ||
                     start < 0 || end <= start || end > ToMicroseconds(action.Timeline.Duration))
                     throw Error(action, $"尚未支持 Buff {clip.buffId} 的效果、生命周期或区间（{clip.clipId}）。");
 
-                windows.Add(new WorldActionExportInterval { startUs = start, endUs = end });
+                var list = buff.Effects[0].EffectType == cfg.ZZZ.BuffEffectType.Invincible ? immunity : windows;
+                list.Add(new WorldActionExportInterval { startUs = start, endUs = end });
             }
 
-            return windows.OrderBy(window => window.startUs).ToArray();
+            return windows.SelectMany(window => immunity.Select(range => new WorldActionExportInterval
+            {
+                startUs = System.Math.Max(range.startUs, window.startUs),
+                endUs = System.Math.Min(range.endUs, window.endUs)
+            })).Where(window => window.startUs < window.endUs).OrderBy(window => window.startUs).ToArray();
         }
 
         private static float ResolveTurnSpeed(GameObject prefab)
