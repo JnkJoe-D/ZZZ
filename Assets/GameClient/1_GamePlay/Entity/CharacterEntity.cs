@@ -140,6 +140,7 @@ namespace Game.GamePlay
         {
             // 1. 推进实体自身专属时钟节点（维护本地时间戳与 DeltaTime）
             float scaledDt = AdvanceEntityTime(logicDeltaTime);
+            ATEditor.CharacterOutlineController.Advance(gameObject, scaledDt);
 
             // 业务状态与具体实体的动作装配消费同一实体步长。
             StatusModule?.LogicTick(scaledDt);
@@ -165,6 +166,7 @@ namespace Game.GamePlay
 
         protected virtual void OnDestroy()
         {
+            ATEditor.CharacterOutlineController.Clear(gameObject);
             SpawnObjectManager.ReleaseOwner(this);
             Clock?.Detach();
             StatusModule?.Clear();

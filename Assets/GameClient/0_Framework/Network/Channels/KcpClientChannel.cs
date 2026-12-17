@@ -26,6 +26,7 @@ namespace Game.Framework
 
         public void Connect(string address, ushort port) => _client.Connect(address, port);
         public void Tick() => _client.Tick();
+        public void TickOutgoing() => _client.TickOutgoing();
 
         public void Send(byte[] frame, bool reliable) =>
             _client.Send(new ArraySegment<byte>(frame), reliable ? KcpChannel.Reliable : KcpChannel.Unreliable);

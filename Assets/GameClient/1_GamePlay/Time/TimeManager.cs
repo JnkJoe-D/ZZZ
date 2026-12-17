@@ -66,14 +66,16 @@ namespace Game.GamePlay
         private void UnsubscribeEvents()
         {
             EventCenter.Unsubscribe<EntityHitInterruptedEvent>(OnEntityHitInterrupted);
-            EventCenter.Unsubscribe<PerfectEvadeTriggeredEvent>(OnPerfectEvadeTriggered);
+            EventCenter.Unsubscribe<BuffAppliedEvent>(OnVisionApplied);
+            EventCenter.Unsubscribe<BuffRemovedEvent>(OnVisionRemoved);
             EventCenter.Unsubscribe<HitStopRequestEvent>(OnHitStopRequested);
         }
 
         private void SubscribeEvents()
         {
             EventCenter.Subscribe<EntityHitInterruptedEvent>(OnEntityHitInterrupted);
-            EventCenter.Subscribe<PerfectEvadeTriggeredEvent>(OnPerfectEvadeTriggered);
+            EventCenter.Subscribe<BuffAppliedEvent>(OnVisionApplied);
+            EventCenter.Subscribe<BuffRemovedEvent>(OnVisionRemoved);
             EventCenter.Subscribe<HitStopRequestEvent>(OnHitStopRequested);
         }
 
@@ -116,10 +118,19 @@ namespace Game.GamePlay
             }
         }
 
-        private void OnPerfectEvadeTriggered(PerfectEvadeTriggeredEvent evt)
+        private BuffInstance _vision;
+
+        private void OnVisionApplied(BuffAppliedEvent evt)
         {
-            GLog.Info(LogTags.Combat, $"[TimeManager] 监听到极限闪避触发事件，实体 {evt.Evader?.name} 触发子弹时间 ({evt.Duration}s @ {evt.Scale}x)");
-            TriggerBulletTime(evt.Scale, evt.Duration, evt.Evader, evt.SmoothRecover);
+            var buff = evt.Buff;
+            if (buff?.Config == null || !buff.Config.scaleMonsters || buff.RemainingTime <= 0f) return;
+            TriggerBulletTime(buff.Config.monsterScale, buff.RemainingTime, evt.Target, buff.Config.smoothRecover);
+            _vision = buff;
+        }
+
+        private void OnVisionRemoved(BuffRemovedEvent evt)
+        {
+            if (_vision != null && evt.Buff == _vision) ClearBulletTime();
         }
 
         private void OnHitStopRequested(HitStopRequestEvent evt)
@@ -136,6 +147,7 @@ namespace Game.GamePlay
             public TimeClock VictimClock;
             public Action OnComplete;
             public float Scale;
+            public bool NetworkStep;
         }
 
         private readonly List<HitStopSession> _activeHitStops = new List<HitStopSession>();
@@ -183,11 +195,53 @@ namespace Game.GamePlay
             return RegisterHitStop(targetClock, null, duration, scale, onComplete);
         }
 
+        // 网络消息在本帧 Update 前抵达，不能先扣掉整个渲染帧，否则短顿帧可能一次都未参与动作更新。
+        public void RegisterNetworkHitStop(TimeClock clock, float duration, float scale)
+        {
+            if (clock == null || duration <= 0f || scale >= 1f) return;
+            RegisterHitStop(clock, duration, Mathf.Clamp01(scale));
+            _activeHitStops[_activeHitStops.Count - 1].NetworkStep = true;
+        }
+
+        public void ClearNetworkHitStops(TimeClock clock)
+        {
+            if (clock == null) return;
+            for (int i = _activeHitStops.Count - 1; i >= 0; i--)
+                if (_activeHitStops[i].NetworkStep && _activeHitStops[i].AttackerClock == clock)
+                    _activeHitStops.RemoveAt(i);
+            ApplyHitStopScale(clock);
+        }
+
+        protected override void OnBeforeLogicStep(float logicDelta)
+        {
+            base.OnBeforeLogicStep(logicDelta);
+            // 联机动作按固定步进，父时钟的连携慢放已在实体树上叠乘。
+            for (int i = _activeHitStops.Count - 1; i >= 0; i--)
+            {
+                var session = _activeHitStops[i];
+                if (!session.NetworkStep) continue;
+                if (session.RemainingTime <= 0.0000001f)
+                {
+                    _activeHitStops.RemoveAt(i);
+                    ApplyHitStopScale(session.AttackerClock);
+                    continue;
+                }
+                // 末步只扣实际覆盖的部分，例如 25ms 定格在 60Hz 下覆盖一步半。
+                if (session.RemainingTime < logicDelta)
+                {
+                    session.Scale = Mathf.Lerp(1f, session.Scale, session.RemainingTime / logicDelta);
+                    ApplyHitStopScale(session.AttackerClock);
+                }
+                session.RemainingTime -= logicDelta;
+            }
+        }
+
         private void TickHitStops(float realDeltaTime)
         {
             for (int i = _activeHitStops.Count - 1; i >= 0; i--)
             {
                 var session = _activeHitStops[i];
+                if (session.NetworkStep) continue;
                 session.RemainingTime -= realDeltaTime;
 
                 if (session.RemainingTime <= 0f)
@@ -273,7 +327,10 @@ namespace Game.GamePlay
         {
             if (duration <= 0f) return;
 
+            ClearBulletTime();
             float targetScale = Mathf.Clamp(scale, 0.001f, 1.0f);
+            if (instigator && instigator.DataModule != null)
+                instigator.DataModule.Get<EvadeRuntimeData>().IsInBulletTimeWindow = true;
             MonsterClock.LocalScale = targetScale; // 一行核心驱动全场怪物！
 
             _activeBulletTime = new BulletTimeSession
@@ -290,8 +347,15 @@ namespace Game.GamePlay
         {
             if (_activeBulletTime != null)
             {
+                var owner = _activeBulletTime.Instigator;
+                if (owner && owner.DataModule?[typeof(EvadeRuntimeData)] is EvadeRuntimeData evade)
+                    evade.IsInBulletTimeWindow = false;
+                var vision = _vision;
+                _vision = null;
                 _activeBulletTime = null;
                 if (MonsterClock != null) MonsterClock.LocalScale = 1.0f;
+                // 怪物被打醒或会话被替换时，同时终止对应增益和视觉。
+                if (vision != null && owner) owner.StatusModule?.Buffs?.RemoveBuff(vision);
             }
         }
 

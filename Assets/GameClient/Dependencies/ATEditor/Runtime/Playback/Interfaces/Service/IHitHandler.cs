@@ -26,6 +26,23 @@ namespace ATEditor
 
         // 命中效果配置 ID（查表用）
         public int hitEffectId;
+        public StrikeSettings[] strikes;
+        public float[] strikeOffsets;
+
+        public void ApplyStrike(StrikeSettings item)
+        {
+            hitEffectId = item.hitEffectId;
+            enableHitStop = item.enableHitStop;
+            hitStopDuration = item.hitStopDuration;
+            hitStopScale = item.hitStopScale;
+            hitVFXPrefab = item.hitVFXPrefab;
+            hitVFXHeight = item.hitVFXHeight;
+            hitVFXScale = item.hitVFXScale;
+            hitAudioClip = item.hitAudioClip;
+            hitStunDuration = item.hitStunDuration;
+            followTarget = item.followTarget;
+        }
+
         // 同一片段可以重复检测，每轮又可能派生多次打击。
         public string sourceClipId;
         public int detectionRound;

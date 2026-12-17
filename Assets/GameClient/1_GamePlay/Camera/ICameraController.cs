@@ -5,6 +5,13 @@ using UnityEngine.TextCore.Text;
 
 namespace Game.GamePlay
 {
+    /// <summary>一次演出的独立句柄，过期句柄不能结束后来接管视口的演出。</summary>
+    public interface ICinematicPlayback
+    {
+        void Sample(float localTime);
+        void Release();
+    }
+
     /// <summary>
     /// 脱水的、独立于各角色的专属相机控制接口
     /// 在业务逻辑中，不直接操作 Cinemachine 或 Camera.main
@@ -34,15 +41,12 @@ namespace Game.GamePlay
         void GenerateImpulse();
         void GenerateImpulseWithVelocity(Vector3 velocity, float force, float duration);
 
-        GameObject CreateCamera(GameObject prefab);
-        void DestroyCamera(GameObject cameraInstance);
-        void PlayCameraTimeline(GameObject cameraInstance, ATEditor.CameraControlParams paramsObj,
-            System.Action<GameObject> released = null);
+        ICinematicPlayback PlayCinematic(GameObject prefab, float localTime);
 
         // 常规相机控制
         void LockRotation(bool lockYaw, bool lockPitch);
         void UnlockRotation();
-        void StartRecenter(ATEditor.CameraRecenterTarget target, float smoothTime, float targetPitch, bool disableInput, float framingBiasAngle = -8.0f, float deadzoneAngle = 1.5f, bool allowSoftInput = true);
+        void StartRecenter(ATEditor.CameraRecenterTarget target, float smoothTime, float targetPitch, bool disableInput, float framingBiasAngle = -8.0f, float deadzoneAngle = 1.5f, bool allowSoftInput = true, ATEditor.CombatCameraSide side = ATEditor.CombatCameraSide.Authored, float holdSeconds = 0f);
         void UpdateRecenter(float deltaTime);
         void StopRecenter(bool restoreInput);
         void StartLookAtTarget(Vector3 offset, float smoothSpeed, bool fallbackToCharacter);
@@ -50,6 +54,8 @@ namespace Game.GamePlay
         void StopLookAtTarget(bool restore);
         void SetCameraFOVAndDistance(float targetFOV, float targetDistance, float speed, bool instant = false);
         void ResetCameraFOVAndDistance(float speed);
+        void SetCameraCloseup(ATEditor.CameraCloseupParams settings);
+        void ResetCameraCloseup(float speed, bool restoreState = true);
 
         // 目标基准点跟随控制
         void SetCameraTargetAnchor(ATEditor.CameraTargetScope scope, Vector3 targetWorldPos, float weight, bool syncX, bool syncY, bool syncZ, Vector3 offset, ATEditor.CameraTargetSpace space, bool enableDamping, float smoothTime, float deltaTime);

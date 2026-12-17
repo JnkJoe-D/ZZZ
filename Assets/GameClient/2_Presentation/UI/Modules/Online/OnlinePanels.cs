@@ -35,9 +35,11 @@ namespace Game.UI
     public sealed class OnlineLoginModule : UIModule<LoginView, LoginModel>
     {
         private OnlineSession _session;
+        private LocalTestAccounts.Entry[] _testAccounts;
 
         protected override void OnCreate()
         {
+            if (View.TestLoginBtn) View.TestLoginBtn.onClick.AddListener(LoginSelected);
             View.LoginBtn.onClick.AddListener(Login);
             View.RegisterBtn.onClick.AddListener(ShowRegister);
         }
@@ -46,15 +48,30 @@ namespace Game.UI
         {
             _session = (OnlineSession)data;
             _session.Changed += RefreshButtons;
+            if (View.TestAccounts && View.TestLoginBtn)
+            {
+                _testAccounts = _session.IsLocalTestServer ? LocalTestAccounts.Load() : Array.Empty<LocalTestAccounts.Entry>();
+                View.TestAccounts.ClearOptions();
+                View.TestAccounts.AddOptions(_testAccounts.Select(a => $"{a.slot}   {a.username}").ToList());
+                View.TestAccounts.transform.parent.gameObject.SetActive(_testAccounts.Length > 0);
+            }
             RefreshButtons();
         }
 
-        private async void Login()
+        private void LoginSelected()
+        {
+            int index = View.TestAccounts.value;
+            if (_session?.IsLocalTestServer != true || _testAccounts == null || (uint)index >= _testAccounts.Length) return;
+            var entry = _testAccounts[index];
+            Submit(entry.username, entry.password);
+        }
+
+        private void Login() => Submit(View.AccountInput.text.Trim(), View.PasswordInput.text);
+
+        private async void Submit(string username, string password)
         {
             var session = _session;
             if (session == null || session.Busy) return;
-            var username = View.AccountInput.text.Trim();
-            var password = View.PasswordInput.text;
             if (username.Length == 0 || password.Length == 0)
             {
                 OnlinePanelFeedback.Show("请输入账号和密码。");
@@ -77,6 +94,8 @@ namespace Game.UI
         {
             if (_session == null) return;
             View.LoginBtn.interactable = !_session.Busy;
+            if (View.TestAccounts) View.TestAccounts.interactable = !_session.Busy;
+            if (View.TestLoginBtn) View.TestLoginBtn.interactable = !_session.Busy;
             View.RegisterBtn.interactable = !_session.Busy;
         }
 
@@ -84,6 +103,7 @@ namespace Game.UI
 
         protected override void OnRemove()
         {
+            if (View.TestLoginBtn) View.TestLoginBtn.onClick.RemoveListener(LoginSelected);
             View.LoginBtn.onClick.RemoveListener(Login);
             View.RegisterBtn.onClick.RemoveListener(ShowRegister);
             Detach();
@@ -94,6 +114,7 @@ namespace Game.UI
         {
             if (_session != null)
                 _session.Changed -= RefreshButtons;
+            _testAccounts = null;
             _session = null;
         }
     }

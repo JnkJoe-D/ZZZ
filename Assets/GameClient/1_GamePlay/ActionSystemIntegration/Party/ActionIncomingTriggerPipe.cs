@@ -67,7 +67,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Party
 
 
             // 0. 处于 Pending 待切出状态切回且非招架支援：角色保持正在执行的动作，不重新播放切入动作
-            if (ctx.IsIncomingPendingSwitchOut && ctx.Type != SwitchType.ParryAid)
+            if (ctx.ResumePending)
             {
                 GLog.Info(LogTags.Team, $"切入角色 {inEntity.name} 处于 Pending 状态切回，保持当前动作，跳过触发 SwitchIn");
                 return;

@@ -73,6 +73,22 @@ namespace ActionSystem
             else _windowBuckets[key] = routes;
         }
 
+        // 仅查询本会话是否配置事件，不绕过提交时的窗口和条件检查。
+        internal bool ContainsEvent(EventDefinition definition)
+        {
+            bool Matches(WindowRouteEntry[] entries)
+            {
+                foreach (var entry in entries)
+                    if (entry.Route.Trigger is SystemEventTrigger trigger && trigger.EventType == definition)
+                        return true;
+                return false;
+            }
+            if (Matches(_globalRoutes)) return true;
+            foreach (var entries in _windowBuckets.Values)
+                if (Matches(entries)) return true;
+            return false;
+        }
+
         public void CollectRoutes(RouteWindow activeWindow, RouteWindowRouter windows, List<WindowRouteEntry> results)
         {
             results.Clear();

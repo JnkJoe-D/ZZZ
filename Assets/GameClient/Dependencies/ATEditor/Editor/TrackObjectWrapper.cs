@@ -136,6 +136,8 @@ namespace ATEditor.Editor
     [CustomEditor(typeof(ClipObject))]
     public class ClipObjectEditor : UnityEditor.Editor
     {
+        private ClipDrawer _hitDrawer;
+
         public override void OnInspectorGUI()
         {
             ClipObject clipObj = (ClipObject)target;
@@ -145,13 +147,13 @@ namespace ATEditor.Editor
 
             EditorGUI.BeginChangeCheck();
             // 使用新的 Drawer 系统
-            var drawer = ClipDrawerFactory.CreateDrawer(clip);
+            // 保留当前检查器的展开、单位和批量选择，避免订阅随重绘累积。
+            var drawer = clip is HitClip ? (_hitDrawer ??= ClipDrawerFactory.CreateDrawer(clip)) : ClipDrawerFactory.CreateDrawer(clip);
             if (drawer != null)
             {
                 drawer.UndoContext = (clipObj.timeline != null) ? new Object[] { clipObj, clipObj.timeline } : new Object[] { clipObj };
-                drawer.OnInspectorChanged += () => {
-                    SceneView.RepaintAll();
-                };
+                drawer.OnInspectorChanged -= SceneView.RepaintAll;
+                drawer.OnInspectorChanged += SceneView.RepaintAll;
                 drawer.DrawInspector(clip);
             }
             else //没有Drawer的默认绘制，一般不会跳转到这里因为即使未定义也会默认Drawer

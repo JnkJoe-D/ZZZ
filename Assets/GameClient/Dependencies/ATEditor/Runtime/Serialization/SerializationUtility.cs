@@ -5,7 +5,6 @@ using UnityEditor;
 #endif
 using System.IO;
 using System.Threading.Tasks;
-using UnityEngine.Timeline;
 
 namespace ATEditor
 {
@@ -150,13 +149,17 @@ namespace ATEditor
                     {
                         vfxClip.effectPrefab = ResolveAssetImmediate<GameObject>(vfxClip.vfxRef.guid, vfxClip.vfxRef.assetPath, vfxClip.vfxRef.assetName);
                     }
+                    else if (clip is OutlineClip outline && outline.profileRef.IsValid())
+                    {
+                        outline.profile = ResolveAssetImmediate<CharacterOutlineProfile>(outline.profileRef.guid, outline.profileRef.assetPath, outline.profileRef.assetName);
+                    }
                     else if (clip is SpawnClip spawnClip && spawnClip.prefabRef.IsValid())
                     {
                         spawnClip.prefab = ResolveAssetImmediate<GameObject>(spawnClip.prefabRef.guid, spawnClip.prefabRef.assetPath, spawnClip.prefabRef.assetName);
                     }
-                    else if (clip is HitClip hitClip && hitClip.detects != null)
+                    else if (clip is HitClip hitClip)
                     {
-                        foreach (var detect in hitClip.detects)
+                        foreach (var detect in hitClip.AuthoredSettings())
                         {
                             if (detect == null) continue;
                             if (detect.hitVFXRef.IsValid())
@@ -183,8 +186,6 @@ namespace ATEditor
                     {
                         if (cameraAnimClip.cameraRef.IsValid())
                             cameraAnimClip.cameraPrefab = ResolveAssetImmediate<GameObject>(cameraAnimClip.cameraRef.guid, cameraAnimClip.cameraRef.assetPath, cameraAnimClip.cameraRef.assetName);
-                        if (cameraAnimClip.timelineRef.IsValid())
-                            cameraAnimClip.timelineAsset = ResolveAssetImmediate<TimelineAsset>(cameraAnimClip.timelineRef.guid, cameraAnimClip.timelineRef.assetPath, cameraAnimClip.timelineRef.assetName);
                     }
                 }
             }
@@ -231,6 +232,8 @@ namespace ATEditor
                         SyncAssetReference(animClip.clipRef, animClip.animationClip);
                         SyncAssetReference(animClip.maskRef, animClip.overrideMask);
                     }
+                    else if (clip is OutlineClip outline)
+                        SyncAssetReference(outline.profileRef, outline.profile);
                     else if (clip is VFXClip vfxClip)
                     {
                         SyncAssetReference(vfxClip.vfxRef, vfxClip.effectPrefab);
@@ -239,9 +242,9 @@ namespace ATEditor
                     {
                         SyncAssetReference(spawnClip.prefabRef, spawnClip.prefab);
                     }
-                    else if (clip is HitClip hitClip && hitClip.detects != null)
+                    else if (clip is HitClip hitClip)
                     {
-                        foreach (var detect in hitClip.detects)
+                        foreach (var detect in hitClip.AuthoredSettings())
                         {
                             if (detect == null) continue;
                             SyncAssetReference(detect.hitVFXRef, detect.hitVFXPrefab);
@@ -262,7 +265,6 @@ namespace ATEditor
                     else if (clip is CameraAnimationClip cameraAnimClip)
                     {
                         SyncAssetReference(cameraAnimClip.cameraRef, cameraAnimClip.cameraPrefab);
-                        SyncAssetReference(cameraAnimClip.timelineRef, cameraAnimClip.timelineAsset);
                     }
                 }
             }
@@ -302,13 +304,17 @@ namespace ATEditor
                     {
                         vfxClip.effectPrefab = await ResolveAsset<GameObject>(vfxClip.vfxRef.guid, vfxClip.vfxRef.assetPath, vfxClip.vfxRef.assetName);
                     }
+                    else if (clip is OutlineClip outline && outline.profileRef.IsValid())
+                    {
+                        outline.profile = await ResolveAsset<CharacterOutlineProfile>(outline.profileRef.guid, outline.profileRef.assetPath, outline.profileRef.assetName);
+                    }
                     else if (clip is SpawnClip spawnClip && spawnClip.prefabRef.IsValid())
                     {
                         spawnClip.prefab = await ResolveAsset<GameObject>(spawnClip.prefabRef.guid, spawnClip.prefabRef.assetPath, spawnClip.prefabRef.assetName);
                     }
-                    else if (clip is HitClip hitClip && hitClip.detects != null)
+                    else if (clip is HitClip hitClip)
                     {
-                        foreach (var detect in hitClip.detects)
+                        foreach (var detect in hitClip.AuthoredSettings())
                         {
                             if (detect == null) continue;
                             if (detect.hitVFXRef.IsValid())
@@ -336,10 +342,6 @@ namespace ATEditor
                         if (cameraAnimClip.cameraRef.IsValid())
                         {
                             cameraAnimClip.cameraPrefab = await ResolveAsset<GameObject>(cameraAnimClip.cameraRef.guid, cameraAnimClip.cameraRef.assetPath, cameraAnimClip.cameraRef.assetName);
-                        }
-                        if (cameraAnimClip.timelineRef.IsValid())
-                        {
-                            cameraAnimClip.timelineAsset = await ResolveAsset<TimelineAsset>(cameraAnimClip.timelineRef.guid, cameraAnimClip.timelineRef.assetPath, cameraAnimClip.timelineRef.assetName);
                         }
                     }
                 }

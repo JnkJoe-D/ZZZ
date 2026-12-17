@@ -1,0 +1,116 @@
+{
+  "workspace": "Role_Ellen",
+  "action": "Assets/Content/Unity/Serializations/ScriptableObjects/ActionSystem/Ellen/Actions/Ellen_Action_ChainAttack.asset",
+  "skill": {
+    "id": 140420,
+    "name": "Ellen_ChainAttack",
+    "condition": "",
+    "cost": "AssistPoint,FixedValue,-1",
+    "resilience": 99,
+    "create": true
+  },
+  "hitEffects": [
+    {
+      "id": 1040019,
+      "name": "艾莲_连携技_连击",
+      "create": true,
+      "effects": [
+        {
+          "type": "Damage", "element": "Ice", "canCrit": true, "anomalyBuildup": 10,
+          "target": "Victim",
+          "value": 1.1,
+          "reaction": "Light",
+          "interrupt": 5
+        },
+        {
+          "type": "ModifyAttribute",
+          "target": "Victim",
+          "attribute": "Daze",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": 1040020,
+      "name": "艾莲_连携技_终击",
+      "create": true,
+      "effects": [
+        {
+          "type": "Damage", "element": "Ice", "canCrit": true, "anomalyBuildup": 25,
+          "target": "Victim",
+          "value": 2.446,
+          "reaction": "Heavy",
+          "interrupt": 5
+        },
+        {
+          "type": "ModifyAttribute",
+          "target": "Victim",
+          "attribute": "Daze",
+          "value": 9
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "trackId": "1f55723c-0439-4af1-815a-7b9450948f69",
+      "clipId": "22b8b056-0f89-48d1-90d7-c47b9ba327a9",
+      "create": true,
+      "layerMask": 192,
+      "frame": 72,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1040019
+    },
+    {
+      "trackId": "1f55723c-0439-4af1-815a-7b9450948f69",
+      "clipId": "e37a31ab-864e-4746-a690-a7d15dbfbf27",
+      "create": true,
+      "layerMask": 192,
+      "frame": 90,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1040019
+    },
+    {
+      "trackId": "1f55723c-0439-4af1-815a-7b9450948f69",
+      "clipId": "c4adcbf7-80dd-4a3c-813a-9314495e9ae7",
+      "create": true,
+      "layerMask": 192,
+      "frame": 108,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1040019
+    },
+    {
+      "trackId": "1f55723c-0439-4af1-815a-7b9450948f69",
+      "clipId": "d4390b0a-0a2c-49e5-8a5b-a96c9409f022",
+      "create": true,
+      "layerMask": 192,
+      "frame": 126,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1040019
+    },
+    {
+      "trackId": "1f55723c-0439-4af1-815a-7b9450948f69",
+      "clipId": "b6000e87-e1bb-4942-8aec-e478d19dd377",
+      "create": true,
+      "layerMask": 192,
+      "frame": 144,
+      "durationFrames": 5,
+      "radius": 4,
+      "hitEffectId": 1040019
+    },
+    {
+      "trackId": "1f55723c-0439-4af1-815a-7b9450948f69",
+      "clipId": "5ab54852-9efd-4417-b7cc-2e54b3420a7d",
+      "create": true,
+      "layerMask": 192,
+      "frame": 174,
+      "durationFrames": 8,
+      "radius": 5,
+      "hitEffectId": 1040020
+    }
+  ]
+}

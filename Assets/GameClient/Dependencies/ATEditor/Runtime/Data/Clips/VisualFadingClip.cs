@@ -22,6 +22,10 @@ namespace ATEditor
         [Tooltip("默认行为是进入片段时隐藏，离开时显示。勾选此项则反转行为。")]
         public bool Inverse = false;
 
+        [ActionProperty("穿越轨迹着色器")]
+        [Tooltip("可选。隐藏期间保留起点残影，沿实际位移绘制轨迹。")]
+        public Shader travelShader;
+
         /*
         [SkillProperty("渐入曲线")]
         public AnimationCurve BlendInCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
@@ -50,7 +54,8 @@ namespace ATEditor
                 duration = this.duration,
                 isEnabled = this.isEnabled,
                 TargetType = this.TargetType,
-                Inverse = this.Inverse
+                Inverse = this.Inverse,
+                travelShader = this.travelShader
                 /*
                 BlendInCurve = new AnimationCurve(this.BlendInCurve.keys),
                 BlendOutCurve = new AnimationCurve(this.BlendOutCurve.keys),

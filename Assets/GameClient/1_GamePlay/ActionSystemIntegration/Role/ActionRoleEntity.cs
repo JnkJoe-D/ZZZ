@@ -15,6 +15,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Role
         public AS.ActionSystemPlayer Player { get; private set; }
         public ActorActionBridge ActionBridge { get; private set; }
         public Task Initialization { get; private set; }
+        internal bool RequiresCinematicConfirmation { get; set; }
         public override IInputProvider InputProvider => _inputView;
         private MovementInput _movement;
         private ActionInputView _inputView;

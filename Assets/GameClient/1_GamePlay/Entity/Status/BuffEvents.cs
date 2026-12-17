@@ -13,6 +13,7 @@ namespace Game.GamePlay
     public struct BuffRemovedEvent : IGameEvent
     {
         public CharacterEntity Target;
+        public BuffInstance Buff;
         public cfg.ZZZ.Buff Definition;
         public BuffRemoveReason Reason;
     }

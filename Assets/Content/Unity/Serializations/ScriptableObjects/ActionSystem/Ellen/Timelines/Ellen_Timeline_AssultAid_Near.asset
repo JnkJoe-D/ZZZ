@@ -87,7 +87,7 @@ MonoBehaviour:
     isLocked: 0
     tracks:
     - rid: 4681868069779801086
-    - rid: 4681868069779801087
+    - rid: 7295980195995451407
   - groupId: b2999504-8882-463a-8ede-368b78dfafc0
     groupName: "\u7269\u7406"
     isCollapsed: 0
@@ -271,19 +271,6 @@ MonoBehaviour:
         isEnabled: 1
         clips:
         - rid: 4681868069782421517
-    - rid: 4681868069779801087
-      type: {class: TransformTrack, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        trackId: 640e91fc-cba8-4b55-b4ff-875c0f8a92aa
-        trackType: TransformTrack
-        trackName: "\u53D8\u6362\u8F68\u9053"
-        isMuted: 0
-        isLocked: 0
-        isHidden: 0
-        isCollapsed: 0
-        isEnabled: 1
-        clips:
-        - rid: 4681868069782421518
     - rid: 4681868069782421504
       type: {class: PhysicsTrack, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -484,88 +471,494 @@ MonoBehaviour:
             m_Bits: 192
           serializedHitLayerMask: 192
           isSelfImpacted: 0
-          detects:
-          - hitMode: 0
-            multiHitCount: 3
-            multiHitDuration: 0.2
+          detects: []
+        sequence:
+          customTiming: 0
+          defaults:
+            hitEffectId: 1040005
             enableHitStop: 1
             hitStopDuration: 0.05
             hitStopScale: 0
             hitStunDuration: 0.3
             hitVFXPrefab: {fileID: 0}
             hitVFXRef:
-              guid: 
-              assetName: 
-              assetPath: 
+              guid:
+              assetName:
+              assetPath:
             hitVFXHeight: 1
             hitVFXPreviewOffsetXZ: {x: 0, y: 0}
             hitVFXScale: {x: 1, y: 1, z: 1}
             followTarget: 1
             hitAudioClip: {fileID: 0}
             hitAudioRef:
-              guid: 
-              assetName: 
-              assetPath: 
-            hitEffectId: 1040005
+              guid:
+              assetName:
+              assetPath:
+          rounds:
+          - offset: 0
+            overrideScope: 0
+            overrideFilter: 0
+            overrideDirection: 0
+            scope:
+              shape:
+                shapeType: 0
+                size: {x: 1, y: 1, z: 1}
+                radius: 2
+                height: 2
+                angle: 90
+                innerRadius: 1
+              bindPoint: 0
+              customBoneName:
+              hitBoxFollowMode: 1
+              positionOffset: {x: 0, y: 0, z: 0}
+              rotationOffset: {x: 0, y: 0, z: 0}
+              showHitBoxGizmos: 1
+            targets:
+              maxHitTargets: 0
+              targetSortMode: 1
+              hitDirectionMode: 0
+              customHitDirection: {x: 0, y: 1}
+              hitLayerMask:
+                serializedVersion: 2
+                m_Bits: 4294967295
+              serializedHitLayerMask: -1
+              isSelfImpacted: 0
+            defaults:
+              hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+            customTiming: 0
+            duration: 0.2
+            strikes:
+            - hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+          - offset: 0
+            overrideScope: 0
+            overrideFilter: 0
+            overrideDirection: 0
+            scope:
+              shape:
+                shapeType: 0
+                size: {x: 1, y: 1, z: 1}
+                radius: 2
+                height: 2
+                angle: 90
+                innerRadius: 1
+              bindPoint: 0
+              customBoneName:
+              hitBoxFollowMode: 1
+              positionOffset: {x: 0, y: 0, z: 0}
+              rotationOffset: {x: 0, y: 0, z: 0}
+              showHitBoxGizmos: 1
+            targets:
+              maxHitTargets: 0
+              targetSortMode: 1
+              hitDirectionMode: 0
+              customHitDirection: {x: 0, y: 1}
+              hitLayerMask:
+                serializedVersion: 2
+                m_Bits: 4294967295
+              serializedHitLayerMask: -1
+              isSelfImpacted: 0
+            defaults:
+              hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+            customTiming: 0
+            duration: 0.2
+            strikes:
+            - hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+          - offset: 0
+            overrideScope: 0
+            overrideFilter: 0
+            overrideDirection: 0
+            scope:
+              shape:
+                shapeType: 0
+                size: {x: 1, y: 1, z: 1}
+                radius: 2
+                height: 2
+                angle: 90
+                innerRadius: 1
+              bindPoint: 0
+              customBoneName:
+              hitBoxFollowMode: 1
+              positionOffset: {x: 0, y: 0, z: 0}
+              rotationOffset: {x: 0, y: 0, z: 0}
+              showHitBoxGizmos: 1
+            targets:
+              maxHitTargets: 0
+              targetSortMode: 1
+              hitDirectionMode: 0
+              customHitDirection: {x: 0, y: 1}
+              hitLayerMask:
+                serializedVersion: 2
+                m_Bits: 4294967295
+              serializedHitLayerMask: -1
+              isSelfImpacted: 0
+            defaults:
+              hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+            customTiming: 0
+            duration: 0.2
+            strikes:
+            - hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+          - offset: 0
+            overrideScope: 0
+            overrideFilter: 0
+            overrideDirection: 0
+            scope:
+              shape:
+                shapeType: 0
+                size: {x: 1, y: 1, z: 1}
+                radius: 2
+                height: 2
+                angle: 90
+                innerRadius: 1
+              bindPoint: 0
+              customBoneName:
+              hitBoxFollowMode: 1
+              positionOffset: {x: 0, y: 0, z: 0}
+              rotationOffset: {x: 0, y: 0, z: 0}
+              showHitBoxGizmos: 1
+            targets:
+              maxHitTargets: 0
+              targetSortMode: 1
+              hitDirectionMode: 0
+              customHitDirection: {x: 0, y: 1}
+              hitLayerMask:
+                serializedVersion: 2
+                m_Bits: 4294967295
+              serializedHitLayerMask: -1
+              isSelfImpacted: 0
+            defaults:
+              hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+            customTiming: 0
+            duration: 0.2
+            strikes:
+            - hitEffectId: 1040027
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 1
     - rid: 4681868069782421515
       type: {class: HitClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
         clipId: 4475e801-57ee-4973-8f4a-1e6baaaddb26
         clipName: "\u6253\u51FB\u7247\u6BB5"
         isEnabled: 1
-        startTime: 0.36666667
-        duration: 0.1
+        startTime: 0
+        duration: 0.35
         blendInDuration: 0
         blendOutDuration: 0
         hitBoxScope:
           shape:
-            shapeType: 3
+            shapeType: 5
             size: {x: 1, y: 1, z: 1}
-            radius: 2
+            radius: 0.65
+            pathTargetRadius: 3.5
             height: 2
             angle: 360
             innerRadius: 1
           bindPoint: 0
           customBoneName: 
           hitBoxFollowMode: 1
-          positionOffset: {x: 0, y: 1, z: 1}
+          positionOffset: {x: 0, y: 1, z: 0}
           rotationOffset: {x: 0, y: 0, z: 0}
           showHitBoxGizmos: 1
         attackPolicy:
           detectFrequency: 0
-          times: 4
-          maxHitTargets: 0
-          targetSortMode: 1
-          hitDirectionMode: 0
-          customHitDirection: {x: 0, y: 1}
-          hitLayerMask:
-            serializedVersion: 2
-            m_Bits: 192
-          serializedHitLayerMask: 192
-          isSelfImpacted: 0
-          detects:
-          - hitMode: 1
-            multiHitCount: 3
-            multiHitDuration: 0.2
-            enableHitStop: 1
+          times: 1
+          detects: []
+        sequence:
+          customTiming: 1
+          defaults:
+            hitEffectId: 1040005
+            enableHitStop: 0
             hitStopDuration: 0.05
             hitStopScale: 0
             hitStunDuration: 0.3
             hitVFXPrefab: {fileID: 0}
             hitVFXRef:
-              guid: 
-              assetName: 
-              assetPath: 
+              guid:
+              assetName:
+              assetPath:
             hitVFXHeight: 1
             hitVFXPreviewOffsetXZ: {x: 0, y: 0}
             hitVFXScale: {x: 1, y: 1, z: 1}
             followTarget: 1
             hitAudioClip: {fileID: 0}
             hitAudioRef:
-              guid: 
-              assetName: 
-              assetPath: 
-            hitEffectId: 1040005
+              guid:
+              assetName:
+              assetPath:
+          rounds:
+          - offset: 0.21666667
+            overrideScope: 0
+            overrideFilter: 0
+            overrideDirection: 0
+            scope:
+              shape:
+                shapeType: 0
+                size: {x: 1, y: 1, z: 1}
+                radius: 2
+                height: 2
+                angle: 90
+                innerRadius: 1
+              bindPoint: 0
+              customBoneName:
+              hitBoxFollowMode: 1
+              positionOffset: {x: 0, y: 0, z: 0}
+              rotationOffset: {x: 0, y: 0, z: 0}
+              showHitBoxGizmos: 1
+            targets:
+              maxHitTargets: 0
+              targetSortMode: 1
+              hitDirectionMode: 0
+              customHitDirection: {x: 0, y: 1}
+              hitLayerMask:
+                serializedVersion: 2
+                m_Bits: 4294967295
+              serializedHitLayerMask: -1
+              isSelfImpacted: 0
+            defaults:
+              hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+            customTiming: 0
+            duration: 0.15
+            strikes:
+            - hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+            - hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
+            - hitEffectId: 0
+              enableHitStop: 0
+              hitStopDuration: 0.05
+              hitStopScale: 0
+              hitStunDuration: 0.3
+              hitVFXPrefab: {fileID: 0}
+              hitVFXRef:
+                guid:
+                assetName:
+                assetPath:
+              hitVFXHeight: 1
+              hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+              hitVFXScale: {x: 1, y: 1, z: 1}
+              followTarget: 1
+              hitAudioClip: {fileID: 0}
+              hitAudioRef:
+                guid:
+                assetName:
+                assetPath:
+              offset: 0
+              overrides: 0
     - rid: 4681868069782421516
       type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -591,79 +984,10 @@ MonoBehaviour:
         duration: 0.6666667
         blendInDuration: 0
         blendOutDuration: 0
-        referenceDirection: 4
+        referenceDirection: 2
         rotationMode: 1
         updateFrequency: 2
         localRotationOffset: {x: 0, y: 0, z: 0}
-    - rid: 4681868069782421518
-      type: {class: MovementClip, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        clipId: c69b0cb9-be38-4aca-99f8-60c66bb1175e
-        clipName: "\u79FB\u52A8\u7247\u6BB5\u7247\u6BB5"
-        isEnabled: 1
-        startTime: 0
-        duration: 0.36666667
-        blendInDuration: 0
-        blendOutDuration: 0
-        referenceDestination: 1
-        referenceCoordinate: 0
-        targetPosition: {x: 0, y: 0, z: 0}
-        targetPositionEnum: 6
-        targetBaseDirection: 0
-        targetAnchor: 1
-        selfAnchor: 1
-        offsetRadius: 0
-        angleOffset: 0
-        displacementType: 1
-        movementCurve: 0
-        enablePositionValidation: 1
-        candidatePositions:
-        - label: "\u5019\u9009\u70B9 #1"
-          targetPositionEnum: 1
-          targetBaseDirection: 0
-          targetAnchor: 0
-          selfAnchor: 0
-          offsetRadius: 2
-          angleOffset: 0
-          heightOffset: 0
-        - label: "\u5019\u9009\u70B9 #2"
-          targetPositionEnum: 0
-          targetBaseDirection: 0
-          targetAnchor: 0
-          selfAnchor: 0
-          offsetRadius: 2
-          angleOffset: 0
-          heightOffset: 0
-        - label: "\u5019\u9009\u70B9 #3"
-          targetPositionEnum: 2
-          targetBaseDirection: 0
-          targetAnchor: 0
-          selfAnchor: 0
-          offsetRadius: 2
-          angleOffset: 0
-          heightOffset: 0
-        - label: "\u5019\u9009\u70B9 #4"
-          targetPositionEnum: 3
-          targetBaseDirection: 0
-          targetAnchor: 0
-          selfAnchor: 0
-          offsetRadius: 2
-          angleOffset: 0
-          heightOffset: 0
-        enableSmartRadialFallback: 1
-        fallbackAngleStep: 30
-        maxFallbackAngle: 180
-        obstacleLayers:
-          serializedVersion: 2
-          m_Bits: 1152
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 256
-        groundCheckDistance: 3
-        requireGrounded: 1
-        faceTargetOnArrival: 0
-        serializedObstacleLayers: 1152
-        serializedGroundLayers: 256
     - rid: 4681868069782421519
       type: {class: PhysicsClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -708,6 +1032,8 @@ MonoBehaviour:
         smoothTime: 0.25
         targetPitch: 12
         framingBiasAngle: -8
+        framingSide: 0
+        framingHoldSeconds: 0
         deadzoneAngle: 1.5
         allowSoftInputInterrupt: 1
         disableInputDuringRecenter: 1
@@ -747,12 +1073,13 @@ MonoBehaviour:
         clipId: f8c2a74a-feec-400c-bb3e-415be56e7238
         clipName: "\u89C6\u89C9\u9690\u73B0\u7247\u6BB5"
         isEnabled: 1
-        startTime: 0.08333334
-        duration: 0.16666666
+        startTime: 0.016666668
+        duration: 0.3
         blendInDuration: 0
         blendOutDuration: 0
         TargetType: 0
         Inverse: 0
+        travelShader: {fileID: 4800000, guid: 8e0cc53afd724a208491037aabdb21d7, type: 3}
     - rid: 6293807354509262866
       type: {class: RouteWindowTrack, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -885,3 +1212,133 @@ MonoBehaviour:
       type: {class: AutoRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: Auto1
+    - rid: 7295980195995451407
+      type: {class: TransformTrack, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        trackId: cd19cb15-24d2-4ded-bfa3-9768ab754303
+        trackType: TransformTrack
+        trackName: "\u53D8\u6362\u8F68\u9053"
+        isMuted: 0
+        isLocked: 0
+        isHidden: 0
+        isCollapsed: 0
+        isEnabled: 1
+        clips:
+        - rid: 7295980195995451408
+    - rid: 7295980195995451408
+      type: {class: MovementClip, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        clipId: 87078945-878e-490a-80a9-3c1205b74344
+        clipName: "\u79FB\u52A8\u7247\u6BB5\u7247\u6BB5"
+        isEnabled: 1
+        startTime: 0.033333335
+        duration: 0.25
+        blendInDuration: 0
+        blendOutDuration: 0
+        referenceDestination: 1
+        referenceCoordinate: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        targetPositionEnum: 6
+        targetBaseDirection: 0
+        targetAnchor: 1
+        selfAnchor: 1
+        offsetRadius: 0
+        angleOffset: 0
+        displacementType: 1
+        movementCurve: 3
+        enablePositionValidation: 1
+        candidatePositions:
+        - label: "\u5019\u9009\u70B9 #1"
+          targetPositionEnum: 1
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 2
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #2"
+          targetPositionEnum: 1
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 1.75
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #3"
+          targetPositionEnum: 1
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 1.5
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #4"
+          targetPositionEnum: 1
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 1.25
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #5"
+          targetPositionEnum: 2
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 2
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #6"
+          targetPositionEnum: 3
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 2
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #7"
+          targetPositionEnum: 0
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 2
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #8"
+          targetPositionEnum: 2
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 1.5
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #9"
+          targetPositionEnum: 3
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 1.5
+          angleOffset: 0
+          heightOffset: 0
+        - label: "\u5019\u9009\u70B9 #10"
+          targetPositionEnum: 0
+          targetBaseDirection: 0
+          targetAnchor: 0
+          selfAnchor: 0
+          offsetRadius: 1.5
+          angleOffset: 0
+          heightOffset: 0
+        enableSmartRadialFallback: 1
+        fallbackAngleStep: 30
+        maxFallbackAngle: 180
+        obstacleLayers:
+          serializedVersion: 2
+          m_Bits: 1024
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 256
+        groundCheckDistance: 3
+        requireGrounded: 1
+        faceTargetOnArrival: 1
+        serializedObstacleLayers: 1024
+        serializedGroundLayers: 256

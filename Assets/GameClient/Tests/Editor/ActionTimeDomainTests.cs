@@ -76,6 +76,26 @@ namespace GameClient.Tests.Editor
             _manager.ManualTick(0.21f); Assert.AreEqual(0.5f, leaf.LocalScale);
             Assert.That(leaf.EffectiveScale, Is.EqualTo(0.05f).Within(0.0001f));
         }
+        [TestCase(0.025f, 0f)]
+        [TestCase(0.05f, 0.25f)]
+        [TestCase(0.5f, 0.4f)]
+        [TestCase(0.5f, 1f)]
+        public void NetworkHitStopPreservesFractionalStepsAndOnlySlowsTheSelectedRole(float duration, float scale)
+        {
+            _manager = new TimeManager { RoleTimeScale = 0.5f };
+            var role = new TimeClock("role", _manager.RoleClock);
+            var other = new TimeClock("other", _manager.RoleClock);
+            _manager.OnGameplayLogicTick += dt =>
+            {
+                role.AdvanceFrom(dt, _manager.GameplayClock);
+                other.AdvanceFrom(dt, _manager.GameplayClock);
+            };
+            _manager.RegisterNetworkHitStop(role, duration, scale);
+            for (int i = 0; i < 30; i++) _manager.TickFrame(1f / 30f);
+            Assert.That(other.Time - role.Time, Is.EqualTo(duration * (1f - scale) * 0.5f).Within(0.0001f));
+            Assert.AreEqual(1f, role.LocalScale);
+        }
+
         [Test]
         public void HitStopExpiresDuringGameplayPauseAndClearRestoresBase()
         {

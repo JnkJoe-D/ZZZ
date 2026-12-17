@@ -18,6 +18,8 @@ namespace Game.UI
         public TMP_Text LoginText { get; private set; }
         public Button RegisterBtn { get; private set; }
         public TMP_Text RegisterText { get; private set; }
+        public TMP_Dropdown TestAccounts { get; private set; }
+        public Button TestLoginBtn { get; private set; }
 
         public override void OnInit()
         {
@@ -31,6 +33,13 @@ namespace Game.UI
             PasswordPlaceholder.text = "请输入密码...";
             LoginText.text = "登 录";
             RegisterText.text = "注 册";
+            var testRow = transform.Find("View/Content/TestLogin");
+            if (testRow)
+            {
+                testRow.gameObject.SetActive(false);
+                TestAccounts = testRow.Find("Accounts").GetComponent<TMP_Dropdown>();
+                TestLoginBtn = testRow.Find("TestLoginBtn").GetComponent<Button>();
+            }
         }
 
         private void BindUIComponents()

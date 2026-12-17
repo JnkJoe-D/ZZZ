@@ -195,17 +195,17 @@ namespace ATEditor
             _services[typeof(T)] = service;
         }
 
+        /// <summary>只查看本次播放已使用的服务，外部通知不触发创建。</summary>
+        public T GetCachedService<T>() where T : class =>
+            _services.TryGetValue(typeof(T), out var service) ? service as T : null;
+
         public T GetService<T>() where T : class
         {
+            var cached = GetCachedService<T>();
+            if (cached != null) return cached;
             var type = typeof(T);
-            
-            // 1. 尝试从缓存获取
-            if (_services.TryGetValue(type, out var service))
-            {
-                return service as T;
-            }
 
-            // 2. 尝试懒加载
+            // 尝试懒加载
             if (_serviceProvider != null)
             {
                 var newService = _serviceProvider(type, Owner);

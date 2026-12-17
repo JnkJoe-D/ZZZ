@@ -32,7 +32,7 @@ namespace ATEditor
     [ClipDefinition(typeof(StatusTrack), "Buff状态")]
     public class BuffClip : ClipBase
     {
-        [Tooltip("Buff 配置 ID（对应 Luban 配表 TbBuff 的 id，如 9000=纯无敌, 9001=极限闪避）")]
+        [Tooltip("完整 Buff 配置 ID，逻辑与表现由配置资产统一定义")]
         public int buffId = 9001;
 
         [Tooltip("生命周期管理模式")]

@@ -16,8 +16,8 @@ namespace Game.GamePlay
 
     /// <summary>
     /// Buff 容器。管理一个 Entity 上所有活跃 Buff 的生命周期。
-    /// 异源共享叠加模式：同 BuffId 共享叠层与持续时间。
-    /// 彻底基于 Luban cfg.ZZZ.Buff 配置原型与动态施加上下文 (BuffApplyContext) 驱动。
+    /// 同一完整配置、同一生命周期管理方式共享叠层与持续时间。
+    /// 完整配置关联底层 Luban 逻辑定义与实例视觉，施加上下文决定生命周期。
     /// </summary>
     public class BuffContainer
     {
@@ -32,53 +32,67 @@ namespace Game.GamePlay
             _owner = owner;
         }
 
-        /// <summary>
-        /// 依据配置 ID 施加一个 Buff（自动检索 Luban 表）。
-        /// </summary>
+        /// <summary>外部使用完整配置 ID，Luban 定义仅用于创建逻辑效果。</summary>
         public BuffInstance AddBuff(int buffId, BuffApplyContext context = null)
         {
-            var def = ConfigManager.Instance?.Tables?.TbBuff?.GetOrDefault(buffId);
+            var config = BuffConfigAsset.Find(buffId);
+            if (config) return AddBuff(config, context);
+            GLog.Warning(LogTags.Buff, $"未找到完整 Buff 配置 {buffId}，请检查 Resources/CombatBuffs。");
+            return null;
+        }
+
+        public BuffInstance AddBuff(BuffConfigAsset config, BuffApplyContext context = null)
+        {
+            if (!config || config.configId <= 0) return null;
+            var def = ConfigManager.Instance?.Tables?.TbBuff?.GetOrDefault(config.logicBuffId);
             if (def == null)
             {
-                GLog.Warning(LogTags.Buff, $"未找到 ID 为 {buffId} 的 Buff 配置！");
+                GLog.Warning(LogTags.Buff, $"Buff {config.configId} 引用的逻辑 {config.logicBuffId} 不存在。");
                 return null;
             }
-            return AddBuff(def, context);
+            return Apply(def, context, config);
         }
 
-        /// <summary>
-        /// 依据 Luban Buff 定义资产施加一个 Buff。
-        /// </summary>
-        public BuffInstance AddBuff(cfg.ZZZ.Buff definition, BuffApplyContext context = null)
+        internal BuffInstance AddBuff(cfg.ZZZ.Buff definition, BuffApplyContext context = null)
+            => Apply(definition, context, null);
+
+        private BuffInstance Apply(cfg.ZZZ.Buff definition, BuffApplyContext context, BuffConfigAsset config)
         {
             if (definition == null) return null;
-
             context ??= BuffApplyContext.Default;
+            int id = config ? config.configId : definition.Id;
+            if (config && config.exclusiveGroup > 0)
+                for (int i = _activeBuffs.Count - 1; i >= 0; i--)
+                    if (_activeBuffs[i].ConfigId != id && _activeBuffs[i].Config?.exclusiveGroup == config.exclusiveGroup)
+                        RemoveAtIndex(i, BuffRemoveReason.Replaced);
 
-            // 查找已存在的同 Id 实例
-            BuffInstance existing = FindBuff(definition.Id);
-
-            if (existing != null)
-            {
-                return HandleExistingBuff(existing, definition, context);
-            }
-
-            // 新施加
-            return ApplyNewBuff(definition, context);
+            // 独立计时和片段托管分别持有实例，退出动作不得删除外部增益。
+            foreach (var existing in _activeBuffs)
+                if (existing.ConfigId == id && existing.ClipManaged == context.ManagedByClip &&
+                    (!context.ManagedByClip || existing.Context.SourceClipId == context.SourceClipId))
+                    return HandleExistingBuff(existing, definition, context);
+            return ApplyNewBuff(definition, context, config);
         }
 
-        /// <summary>按 BuffId 移除 Buff。</summary>
+        public bool RemoveBuff(BuffInstance instance, BuffRemoveReason reason = BuffRemoveReason.Manual)
+        {
+            int index = _activeBuffs.IndexOf(instance);
+            if (index < 0) return false;
+            RemoveAtIndex(index, reason);
+            return true;
+        }
+
+        /// <summary>按完整配置 ID 移除该配置的全部实例。释放单一来源请传实例。</summary>
         public bool RemoveBuff(int buffId, BuffRemoveReason reason = BuffRemoveReason.Manual)
         {
+            bool removed = false;
             for (int i = _activeBuffs.Count - 1; i >= 0; i--)
             {
-                if (_activeBuffs[i].Definition.Id == buffId)
-                {
-                    RemoveAtIndex(i, reason);
-                    return true;
-                }
+                if (_activeBuffs[i].ConfigId != buffId) continue;
+                RemoveAtIndex(i, reason);
+                removed = true;
             }
-            return false;
+            return removed;
         }
 
         /// <summary>移除所有包含指定 Tag 的 Buff。</summary>
@@ -169,7 +183,7 @@ namespace Game.GamePlay
         {
             for (int i = 0; i < _activeBuffs.Count; i++)
             {
-                if (_activeBuffs[i].Definition.Id == buffId)
+                if (_activeBuffs[i].ConfigId == buffId)
                 {
                     return _activeBuffs[i];
                 }
@@ -206,22 +220,26 @@ namespace Game.GamePlay
                     return existing;
 
                 case BuffStackBehavior.Replace:
-                    RemoveBuff(existing.Definition.Id, BuffRemoveReason.Replaced);
-                    return ApplyNewBuff(definition, context);
+                    RemoveBuff(existing, BuffRemoveReason.Replaced);
+                    return ApplyNewBuff(definition, context, existing.Config);
 
                 default:
                     return existing;
             }
         }
 
-        private BuffInstance ApplyNewBuff(cfg.ZZZ.Buff definition, BuffApplyContext context)
+        private BuffInstance ApplyNewBuff(cfg.ZZZ.Buff definition, BuffApplyContext context, BuffConfigAsset config)
         {
-            BuffInstance buff = new BuffInstance(definition, context);
+            BuffInstance buff = new BuffInstance(definition, context, config);
+            // 同一底层属性逻辑只保留一份修改器。不同配置的独立表现仍各自持有。
+            buff.OwnsAttributeModifiers = !_activeBuffs.Exists(other => other.LogicBuffId == buff.LogicBuffId);
             _activeBuffs.Add(buff);
+            if (_owner && config) buff.Visuals = config.PlayVisuals(_owner.gameObject);
 
             // 执行 OnApply
             for (int i = 0; i < buff.ActiveEffects.Count; i++)
             {
+                if (!buff.OwnsAttributeModifiers && buff.ActiveEffects[i] is ModifyAttributeEffect) continue;
                 buff.ActiveEffects[i]?.OnApply(buff, _owner);
             }
 
@@ -239,17 +257,32 @@ namespace Game.GamePlay
         {
             BuffInstance buff = _activeBuffs[index];
             _activeBuffs.RemoveAt(index);
+            buff.Visuals?.Dispose();
+            buff.Visuals = null;
 
             // 执行 OnRemove
             for (int i = 0; i < buff.ActiveEffects.Count; i++)
             {
+                if (!buff.OwnsAttributeModifiers && buff.ActiveEffects[i] is ModifyAttributeEffect) continue;
                 buff.ActiveEffects[i]?.OnRemove(buff, _owner);
+            }
+
+            if (buff.OwnsAttributeModifiers)
+            {
+                var next = _activeBuffs.Find(other => other.LogicBuffId == buff.LogicBuffId);
+                if (next != null)
+                {
+                    next.OwnsAttributeModifiers = true;
+                    foreach (var effect in next.ActiveEffects)
+                        if (effect is ModifyAttributeEffect attribute) attribute.OnApply(next, _owner);
+                }
             }
 
             // 发布事件
             Game.Framework.EventCenter.Publish(new BuffRemovedEvent
             {
                 Target = _owner,
+                Buff = buff,
                 Definition = buff.Definition,
                 Reason = reason
             });
@@ -259,6 +292,7 @@ namespace Game.GamePlay
         {
             for (int i = 0; i < buff.ActiveEffects.Count; i++)
             {
+                if (!buff.OwnsAttributeModifiers && buff.ActiveEffects[i] is ModifyAttributeEffect) continue;
                 buff.ActiveEffects[i]?.OnStack(buff, _owner, buff.CurrentStack);
             }
         }

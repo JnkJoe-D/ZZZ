@@ -17,6 +17,18 @@ namespace ATEditor.Editor
                 animation.isMasterTrack = true;
         }
 
+        internal static string CinematicError(CameraAnimationClip clip)
+        {
+            if (clip.cameraPrefab == null) return "请选择演出预制体。";
+            var source = clip.cameraPrefab.GetComponent<ICinematicSource>();
+            if (source == null) return "预制体根节点缺少镜头演出组件。";
+            if (source.ValidationError is string error) return error;
+            if (source.Timeline == null) return "演出预制体没有绑定 Timeline。";
+            if (clip.Duration > source.Timeline.duration + 0.0001)
+                return "片段超过演出 Timeline 的时长。";
+            return null;
+        }
+
         public static void Validate(ActionTimeline timeline)
         {
             if (timeline == null) throw new ArgumentNullException(nameof(timeline));
@@ -26,6 +38,16 @@ namespace ATEditor.Editor
                 .Where(track => track.clips.Any(clip => clip != null && clip.isEnabled)).ToArray();
             if (animationTracks.Length > 0 && animationTracks.Count(track => track.isMasterTrack) != 1)
                 throw new InvalidDataException($"时间轴 {timeline.name} 的启用动画片段需要一个有效的主动画轨道。");
+
+            float previousEnd = 0f;
+            foreach (var shot in enabledTracks.OfType<CameraTrack>().SelectMany(track => track.clips)
+                         .OfType<CameraAnimationClip>().Where(clip => clip.isEnabled).OrderBy(clip => clip.StartTime))
+            {
+                var error = shot.StartTime < previousEnd ? "镜头演出片段不能重叠。" : CinematicError(shot);
+                if (error != null)
+                    throw new InvalidDataException($"时间轴 {timeline.name} 在 {shot.StartTime:0.###} 秒的镜头演出无效。{error}");
+                previousEnd = shot.EndTime;
+            }
 
             var windows = enabledTracks.OfType<RouteWindowTrack>().SelectMany(track => track.clips)
                 .OfType<RouteWindowClip>().Where(clip => clip.isEnabled);

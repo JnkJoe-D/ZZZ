@@ -14,6 +14,12 @@ namespace Game.GamePlay
 
         /// <summary>运行时唯一 ID，用于修改器的 SourceId 追踪。</summary>
         public int RuntimeId { get; }
+        public BuffConfigAsset Config { get; }
+        public int ConfigId { get; }
+        public int LogicBuffId => Definition.Id;
+        internal BuffConfigAsset.VisualGroup Visuals;
+        internal bool OwnsAttributeModifiers;
+        internal bool ClipManaged => Context.ManagedByClip;
 
         /// <summary>Buff 定义（来自 Luban 静态只读配置表）。</summary>
         public cfg.ZZZ.Buff Definition { get; }
@@ -48,10 +54,12 @@ namespace Game.GamePlay
         /// <summary>该 Buff 实例当前激活的效果执行器列表。</summary>
         public List<IBuffEffect> ActiveEffects { get; }
 
-        public BuffInstance(cfg.ZZZ.Buff definition, BuffApplyContext context)
+        public BuffInstance(cfg.ZZZ.Buff definition, BuffApplyContext context, BuffConfigAsset config = null)
         {
             RuntimeId = ++_nextRuntimeId;
             Definition = definition;
+            Config = config;
+            ConfigId = config ? config.configId : definition.Id;
             Context = context ?? BuffApplyContext.Default;
 
             // 1. 计算最大持续时间（基础配表 × 鸣徽/上下文动态修正）
@@ -88,6 +96,7 @@ namespace Game.GamePlay
             if (!IsPermanent && RemainingTime > 0f)
             {
                 RemainingTime -= deltaTime;
+                Visuals?.Sample(MaxDuration - RemainingTime, MaxDuration);
             }
 
             for (int i = 0; i < ActiveEffects.Count; i++)

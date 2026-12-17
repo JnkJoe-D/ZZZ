@@ -224,7 +224,7 @@ namespace ATEditor.Editor
 
             EditorGUI.BeginChangeCheck();
 
-            if (field.Name == "hitEffectId")
+            if (field.Name == nameof(StrikeSettings.hitEffectId))
             {
                 newValue = DrawHitEffectIdSelector(name, (int)value);
             }
@@ -310,7 +310,7 @@ namespace ATEditor.Editor
                 // Unity 内置用于 EditorGUILayout 的 LayerMask 扩展
                 LayerMask tempMask = (LayerMask)value;
                 int maskField = EditorGUILayout.MaskField(name, InternalEditorUtility.LayerMaskToConcatenatedLayersMask(tempMask), InternalEditorUtility.layers);
-                newValue = InternalEditorUtility.ConcatenatedLayersMaskToLayerMask(maskField);
+                newValue = (LayerMask)InternalEditorUtility.ConcatenatedLayersMaskToLayerMask(maskField);
             }
             else if (value is HitBoxShape shape)
             {
@@ -322,11 +322,16 @@ namespace ATEditor.Editor
                 {
                     shape.size = EditorGUILayout.Vector3Field("尺寸", shape.size);
                 }
-                if (shape.shapeType == HitBoxType.Sphere || shape.shapeType == HitBoxType.Capsule || shape.shapeType == HitBoxType.Sector || shape.shapeType == HitBoxType.Ring)
+                if (shape.shapeType == HitBoxType.TravelPath)
+                {
+                    shape.pathTargetRadius = Mathf.Max(0f, EditorGUILayout.FloatField("原目标补判距离", shape.pathTargetRadius));
+                    EditorGUILayout.HelpBox("按片段起点至检测时刻的水平路径判定，需非零检测偏移。补判距离大于 0 时，额外检查片段开始时锁定的目标与检测点的水平距离，不扩大其他目标的判定范围。", MessageType.Info);
+                }
+                if (shape.shapeType == HitBoxType.Sphere || shape.shapeType == HitBoxType.Capsule || shape.shapeType == HitBoxType.Sector || shape.shapeType == HitBoxType.Ring || shape.shapeType == HitBoxType.TravelPath)
                 {
                     shape.radius = EditorGUILayout.FloatField("半径", shape.radius);
                 }
-                if (shape.shapeType == HitBoxType.Capsule || shape.shapeType == HitBoxType.Ring || shape.shapeType == HitBoxType.Sector)
+                if (shape.shapeType == HitBoxType.Capsule || shape.shapeType == HitBoxType.Ring || shape.shapeType == HitBoxType.Sector || shape.shapeType == HitBoxType.TravelPath)
                 {
                     shape.height = EditorGUILayout.FloatField("高度", shape.height);
                 }
@@ -608,92 +613,18 @@ namespace ATEditor.Editor
                 assetRef.assetPath = path;
             }
         }
+
         /// <summary>业务编辑器注入命中效果选择器；ATEditor不解析项目配表。</summary>
         public static Func<string, int, int> HitEffectSelector { get; set; }
+        public static Func<int, string> HitEffectName { get; set; }
 
         public static int DrawHitEffectIdSelector(string label, int currentValue) =>
             HitEffectSelector != null ? HitEffectSelector(label, currentValue) : EditorGUILayout.IntField(label, currentValue);
 
-        private static string[] _buffNames;
-        private static int[] _buffIds;
-
-        public static int DrawBuffIdSelector(string label, int currentValue)
-        {
-            if (_buffNames == null)
-            {
-                LoadBuffData();
-            }
-
-            if (_buffNames == null || _buffNames.Length == 0)
-            {
-                return EditorGUILayout.IntField(label, currentValue);
-            }
-
-            EditorGUILayout.BeginHorizontal();
-            int currentIndex = Array.IndexOf(_buffIds, currentValue);
-            if (currentIndex == -1) currentIndex = 0; // 若未找到则回退为 0
-
-            int newIndex = EditorGUILayout.Popup(label, currentIndex, _buffNames);
-            
-            if (GUILayout.Button("刷新", GUILayout.Width(40)))
-            {
-                LoadBuffData();
-            }
-            EditorGUILayout.EndHorizontal();
-
-            return _buffIds[newIndex];
-        }
-
-        public static void LoadBuffData()
-        {
-            string path = "Assets/Configs/zzz_tbbuff.json";
-            if (!System.IO.File.Exists(path))
-            {
-                _buffNames = new string[0];
-                _buffIds = new int[0];
-                return;
-            }
-            
-            try
-            {
-                var lines = System.IO.File.ReadAllLines(path);
-                var namesList = new System.Collections.Generic.List<string>();
-                var idsList = new System.Collections.Generic.List<int>();
-                
-                namesList.Add("无 (0)");
-                idsList.Add(0);
-
-                int currentId = 0;
-                foreach (var line in lines)
-                {
-                    if (line.Contains("\"id\":"))
-                    {
-                        string idStr = System.Text.RegularExpressions.Regex.Match(line, @"\d+").Value;
-                        if (int.TryParse(idStr, out int id))
-                        {
-                            currentId = id;
-                        }
-                    }
-                    else if (line.Contains("\"name\":"))
-                    {
-                        var match = System.Text.RegularExpressions.Regex.Match(line, "\"name\"\\s*:\\s*\"(.*?)\"");
-                        if (match.Success && currentId != 0)
-                        {
-                            string nameStr = match.Groups[1].Value;
-                            namesList.Add($"[{currentId}] {nameStr}");
-                            idsList.Add(currentId);
-                            currentId = 0; // reset
-                        }
-                    }
-                }
-                
-                _buffNames = namesList.ToArray();
-                _buffIds = idsList.ToArray();
-            }
-            catch (Exception ex)
-            {
-                ATLog.Error($"加载 Buff JSON 失败: {ex.Message}");
-            }
-        }
+        public static Func<string, int, int> BuffSelector { get; set; }
+        public static Action<int> BuffPreview { get; set; }
+        public static Func<int, CharacterOutlineProfile> BuffOutline { get; set; }
+        public static int DrawBuffIdSelector(string label, int currentValue) =>
+            BuffSelector != null ? BuffSelector(label, currentValue) : EditorGUILayout.IntField(label, currentValue);
     }
 }

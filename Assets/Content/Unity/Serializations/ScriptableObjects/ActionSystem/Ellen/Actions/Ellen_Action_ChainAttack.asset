@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f907cc43b2f4b93911be9643f14c875, type: 3}
+  m_Name: Ellen_Action_ChainAttack
+  m_EditorClassIdentifier: 
+  ID: 140420
+  Name: Ellen_ChainAttack
+  actionTimelineSO: {fileID: 11400000, guid: 0bfdefbb49f5acd49816a61e8bdd267c, type: 2}
+  Routes: []
+  _transitionTable:
+    _items:
+    - TargetAction: {fileID: 11400000, guid: 372c12894eab56242ac627cdd86efd3e, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 4.85
+    - TargetAction: {fileID: 11400000, guid: 5104f7e604919c949afff9d711333829, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 5.68333
+    - TargetAction: {fileID: 11400000, guid: 580bade439ab6b848a70378c7312fa41, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 4.85
+    - TargetAction: {fileID: 11400000, guid: 8beae5502d846e34c8ce4467afbacf20, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 3.88333
+    - TargetAction: {fileID: 11400000, guid: 8f9a28057a668014d8e30a73831bbe35, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 0.416667
+    - TargetAction: {fileID: 11400000, guid: 90f35a74b259e2745a3ceee72368c50c, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 4.01667
+    - TargetAction: {fileID: 11400000, guid: 9d378abeb24e0304eb8a0df4ad82b491, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 1.55
+    - TargetAction: {fileID: 11400000, guid: ab8ef64784579ec47ba4e7039627ce5e, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 3.85
+    - TargetAction: {fileID: 11400000, guid: ca3032cb0ea3e4940b3ec7b309156952, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 3.78333
+    - TargetAction: {fileID: 11400000, guid: dd3ac25a70050b146a947e294d90252d, type: 2}
+      BlendDuration: 0
+      HasStartTime: 0
+      StartTime: 0
+      HasEndTime: 0
+      EndTime: 4.61667
+  RouteSets:
+  - {fileID: 11400000, guid: 6dd881877e25d6d4a93fb5a207dec613, type: 2}
+  - {fileID: 11400000, guid: e52eeb06fa831284e9452883a54e0603, type: 2}
+  - {fileID: 11400000, guid: 9309a593395eb984bbf6a7d221219d37, type: 2}
+  - {fileID: 11400000, guid: 2ebdbeb6fb660fc4197c2a0b6fec7f45, type: 2}
+  - {fileID: 11400000, guid: 5ae3ec9b535ae484fbb1a9814c520824, type: 2}
+  - {fileID: 11400000, guid: 59cb45cc093aeb64894d7fbb2d524c3d, type: 2}
+  InheritMode: 0
+  CompleteMode: 20
+  CompleteAction: {fileID: 11400000, guid: 9d6aeb5d6061ce9488b0e1e3da4b15fd, type: 2}
+  references:
+    version: 2
+    RefIds: []

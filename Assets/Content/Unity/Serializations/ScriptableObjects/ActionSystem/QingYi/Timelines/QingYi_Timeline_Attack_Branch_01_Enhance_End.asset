@@ -253,7 +253,7 @@ MonoBehaviour:
         isEnabled: 1
         startTime: 0
         duration: 5.9333334
-        blendInDuration: 0
+        blendInDuration: 0.05
         blendOutDuration: 0.100000024
         animationClip: {fileID: 7893568633856708321, guid: edeaa8d47572b824888e18124223782d,
           type: 3}
@@ -337,7 +337,7 @@ MonoBehaviour:
         clipId: a112cc59-a975-43a0-99cf-4180788dc7bd
         clipName: "\u6253\u51FB\u7247\u6BB5"
         isEnabled: 1
-        startTime: 0.7
+        startTime: 0.75000006
         duration: 0.1
         blendInDuration: 0
         blendOutDuration: 0
@@ -356,8 +356,6 @@ MonoBehaviour:
           rotationOffset: {x: 0, y: 0, z: 0}
           showHitBoxGizmos: 1
         attackPolicy:
-          detectFrequency: 0
-          times: 1
           maxHitTargets: 0
           targetSortMode: 1
           hitDirectionMode: 0
@@ -367,10 +365,10 @@ MonoBehaviour:
             m_Bits: 192
           serializedHitLayerMask: 192
           isSelfImpacted: 0
+          detectFrequency: 0
+          times: 1
           detects:
-          - hitMode: 0
-            multiHitCount: 3
-            multiHitDuration: 0.2
+          - hitEffectId: 1050081
             enableHitStop: 1
             hitStopDuration: 0.05
             hitStopScale: 0
@@ -389,7 +387,33 @@ MonoBehaviour:
               guid: 
               assetName: 
               assetPath: 
-            hitEffectId: 1050081
+            hitMode: 0
+            multiHitCount: 3
+            multiHitDuration: 0.2
+            lastHitEffectId: 0
+        sequence:
+          customTiming: 0
+          defaults:
+            hitEffectId: 0
+            enableHitStop: 0
+            hitStopDuration: 0.05
+            hitStopScale: 0
+            hitStunDuration: 0.3
+            hitVFXPrefab: {fileID: 0}
+            hitVFXRef:
+              guid: 
+              assetName: 
+              assetPath: 
+            hitVFXHeight: 1
+            hitVFXPreviewOffsetXZ: {x: 0, y: 0}
+            hitVFXScale: {x: 1, y: 1, z: 1}
+            followTarget: 1
+            hitAudioClip: {fileID: 0}
+            hitAudioRef:
+              guid: 
+              assetName: 
+              assetPath: 
+          rounds: []
     - rid: 4681868102985318474
       type: {class: MotionFilterClip, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -437,6 +461,8 @@ MonoBehaviour:
         smoothTime: 0.25
         targetPitch: 12
         framingBiasAngle: -8
+        framingSide: 0
+        framingHoldSeconds: 0
         deadzoneAngle: 1.5
         allowSoftInputInterrupt: 1
         disableInputDuringRecenter: 1
@@ -452,11 +478,27 @@ MonoBehaviour:
         trackSmoothSpeed: 8
         fallbackToCharacter: 1
         restoreLookAtOnExit: 1
+        fullBody: 0
+        bodyCoverage: 0.78
+        returnSeconds: 0.18
         targetFOV: 45
         targetDistance: 3.5
+        instantOnEnter: 0
         blendInSpeed: 5
         blendOutSpeed: 5
         restoreOnExit: 1
+        overridePitch: 0
+        closeupPitch: 10
+        overrideYawOffset: 0
+        closeupYawOffset: 0
+        overrideDutch: 0
+        closeupDutch: 0
+        overrideScreenFraming: 0
+        closeupScreenPosition: {x: 0.5, y: 0.5}
+        closeupTrackedOffset: {x: 0, y: 0, z: 0}
+        overrideFollowDamping: 1
+        closeupFollowDamping: {x: 0, y: 0, z: 0}
+        lockRotationInput: 0
     - rid: 6379258171200110593
       type: {class: BufferRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:

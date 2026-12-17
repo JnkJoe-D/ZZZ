@@ -223,6 +223,25 @@ namespace ATEditor
             if (ContextUnavailable || _motor == null) return;
             ApplySample(worldDelta, localRotationDelta);
         }
+        // 外部位姿驱动的宿主关闭根运动后，只提交手动采样的模型增量，不移动或旋转实体。
+        internal void ApplyVisualMotion(Vector3 worldDelta, float deltaTime)
+        {
+            if (ContextUnavailable || _motor == null || deltaTime <= 0f) return;
+            ApplyVisualDelta(Vector3.ProjectOnPlane(worldDelta, Vector3.up), _motor.GetRotation(), deltaTime);
+        }
+
+        private void ApplyVisualDelta(Vector3 horizontal, Quaternion rotation, float manualDeltaTime = 0f)
+        {
+            var visual = Find(Kind.Visual);
+            var recover = Find(Kind.Recover);
+            if (visual == null && recover == null) return;
+            var mode = visual != null ? ((VisualOffsetClip)visual.Clip).visualOffsetMode : MotionWindowVisualOffsetMode.None;
+            Visual.ApplyDelta(horizontal, rotation, mode, recover != null);
+            // 常规播放由 TickTimeline 推进回收。关闭根运动的手动播放由宿主提供同一步长。
+            if (recover != null && manualDeltaTime > 0f)
+                Visual.Recover(Vector3.zero, Mathf.Max(0f, ((VisualOffsetRecoverClip)recover.Clip).recoverySpeed) * manualDeltaTime);
+        }
+
         private void ApplySample(Vector3 worldDelta, Quaternion localRotationDelta)
         {
             var rotation = _motor.GetRotation();
@@ -240,10 +259,7 @@ namespace ATEditor
             var delta = horizontal + vertical;
             if (delta.sqrMagnitude > 0f) _motor.Move(delta);
 
-            var visual = Find(Kind.Visual);
-            var recover = Find(Kind.Recover);
-            if (visual != null || recover != null)
-                Visual.ApplyDelta(rawHorizontal, rotation, visual != null ? ((VisualOffsetClip)visual.Clip).visualOffsetMode : MotionWindowVisualOffsetMode.None, recover != null);
+            ApplyVisualDelta(rawHorizontal, rotation);
 
             var rotationWindow = Find(Kind.Rotation);
             if (rotationWindow != null)

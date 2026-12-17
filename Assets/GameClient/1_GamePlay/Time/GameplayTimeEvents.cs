@@ -22,25 +22,16 @@ namespace Game.GamePlay
         }
     }
 
-    /// <summary>
-    /// 极限闪避触发事实事件
-    /// 由闪避 Buff 等业务逻辑在判定成功后发布，驱动时间管理器自发进入定向子弹时间
-    /// </summary>
+    /// <summary>成功规避通知，不改变任何时钟或派生。</summary>
     public readonly struct PerfectEvadeTriggeredEvent : IGameEvent
     {
         public readonly CharacterEntity Evader;
         public readonly CharacterEntity Attacker;
-        public readonly float Scale;
-        public readonly float Duration;
-        public readonly bool SmoothRecover;
 
-        public PerfectEvadeTriggeredEvent(CharacterEntity evader, CharacterEntity attacker, float scale, float duration, bool smoothRecover)
+        public PerfectEvadeTriggeredEvent(CharacterEntity evader, CharacterEntity attacker)
         {
             Evader = evader;
             Attacker = attacker;
-            Scale = scale;
-            Duration = duration;
-            SmoothRecover = smoothRecover;
         }
     }
 

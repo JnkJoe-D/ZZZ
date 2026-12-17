@@ -27,6 +27,61 @@ namespace Game.Editor.Online
             return guid;
         }
 
+        internal JSONNode WriteHit(HitClip clip, HitSequence plan, string timeline)
+        {
+            string error = plan.TimingError(clip.Duration);
+            if (error != null) throw new InvalidOperationException($"{timeline}/{clip.clipId} {error}");
+            var rounds = new JSONArray();
+            int durationUs = WorldActionExporter.ToMicroseconds(clip.EndTime) - WorldActionExporter.ToMicroseconds(clip.StartTime);
+            for (int i = 0; i < plan.rounds.Length; i++)
+            {
+                var row = plan.rounds[i];
+                var scope = row.Scope(clip);
+                var filter = row.Filter(clip);
+                var direction = row.Direction(clip);
+                if ((scope.shape.shapeType != HitBoxType.Box && scope.shape.shapeType != HitBoxType.Sector && scope.shape.shapeType != HitBoxType.TravelPath) ||
+                    scope.hitBoxFollowMode != HitBoxFollowMode.PositionOnly || scope.rotationOffset != Vector3.zero ||
+                    filter.isSelfImpacted || filter.maxHitTargets < 0)
+                    throw new InvalidOperationException($"{timeline}/{clip.clipId} 检测 {i + 1} 超出联机能力。仅支持盒体、扇形或穿越路径、位置跟随、零旋转偏移、排除自身、非负目标上限。");
+                int offsetUs = WorldActionExporter.ToMicroseconds(plan.RoundTime(i, clip.Duration));
+                if (scope.shape.shapeType == HitBoxType.TravelPath &&
+                    (offsetUs <= 0 || scope.bindPoint != BindPoint.LogicRoot || scope.positionOffset.x != 0 ||
+                     scope.positionOffset.z != 0 || !(scope.shape.radius > 0 && scope.shape.height > 0) ||
+                     !(scope.shape.pathTargetRadius >= 0) || float.IsInfinity(scope.shape.pathTargetRadius)))
+                    throw new InvalidOperationException($"{timeline}/{clip.clipId} 穿越路径需要延迟检测、逻辑根节点、零水平偏移、正半径及高度、有限非负补判距离。");
+                if (offsetUs >= durationUs)
+                    throw new InvalidOperationException($"{timeline}/{clip.clipId} 检测 {i + 1} 换算为微秒后超出片段。");
+                var strikes = new JSONArray();
+                for (int j = 0; j < row.strikes.Length; j++)
+                {
+                    var item = plan.Resolve(i, j);
+                    if (item.enableHitStop && (!float.IsFinite(item.hitStopDuration) || item.hitStopDuration < 0 ||
+                        item.hitStopDuration * 1e6 > int.MaxValue || !float.IsFinite(item.hitStopScale) ||
+                        item.hitStopScale < 0 || item.hitStopScale > 1))
+                        throw new InvalidOperationException($"{timeline}/{clip.clipId} 检测 {i + 1} 命中 {j + 1} 顿帧时间或倍率无效。");
+                    strikes.Add(new JSONObject
+                    {
+                        ["offsetUs"] = WorldActionExporter.ToMicroseconds(row.StrikeTime(j)),
+                        ["hitEffectId"] = item.hitEffectId, ["enableHitStop"] = item.enableHitStop,
+                        ["hitStopDuration"] = item.hitStopDuration, ["hitStopScale"] = item.hitStopScale,
+                        ["hitStunDuration"] = item.hitStunDuration
+                    });
+                }
+                rounds.Add(new JSONObject
+                {
+                    ["offsetUs"] = offsetUs,
+                    ["hitBoxScope"] = Write(scope), ["maxHitTargets"] = filter.maxHitTargets,
+                    ["targetSortMode"] = (int)filter.targetSortMode, ["hitLayerMask"] = filter.hitLayerMask.value,
+                    // 服务端没有 Unity 物理层，将项目的两类目标在导出时映射为可判定的类别。
+                    ["allowEnemy"] = (filter.hitLayerMask.value & LayerMask.GetMask("CharHit", "Character")) != 0,
+                    ["allowRole"] = (filter.hitLayerMask.value & LayerMask.GetMask("LocalRole")) != 0,
+                    ["hitDirectionMode"] = (int)direction.hitDirectionMode,
+                    ["customHitDirection"] = Write(direction.customHitDirection), ["strikes"] = strikes
+                });
+            }
+            return new JSONObject { ["rounds"] = rounds };
+        }
+
         internal JSONNode Write(object value)
         {
             switch (value)
@@ -39,16 +94,6 @@ namespace Game.Editor.Online
                 case LayerMask mask: return mask.value;
                 case Vector2 v: return new JSONObject { ["x"] = v.x, ["y"] = v.y };
                 case Vector3 v: return new JSONObject { ["x"] = v.x, ["y"] = v.y, ["z"] = v.z };
-                case DetectConfig hit:
-                    // 美术引用、编辑器预览偏移均只供本机表现。
-                    return new JSONObject
-                    {
-                        ["type"] = nameof(DetectConfig), ["hitMode"] = (int)hit.hitMode,
-                        ["multiHitCount"] = hit.multiHitCount, ["multiHitDuration"] = hit.multiHitDuration,
-                        ["enableHitStop"] = hit.enableHitStop, ["hitStopDuration"] = hit.hitStopDuration,
-                        ["hitStopScale"] = hit.hitStopScale, ["hitStunDuration"] = hit.hitStunDuration,
-                        ["hitEffectId"] = hit.hitEffectId
-                    };
                 case IEnumerable list:
                     var array = new JSONArray();
                     foreach (var item in list) array.Add(Write(item));

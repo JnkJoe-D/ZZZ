@@ -351,7 +351,7 @@ namespace Game.GamePlay
             if (member.Entity?.DataModule != null)
             {
                 var switchData = member.Entity.DataModule.Get<SwitchRuntimeData>();
-                if (switchData != null) switchData.Set(nameof(switchData.IsSwitchOutPending), true);
+                switchData?.SetPending(true, policy == OutgoingExitPolicy.HideOnExecute);
             }
 
             _switchOutQueue.Add(new SwitchOutTask
@@ -388,7 +388,7 @@ namespace Game.GamePlay
                 if (member.Entity.DataModule != null)
                 {
                     var switchData = member.Entity.DataModule.Get<SwitchRuntimeData>();
-                    if (switchData != null) switchData.Set(nameof(switchData.IsSwitchOutPending), false);
+                    switchData?.SetPending(false);
                 }
 
                 if (wasPlayingExit)
@@ -422,7 +422,7 @@ namespace Game.GamePlay
             if (entity.DataModule != null)
             {
                 var switchData = entity.DataModule.Get<SwitchRuntimeData>();
-                if (switchData != null) switchData.Set(nameof(switchData.IsSwitchOutPending), false);
+                switchData?.SetPending(false);
             }
             entity.Presentation?.SetPresentationVisible(false);
             entity.Presentation?.SetColliderActive(false);
@@ -476,6 +476,13 @@ namespace Game.GamePlay
                 ClearPending(entity);
                 return;
             }
+            // 查询切出窗口，不提交 SwitchOut。攻击自动续段仍由原时间轴驱动。
+            if (task.ExitPolicy == OutgoingExitPolicy.HideOnExecute &&
+                _manager.ActionAccess.CanRequestEvent(entity, RouteEventType.SwitchOut, out _))
+            {
+                CompleteSwitchOut(task);
+                return;
+            }
             var request = task.ActionRequest;
             if (task.Phase == SwitchOutPhase.Pending && request?.IsResolved == true)
             {
@@ -499,7 +506,7 @@ namespace Game.GamePlay
         private static void ClearPending(RoleEntity entity)
         {
             var state = entity?.DataModule?[typeof(SwitchRuntimeData)] as SwitchRuntimeData;
-            state?.Set(nameof(state.IsSwitchOutPending), false);
+            state?.SetPending(false);
         }
 
         private SwitchOutTask FindActiveTask(RoleEntity entity)

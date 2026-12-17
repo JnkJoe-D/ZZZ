@@ -49,7 +49,10 @@ MonoBehaviour:
         RequiredWindow:
           rid: 6293807376797270317
         ConditionCombine: 0
-        InputConditions: []
+        InputConditions:
+        - InputCondition:
+            rid: 7295980154283098191
+          Inverse: 0
     - rid: 6293807376797270313
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
@@ -67,7 +70,10 @@ MonoBehaviour:
         RequiredWindow:
           rid: 6293807376797270318
         ConditionCombine: 0
-        InputConditions: []
+        InputConditions:
+        - InputCondition:
+            rid: 7295980154283098194
+          Inverse: 0
     - rid: 6293807376797270316
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
@@ -80,3 +86,15 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: BackSwing1
+    - rid: 7295980154283098191
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1
+    - rid: 7295980154283098194
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1

@@ -68,6 +68,8 @@ namespace ActionSystem.Editor
             // 快捷工具栏
             DrawQuickActionsToolbar(asset);
 
+            if (GUILayout.Button("路由优先级 · 统一管理"))
+                RoutePriorityWindow.Open(asset);
             _workspaceNavigation.Draw(asset);
             InputEditorContext.DrawSelector(asset);
 

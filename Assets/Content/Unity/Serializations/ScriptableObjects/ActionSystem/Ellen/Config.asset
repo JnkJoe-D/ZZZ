@@ -32,16 +32,17 @@ MonoBehaviour:
     CoolDown: 1
   AssistConfig:
     SupportType: 0
-    ParryStartAction: {fileID: 11400000, guid: 5ba0c19f8bdb00b499ee4d5bdbf13858,
-      type: 2}
+    ParryStartAction: {fileID: 11400000, guid: 5ba0c19f8bdb00b499ee4d5bdbf13858, type: 2}
     ParryReadyDuration: 0.3166667
     ParryRootMotionZOffset: 3
     ParryLight:
       Action: {fileID: 11400000, guid: c93b9d59e3328fd44a091f5a3b10e2b6, type: 2}
       HitEffectId: 1040016
       HitStopDuration: 0.2
+      HitStopScale: 0
     ParryHeavy:
       Action: {fileID: 11400000, guid: 5c7310e1eec70a34d9f2bc1014b9c789, type: 2}
       HitEffectId: 1040017
       HitStopDuration: 0.2
+      HitStopScale: 0
     EvasionAidAction: {fileID: 0}

@@ -8,6 +8,7 @@ namespace Game.UI
     {
         public StatusPanelModel Model { get; set; }
         public Button PauseButton { get; private set; }
+        public DecibelReadout Decibel { get; private set; }
 
         [SerializeField] private Sprite[] _healthGlyphs;
         private RectTransform _healthReadout;
@@ -58,6 +59,8 @@ namespace Game.UI
             // 自动绑定UI组件
             Content = transform.Find("View/Content").GetComponent<Image>();
             PauseButton = Content.transform.Find("Pause").GetComponent<Button>();
+            Decibel = Content.transform.Find("DecibelReadout").GetComponent<DecibelReadout>();
+            Decibel.OnInit();
             _healthReadout = (RectTransform)slot01.Find("HealthReadout");
             _healthCells = _healthReadout.GetComponentsInChildren<Image>(true);
             _decibel02 = slot02.Find("DecibelFill02").GetComponent<Image>();
@@ -127,6 +130,7 @@ namespace Game.UI
                 if (i < visibleCount) width += ((RectTransform)GetRoleSlot(i).transform).sizeDelta.x;
             }
             // 九切保留暂停键斜边、血量数字下沿和右端斜角。
+            if (visibleCount == 0) Decibel.ResetBinding();
             Content.gameObject.SetActive(visibleCount > 0);
             if (width > 0) Content.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
         }
@@ -167,12 +171,19 @@ namespace Game.UI
                 bar.material = null;
                 if (instance != null && instance != bar.defaultMaterial) Destroy(instance);
             }
+            Decibel.OnRecycle();
             base.OnRemove();
         }
 
-        public void UpdateDecibel(int slotIndex)
+        public void UpdateDecibel(int slotIndex, bool snapshot = true)
         {
-            if (slotIndex == 0 || Model == null) return;
+            if (Model == null) return;
+            if (slotIndex == 0)
+            {
+                var slot = Model.RoleData[0];
+                Decibel.SetValue(slot.CurrentDecibel, slot.MaxDecibel, snapshot);
+                return;
+            }
             var fill = slotIndex == 1 ? _decibel02 : _decibel03;
             fill.material.SetFloat("_FillAmount", Model.RoleData[slotIndex].DecibelPercent);
         }

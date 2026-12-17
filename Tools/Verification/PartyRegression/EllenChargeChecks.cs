@@ -27,6 +27,26 @@ internal static class EllenChargeChecks
             };
         }
 
+        // 继承的路由在来源动作自己的窗口上裁决。140330 和 140250 的窗口时刻不同。
+        bool CardPress(int from, int to, string tag, int sample, int decision, int charge)
+        {
+            var party = map.CreateParty(1, levels);
+            party.ModifyResource(1, 2000, charge - party.Resources(1)[2000]);
+            string card = actions[140330].Guid;
+            party.RecordActionStart(1, actions[from].Guid, card, 5000);
+            var intent = Press(to == 140221 ? 140250 : from, to, decision, 2, 2, tag);
+            party.ObserveInput(1, intent.Trigger[6..], 0, true, 0, 0, 2, 5000 + sample / 1000, 2, sample, card);
+            return party.TryAccept(1, card, decision, intent, 5000 + decision / 1000, out _);
+        }
+        check(CardPress(140250, 140221, "Buffer1", 850000, 1000000, 1) &&
+            CardPress(140250, 140221, "Execute1", 1100000, 1100000, 1) &&
+            !CardPress(140250, 140200, "BackSwing1", 1100000, 1100000, 1),
+            "强化特殊技二进入强化卡，缓存和执行窗口都优先派生急冻第三段");
+        check(CardPress(140250, 140140, "BackSwing1", 1100000, 1100000, 0) &&
+            CardPress(140250, 140200, "BackSwing1", 1500000, 1500000, 1) &&
+            !CardPress(140221, 140221, "Execute1", 1100000, 1100000, 1),
+            "无急冻或窗口已过时可接普攻一段，其他来源不能获得急冻第三段");
+
         // 权威确认与预测实例分开。费用取实际 Q 路由绑定的技能行。
         var authority = map.CreateParty(1, levels);
         bool Ultimate(uint sequence, bool wrongTarget = false)
@@ -215,7 +235,7 @@ internal static class EllenChargeChecks
             invalid.ModifyResource(1, Charge, before);
             check(!Route(invalid, from, other, 50000, 50000) && invalid.Resources(1)[Charge] == before &&
                 Route(party, from, to, 50000, 50000) && party.Resources(1)[Charge] == Math.Max(0, before - 1) &&
-                actions[to].Hits.Samples.Single().Detect.Number("hitEffectId") == (before > 0 ? 1040007 : 1040006),
+                actions[to].Hits.Samples.Single().EffectId == (before > 0 ? 1040007 : 1040006),
                 $"{from} 冲刺选择 {to}，起始点数 {before}");
         }
 

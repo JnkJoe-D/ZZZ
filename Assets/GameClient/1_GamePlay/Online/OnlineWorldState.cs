@@ -108,6 +108,11 @@ namespace Game.GamePlay.Online
         public readonly string ClipId;
         public readonly long Target;
         public readonly int HitEffectId;
+        public readonly int SourceRoleId;
+        public readonly cfg.ZZZ.ElementType DamageElement;
+        public readonly bool Critical;
+        public readonly bool AppliedAnomaly;
+        public readonly Game.Online.Protocol.AnomalyDamageKind AnomalyKind;
         public readonly float Damage;
         public readonly float RemainingHp;
         public readonly ulong Revision;
@@ -115,7 +120,9 @@ namespace Game.GamePlay.Online
         public readonly uint OffsetUs;
 
         public OnlineCombatHit(long attacker, ulong instance, int actionId, string clipId, long target, int hitEffectId,
-            float damage, float remainingHp, ulong revision, ulong tick, uint offsetUs)
+            float damage, float remainingHp, ulong revision, ulong tick, uint offsetUs,
+            int sourceRoleId = 0, cfg.ZZZ.ElementType damageElement = cfg.ZZZ.ElementType.None, bool critical = false,
+            bool appliedAnomaly = false, Game.Online.Protocol.AnomalyDamageKind anomalyKind = default)
         {
             Attacker = attacker;
             Instance = instance;
@@ -123,6 +130,11 @@ namespace Game.GamePlay.Online
             ClipId = clipId;
             Target = target;
             HitEffectId = hitEffectId;
+            SourceRoleId = sourceRoleId;
+            DamageElement = damageElement;
+            Critical = critical;
+            AppliedAnomaly = appliedAnomaly;
+            AnomalyKind = anomalyKind;
             Damage = damage;
             RemainingHp = remainingHp;
             Revision = revision;

@@ -1,59 +1,26 @@
-using UnityEngine;
-using UnityEngine.Playables;
-
 namespace ATEditor
 {
     [ProcessBinding(typeof(CameraAnimationClip), PlayMode.Runtime)]
     public class RuntimeCameraAnimationProcess : ProcessBase<CameraAnimationClip>
     {
         private ICameraHandler _handler;
-        private GameObject _cameraInstance;
 
-        public override void OnEnable()
-        {
-            _handler = context.GetService<ICameraHandler>();
-        }
-
-        public override void OnEnter()
-        {
-            if (_handler == null || clip.cameraPrefab == null || clip.timelineAsset == null)
-            {
-                return;
-            }
-
-            // 生成相机实例
-            _cameraInstance = _handler.CreateCamera(clip.cameraPrefab);
-            if (_cameraInstance == null) return;
-
-            // 播放 Timeline
-            var paramsObj = new CameraControlParams
-            {
-                timelineAsset = clip.timelineAsset,
-                followBoneName = clip.followBoneName,
-                lookAtBoneName = clip.lookAtBoneName,
-                overrideSettings = clip.overrideSettings,
-                backgroundColor = clip.backgroundColor,
-                cullingMask = clip.cullingMask
-            };
-            _handler.PlayCameraTimeline(_cameraInstance, paramsObj);
-        }
-
-        public override void OnExit()
-        {
-        }
-
-        public override void OnStop()
-        {
-            if (_cameraInstance != null && _handler != null)
-            {
-                _handler.DestroyCamera(_cameraInstance);
-            }
-
-            _cameraInstance = null;
-        }
+        public override void OnEnable() => _handler = context.GetService<ICameraHandler>();
 
         public override void OnUpdate(float currentTime, float deltaTime)
         {
+            // Runner 在进入、跳转、正常推进时都会采样，退出前还会补一次边界值。
+            if (clip.cameraPrefab != null && currentTime >= clip.StartTime && currentTime < clip.EndTime)
+                _handler?.SampleCinematic(clip, currentTime - clip.StartTime);
+        }
+
+        public override void OnExit() => _handler?.StopCinematic(clip);
+        public override void OnStop() => _handler?.StopCinematic(clip);
+
+        public override void Reset()
+        {
+            _handler = null;
+            base.Reset();
         }
     }
 }

@@ -1,5 +1,5 @@
 using System;
-using ActionSystem;
+using Game.GamePlay;
 using Cinemachine;
 using Game.Framework;
 using UnityEngine;
@@ -9,7 +9,7 @@ using UnityEngine.Timeline;
 namespace Game.Presentation
 {
     /// <summary>本地确认后接管视口。动作系统始终独占角色 Animator，导演控制机位、背景与独立演出骨架。</summary>
-    public sealed class BattleCinematic : MonoBehaviour
+    public sealed class BattleCinematic : MonoBehaviour, ATEditor.ICinematicSource, ICinematicPlayback
     {
         [SerializeField] private PlayableDirector _rig;
         [SerializeField] private AnimationTrack _stageTrack;
@@ -23,56 +23,77 @@ namespace Game.Presentation
         private Camera _camera;
         private int _mask;
         private CameraClearFlags _clearFlags;
+        // 仅运行时接管本地视口的演出参与计数，独立预览不影响战斗画面。
+        private static int _viewportOwners;
+        internal static bool OwnsViewport => _viewportOwners > 0;
+
         private bool _ownsCamera;
-        private ActionSession _session;
-        private float _end;
+        private bool _released;
 
-        // 仅识别帧零单引用演出。双引用旧片段仍由 AT 的通用相机进程处理。
-        internal static BattleCinematic Begin(Transform actor, ActionSession session, float phase)
+        public PlayableAsset Timeline => _rig != null ? _rig.playableAsset : null;
+
+        public string ValidationError
         {
-            if (session?.Timeline == null) return null;
-            foreach (var group in session.Timeline.Groups)
+            get
             {
-                if (!group.isEnabled) continue;
-                foreach (var track in group.tracks)
-                {
-                    if (!(track is ATEditor.CameraTrack) || !track.isEnabled || track.isMuted || !track.CanPlay) continue;
-                    foreach (var item in track.clips)
-                    {
-                        if (!(item is ATEditor.CameraAnimationClip clip) || !clip.isEnabled ||
-                            clip.timelineAsset != null || clip.cameraPrefab == null || clip.StartTime != 0 ||
-                            phase >= clip.EndTime || !clip.cameraPrefab.TryGetComponent<BattleCinematic>(out var source))
-                            continue;
-
-                        var manager = GameCameraManager.Instance;
-                        if (manager.MainCamera == null || manager.Brain == null || source._rig == null) return null;
-                        var instance = Instantiate(source, actor, false);
-                        try
-                        {
-                            instance._session = session;
-                            instance._end = clip.EndTime;
-                            instance.Bind(actor, manager);
-                            instance.Sample(phase);
-                            return instance;
-                        }
-                        catch (Exception e)
-                        {
-                            instance.Release();
-                            GLog.Warning(LogTags.Camera, $"演出绑定失败，保留战斗视角。{e}");
-                            return null;
-                        }
-                    }
-                }
+                if (Timeline == null) return "演出预制体缺少导演或 Timeline";
+                if (_actorTrack == null || _stageTrack == null || _actorTrack == _stageTrack ||
+                    _actorTrack.timelineAsset != Timeline || _stageTrack.timelineAsset != Timeline)
+                    return "角色轨和舞台轨必须是当前 Timeline 的两条不同轨道";
+                if (string.IsNullOrWhiteSpace(_visualRoot)) return "未指定演出模型路径";
+                if (_screen == null || _flash == null || _backdrop == null) return "演出舞台资源缺失";
+                foreach (var output in Timeline.outputs)
+                    if (output.sourceObject is CinemachineTrack) return null;
+                return "缺少机位切换轨道";
             }
-            return null;
         }
 
-        private void Bind(Transform actor, GameCameraManager manager)
+        internal static BattleCinematic Begin(Transform actor, GameObject prefab, float localTime)
         {
-            if (_rig.playableAsset == null || _actorTrack == null || _stageTrack == null ||
-                _screen == null || _flash == null || _backdrop == null ||
-                _actorTrack.timelineAsset != _rig.playableAsset || _stageTrack.timelineAsset != _rig.playableAsset)
-                throw new InvalidOperationException("演出资产缺失或轨道与导演不匹配");
+            if (prefab == null || !prefab.TryGetComponent<BattleCinematic>(out var source))
+            {
+                GLog.Warning(LogTags.Camera, "演出预制体根节点缺少 BattleCinematic。");
+                return null;
+            }
+
+            var manager = GameCameraManager.Instance;
+            if (manager.MainCamera == null || manager.Brain == null) return null;
+            var instance = Instantiate(source, actor, false);
+            try
+            {
+                instance.Bind(actor, manager.MainCamera, manager.Brain, manager);
+                instance.Sample(localTime);
+                return instance;
+            }
+            catch (Exception e)
+            {
+                instance.Release();
+                GLog.Warning(LogTags.Camera, $"演出绑定失败，保留战斗视角。{e}");
+                return null;
+            }
+        }
+
+#if UNITY_EDITOR
+        public Action<float> CreatePreview(Transform actor, Transform stage, Camera camera)
+        {
+            if (Application.isPlaying) throw new InvalidOperationException("请在编辑模式预览镜头");
+            var brain = camera.gameObject.AddComponent<CinemachineBrain>();
+            brain.m_UpdateMethod = CinemachineBrain.UpdateMethod.ManualUpdate;
+            brain.m_DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Style.Cut, 0f);
+            var instance = Instantiate(this, stage, false);
+            instance.Bind(actor, camera, brain, null);
+            return time =>
+            {
+                instance._director.time = time;
+                instance._director.Evaluate();
+                brain.ManualUpdate();
+            };
+        }
+#endif
+
+        private void Bind(Transform actor, Camera camera, CinemachineBrain brain, GameCameraManager manager)
+        {
+            if (ValidationError is string error) throw new InvalidOperationException(error);
             int layer = LayerMask.NameToLayer("Camera");
             if (layer < 0) throw new InvalidOperationException("未找到 Camera 层");
             var stage = new GameObject("Stage").AddComponent<Animator>();
@@ -94,7 +115,9 @@ namespace Game.Presentation
             var visual = new GameObject("Cinematic Visual").AddComponent<Animator>();
             visual.transform.SetParent(transform, false);
             Instantiate(model.gameObject, visual.transform, false).name = model.name;
-            visual.avatar = actor.GetComponent<Animator>().avatar;
+            if (!actor.TryGetComponent<Animator>(out var animator))
+                throw new InvalidOperationException("演出角色根节点缺少 Animator");
+            visual.avatar = animator.avatar;
             visual.applyRootMotion = false;
             visual.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             foreach (var skin in visual.GetComponentsInChildren<SkinnedMeshRenderer>(true))
@@ -103,25 +126,27 @@ namespace Game.Presentation
                 skin.updateWhenOffscreen = true;
             }
             _director.SetGenericBinding(_actorTrack, visual);
-            bool hasCuts = false;
             foreach (var output in _director.playableAsset.outputs)
             {
                 if (!(output.sourceObject is CinemachineTrack cuts)) continue;
-                _director.SetGenericBinding(cuts, manager.Brain);
-                hasCuts = true;
+                _director.SetGenericBinding(cuts, brain);
             }
-            if (!hasCuts) throw new InvalidOperationException("缺少机位切换轨道");
             foreach (var lens in _director.GetComponentsInChildren<CinemachineVirtualCamera>(true))
                 lens.m_Priority = -100;
-            _camera = manager.MainCamera;
-            _mask = _camera.cullingMask;
-            _clearFlags = _camera.clearFlags;
-            manager.BeginInstantCut();
-            _ownsCamera = true;
+            _camera = camera;
+            if (manager != null)
+            {
+                _mask = _camera.cullingMask;
+                _clearFlags = _camera.clearFlags;
+                manager.BeginInstantCut();
+                _ownsCamera = true;
+                CombatFeedbackLens.Cancel();
+                _viewportOwners++;
+            }
             _camera.cullingMask = 1 << layer;
             _camera.clearFlags = CameraClearFlags.SolidColor;
             gameObject.SetActive(true);
-            _director.Play();
+            if (manager != null) _director.Play();
         }
 
         private void AddScreen(Transform stage, string node, Material material, int layer)
@@ -134,26 +159,22 @@ namespace Game.Presentation
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
-        internal void Refresh(Transform active, ActionSession session, float phase)
+        public void Sample(float localTime)
         {
-            if (active != transform.parent || _session != session || phase >= _end || _camera == null ||
-                _director == null || !gameObject.activeInHierarchy)
+            if (_released || this == null) return;
+            if (_camera == null || _director == null || !gameObject.activeInHierarchy)
             {
                 Release();
                 return;
             }
-            Sample(phase);
-        }
-
-        private void Sample(float phase)
-        {
-            // 以动作当前相位求值，确认延迟、变速和暂停均不再叠加第二份 dt。
-            _director.time = phase;
+            _director.time = localTime;
             _director.Evaluate();
         }
 
-        internal void Release()
+        public void Release()
         {
+            if (_released || this == null) return;
+            _released = true;
             Restore();
             gameObject.SetActive(false);
             Destroy(gameObject);
@@ -165,6 +186,7 @@ namespace Game.Presentation
         {
             if (!_ownsCamera) return;
             _ownsCamera = false;
+            _viewportOwners--;
             if (_director != null) _director.Stop();
             if (_camera != null)
             {

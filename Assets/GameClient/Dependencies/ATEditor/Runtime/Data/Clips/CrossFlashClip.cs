@@ -47,6 +47,9 @@ namespace ATEditor
         [Range(0f, 0.1f)]
         public float NearFadeDistance;
 
+        [Range(0, 1), Tooltip("竖线半长（屏幕高度）。0 沿用全屏十字，正值启用中心辉光和短竖线。")]
+        public float VerticalReach;
+
         [Tooltip("是否实时跟随绑点移动 (false 为起手触发瞬间定格在世界坐标)")]
         public bool FollowTarget;
 

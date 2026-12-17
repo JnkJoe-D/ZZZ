@@ -118,6 +118,14 @@ Shader "Game/VFX/CrossScreenFlash"
                 // 3. 严格等亮度合成 (消除中心高亮核心)
                 // ----------------------------------------------------
                 float lineMask = max(horizontal, vertical);
+                if (p2.w > 0)
+                {
+                    float2 delta = (uv - center) * float2(aspect, 1);
+                    float glow = exp2(-length(delta) * 42);
+                    vertical *= 1 - smoothstep(0, p2.w, d_parallel_V);
+                    horizontal *= 1 - .78 * smoothstep(0, .65, d_parallel_H);
+                    lineMask = max(horizontal, vertical) + glow;
+                }
 
                 // ----------------------------------------------------
                 // 4. 闪光动画曲线 (前 12% 疾速暴亮，随后衰减至 0)

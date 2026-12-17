@@ -25,7 +25,7 @@
   },
   {
     "id": 9001,
-    "name": "极限闪避",
+    "name": "极限闪避判定",
     "desc": "",
     "icon": "",
     "tags": [],
@@ -40,9 +40,9 @@
         "trigger_event": 0,
         "attr_id": 0,
         "param_int1": 0,
-        "param_float1": 0.1,
-        "param_float2": 5,
-        "param_bool1": true,
+        "param_float1": 0,
+        "param_float2": 0,
+        "param_bool1": false,
         "param_str1": ""
       }
     ]
@@ -94,5 +94,31 @@
         "param_str1": ""
       }
     ]
+  },
+  {
+    "id": 9005,
+    "name": "极限闪避成功",
+    "desc": "",
+    "icon": "",
+    "tags": [],
+    "lifetime_type": 10,
+    "base_duration": 0.5,
+    "max_stack": 1,
+    "stack_behavior": 30,
+    "charge_count": 0,
+    "effects": []
+  },
+  {
+    "id": 9006,
+    "name": "极限视界",
+    "desc": "",
+    "icon": "",
+    "tags": [],
+    "lifetime_type": 10,
+    "base_duration": 5,
+    "max_stack": 1,
+    "stack_behavior": 30,
+    "charge_count": 0,
+    "effects": []
   }
 ]

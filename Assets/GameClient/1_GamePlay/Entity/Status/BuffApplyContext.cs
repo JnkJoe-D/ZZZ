@@ -11,6 +11,7 @@ namespace Game.GamePlay
 
         /// <summary>若由时间轴片段施加，记录时间轴片段的唯一标识 ClipId</summary>
         public string SourceClipId { get; set; }
+        public bool ManagedByClip { get; set; }
 
         /// <summary>绝对持续时间覆盖（若指定，则直接取代配置的基础时长；负数或 null 表示使用基础时长）</summary>
         public float? OverrideDuration { get; set; }

@@ -12,7 +12,7 @@ namespace ATEditor
         /// <summary>
         /// 当时间轴播放指针进入 Buff 片段时触发
         /// </summary>
-        /// <param name="buffId">Buff 配置 ID（对应 Luban TbBuff）</param>
+        /// <param name="buffId">完整 Buff 配置 ID</param>
         /// <param name="clipId">时间轴片段唯一标识</param>
         /// <param name="mode">生命周期管理模式</param>
         void OnBuffEnter(int buffId, string clipId, BuffClipLifetimeMode mode);
@@ -20,8 +20,12 @@ namespace ATEditor
         /// <summary>
         /// 当时间轴播放指针离开 Buff 片段、或动作被切招/受击打断时触发
         /// </summary>
-        /// <param name="buffId">Buff 配置 ID（对应 Luban TbBuff）</param>
+        /// <param name="buffId">完整 Buff 配置 ID</param>
         /// <param name="clipId">时间轴片段唯一标识</param>
         void OnBuffExit(int buffId, string clipId);
+    }
+    public interface IBuffVisualSampler
+    {
+        void Sample(string clipId, float age, float duration);
     }
 }

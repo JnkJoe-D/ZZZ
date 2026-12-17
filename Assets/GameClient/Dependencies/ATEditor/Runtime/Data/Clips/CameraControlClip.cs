@@ -6,6 +6,14 @@ namespace ATEditor
     /// <summary>
     /// 相机常规控制模式枚举（单选）
     /// </summary>
+    public enum CombatCameraSide
+    {
+        [InspectorName("沿用偏角符号")] Authored,
+        [InspectorName("右侧机位")] Right,
+        [InspectorName("左侧机位")] Left,
+        [InspectorName("自动选侧")] Auto
+    }
+
     public enum CameraControlMode
     {
         [InspectorName("锁定旋转")]
@@ -37,6 +45,32 @@ namespace ATEditor
 
         [InspectorName("直接正对目标")]
         TargetDirection = 3
+    }
+
+    /// <summary>
+    /// 镜头特写与变焦模式（FovTransition）传递给相机控制服务的参数集合
+    /// </summary>
+    public struct CameraCloseupParams
+    {
+        public bool FullBody;
+        public float BodyCoverage;
+        public float ReturnSeconds;
+        public float TargetFOV;
+        public float TargetDistance;
+        public float BlendInSpeed;
+        public bool InstantOnEnter;
+        public bool OverridePitch;
+        public float CloseupPitch;
+        public bool OverrideYawOffset;
+        public float CloseupYawOffset;
+        public bool OverrideDutch;
+        public float CloseupDutch;
+        public bool OverrideScreenFraming;
+        public Vector2 CloseupScreenPosition;
+        public Vector3 CloseupTrackedOffset;
+        public bool OverrideFollowDamping;
+        public Vector3 CloseupFollowDamping;
+        public bool LockRotationInput;
     }
 
     /// <summary>
@@ -85,6 +119,11 @@ namespace ATEditor
         [ATShowIf("controlMode", CameraControlMode.Recenter)]
         [Tooltip("仅在 CombatFraming 模式下生效。负数使角色偏左下，正数偏右下，0为居中。推荐 -8°")]
         public float framingBiasAngle = -8.0f;
+
+        [ActionProperty("对峙机位")]
+        public CombatCameraSide framingSide;
+        [ActionProperty("构图输入保护秒数"), Min(0f)]
+        public float framingHoldSeconds;
 
         [ActionProperty("角度死区")]
         [ATShowIf("controlMode", CameraControlMode.Recenter)]
@@ -158,6 +197,18 @@ namespace ATEditor
 
         #region 4. FOV/距离特写参数 (FovTransition)
         [Header("FOV 与距离特写参数")]
+        [ActionProperty("全身居中特写")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        public bool fullBody;
+
+        [ActionProperty("全身占画幅比例"), Range(.45f, .9f)]
+        [ATShowIf("fullBody", true)]
+        public float bodyCoverage = .78f;
+
+        [ActionProperty("回拉秒数"), Range(.05f, .6f)]
+        [ATShowIf("fullBody", true)]
+        public float returnSeconds = .18f;
+
         [ActionProperty("目标 FOV")]
         [ATShowIf("controlMode", CameraControlMode.FovTransition)]
         public float targetFOV = 45.0f;
@@ -167,18 +218,109 @@ namespace ATEditor
         [Tooltip("若 <= 0 则保持当前距离不变")]
         public float targetDistance = 3.5f;
 
+        [ActionProperty("进入时瞬间切换")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("勾选后进入片段时瞬间完成视野拉近、俯仰角与构图切换；退出时仍按退出还原速度回归正常")]
+        public bool instantOnEnter = false;
+
         [ActionProperty("进入过渡速度")]
         [ATShowIf("controlMode", CameraControlMode.FovTransition)]
         public float blendInSpeed = 5.0f;
 
         [ActionProperty("退出还原速度")]
         [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("片段退出或中断时回归初始状态的平滑速度，数值越大回归越快")]
         public float blendOutSpeed = 5.0f;
 
         [ActionProperty("退出时还原初始状态")]
         [ATShowIf("controlMode", CameraControlMode.FovTransition)]
         public bool restoreOnExit = true;
+
+        [Header("特写角度与构图覆盖")]
+        [ActionProperty("覆盖俯仰角")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("启用后在特写期间调整垂直俯仰角，并在退出还原时回归进入前角度")]
+        public bool overridePitch = false;
+
+        [ActionProperty("目标俯仰角")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("特写目标垂直俯仰角（度），正值为俯视，负值为仰视，0 为平视（范围 -70°~70°）")]
+        public float closeupPitch = 10.0f;
+
+        [ActionProperty("覆盖水平偏航偏移")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("启用后相对进入特写时的水平视角施加偏航角偏移（度），退出还原时回归原视角")]
+        public bool overrideYawOffset = false;
+
+        [ActionProperty("水平偏航角偏移")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("相对进入时相机偏航角的增量（度，范围 -180°~180°）")]
+        public float closeupYawOffset = 0.0f;
+
+        [ActionProperty("覆盖镜头滚转角 (Dutch)")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        public bool overrideDutch = false;
+
+        [ActionProperty("目标滚转角 (Dutch)")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        public float closeupDutch = 0.0f;
+
+        [ActionProperty("覆盖屏幕构图 (LookAt 居中)")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("启用后直接控制 FramingTransposer 的屏幕目标位置与阻尼，确保角色/LookAt 点精准处于屏幕中央")]
+        public bool overrideScreenFraming = false;
+
+        [ActionProperty("屏幕目标位置 (X/Y)")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("(0.5, 0.5) 表示 LookAt 锚点处于屏幕正中央")]
+        public Vector2 closeupScreenPosition = new Vector2(0.5f, 0.5f);
+
+        [ActionProperty("注视点局部偏移")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("在 LookAt/Follow 锚点基础上叠加的局部偏移；(0,0,0) 即直接居中锚点")]
+        public Vector3 closeupTrackedOffset = Vector3.zero;
+
+        [ActionProperty("覆盖跟随阻尼")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("特写期间覆盖 FramingTransposer 的 X/Y/Z 阻尼，避免角色移动或瞬切时画面滞后")]
+        public bool overrideFollowDamping = true;
+
+        [ActionProperty("特写跟随阻尼 (X/Y/Z)")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("设为 (0,0,0) 可消除所有滞后，使 LookAt 点在特写期间严格锁定在屏幕目标位置")]
+        public Vector3 closeupFollowDamping = Vector3.zero;
+
+        [ActionProperty("特写期间锁定视角输入")]
+        [ATShowIf("controlMode", CameraControlMode.FovTransition)]
+        [Tooltip("勾选后在特写片段期间锁定玩家旋转输入，防止鼠标/摇杆破坏特写俯仰角或构图，退出时自动解锁")]
+        public bool lockRotationInput = false;
         #endregion
+
+        public CameraCloseupParams CreateCloseupParams()
+        {
+            return new CameraCloseupParams
+            {
+                FullBody = fullBody,
+                BodyCoverage = bodyCoverage,
+                ReturnSeconds = returnSeconds,
+                TargetFOV = targetFOV,
+                TargetDistance = targetDistance,
+                BlendInSpeed = blendInSpeed,
+                InstantOnEnter = instantOnEnter,
+                OverridePitch = overridePitch,
+                CloseupPitch = closeupPitch,
+                OverrideYawOffset = overrideYawOffset,
+                CloseupYawOffset = closeupYawOffset,
+                OverrideDutch = overrideDutch,
+                CloseupDutch = closeupDutch,
+                OverrideScreenFraming = overrideScreenFraming,
+                CloseupScreenPosition = closeupScreenPosition,
+                CloseupTrackedOffset = closeupTrackedOffset,
+                OverrideFollowDamping = overrideFollowDamping,
+                CloseupFollowDamping = closeupFollowDamping,
+                LockRotationInput = lockRotationInput
+            };
+        }
 
         public CameraControlClip()
         {
@@ -205,6 +347,8 @@ namespace ATEditor
                 smoothTime = this.smoothTime,
                 targetPitch = this.targetPitch,
                 framingBiasAngle = this.framingBiasAngle,
+                framingSide = this.framingSide,
+                framingHoldSeconds = this.framingHoldSeconds,
                 deadzoneAngle = this.deadzoneAngle,
                 allowSoftInputInterrupt = this.allowSoftInputInterrupt,
                 disableInputDuringRecenter = this.disableInputDuringRecenter,
@@ -222,11 +366,27 @@ namespace ATEditor
                 fallbackToCharacter = this.fallbackToCharacter,
                 restoreLookAtOnExit = this.restoreLookAtOnExit,
                 // 视场角 (FOV) 控制
+                fullBody = this.fullBody,
+                bodyCoverage = this.bodyCoverage,
+                returnSeconds = this.returnSeconds,
                 targetFOV = this.targetFOV,
                 targetDistance = this.targetDistance,
+                instantOnEnter = this.instantOnEnter,
                 blendInSpeed = this.blendInSpeed,
                 blendOutSpeed = this.blendOutSpeed,
-                restoreOnExit = this.restoreOnExit
+                restoreOnExit = this.restoreOnExit,
+                overridePitch = this.overridePitch,
+                closeupPitch = this.closeupPitch,
+                overrideYawOffset = this.overrideYawOffset,
+                closeupYawOffset = this.closeupYawOffset,
+                overrideDutch = this.overrideDutch,
+                closeupDutch = this.closeupDutch,
+                overrideScreenFraming = this.overrideScreenFraming,
+                closeupScreenPosition = this.closeupScreenPosition,
+                closeupTrackedOffset = this.closeupTrackedOffset,
+                overrideFollowDamping = this.overrideFollowDamping,
+                closeupFollowDamping = this.closeupFollowDamping,
+                lockRotationInput = this.lockRotationInput
             };
         }
     }

@@ -28,7 +28,7 @@ namespace ATEditor.Editor
     /// 支持在 HitClip (必要卡片) 与 SpawnClip (可选卡片) 中高度复用
     /// 集中管理参数 Inspector 与 SceneView 碰撞几何体的渲染
     /// </summary>
-    public class CombatDetectionCardDrawer : CardDrawerBase<CombatDetectionCardData>
+    public partial class CombatDetectionCardDrawer : CardDrawerBase<CombatDetectionCardData>
     {
         private readonly bool _isMandatory;
         public override bool IsMandatory => _isMandatory;
@@ -47,6 +47,16 @@ namespace ATEditor.Editor
         }
 
         protected override void OnDrawBody(CardDrawContext context)
+        {
+            if (context.Clip is HitClip hit)
+            {
+                DrawSequence(hit, context);
+                return;
+            }
+            DrawDetectionDefaults(context);
+        }
+
+        private void DrawDetectionDefaults(CardDrawContext context)
         {
             if (Data.HitBoxScope != null)
             {
@@ -69,6 +79,12 @@ namespace ATEditor.Editor
             {
                 EditorGUILayout.Space(4);
                 EditorGUILayout.LabelField("── 判定策略与效果 ──", EditorStyles.boldLabel);
+                if (context.Clip is HitClip)
+                {
+                    DrawFilter(Data.AttackPolicy);
+                    DrawDirection(Data.AttackPolicy);
+                    return;
+                }
                 DrawSubField(Data.AttackPolicy, "detectFrequency");
 
                 if (Data.AttackPolicy.detectFrequency == Frequency.Times)

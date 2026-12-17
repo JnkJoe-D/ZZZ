@@ -10,6 +10,7 @@ namespace Game.Editor.Combat
 {
     public sealed class HitEffectWindow : EditorWindow
     {
+        private const string GroupClipboard = "ZZZ.HitEffect.Group.v1";
         private string _search = "";
         private string _workspaceId = string.Empty;
         private readonly HashSet<string> _collapsed = new();
@@ -48,15 +49,39 @@ namespace Game.Editor.Combat
                 using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
                 {
                     _search = GUILayout.TextField(_search, EditorStyles.toolbarSearchField, GUILayout.MinWidth(130));
-                    if (GUILayout.Button("新建", EditorStyles.toolbarButton, GUILayout.Width(45))) Create(false);
+                    if (GUILayout.Button("复制可用 ID", EditorStyles.toolbarButton, GUILayout.Width(85)))
+                    {
+                        try
+                        {
+                            int id = HitEffectEditorSource.NextId(_workspaceId);
+                            EditorGUIUtility.systemCopyBuffer = id.ToString();
+                            ShowNotification(new GUIContent($"已复制 {id}，尚未占用"));
+                        }
+                        catch (Exception error) { EditorUtility.DisplayDialog("无法分配命中 ID", error.Message, "返回"); }
+                    }
+                    if (GUILayout.Button("新建", EditorStyles.toolbarButton, GUILayout.Width(45))) Create();
                     using (new EditorGUI.DisabledScope(_selected == null))
-                        if (GUILayout.Button("复制", EditorStyles.toolbarButton, GUILayout.Width(45))) Create(true);
+                        if (GUILayout.Button("直接另存", EditorStyles.toolbarButton, GUILayout.Width(70))) Create(JsonUtility.ToJson(_selected));
                     if (GUILayout.Button("保存", EditorStyles.toolbarButton, GUILayout.Width(45))) Save();
                     if (GUILayout.Button("刷新", EditorStyles.toolbarButton, GUILayout.Width(45)))
                     { HitEffectEditorSource.RefreshWorkspaces(); HitEffectEditorSource.Invalidate(); }
                     if (GUILayout.Button("目录", EditorStyles.toolbarButton, GUILayout.Width(45))) Selection.activeObject = catalog;
                 }
-                _workspaceId = HitEffectEditorSource.DrawWorkspaceSelector("新建／复制归属", _workspaceId);
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    _workspaceId = HitEffectEditorSource.DrawWorkspaceSelector("新建／粘贴归属", _workspaceId);
+                    using (new EditorGUI.DisabledScope(!_selected))
+                    {
+                        if (GUILayout.Button("复制整组", GUILayout.Width(82)))
+                        {
+                            SessionState.SetString(GroupClipboard, JsonUtility.ToJson(_selected));
+                            ShowNotification(new GUIContent($"已复制整组 {_selected.Id} {_selected.Name}"));
+                        }
+                    }
+                    string snapshot = SessionState.GetString(GroupClipboard, "");
+                    using (new EditorGUI.DisabledScope(string.IsNullOrEmpty(snapshot)))
+                        if (GUILayout.Button("粘贴为新命中 ID", GUILayout.Width(128))) Create(snapshot);
+                }
                 if (!string.IsNullOrEmpty(HitEffectEditorSource.WorkspaceError))
                     EditorGUILayout.HelpBox("公共工作区读取失败：" + HitEffectEditorSource.WorkspaceError, MessageType.Error);
                 using (new EditorGUILayout.HorizontalScope())
@@ -125,33 +150,50 @@ namespace Game.Editor.Combat
             }
         }
 
-        private void Create(bool copy)
+        private void Create(string snapshot = null)
         {
             var catalog = HitEffectEditorSource.Catalog;
-            var asset = copy ? Instantiate(_selected) : CreateInstance<HitEffectAsset>();
-            int id = HitEffectEditorSource.Definitions.Select(item => item.Id).DefaultIfEmpty(0).Max() + 1;
+            int id;
+            try
+            {
+                if (!AssetDatabase.IsValidFolder(HitEffectEditorSource.DefinitionsDirectory))
+                {
+                    Directory.CreateDirectory(HitEffectEditorSource.DefinitionsDirectory);
+                    AssetDatabase.Refresh();
+                }
+                id = HitEffectEditorSource.NextId(_workspaceId);
+            }
+            catch (Exception error) { EditorUtility.DisplayDialog("无法分配命中 ID", error.Message, "返回"); return; }
+            var asset = CreateInstance<HitEffectAsset>();
+            bool copy = !string.IsNullOrEmpty(snapshot);
+            if (copy) JsonUtility.FromJsonOverwrite(snapshot, asset);
             using (var data = new SerializedObject(asset))
             {
                 data.FindProperty("_id").intValue = id;
-                data.FindProperty("_displayName").stringValue = copy ? _selected.Name + " 副本" : "新命中效果";
+                data.FindProperty("_displayName").stringValue = copy ? asset.Name + " 副本" : "新命中效果";
                 data.FindProperty("_workspaceId").stringValue = _workspaceId;
                 data.ApplyModifiedPropertiesWithoutUndo();
             }
-            Directory.CreateDirectory(HitEffectEditorSource.DefinitionsDirectory);
-            AssetDatabase.Refresh();
-            string path = AssetDatabase.GenerateUniqueAssetPath($"{HitEffectEditorSource.DefinitionsDirectory}/HitEffect_{id}.asset");
-            AssetDatabase.CreateAsset(asset, path);
-            Undo.RegisterCreatedObjectUndo(asset, "创建命中效果");
-            using (var data = new SerializedObject(catalog))
+            AssetDatabase.CreateAsset(asset, HitEffectEditorSource.AssetPath(id));
+            if (!AssetDatabase.Contains(asset))
             {
-                var entries = data.FindProperty("_definitions");
-                int index = entries.arraySize++;
-                entries.GetArrayElementAtIndex(index).objectReferenceValue = asset;
-                data.ApplyModifiedProperties();
+                DestroyImmediate(asset);
+                EditorUtility.DisplayDialog("创建命中效果失败", $"无法写入 {HitEffectEditorSource.AssetPath(id)}，请检查目录权限。", "返回");
+                return;
             }
+            Undo.RegisterCreatedObjectUndo(asset, "创建命中效果");
+            Undo.RecordObject(catalog, "登记命中效果");
+            HitEffectEditorSource.Register(catalog, asset);
             AssetDatabase.SaveAssetIfDirty(catalog);
             AssetDatabase.SaveAssetIfDirty(asset);
-            HitEffectEditorSource.Invalidate(); Select(asset);
+            HitEffectEditorSource.Invalidate();
+            _search = "";
+            _collapsed.Remove("workspace:" + _workspaceId);
+            var workspace = HitEffectEditorSource.Workspaces.Workspaces.FirstOrDefault(w => w != null && w.Id == _workspaceId);
+            if (workspace != null) _collapsed.Remove("category:" + workspace.Category);
+            _detailScroll = Vector2.zero;
+            Select(asset);
+            ShowNotification(new GUIContent($"已创建命中 ID {id}"));
         }
         private static void Save()
         {

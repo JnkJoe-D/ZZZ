@@ -8,9 +8,9 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
     /// <summary>
     /// ATEditor Buff 时间轴驱动适配器。
     /// 桥接 ATEditor 的 IBuffHandler 接口与具体的 CharacterEntity.StatusModule.Buffs 系统。
-    /// 纯粹通过 Luban 配表 ID (buffId) 与动态上下文驱动，彻底解耦 ScriptableObject 资产。
+    /// 时间轴仅传递完整配置 ID，逻辑与视觉由实例共同管理。
     /// </summary>
-    public sealed class TimelineBuffHandler : IBuffHandler, IDisposable
+    public sealed class TimelineBuffHandler : IBuffHandler, IBuffVisualSampler, IDisposable
     {
         private readonly CharacterEntity _entity;
         // 记录由时间轴片段生命周期管理的生效 Buff 实例映射 (clipId -> BuffInstance)
@@ -36,6 +36,7 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
             {
                 Instigator = _entity,
                 SourceClipId = clipId,
+                ManagedByClip = mode == BuffClipLifetimeMode.ManageByClip,
                 OverrideDuration = (mode == BuffClipLifetimeMode.ManageByClip) ? -1f : null
             };
 
@@ -50,21 +51,19 @@ namespace Game.GamePlay.ActionSystemIntegration.Timeline
         {
             if (string.IsNullOrEmpty(clipId) || !_activeClipBuffs.TryGetValue(clipId, out var instance)) return;
             _activeClipBuffs.Remove(clipId);
-            // 同一播放中多个片段可能取得容器合并后的同一实例；等最后一个登记退出。
-            if (!_activeClipBuffs.ContainsValue(instance)) RemoveIfCurrent(instance);
+            RemoveIfCurrent(instance);
         }
 
         private void RemoveIfCurrent(BuffInstance instance)
         {
             var buffs = _entity?.StatusModule?.Buffs;
             if (buffs == null || instance?.Definition == null) return;
-            foreach (var active in buffs.ActiveBuffs)
-            {
-                if (!ReferenceEquals(active, instance)) continue;
-                // 只移除仍存活的原实例，不按旧 ID 删除已经被替换的新 Buff。
-                buffs.RemoveBuff(instance.Definition.Id);
-                return;
-            }
+            buffs.RemoveBuff(instance);
+        }
+
+        public void Sample(string clipId, float age, float duration)
+        {
+            if (_activeClipBuffs.TryGetValue(clipId, out var buff)) buff.Visuals?.Sample(age, duration);
         }
 
         public void Dispose()

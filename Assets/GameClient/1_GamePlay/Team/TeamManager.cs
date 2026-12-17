@@ -649,6 +649,8 @@ namespace Game.GamePlay
             Physics.SyncTransforms();
         }
 
+        internal bool TryResolveTargetSide(SwitchPipelineContext context) => _placementService.TryTargetSide(context);
+
         internal void CalculateSafeSwitchInTransform(Transform originTransform, RoleEntity switchInEntity, out Vector3 targetPos, out Quaternion targetRot)
         {
             _placementService.ResolveSwitchInPlacement(originTransform, switchInEntity, _teamConfig, out targetPos, out targetRot);

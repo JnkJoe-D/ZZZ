@@ -19,6 +19,9 @@ namespace Game.GamePlay.ActionSystemIntegration
         private AS.InputDefinition _move;
         private AS.EventDefinition _lostMove;
         private AS.EventDefinition _lostRawMove;
+        private readonly AS.EventDefinition[] _releaseEvents = new AS.EventDefinition[2];
+        private AS.ActionSession _checkedSession;
+        private AS.EventDefinition _loopStop;
         private Vector2 _raw;
         private Vector2 _smoothed;
         private Vector2 _residual;
@@ -59,6 +62,7 @@ namespace Game.GamePlay.ActionSystemIntegration
             {
                 _input.StateChanged -= OnPhysicalInput;
                 _input.EnabledChanged -= OnEnabledChanged;
+                _input.Controller.CancelPendingIntent(_move, _releaseEvents);
             }
             _input = null;
             _move = null;
@@ -82,6 +86,8 @@ namespace Game.GamePlay.ActionSystemIntegration
             }
             access.TryGetLostMove(out _lostMove);
             access.TryGetLostRawMove(out _lostRawMove);
+            _releaseEvents[0] = _lostRawMove;
+            _releaseEvents[1] = _lostMove;
             _move = move;
             _input = input;
             IsAvailable = true;
@@ -92,6 +98,7 @@ namespace Game.GamePlay.ActionSystemIntegration
 
         private void OnEnabledChanged(bool enabled)
         {
+            if (!enabled) _input.Controller.CancelPendingIntent(_move, _releaseEvents);
             Clear();
             if (enabled && _input.Inputs.TryGet(_move, out var baseline))
                 OnPhysicalInput(new AS.InputPhysicalState(baseline.Definition, baseline.Value,
@@ -118,6 +125,10 @@ namespace Game.GamePlay.ActionSystemIntegration
                 _smoothed = _raw;
                 _smoothVelocity = Vector2.zero;
             }
+            // 无论新方向能否在当前窗口起步，都结束上一次按住或松开的意图。
+            // 同一次按住内的向量变化不清理 Started，也不把交互 Canceled 当作物理松手。
+            if (wasPressed != state.IsPressed)
+                _input.Controller.CancelPendingIntent(_move, _releaseEvents);
             if (!state.IsBaseline && wasPressed && !state.IsPressed)
                 _input.Controller.SignalEvent(_lostRawMove);
         }
@@ -167,8 +178,27 @@ namespace Game.GamePlay.ActionSystemIntegration
             }
 
             // 派生状态全部更新后再通知，事件路由可以观察本次一致的向量状态。
-            if (hadMove && _smoothed.sqrMagnitude <= 0.001f)
+            if (!_isPressed && hadMove && _smoothed.sqrMagnitude <= 0.001f)
                 _input.Controller.SignalEvent(_lostMove);
+            ReconcileStoppedLoop();
+        }
+
+        // 松键时可能还在前一动作，预测校正也可能恢复到走跑循环。
+        // 只在循环自身声明了停步路由时补交，跑步仍等待阻尼归零。一次只允许一个待裁决请求。
+        private void ReconcileStoppedLoop()
+        {
+            var controller = _input.Controller;
+            var session = controller.CurrentSession;
+            if (_isPressed || session == null || !session.Timeline.isLoop || !controller.IsPlaying) return;
+            if (session != _checkedSession)
+            {
+                _checkedSession = session;
+                _loopStop = session.RouteTable.ContainsEvent(_lostRawMove) ? _lostRawMove :
+                    session.RouteTable.ContainsEvent(_lostMove) ? _lostMove : null;
+            }
+            if (_loopStop == null || (_loopStop == _lostMove && HasMoveInput) ||
+                controller.HasPendingEvent(_loopStop)) return;
+            controller.SignalEvent(_loopStop);
         }
 
         /// <summary>关闭或更换连接时清理，不合成输入阶段或停步事件。</summary>
@@ -176,6 +206,8 @@ namespace Game.GamePlay.ActionSystemIntegration
         {
             _raw = _smoothed = _residual = _smoothVelocity = _residualVelocity = Vector2.zero;
             _isPressed = false;
+            _checkedSession = null;
+            _loopStop = null;
         }
 
         public void Dispose()

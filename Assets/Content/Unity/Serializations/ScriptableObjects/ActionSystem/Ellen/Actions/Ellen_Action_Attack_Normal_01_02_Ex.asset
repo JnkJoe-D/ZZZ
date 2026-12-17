@@ -18,7 +18,7 @@ MonoBehaviour:
   Routes:
   - Targets:
     - rid: 6379258143149916751
-    Priority: 1
+    Priority: 20
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 4681868330708500708
@@ -28,7 +28,7 @@ MonoBehaviour:
     - rid: 8000000000000000001
   - Targets:
     - rid: 6379258143149916752
-    Priority: 1
+    Priority: 20
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 4681868330708500709
@@ -38,7 +38,7 @@ MonoBehaviour:
     - rid: 8000000000000000002
   - Targets:
     - rid: 6379258143149916753
-    Priority: 0
+    Priority: 20
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 4681868330708500710
@@ -48,7 +48,7 @@ MonoBehaviour:
     - rid: 8000000000000000003
   - Targets:
     - rid: 6379258143149916754
-    Priority: 0
+    Priority: 20
     ArbitrationTiming: 0
     TriggerStrategy:
       rid: 4681868330708500711
@@ -56,6 +56,28 @@ MonoBehaviour:
     ExtraConditions: []
     CommitOperations:
     - rid: 8000000000000000004
+  - Targets:
+    - rid: 8379245130000000100
+    Priority: 30
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 8379245130000000101
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 8379245130000000000
+    CommitOperations:
+    - rid: 8379245130000000103
+  - Targets:
+    - rid: 8379245130000000110
+    Priority: 30
+    ArbitrationTiming: 0
+    TriggerStrategy:
+      rid: 8379245130000000111
+    ExtraConditionCombine: 0
+    ExtraConditions:
+    - rid: 8379245130000000001
+    CommitOperations:
+    - rid: 8379245130000000113
   _transitionTable:
     _items: []
   RouteSets:
@@ -158,3 +180,63 @@ MonoBehaviour:
       type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
         asm: Assembly-CSharp}
       data: 
+    - rid: 8379245130000000100
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 39c4fe095b4025b48817b9d943445e33, type: 2}
+    - rid: 8379245130000000101
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 8379245130000000102
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 8379245130000000102
+      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Execute1
+    - rid: 8379245130000000103
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data:
+    - rid: 8379245130000000000
+      type: {class: TargetDistanceCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Mode: 0
+        DistanceThreshold: 2.5
+        MaxDistance: 6
+        TreatNoTargetAsMatch: 0
+    - rid: 8379245130000000110
+      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        Action: {fileID: 11400000, guid: 39c4fe095b4025b48817b9d943445e33, type: 2}
+    - rid: 8379245130000000111
+      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
+      data:
+        RequiredInput: {fileID: 11400000, guid: 68458175008f4735ad3e263502b0ab28,
+          type: 2}
+        RequiredPhase: 0
+        RequiredWindow:
+          rid: 8379245130000000112
+        ConditionCombine: 0
+        InputConditions: []
+    - rid: 8379245130000000112
+      type: {class: BufferRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
+      data:
+        Tag: Buffer1
+    - rid: 8379245130000000113
+      type: {class: SkillCostOperation, ns: Game.GamePlay.ActionSystemIntegration,
+        asm: Assembly-CSharp}
+      data:
+    - rid: 8379245130000000001
+      type: {class: TargetDistanceCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        Mode: 0
+        DistanceThreshold: 2.5
+        MaxDistance: 6
+        TreatNoTargetAsMatch: 0

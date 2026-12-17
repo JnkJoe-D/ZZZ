@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04-D · 伤害跳字试排</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1040px;padding:4vh 20px;background:#10151a;color:#eff3f6;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;color-scheme:dark}
+h1{font-size:26px;margin:0 0 10px}p,output{color:#a7b7c6}small{color:#88e0ff;letter-spacing:2px}#samples,#controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}
+button,input,select{accent-color:#70f4ff;border-radius:6px;font:inherit;background:#202932;color:inherit;border:1px solid #3b4652;padding:5px 9px}
+input[type=color]{vertical-align:middle;padding:0}button{cursor:pointer}button:hover{border-color:#80def4}label{white-space:nowrap}canvas{display:block;width:980px;border-radius:9px}section{overflow:auto}a{color:#82d6ff}output{font-size:13px}
+</style>
+<small>E05 · 04-D</small><h1>伤害跳字试排</h1>
+<div id="samples"></div><section><canvas id="stage" width="980" height="340"></canvas></section>
+<div id="controls">
+<label>样式 <select id="style"><option value="0">物理</option><option value="1">电伤</option><option value="4">冰伤</option><option value="2">中性</option></select></label>
+<label>数值 <input id="value" size="10" maxlength="10" inputmode="numeric"></label>
+<label><input id="crit" type="checkbox">暴击 !!</label>
+<label><input id="title" type="checkbox">强击</label>
+<label><input id="bang" type="checkbox">标题 !!</label>
+<select id="scale" aria-label="字号"><option value="0.72">面板估算 0.72×</option><option value="1" selected>原片 1×</option><option value="2">放大 2×</option></select>
+<label>底色 <input type="color" id="bg" value="#344657"></label></div>
+<output id="info"></output><p>“强击”样例使用大号数值。独立切换标题叹号和数值暴击可检查排版，组合仅供美术试排。小屏可横向查看。</p>
+<a href="Compare.png">录屏同值对照</a>　<a href="Preview.png">整套样字</a>　<a href="Anomalies.png">异常标题</a>　<a href="Damage.png">图集</a>
+<script>(function preview(model){
+    const by=id=>document.getElementById(id);
+    const atlas=new Image();
+    const target=by('stage'),ctx=target.getContext('2d');
+    const items=[['物理 218',0,218],['物理 342',0,342],['物理 535!!',0,535,true],['电伤 120',1,120],
+        ['电伤 179',1,179],['电伤 131!!',1,131,true],['强击!! 10076',0,10076,false,true],['冰伤 179',4,179],['冰伤 911!!',4,911,true],['未知属性',2,1680]];
+    function line(styleIndex,chars,h,cy){
+        const style=model.styles[styleIndex],glyphs=model.fonts.find(f=>f.key===style.font).glyphs;
+        const ids=chars.map(c=>glyphs.findIndex(g=>g.symbol===c));
+        const off=[0];
+        for(let i=1;i<ids.length;i++) off.push(off[i-1]+glyphs[ids[i-1]].advance[ids[i]]);
+        const w=off.at(-1)+glyphs[ids.at(-1)].body.w,hh=glyphs[0].body.h;
+        const surface=document.createElement('canvas');
+        surface.width=w;surface.height=hh;
+        const layer=surface.getContext('2d');
+        const k=h/model.faceHeight,x=(target.width-w*k)/2,y=cy-hh*k/2;
+        for(const part of ['edge','body']){
+            layer.clearRect(0,0,w,hh);
+            ids.forEach((id,i)=>{
+                const r=glyphs[id][part];
+                layer.drawImage(atlas,r.x,r.y,r.w,r.h,off[i],0,r.w,r.h);
+            });
+            if(part==='body'){
+                layer.globalCompositeOperation='source-in';
+                const g=layer.createLinearGradient(0,model.pad,0,model.pad+model.faceHeight);
+                g.addColorStop(0,style.top);g.addColorStop(1,style.bottom);
+                layer.fillStyle=g;layer.fillRect(0,0,w,hh);
+            }
+            ctx.drawImage(surface,x,y,w*k,hh*k);
+        }
+    }
+    function draw(){
+        if(!atlas.naturalWidth)return;
+        const digits=by('value').value.replace(/[^0-9]/g,'').slice(0,10);
+        by('value').value=digits;
+        const crit=by('crit').checked, title=by('title').checked;
+        const scale=Number(by('scale').value);
+        ctx.fillStyle=by('bg').value;
+        ctx.fillRect(0,0,target.width,target.height);
+        ctx.imageSmoothingQuality='high';
+        const mid=target.height/2;
+        if(title)line(3,by('bang').checked?['Assault','!','!']:['Assault'],model.titleHeight*scale,mid-38*scale);
+        by('bang').disabled=!title;
+        const h=crit||title?model.critHeight:model.normalHeight;
+        line(Number(by('style').value),[...(digits||'0')+(crit?'!!':'')],h*scale,mid+(title?38*scale:0));
+        by('info').textContent='字面高约 '+(h*scale).toFixed(1)+' px · '+(crit?'数值暴击':'无暴击')+(title?' · 异常标题开启':'');
+    }
+    function apply([_,style,n,crit,title]){
+        by('style').value=style;
+        by('value').value=n;
+        by('crit').checked=!!crit;
+        by('title').checked=!!title;
+        by('bang').checked=true;
+        draw();
+    }
+    for(const sample of items){
+        const button=document.createElement('button');
+        button.textContent=sample[0];button.onclick=()=>apply(sample);
+        by('samples').appendChild(button);
+    }
+    by('controls').addEventListener('input',draw);
+    atlas.onload=draw;
+    atlas.onerror=()=>by('info').textContent='请确认 Damage.png 与本页位于同一目录';
+    atlas.src='Damage.png';apply(items[2]);
+})({"width":1024,"height":768,"origin":"top-left","faceHeight":80,"pad":12,"radius":8,"normalHeight":40,"critHeight":52,"titleHeight":54,"canvasScale":0.72,"styles":[{"key":"Physical","font":"Physical","top":"#fff674","bottom":"#ffac00"},{"key":"Electric","font":"Electric","top":"#70f4ff","bottom":"#168aff"},{"key":"Neutral","font":"Physical","top":"#ffffff","bottom":"#d0dae9"},{"key":"Assault","font":"Physical","top":"#fff676","bottom":"#ff9b00"},{"key":"Ice","font":"Physical","top":"#f5fdff","bottom":"#9fddff"}],"fonts":[{"key":"Physical","glyphs":[{"symbol":"0","body":{"x":5,"y":8,"w":76,"h":104},"edge":{"x":5,"y":124,"w":76,"h":104},"advance":[53,59,53,53,53,53,53,55,53,54,52,51]},{"symbol":"1","body":{"x":85,"y":8,"w":58,"h":104},"edge":{"x":85,"y":124,"w":58,"h":104},"advance":[32,38,32,32,32,32,32,35,33,33,31,30]},{"symbol":"2","body":{"x":147,"y":8,"w":70,"h":104},"edge":{"x":147,"y":124,"w":70,"h":104},"advance":[48,54,47,48,48,48,48,49,48,48,46,47]},{"symbol":"3","body":{"x":221,"y":8,"w":74,"h":104},"edge":{"x":221,"y":124,"w":74,"h":104},"advance":[51,57,51,51,51,51,52,53,52,52,50,48]},{"symbol":"4","body":{"x":299,"y":8,"w":75,"h":104},"edge":{"x":299,"y":124,"w":75,"h":104},"advance":[57,56,55,57,57,57,57,52,57,57,55,54]},{"symbol":"5","body":{"x":378,"y":8,"w":75,"h":104},"edge":{"x":378,"y":124,"w":75,"h":104},"advance":[54,55,50,54,54,54,54,52,54,54,52,51]},{"symbol":"6","body":{"x":457,"y":8,"w":76,"h":104},"edge":{"x":457,"y":124,"w":76,"h":104},"advance":[53,59,53,53,53,53,54,55,54,54,52,51]},{"symbol":"7","body":{"x":537,"y":8,"w":69,"h":104},"edge":{"x":537,"y":124,"w":69,"h":104},"advance":[42,49,42,42,37,43,43,46,43,44,42,41]},{"symbol":"8","body":{"x":610,"y":8,"w":78,"h":104},"edge":{"x":610,"y":124,"w":78,"h":104},"advance":[57,61,55,57,57,57,57,57,57,57,55,54]},{"symbol":"9","body":{"x":692,"y":8,"w":75,"h":104},"edge":{"x":692,"y":124,"w":75,"h":104},"advance":[53,58,52,53,53,53,54,54,54,53,51,51]},{"symbol":"!","body":{"x":771,"y":8,"w":54,"h":104},"edge":{"x":771,"y":124,"w":54,"h":104},"advance":[28,34,27,28,28,28,28,31,28,29,25,26]},{"symbol":"Assault","body":{"x":829,"y":8,"w":190,"h":104},"edge":{"x":829,"y":124,"w":190,"h":104},"advance":[169,171,165,167,168,168,170,167,169,170,167,167]}]},{"key":"Electric","glyphs":[{"symbol":"0","body":{"x":5,"y":256,"w":78,"h":104},"edge":{"x":5,"y":372,"w":78,"h":104},"advance":[53,60,53,54,53,54,54,60,54,54,54]},{"symbol":"1","body":{"x":87,"y":256,"w":58,"h":104},"edge":{"x":87,"y":372,"w":58,"h":104},"advance":[31,37,30,31,30,31,31,38,31,32,32]},{"symbol":"2","body":{"x":149,"y":256,"w":76,"h":104},"edge":{"x":149,"y":372,"w":76,"h":104},"advance":[51,58,51,52,51,52,52,58,51,53,52]},{"symbol":"3","body":{"x":229,"y":256,"w":76,"h":104},"edge":{"x":229,"y":372,"w":76,"h":104},"advance":[52,57,50,51,51,51,52,58,52,52,52]},{"symbol":"4","body":{"x":309,"y":256,"w":78,"h":104},"edge":{"x":309,"y":372,"w":78,"h":104},"advance":[56,57,52,55,55,55,56,58,56,55,54]},{"symbol":"5","body":{"x":391,"y":256,"w":76,"h":104},"edge":{"x":391,"y":372,"w":76,"h":104},"advance":[50,53,46,50,50,51,51,56,51,50,50]},{"symbol":"6","body":{"x":471,"y":256,"w":78,"h":104},"edge":{"x":471,"y":372,"w":78,"h":104},"advance":[53,60,53,54,52,53,53,60,54,54,54]},{"symbol":"7","body":{"x":553,"y":256,"w":66,"h":104},"edge":{"x":553,"y":372,"w":66,"h":104},"advance":[37,44,37,38,32,38,37,46,37,39,40]},{"symbol":"8","body":{"x":623,"y":256,"w":78,"h":104},"edge":{"x":623,"y":372,"w":78,"h":104},"advance":[55,60,53,54,54,54,55,60,55,54,54]},{"symbol":"9","body":{"x":705,"y":256,"w":74,"h":104},"edge":{"x":705,"y":372,"w":74,"h":104},"advance":[50,56,49,50,49,50,50,56,50,51,50]},{"symbol":"!","body":{"x":783,"y":256,"w":55,"h":104},"edge":{"x":783,"y":372,"w":55,"h":104},"advance":[27,33,27,27,27,27,27,35,27,28,27]}]}],"titles":[{"symbol":"Freeze","body":{"x":4,"y":516,"w":248,"h":104},"edge":{"x":4,"y":632,"w":248,"h":104}},{"symbol":"Shatter","body":{"x":258,"y":516,"w":248,"h":104},"edge":{"x":258,"y":632,"w":248,"h":104}},{"symbol":"Shock","body":{"x":512,"y":516,"w":248,"h":104},"edge":{"x":512,"y":632,"w":248,"h":104}},{"symbol":"Disorder","body":{"x":766,"y":516,"w":248,"h":104},"edge":{"x":766,"y":632,"w":248,"h":104}}]});</script></html>

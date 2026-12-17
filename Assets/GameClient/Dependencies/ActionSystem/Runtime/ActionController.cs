@@ -72,9 +72,14 @@ namespace ActionSystem
         /// </summary>
         public ActionSession ForcePlay(ActionConfigAsset action,
             TimelineTransitionParameters transition = null, TimelineTimeParameters time = null)
+            => ForcePlay(action, transition, time, _lastStartedAction);
+
+        // 回滚到旧实例时，继承来源属于该实例，不能取刚被否决的预测动作。
+        internal ActionSession ForcePlay(ActionConfigAsset action, TimelineTransitionParameters transition,
+            TimelineTimeParameters time, ActionConfigAsset previousAction)
         {
             if (_disposed || action == null || action.Timeline == null) return null;
-            var session = new ActionSession(_sessionOwner, action, _lastStartedAction);
+            var session = new ActionSession(_sessionOwner, action, previousAction);
             if (!_playback.IsActionReady(action))
             {
                 session.State = ActionSessionState.Rejected;
@@ -406,6 +411,34 @@ namespace ActionSystem
             _windows.Forget(request);
             if (notify) RequestExecuted?.Invoke(result);
             return true;
+        }
+
+        /// <summary>持续输入改变按住状态时撤销同组旧请求，包括尚未出窗的预输入。离散按键不主动调用。</summary>
+        internal void CancelPendingIntent(InputDefinition input, EventDefinition[] relatedEvents)
+        {
+            if (_disposed || input == null || _requests.Count == 0) return;
+            List<ActionRequest> stale = null;
+            foreach (var request in _requests.Values)
+            {
+                if (request == _executingRequest) continue;
+                if ((request.Kind == RouteRequestKind.Input && request.Input.Definition == input) ||
+                    (request.Kind == RouteRequestKind.SystemEvent && Array.IndexOf(relatedEvents, request.Event) >= 0))
+                    (stale ??= new List<ActionRequest>()).Add(request);
+            }
+            if (stale == null) return;
+            // 先移除整个旧批次，再通知。回调可以提交新请求或触发立即裁决。
+            foreach (var request in stale)
+                CompleteRequest(new ActionExecutionResult(request, ActionExecutionStatus.Canceled), false);
+            foreach (var request in stale)
+                RequestExecuted?.Invoke(new ActionExecutionResult(request, ActionExecutionStatus.Canceled,
+                    reason: "持续输入状态已改变，旧请求已撤销。"));
+        }
+
+        internal bool HasPendingEvent(EventDefinition definition)
+        {
+            foreach (var request in _requests.Values)
+                if (request.SourceSession == CurrentSession && request.Event == definition) return true;
+            return false;
         }
 
         /// <summary>仅取消此输入来源的待执行请求；已经开始的执行和其他请求不受影响。</summary>

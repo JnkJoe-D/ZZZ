@@ -19,6 +19,22 @@ namespace Game.GamePlay
         public HitEffectAsset HitEffectConfig { get; set; }
         public int HitEffectId => RawHitData.hitEffectId;
 
+        internal void SetStrike(HitData hitData, HitEffectAsset hitEffectConfig)
+        {
+            RawHitData = hitData;
+            HitEffectConfig = hitEffectConfig;
+            InterruptLevel = hitEffectConfig == null ? 0 : ActionResilienceHelper.GetInterruptLevel(hitEffectConfig);
+            EnableHitStop = hitData.enableHitStop;
+            HitStopDuration = hitData.hitStopDuration;
+            HitStopScale = hitData.hitStopScale;
+            HitVFXPrefab = hitData.hitVFXPrefab;
+            HitVFXScale = hitData.hitVFXScale;
+            HitVFXHeight = hitData.hitVFXHeight;
+            HitVFXFollowTarget = hitData.followTarget;
+            HitAudioClip = hitData.hitAudioClip;
+            HitStunDuration = hitData.hitStunDuration;
+        }
+
         // ── 空间几何特征 ──────────────────
         public Vector3 HitPoint { get; set; }
         public Vector3 HitDirection { get; set; }

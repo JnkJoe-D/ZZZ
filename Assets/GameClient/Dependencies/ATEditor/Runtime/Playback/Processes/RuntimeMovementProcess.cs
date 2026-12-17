@@ -7,6 +7,7 @@ namespace ATEditor
     {
         private ITransformHandler transformHandler;
         private Vector3 startPosition;
+        private Transform arrivalTarget;
         private Vector3 lastTargetPos;
         private Vector3 fixedTargetPos; // 用于 Fixed 模式下的目标点缓存
         private Vector3 stableDirection; // 用于 Target 模式下的稳定参考方向
@@ -28,6 +29,7 @@ namespace ATEditor
 
             // 初始化稳定方向
             Transform target = transformHandler.GetTarget();
+            arrivalTarget = clip.faceTargetOnArrival ? target : null;
             if (target != null)
             {
                 Vector3 D1 = startPosition;
@@ -104,18 +106,20 @@ namespace ATEditor
                 transformHandler.Move(delta);
             }
 
-            if (clip.faceTargetOnArrival && t >= 0.99f)
-            {
-                Transform target = transformHandler.GetTarget();
-                if (target != null)
-                {
-                    transformHandler.FaceToTarget(target, 15f);
-                }
-            }
+            if (t >= 0.99f) FaceArrivalTarget();
+        }
+
+        private void FaceArrivalTarget()
+        {
+            if (!clip.faceTargetOnArrival || transformHandler == null) return;
+            var target = arrivalTarget != null ? arrivalTarget : transformHandler.GetTarget();
+            if (target != null) transformHandler.FaceToTargetImmediately(target);
         }
 
         public override void OnExit()
         {
+            // 跨帧离开片段或没有合法落点时，也要保证后续攻击朝向目标。
+            if (clip.displacementType != DisplacementType.Instant) FaceArrivalTarget();
         }
 
         public override void OnStop()
@@ -125,6 +129,7 @@ namespace ATEditor
         public override void Reset()
         {
             base.Reset();
+            arrivalTarget = null;
             transformHandler = null;
         }
 

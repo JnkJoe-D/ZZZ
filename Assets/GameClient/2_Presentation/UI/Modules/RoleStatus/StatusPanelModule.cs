@@ -25,6 +25,7 @@ namespace Game.UI
 
             // 订阅底层属性数值变化事件 (HP/MP)
             EventCenter.Subscribe<PlayerStatChangedEvent>(OnPlayerStatChanged);
+            EventCenter.Subscribe<DecibelFeedbackEvent>(OnDecibelFeedback);
             // 订阅核心机制变化事件
             EventCenter.Subscribe<MechanicStatChangedEvent>(OnMechanicStatChanged);
             // 订阅主控角色切换事件
@@ -43,6 +44,7 @@ namespace Game.UI
             PauseRequested = null;
             base.OnRemove();
             EventCenter.Unsubscribe<PlayerStatChangedEvent>(OnPlayerStatChanged);
+            EventCenter.Unsubscribe<DecibelFeedbackEvent>(OnDecibelFeedback);
             EventCenter.Unsubscribe<MechanicStatChangedEvent>(OnMechanicStatChanged);
             EventCenter.Unsubscribe<ActiveRoleChangedEvent>(OnActiveCharacterChanged);
             EventCenter.Unsubscribe<PartyCreatedEvent>(OnPartyCreated);
@@ -102,6 +104,8 @@ namespace Game.UI
             View.UpdateSlotsVisibility(memberCount);
 
             if (partyMembers == null || memberCount == 0) return;
+            // 若新前台尚未建立属性实例，先收起上一人的读数。
+            View.Decibel.ResetBinding();
 
             // 获取数据，直接分发给 View 进行表现刷新
             foreach (var member in partyMembers)
@@ -122,7 +126,7 @@ namespace Game.UI
                     var slot = Model.RoleData[viewSlotIndex];
                     slot.CurrentHp = stats.GetCurrent(AttributeId.HP);
                     slot.MaxHp = stats.GetFinal(AttributeId.MaxHp);
-                    slot.DecibelPercent = DecibelRatio(stats);
+                    ReadDecibel(slot, stats);
                     
                     float currentEnergy = member.Entity.StatusModule.Attributes.GetCurrent(AttributeId.Energy);
                     float maxEnergy = member.Entity.StatusModule.Attributes.GetFinal(AttributeId.MaxEnergy);
@@ -140,7 +144,7 @@ namespace Game.UI
                     Model.RoleData[viewSlotIndex].EnergyThresholdPercent = thresholdPercent;
 
                     View.UpdateHp(viewSlotIndex);
-                    View.UpdateDecibel(viewSlotIndex);
+                    View.UpdateDecibel(viewSlotIndex, snapshot: true);
                     View.UpdateEnergy(viewSlotIndex);
                 }
 
@@ -204,10 +208,18 @@ namespace Game.UI
         }
 
         // 喧响上限存在成员自身的属性实例上，没有独立 Max 属性，事件中的 MaxValue 可能是 0。
-        private static float DecibelRatio(AttributeSet stats)
+        private static void ReadDecibel(RoleStatusData slot, AttributeSet stats)
         {
             var value = stats?.Get(AttributeId.Decibel);
-            return value != null && value.MaxValue > 0f ? Mathf.Clamp01(value.CurrentValue / value.MaxValue) : 0f;
+            slot.MaxDecibel = value?.MaxValue ?? 0f;
+            slot.CurrentDecibel = value?.CurrentValue ?? 0f;
+        }
+
+        private void OnDecibelFeedback(DecibelFeedbackEvent evt)
+        {
+            var active = TeamManager.Instance?.LocalCharacter;
+            if (active != null && active.GetInstanceID() == evt.PlayerId)
+                View.Decibel.ShowFeedback(evt.Kind, evt.Count);
         }
 
         private void OnPlayerStatChanged(PlayerStatChangedEvent evt)
@@ -238,8 +250,8 @@ namespace Game.UI
             }
             else if (evt.StatType == StatType.Stamina)
             {
-                Model.RoleData[viewSlotIndex].DecibelPercent = DecibelRatio(targetMember.Entity.StatusModule?.Attributes);
-                View.UpdateDecibel(viewSlotIndex);
+                ReadDecibel(Model.RoleData[viewSlotIndex], targetMember.Entity.StatusModule?.Attributes);
+                View.UpdateDecibel(viewSlotIndex, evt.IsCorrection);
             }
             // StatType.MP 对应 AttributeId.Energy (框架底层的默认映射)
             else if (evt.StatType == StatType.MP)

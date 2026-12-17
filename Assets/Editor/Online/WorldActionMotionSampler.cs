@@ -63,11 +63,11 @@ namespace Game.Editor.Online
         }
 
         // 按原片段开始顺序推进同一个动画图。片段结束不会自动停层，与 RuntimeAnimationProcess 一致。
-        public Transform ResolveBone(ATEditor.HitClip hit)
+        public Transform ResolveBone(ATEditor.HitBoxScopeConfig hit, string clipId)
         {
             var bone = new ATEditor.ATBoneGetter(_owner).GetBone(hit.bindPoint, hit.customBoneName);
             if (bone == _owner.transform)
-                throw new InvalidOperationException($"命中片段 {hit.clipId} 无法解析配置的骨骼 {hit.bindPoint} {hit.customBoneName}。");
+                throw new InvalidOperationException($"命中片段 {clipId} 无法解析配置的骨骼 {hit.bindPoint} {hit.customBoneName}。");
             return bone;
         }
 

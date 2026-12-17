@@ -23,15 +23,6 @@ MonoBehaviour:
     ExtraConditions: []
     CommitOperations: []
   - Targets:
-    - rid: 6293807376797270300
-    Priority: 0
-    ArbitrationTiming: 0
-    TriggerStrategy:
-      rid: 6293807376797270301
-    ExtraConditionCombine: 0
-    ExtraConditions: []
-    CommitOperations: []
-  - Targets:
     - rid: 6293807376797270302
     Priority: 0
     ArbitrationTiming: 0
@@ -65,21 +56,10 @@ MonoBehaviour:
         RequiredWindow:
           rid: 6293807376797270306
         ConditionCombine: 0
-        InputConditions: []
-    - rid: 6293807376797270300
-      type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
-      data:
-        Action: {fileID: 11400000, guid: 37d9662346b891f4991fe159517b7fa4, type: 2}
-    - rid: 6293807376797270301
-      type: {class: IntentCommandTrigger, ns: ActionSystem, asm: Assembly-CSharp}
-      data:
-        RequiredInput: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323,
-          type: 2}
-        RequiredPhase: 1
-        RequiredWindow:
-          rid: 6293807376797270307
-        ConditionCombine: 0
-        InputConditions: []
+        InputConditions:
+        - InputCondition:
+            rid: 7295980154283098190
+          Inverse: 0
     - rid: 6293807376797270302
       type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
       data:
@@ -93,7 +73,10 @@ MonoBehaviour:
         RequiredWindow:
           rid: 6293807376797270308
         ConditionCombine: 0
-        InputConditions: []
+        InputConditions:
+        - InputCondition:
+            rid: 7295980154283098193
+          Inverse: 0
     - rid: 6293807376797270304
       type: {class: ActionRouteTarget, ns: ActionSystem, asm: Assembly-CSharp}
       data:
@@ -113,10 +96,6 @@ MonoBehaviour:
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
         Tag: Execute1
-    - rid: 6293807376797270307
-      type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
-      data:
-        Tag: Execute1
     - rid: 6293807376797270308
       type: {class: ExecuteRouteWindow, ns: ATEditor, asm: Assembly-CSharp}
       data:
@@ -126,6 +105,18 @@ MonoBehaviour:
       data:
         Tag: Auto1
     - rid: 6293807376797270310
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1
+    - rid: 7295980154283098190
+      type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
+        asm: Assembly-CSharp}
+      data:
+        _input: {fileID: 11400000, guid: a8f936a22bd4481f8869eabccdf54323, type: 2}
+        _expectedHeld: 1
+    - rid: 7295980154283098193
       type: {class: InputHeldCondition, ns: Game.GamePlay.ActionSystemIntegration.Conditions,
         asm: Assembly-CSharp}
       data:

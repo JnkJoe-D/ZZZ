@@ -10,7 +10,7 @@ using Game.Online.Protocol;
 using Game.Presentation;
 using UnityEngine;
 using UnityEngine.Playables;
-using UnityEngine.Timeline;
+using Game.GamePlay.ActionSystemIntegration.Timeline;
 using Object = UnityEngine.Object;
 
 public sealed class PartyPlayerProbe : MonoBehaviour
@@ -156,41 +156,62 @@ public sealed class PartyPlayerProbe : MonoBehaviour
         Object.Destroy(prefab);
         log("PASS A07");
 
-        var main = Camera.main;
+        var main = GameCameraManager.Instance.MainCamera;
         var mask = main.cullingMask;
-        var bg = main.backgroundColor;
         var flags = main.clearFlags;
-        var host = new GameObject("CameraProbe");
-        var controller = host.AddComponent<RoleCameraController>();
-        var timeline = Resources.Load<TimelineAsset>("PartyProbeShot");
-        Check(timeline != null && timeline.duration > 0, "既有相机时间轴");
-        int ended = 0;
-        GameObject StartShot(int layer)
+        var shot = Resources.Load<GameObject>("PartyProbeShot");
+        Check(shot != null && shot.GetComponent<BattleCinematic>()?.Timeline != null, "缺少艾莲演出预制体");
+        var timeline = ScriptableObject.CreateInstance<ATEditor.ActionTimeline>();
+        var group = new ATEditor.Group("演出");
+        timeline.Groups.Add(group);
+        var track = group.AddTrack<ATEditor.CameraTrack>();
+        track.clips.Add(new ATEditor.CameraAnimationClip { cameraPrefab = shot, StartTime = .25f, Duration = .5f });
+        timeline.RecalculateDuration();
+        var runner = new ATEditor.ActionRunner(ATEditor.PlayMode.Runtime);
+        TimelineCameraHandler StartShot()
         {
-            var go = new GameObject("Shot");
-            var args = new ATEditor.CameraControlParams { timelineAsset = timeline, overrideSettings = true,
-                backgroundColor = Color.red, cullingMask = layer };
-            controller.PlayCameraTimeline(go, args, ignored => ended++);
-            return go;
+            var camera = new TimelineCameraHandler(owner);
+            camera.SetCinematicAllowed(false);
+            var context = new ATEditor.ProcessContext(owner.gameObject, ATEditor.PlayMode.Runtime);
+            context.AddService<ATEditor.ICameraHandler>(camera);
+            context.RegisterCleanup(camera.Dispose);
+            runner.Play(timeline, context);
+            return camera;
         }
-        var first = StartShot(1);
-        var second = StartShot(2);
-        Check(!first.activeSelf && ended == 1 && main.cullingMask == 2, "交接");
-        second.GetComponent<PlayableDirector>().Stop();
-        Check(ended == 2 && main.cullingMask == mask && main.backgroundColor == bg && main.clearFlags == flags, "镜头停止");
-        var third = StartShot(3);
-        controller.DestroyCamera(third);
-        Check(ended == 3 && main.cullingMask == mask, "强制中断");
-        var fourth = StartShot(4);
-        var director = fourth.GetComponent<PlayableDirector>();
-        director.time = timeline.duration - 0.05;
-        var limit = Time.realtimeSinceStartup + 3;
-        while (ended < 4 && Time.realtimeSinceStartup < limit) await System.Threading.Tasks.Task.Yield();
-        Check(ended == 4 && main.cullingMask == mask, "自然结束");
-        StartShot(5);
-        host.SetActive(false);
-        Check(ended == 5 && main.cullingMask == mask, "宿主停用");
-        Object.Destroy(host);
+        bool Restored() => main.cullingMask == mask && main.clearFlags == flags &&
+                           owner.GetComponentInChildren<BattleCinematic>() == null;
+        try
+        {
+            var first = StartShot();
+            runner.Tick(.375f);
+            Check(Restored(), "未确认不能接管相机");
+            first.SetCinematicAllowed(true);
+            var activeShot = owner.GetComponentInChildren<BattleCinematic>();
+            Check(activeShot != null && main.cullingMask == 1 << LayerMask.NameToLayer("Camera") &&
+                  Math.Abs(activeShot.GetComponentInChildren<PlayableDirector>().time - .125) < .001, "延迟确认按片段相位进入");
+            runner.Tick(.375f);
+            Check(Restored(), "片段自然结束");
+
+            var second = StartShot();
+            second.SetCinematicAllowed(true);
+            Check(Restored(), "非零起点前保持战斗视角");
+            runner.Tick(.25f);
+            activeShot.Release();
+            Check(owner.GetComponentInChildren<BattleCinematic>() != null, "旧实例不能释放新镜头");
+            runner.Stop();
+            Check(Restored(), "强制中断");
+
+            var missed = StartShot();
+            runner.Tick(.8f);
+            missed.SetCinematicAllowed(true);
+            Check(Restored(), "跨过片段后不补播");
+        }
+        finally
+        {
+            runner.Stop();
+            Object.Destroy(timeline);
+        }
+        await System.Threading.Tasks.Task.Yield();
         log("PASS A06");
     }
 }

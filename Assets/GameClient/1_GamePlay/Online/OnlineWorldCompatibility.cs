@@ -51,12 +51,15 @@ namespace Game.GamePlay.Online
         public bool UsesAuthority => _actionHash != null;
         public bool UsesCombat => _schema == CombatSchema;
         private const uint PartyMapRevision = 6;
-        public bool UsesParty => _schema == 3 && _mapRevision == PartyMapRevision;
+        public bool UsesParty => (_schema == 3 || _schema == 4) && _mapRevision == PartyMapRevision;
 
         public static OnlineWorldCompatibility ForParty(TextAsset catalog)
         {
             if (catalog == null) throw new InvalidOperationException("联机队伍缺少发布目录。");
-            return new OnlineWorldCompatibility(Hash(catalog), 3, PartyMapRevision);
+            int version = JsonUtility.FromJson<Manifest>(catalog.text)?.schemaVersion ?? 0;
+            if (version != 3 && version != 4)
+                throw new InvalidOperationException($"不支持的队伍动作图版本 {version}。");
+            return new OnlineWorldCompatibility(Hash(catalog), version, PartyMapRevision);
         }
         public uint MapRevision => UsesAuthority ? _mapRevision : LegacyMapRevision;
 

@@ -87,9 +87,6 @@ namespace Game.GamePlay
         /// <returns>解析后的 JSONNode</returns>
         private JSONNode LoadConfigJson(string file)
         {
-            // 生成总表仍声明历史表；返回空数据，不再加载或消费旧HitEffect文件。
-            // 保留生成文件，避免下一次Luban生成覆盖手工修改。
-            if (file == "zzz_tbhiteffect") return new JSONArray();
             // 拼接寻址路径：Assets/Configs/{file}.json
             string assetPath = $"Assets/Configs/{file}.json";
             var asset = ResourceManager.Instance.LoadAsset<TextAsset>(assetPath);

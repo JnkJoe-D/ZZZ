@@ -36,6 +36,61 @@ namespace Game.GamePlay.Online
         private string _pendingFailure;
         public event Action<int[], OnlineRoster> PartyRoster;
         public event Action<WorldPartyActionState> PartyAction;
+        public event Action<WorldChainState> ChainChanged;
+        private WorldChainState _chain;
+        private ulong _latestWindow;
+        private long _chainRemainingUs;
+        public bool ChainChoicePending { get; private set; }
+        public bool HasChainWindow => _chain != null;
+        public WorldChainState ChainWindow => _chain?.Clone();
+
+        // UI 每帧读取剩余量，延迟快照不能把倒计时拨回去。只有服务端结果会关闭窗口。
+        public long ChainRemainingUs
+        {
+            get
+            {
+                if (_chain == null) return 0;
+                long remaining = (long)_chain.DeadlineTick * WorldActionMotor.StepUs - PartyTimeUs;
+                return _chainRemainingUs = Math.Clamp(remaining, 0L, _chainRemainingUs);
+            }
+        }
+
+        public bool TryChooseChain(ulong windowId, int? role)
+        {
+            if (!IsInWorld || _handler == null || _chain == null || _chain.WindowId != windowId ||
+                ChainChoicePending || ChainRemainingUs <= 0 ||
+                (role.HasValue && !_chain.Candidates.Contains(role.Value))) return false;
+            var request = new WorldChainChoice { WindowId = windowId, EnemyEntity = _chain.EnemyEntity };
+            if (role.HasValue) request.Role = role.Value;
+            else request.Decline = true;
+            _handler.SendChainChoice(request);
+            ChainChoicePending = true;
+            return true;
+        }
+
+        private void ReceiveChain(WorldChainState state)
+        {
+            if (!IsInWorld || state.OwnerEntity != LocalEntityId || state.EnemyEntity <= 0) return;
+            if (state.Status == ChainStatus.Opened)
+            {
+                if (state.WindowId <= _latestWindow || state.DeadlineTick <= state.StartTick ||
+                    state.DeadlineTick > (ulong)(long.MaxValue / WorldActionMotor.StepUs)) return;
+                _latestWindow = state.WindowId;
+                _chain = state.Clone();
+                _chainRemainingUs = (long)(state.DeadlineTick - state.StartTick) * WorldActionMotor.StepUs;
+            }
+            else
+            {
+                if (_chain == null || state.WindowId != _chain.WindowId || state.EnemyEntity != _chain.EnemyEntity)
+                    return;
+                if (state.Status is ChainStatus.Selected or ChainStatus.Declined or ChainStatus.Expired)
+                    _chain = null;
+                else if (state.Status != ChainStatus.Rejected) return;
+            }
+            ChainChoicePending = false;
+            ChainChanged?.Invoke(state);
+        }
+
         public event Action<ulong, WorldPose> PartyPose;
         public event Action<long> PartyLeft;
         public event Action<OnlineCombatHit> CombatHit;
@@ -116,9 +171,10 @@ namespace Game.GamePlay.Online
                 _handler = new WorldNetHandler(endpoint);
                 _handler.Joined += Join;
                 _handler.PartyRoster += ids => PartyRoster?.Invoke(ids, admissionRoster);
+                _handler.ChainState += ReceiveChain;
                 _handler.PartyAction += state =>
                 {
-                    if (state.EntityId == LocalEntityId) LocalCharacterDefinitionId = state.ActiveRole;
+                    if (!state.PerfectEvade && state.EntityId == LocalEntityId) LocalCharacterDefinitionId = state.ActiveRole;
                     PartyAction?.Invoke(state);
                 };
                 _handler.PartyPose += (tick, pose) =>
@@ -380,6 +436,10 @@ namespace Game.GamePlay.Online
             _lastInput = 0;
             _moveGeneration = 0;
             _movePressed = false;
+            _chain = null;
+            _latestWindow = 0;
+            _chainRemainingUs = 0;
+            ChainChoicePending = false;
             _lastSnapshot = 0;
             _lastSnapshotAt = 0;
         }

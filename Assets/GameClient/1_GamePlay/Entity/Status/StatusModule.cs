@@ -94,7 +94,9 @@ namespace Game.GamePlay
 
         public bool IsBuffImmune(int buffId)
         {
-            var def = ConfigManager.Instance?.Tables?.TbBuff?.GetOrDefault(buffId);
+            var config = BuffConfigAsset.Find(buffId);
+            if (!config) return false;
+            var def = ConfigManager.Instance?.Tables?.TbBuff?.GetOrDefault(config.logicBuffId);
             return def != null && IsBuffImmune(def);
         }
 

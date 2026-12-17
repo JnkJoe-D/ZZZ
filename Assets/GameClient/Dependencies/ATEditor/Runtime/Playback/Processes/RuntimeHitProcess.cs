@@ -4,95 +4,102 @@ using UnityEngine;
 namespace ATEditor
 {
     [ProcessBinding(typeof(HitClip), PlayMode.Runtime)]
-    public class RuntimeHitProcess : ProcessBase<HitClip>
+    public class RuntimeHitProcess : ProcessBase<HitClip>, IProcessTickBoundary
     {
         private IHitHandler damageHandler;
-        private Dictionary<Collider, float> hitRecords = new Dictionary<Collider, float>();
-        private static readonly Collider[] _hitBuffer = new Collider[64];
+        private readonly Collider[] _hitBuffer = new Collider[64];
         private readonly List<Collider> _cachedValidHits = new List<Collider>(16);
-        private float lastCheckTime = -1f;
-        private int currentHitCount = 0;
-        private int timesChecked = 0;
-        private Vector3 fixedHitBoxPosition;
-        private Quaternion fixedHitBoxRotation;
-        private Vector3 onEnterCustomDirection = Vector3.forward;
+        private readonly HashSet<Object> _targets = new HashSet<Object>();
+        private HitSequence _sequence;
+        private Pose[] _initial;
+        private Collider _pathTarget;
+        private Quaternion _startRotation;
+        private int _next;
 
-        public override void OnEnable()
-        {
-            damageHandler = context.GetService<IHitHandler>();
-        }
+        public float NextBoundary => damageHandler != null && _sequence != null && _next < _sequence.rounds.Length
+            ? clip.StartTime + _sequence.RoundTime(_next, clip.Duration) : float.PositiveInfinity;
+
+        public override void OnEnable() => damageHandler = context.GetService<IHitHandler>();
 
         public override void OnEnter()
         {
-            hitRecords.Clear();
-            lastCheckTime = -1f;
-            currentHitCount = 0;
-            timesChecked = 0;
-
-            GetMatrix(out fixedHitBoxPosition, out fixedHitBoxRotation);
-
-            // ★ 在片段进入首帧(OnEnter)固化相对受击世界方向
-            if (clip.hitDirectionMode == HitDirectionMode.OnEnterCustomRelative)
+            _next = 0;
+            if (damageHandler == null) return;
+            _sequence = clip.ReadSequence();
+            var error = _sequence.TimingError(clip.Duration);
+            if (error != null)
             {
-                if (context.Owner != null)
-                {
-                    Vector3 localDir = new Vector3(clip.customHitDirection.x, 0f, clip.customHitDirection.y);
-                    if (localDir.sqrMagnitude < 0.0001f) localDir = Vector3.forward;
-                    onEnterCustomDirection = (context.Owner.transform.rotation * localDir).normalized;
-                    onEnterCustomDirection.y = 0f;
-                }
-                else
-                {
-                    onEnterCustomDirection = Vector3.forward;
-                }
+                ATLog.Warning($"{clip.clipName} {error}");
+                _sequence = null;
+                return;
             }
-
-            if (clip.detectFrequency == Frequency.Once)
+            _startRotation = context.OwnerTransform != null ? context.OwnerTransform.rotation : Quaternion.identity;
+            _initial = new Pose[_sequence.rounds.Length];
+            var bones = context.GetService<IBoneGetter>();
+            for (int i = 0; i < _initial.Length; i++)
             {
-                DoHitCheck();
+                var scope = _sequence.rounds[i].Scope(clip);
+                if (scope.shape.shapeType == HitBoxType.TravelPath && scope.shape.pathTargetRadius > 0f)
+                    _pathTarget = context.GetService<ITransformHandler>()?.GetTargetCollider();
+                scope.CaptureMatrix(context.OwnerTransform, bones, out var pos, out var rot);
+                _initial[i] = new Pose(pos, rot);
             }
+            if (context.IsSeeking) OnSeek(context.CurrentTime);
+            else OnUpdate(context.CurrentTime, 0);
+        }
+
+        public override void OnSeek(float targetTime)
+        {
+            while (_sequence != null && _next < _sequence.rounds.Length && NextBoundary <= targetTime + 0.000001f)
+                _next++;
         }
 
         public override void OnUpdate(float currentTime, float deltaTime)
         {
-            if (clip.detectFrequency == Frequency.Times)
+            if (_sequence == null || context.IsSeeking || context.IsInterrupted || damageHandler == null) return;
+            while (_next < _sequence.rounds.Length && NextBoundary <= currentTime + 0.000001f)
             {
-                if (clip.times <= 0 || timesChecked >= clip.times) return;
-                
-                float dynamicInterval = clip.times > 1 ? clip.Duration / clip.times : clip.Duration; 
-
-                if (lastCheckTime < 0 || currentTime - lastCheckTime >= dynamicInterval)
-                {
-                    DoHitCheck();
-                    lastCheckTime = currentTime;
-                    timesChecked++;
-                }
+                int index = _next++;
+                DoHitCheck(index);
+                if (_sequence == null || context == null || context.IsInterrupted) return;
             }
         }
 
-        private void DoHitCheck()
+        private void DoHitCheck(int index)
         {
-            if (context.IsSeeking || context.IsInterrupted) return;
-            if (damageHandler == null)
-            {
-                ATLog.Warning($"[HitProcess] DoHitCheck ABORT: damageHandler is NULL! Owner: {context.Owner?.name}");
-                return;
-            }
-            if (clip.maxHitTargets > 0 && currentHitCount >= clip.maxHitTargets) return;
-
-            Vector3 center;
-            Quaternion rotation;
-            GetHitBoxMatrix(out center, out rotation);
-
-            var shape = clip.shape;
-            
-            // 使用用户配置的 LayerMask
-            int layerMask = clip.hitLayerMask.value;
-
+            var round = _sequence.rounds[index];
+            var scope = round.Scope(clip);
+            var filter = round.Filter(clip);
+            var direction = round.Direction(clip);
+            var resolver = context.GetService<IAttackTargetResolver>();
+            var pose = _initial[index];
+            scope.CalculateMatrix(context.OwnerTransform, context.GetService<IBoneGetter>(), pose.position,
+                pose.rotation, out var center, out var rotation);
+            var shape = scope.shape;
+            int layerMask = filter.hitLayerMask.value;
+            _targets.Clear();
             int hitCount = 0;
+            Collider extraTarget = null;
 
             switch (shape.shapeType)
             {
+                case HitBoxType.TravelPath:
+                    Vector3 travel = Vector3.ProjectOnPlane(center - pose.position, Vector3.up);
+                    if (travel.sqrMagnitude >= 0.0001f)
+                        hitCount = Physics.OverlapBoxNonAlloc(center - travel * .5f,
+                            new Vector3(shape.radius, shape.height * .5f, travel.magnitude * .5f),
+                            _hitBuffer, Quaternion.LookRotation(travel), layerMask);
+                    // 侧落或折回正面时可能没有穿过目标中心。只补入起始目标，沿用下方过滤和去重。
+                    if (shape.pathTargetRadius > 0f && _pathTarget != null && _pathTarget.enabled &&
+                        _pathTarget.gameObject.activeInHierarchy && (layerMask & (1 << _pathTarget.gameObject.layer)) != 0)
+                    {
+                        var bounds = _pathTarget.bounds;
+                        var offset = bounds.center - center;
+                        if (Mathf.Abs(offset.y) <= bounds.extents.y + shape.height * .5f &&
+                            offset.x * offset.x + offset.z * offset.z <= shape.pathTargetRadius * shape.pathTargetRadius)
+                            extraTarget = _pathTarget;
+                    }
+                    break;
                 case HitBoxType.Sphere:
                     hitCount = Physics.OverlapSphereNonAlloc(center, shape.radius, _hitBuffer, layerMask);
                     break;
@@ -112,16 +119,16 @@ namespace ATEditor
                     break;
             }
 
-            if (hitCount == 0) return;
+            if (hitCount == 0 && extraTarget == null) return;
 
             _cachedValidHits.Clear();
-            for (int i = 0; i < hitCount; i++)
+            for (int i = extraTarget != null ? -1 : 0; i < hitCount; i++)
             {
-                var hit = _hitBuffer[i];
+                var hit = i < 0 ? extraTarget : _hitBuffer[i];
                 if (hit == null) continue;
 
                 // 自己免疫伤害（排除挂载在骨骼或子节点上的 HurtBox 碰撞体）
-                if (context.Owner != null && !clip.isSelfImpacted)
+                if (context.Owner != null && !filter.isSelfImpacted)
                 {
                     if (hit.gameObject == context.Owner || hit.transform.root == context.Owner.transform.root)
                     {
@@ -129,13 +136,14 @@ namespace ATEditor
                     }
                 }
 
-                // 冷却过滤
-                if (hitRecords.TryGetValue(hit, out float lastHitTime))
+                Object target = resolver != null ? resolver.ResolveTarget(context.Owner, hit)
+                    : hit.attachedRigidbody?.gameObject ?? hit.gameObject;
+                if (target == null || _targets.Contains(target)) continue;
+                if (shape.shapeType == HitBoxType.TravelPath && hit != extraTarget)
                 {
-                    if (clip.detectFrequency == Frequency.Once)
-                    {
-                        continue;
-                    }
+                    Vector3 path = Vector3.ProjectOnPlane(center - pose.position, Vector3.up);
+                    float along = Vector3.Dot(hit.bounds.center - pose.position, path);
+                    if (along <= 0 || along > path.sqrMagnitude) continue;
                 }
 
                 // 圆柱体相关的过滤逻辑 (高度剔除、平面剔除)
@@ -190,6 +198,7 @@ namespace ATEditor
                     }
                 }
 
+                _targets.Add(target);
                 _cachedValidHits.Add(hit);
             }
 
@@ -197,14 +206,14 @@ namespace ATEditor
             System.Array.Clear(_hitBuffer, 0, hitCount);
 
             // 容量截断 / 排序
-            if (clip.maxHitTargets > 0)
+            if (filter.maxHitTargets > 0)
             {
-                if (clip.targetSortMode == TargetSortMode.Closest)
+                if (filter.targetSortMode == TargetSortMode.Closest)
                 {
                     _cachedValidHits.Sort((a, b) => 
                         Vector3.Distance(a.transform.position, center).CompareTo(Vector3.Distance(b.transform.position, center)));
                 }
-                else if (clip.targetSortMode == TargetSortMode.Random)
+                else if (filter.targetSortMode == TargetSortMode.Random)
                 {
                     for (int i = 0; i < _cachedValidHits.Count; i++)
                     {
@@ -215,141 +224,43 @@ namespace ATEditor
                     }
                 }
 
-                int takeCount = Mathf.Min(clip.maxHitTargets - currentHitCount, _cachedValidHits.Count);
+                int takeCount = Mathf.Min(filter.maxHitTargets, _cachedValidHits.Count);
                 if (takeCount < _cachedValidHits.Count)
                 {
                     _cachedValidHits.RemoveRange(takeCount, _cachedValidHits.Count - takeCount);
                 }
             }
 
-
-
-            if (_cachedValidHits.Count > 0)
+            if (_cachedValidHits.Count == 0) return;
+            var local = direction.customHitDirection;
+            var data = new HitData
             {
-                foreach (var h in _cachedValidHits)
-                {
-                    hitRecords[h] = Time.time;
-                }
-                currentHitCount += _cachedValidHits.Count;
-
-                // ★ 根据当前检测轮次取对应的 DetectConfig
-                // 若 detects 数组长度不足，Clamp 到最后一条复用
-                int configIndex = (clip.detects != null && clip.detects.Length > 0)
-                    ? Mathf.Clamp(timesChecked, 0, clip.detects.Length - 1)
-                    : 0;
-                var detectConfig = (clip.detects != null && clip.detects.Length > 0)
-                    ? clip.detects[configIndex]
-                    : new DetectConfig();
-
-                HitData hitData = LegacyHitDataFactory.Create(context.Owner, center, _cachedValidHits.ToArray(),
-                    detectConfig, clip.hitDirectionMode, clip.customHitDirection, onEnterCustomDirection);
-                hitData.sourceClipId = clip.clipId;
-                hitData.detectionRound = timesChecked;
-                damageHandler.OnHitDetect(hitData);
-            }
+                sourceClipId = clip.clipId, deployer = context.Owner, hitBoxCenter = center,
+                targetsCollilders = _cachedValidHits.ToArray(), hitDirectionMode = direction.hitDirectionMode,
+                customHitDirection = local,
+                customWorldDirection = _startRotation * (local.sqrMagnitude < 0.0001f
+                    ? Vector3.forward : new Vector3(local.x, 0f, local.y).normalized)
+            };
+            LegacyHitDataFactory.SetSequence(ref data, _sequence, index);
+            damageHandler.OnHitDetect(data);
         }
 
-        public void GetHitBoxMatrix(out Vector3 pos, out Quaternion rot)
-        {
-            GetMatrix(out Vector3 currentPos, out Quaternion currentRot);
-            switch (clip.hitBoxFollowMode)
-            {
-                case HitBoxFollowMode.None:
-                    pos = fixedHitBoxPosition;
-                    rot = fixedHitBoxRotation;
-                    break;
-                case HitBoxFollowMode.PositionOnly:
-                    pos = currentPos;
-                    rot = fixedHitBoxRotation;
-                    break;
-                case HitBoxFollowMode.RotationOnly:
-                    pos = fixedHitBoxPosition;
-                    rot = currentRot;
-                    break;
-                case HitBoxFollowMode.Both:
-                default:
-                    pos = currentPos;
-                    rot = currentRot;
-                    break;
-            }
-        }
+        public override void OnExit() => OnStop();
 
-        private void GetMatrix(out Vector3 pos, out Quaternion rot)
-        {
-            Transform rootTrans = context != null ? context.OwnerTransform : null;
-            Quaternion rootRot = rootTrans != null ? rootTrans.rotation : Quaternion.identity;
-            Vector3 rootPos = rootTrans != null ? rootTrans.position : Vector3.zero;
-
-            Transform bindTrans = null;
-            if (context != null)
-            {
-                var actor = context.GetService<IBoneGetter>();
-                if (actor != null)
-                {
-                    bindTrans = actor.GetBone(clip.bindPoint, clip.customBoneName);
-                }
-            }
-            if (bindTrans == null) bindTrans = rootTrans;
-
-            switch (clip.hitBoxFollowMode)
-            {
-                case HitBoxFollowMode.PositionOnly:
-                    if (bindTrans != null)
-                        pos = bindTrans.position + rootRot * clip.positionOffset;
-                    else
-                        pos = rootPos + rootRot * clip.positionOffset;
-                    rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    break;
-
-                case HitBoxFollowMode.RotationOnly:
-                    pos = rootPos + rootRot * clip.positionOffset;
-                    if (bindTrans != null)
-                        rot = bindTrans.rotation * Quaternion.Euler(clip.rotationOffset);
-                    else
-                        rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    break;
-
-                case HitBoxFollowMode.None:
-                    if (bindTrans != null && clip.bindPoint != BindPoint.LogicRoot)
-                        pos = bindTrans.position + rootRot * clip.positionOffset;
-                    else
-                        pos = rootPos + rootRot * clip.positionOffset;
-                    rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    break;
-
-                case HitBoxFollowMode.Both:
-                default:
-                    if (bindTrans != null)
-                    {
-                        pos = bindTrans.position + bindTrans.rotation * clip.positionOffset;
-                        rot = bindTrans.rotation * Quaternion.Euler(clip.rotationOffset);
-                    }
-                    else
-                    {
-                        pos = rootPos + rootRot * clip.positionOffset;
-                        rot = rootRot * Quaternion.Euler(clip.rotationOffset);
-                    }
-                    break;
-            }
-        }
-
-        public override void OnExit()
-        {
-            hitRecords.Clear();
-            _cachedValidHits.Clear();
-        }
         public override void OnStop()
         {
-            hitRecords.Clear();
+            _sequence = null;
+            _initial = null;
+            _pathTarget = null;
             _cachedValidHits.Clear();
+            _targets.Clear();
         }
 
         public override void Reset()
         {
-            base.Reset();
+            OnStop();
             damageHandler = null;
-            hitRecords.Clear();
-            _cachedValidHits.Clear();
+            base.Reset();
         }
     }
 }
